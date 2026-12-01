@@ -3,25 +3,11 @@
   "note": "등락률은 Yahoo 일봉 종가로 계산한 값 — 기사에 쓸 때 priceMoves 에 그대로 옮긴다(직접 계산하지 않는다).",
   "candidates": [
     {
-      "ticker": "TXN",
-      "date": "2026-11-24",
-      "changePercent": -11.25,
-      "close": 258.44,
-      "name": "텍사스 인스트루먼트"
-    },
-    {
-      "ticker": "INTC",
-      "date": "2026-11-24",
-      "changePercent": -8.15,
-      "close": 54.8,
-      "name": "인텔"
-    },
-    {
-      "ticker": "SMH",
-      "date": "2026-11-24",
-      "changePercent": -7.26,
-      "close": 426.75,
-      "name": "반에크 반도체 ETF"
+      "ticker": "GOOGL",
+      "date": "2026-11-30",
+      "changePercent": 7.35,
+      "close": 295.16,
+      "name": "알파벳(구글)"
     },
     {
       "ticker": "QCOM",
@@ -31,18 +17,11 @@
       "name": "퀄컴"
     },
     {
-      "ticker": "NVDA",
-      "date": "2026-11-24",
-      "changePercent": -5.86,
-      "close": 155.38,
-      "name": "엔비디아"
-    },
-    {
-      "ticker": "AMGN",
-      "date": "2026-11-24",
-      "changePercent": 5.55,
-      "close": 473.94,
-      "name": "암젠"
+      "ticker": "INTC",
+      "date": "2026-11-27",
+      "changePercent": 5.38,
+      "close": 57.4,
+      "name": "인텔"
     },
     {
       "ticker": "TSLA",
@@ -57,14 +36,30 @@
       "changePercent": -5.13,
       "close": 103.88,
       "name": "오라클"
+    },
+    {
+      "ticker": "TXN",
+      "date": "2026-11-25",
+      "changePercent": 4.55,
+      "close": 270.19,
+      "name": "텍사스 인스트루먼트"
+    },
+    {
+      "ticker": "DE",
+      "date": "2026-11-25",
+      "changePercent": 4.44,
+      "close": 641.02,
+      "name": "디어 앤드 컴퍼니(존 디어)"
+    },
+    {
+      "ticker": "SMH",
+      "date": "2026-11-27",
+      "changePercent": 4.17,
+      "close": 440.06,
+      "name": "반에크 반도체 ETF"
     }
   ],
   "indexMoves": [
-    {
-      "ticker": "SPY",
-      "date": "2026-11-24",
-      "changePercent": -0.49
-    },
     {
       "ticker": "SPY",
       "date": "2026-11-25",
@@ -76,9 +71,9 @@
       "changePercent": 1.62
     },
     {
-      "ticker": "QQQ",
-      "date": "2026-11-24",
-      "changePercent": -1.99
+      "ticker": "SPY",
+      "date": "2026-11-30",
+      "changePercent": 0.63
     },
     {
       "ticker": "QQQ",
@@ -91,9 +86,9 @@
       "changePercent": 2.69
     },
     {
-      "ticker": "DIA",
-      "date": "2026-11-24",
-      "changePercent": 0.79
+      "ticker": "QQQ",
+      "date": "2026-11-30",
+      "changePercent": 1.1
     },
     {
       "ticker": "DIA",
@@ -104,6 +99,11 @@
       "ticker": "DIA",
       "date": "2026-11-27",
       "changePercent": 1.26
+    },
+    {
+      "ticker": "DIA",
+      "date": "2026-11-30",
+      "changePercent": -0.03
     }
   ]
 }
