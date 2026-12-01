@@ -1,78 +1,8 @@
 {
-  "generatedAt": "2026-11-24",
-  "rangeStart": "2026-11-24",
-  "rangeEnd": "2027-02-19",
+  "generatedAt": "2026-12-01",
+  "rangeStart": "2026-12-01",
+  "rangeEnd": "2027-02-26",
   "economic": [
-    {
-      "date": "2026-11-25",
-      "timeEt": "10:00",
-      "nameKo": "소비자신뢰지수",
-      "nameEn": "CB Consumer Confidence",
-      "major": false
-    },
-    {
-      "date": "2026-11-26",
-      "timeEt": "08:30",
-      "nameKo": "연속 실업수당 청구",
-      "nameEn": "Continuing Jobless Claims",
-      "major": false
-    },
-    {
-      "date": "2026-11-26",
-      "timeEt": "08:30",
-      "nameKo": "근원 PCE 물가",
-      "nameEn": "Core PCE Price Index",
-      "major": true
-    },
-    {
-      "date": "2026-11-26",
-      "timeEt": "08:30",
-      "nameKo": "내구재 주문",
-      "nameEn": "Durable Goods Orders",
-      "major": false
-    },
-    {
-      "date": "2026-11-26",
-      "timeEt": "08:30",
-      "nameKo": "국내총생산(GDP)",
-      "nameEn": "GDP",
-      "major": true
-    },
-    {
-      "date": "2026-11-26",
-      "timeEt": "08:30",
-      "nameKo": "GDP 물가지수",
-      "nameEn": "GDP Price Index",
-      "major": false
-    },
-    {
-      "date": "2026-11-26",
-      "timeEt": "08:30",
-      "nameKo": "신규 실업수당 청구",
-      "nameEn": "Initial Jobless Claims",
-      "major": false
-    },
-    {
-      "date": "2026-11-26",
-      "timeEt": "08:30",
-      "nameKo": "개인소득",
-      "nameEn": "Personal Income",
-      "major": false
-    },
-    {
-      "date": "2026-11-26",
-      "timeEt": "08:30",
-      "nameKo": "개인소비",
-      "nameEn": "Personal Spending",
-      "major": false
-    },
-    {
-      "date": "2026-11-26",
-      "timeEt": "10:00",
-      "nameKo": "신규주택 판매",
-      "nameEn": "New Home Sales",
-      "major": false
-    },
     {
       "date": "2026-12-02",
       "timeEt": "10:00",
@@ -132,6 +62,13 @@
     {
       "date": "2026-12-11",
       "timeEt": "08:30",
+      "nameKo": "연속 실업수당 청구",
+      "nameEn": "Continuing Jobless Claims",
+      "major": false
+    },
+    {
+      "date": "2026-12-11",
+      "timeEt": "08:30",
       "nameKo": "근원 소비자물가지수",
       "nameEn": "Core CPI",
       "major": true
@@ -145,61 +82,68 @@
     },
     {
       "date": "2026-12-11",
+      "timeEt": "08:30",
+      "nameKo": "신규 실업수당 청구",
+      "nameEn": "Initial Jobless Claims",
+      "major": false
+    },
+    {
+      "date": "2026-12-11",
       "timeEt": "14:00",
       "nameKo": "연방 재정수지",
       "nameEn": "Federal Budget Balance",
+      "major": false
+    },
+    {
+      "date": "2026-12-16",
+      "timeEt": "08:30",
+      "nameKo": "근원 생산자물가지수",
+      "nameEn": "Core PPI",
+      "major": false
+    },
+    {
+      "date": "2026-12-16",
+      "timeEt": "08:30",
+      "nameKo": "생산자물가지수(PPI)",
+      "nameEn": "PPI",
+      "major": true
+    },
+    {
+      "date": "2026-12-17",
+      "timeEt": "08:30",
+      "nameKo": "근원 소매판매",
+      "nameEn": "Core Retail Sales",
+      "major": false
+    },
+    {
+      "date": "2026-12-17",
+      "timeEt": "08:30",
+      "nameKo": "소매판매",
+      "nameEn": "Retail Sales",
+      "major": true
+    },
+    {
+      "date": "2026-12-17",
+      "timeEt": "09:15",
+      "nameKo": "산업생산",
+      "nameEn": "Industrial Production",
+      "major": false
+    },
+    {
+      "date": "2026-12-18",
+      "timeEt": "08:30",
+      "nameKo": "주택착공",
+      "nameEn": "Housing Starts",
       "major": false
     }
   ],
   "earnings": [
     {
-      "date": "2026-11-24",
-      "ticker": "ADI",
-      "nameEn": "Analog Devices, Inc.",
-      "session": "beforeOpen",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2026-11-24",
-      "ticker": "DELL",
-      "nameEn": "Dell Technologies Inc.",
-      "session": "afterClose",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2026-11-24",
-      "ticker": "HPQ",
-      "nameEn": "HP Inc.",
-      "session": "afterClose",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2026-11-24",
-      "ticker": "MDT",
-      "nameEn": "Medtronic plc",
-      "session": "beforeOpen",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2026-11-24",
-      "ticker": "SJM",
-      "nameEn": "The J.M. Smucker Company",
-      "session": "beforeOpen",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2026-11-24",
+      "date": "2026-12-01",
       "ticker": "BHP",
       "nameEn": "BHP Group Limited",
       "session": "unknown",
       "hasTickerPage": false
-    },
-    {
-      "date": "2026-11-25",
-      "ticker": "DE",
-      "nameEn": "Deere & Company",
-      "session": "beforeOpen",
-      "hasTickerPage": true
     },
     {
       "date": "2026-12-01",
@@ -434,6 +378,13 @@
     },
     {
       "date": "2027-01-15",
+      "ticker": "USB",
+      "nameEn": "U.S. Bancorp",
+      "session": "beforeOpen",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-01-15",
       "ticker": "HDB",
       "nameEn": "HDFC Bank Limited",
       "session": "unknown",
@@ -443,6 +394,118 @@
       "date": "2027-01-15",
       "ticker": "IBN",
       "nameEn": "ICICI Bank Limited",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-01-19",
+      "ticker": "FAST",
+      "nameEn": "Fastenal Company",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-01-19",
+      "ticker": "MMM",
+      "nameEn": "3M Company",
+      "session": "unknown",
+      "hasTickerPage": true
+    },
+    {
+      "date": "2027-01-19",
+      "ticker": "NFLX",
+      "nameEn": "Netflix, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-01-19",
+      "ticker": "SPCX",
+      "nameEn": "Space Exploration Technologies Corp.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-01-20",
+      "ticker": "ALLY",
+      "nameEn": "Ally Financial Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-01-20",
+      "ticker": "JNJ",
+      "nameEn": "Johnson & Johnson",
+      "session": "unknown",
+      "hasTickerPage": true
+    },
+    {
+      "date": "2027-01-20",
+      "ticker": "KMI",
+      "nameEn": "Kinder Morgan, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-01-20",
+      "ticker": "PLD",
+      "nameEn": "Prologis, Inc.",
+      "session": "unknown",
+      "hasTickerPage": true
+    },
+    {
+      "date": "2027-01-20",
+      "ticker": "SCHW",
+      "nameEn": "The Charles Schwab Corporation",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-01-20",
+      "ticker": "TFC",
+      "nameEn": "Truist Financial Corporation",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-01-20",
+      "ticker": "TRV",
+      "nameEn": "The Travelers Companies, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-01-21",
+      "ticker": "BLK",
+      "nameEn": "BlackRock, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-01-21",
+      "ticker": "GS",
+      "nameEn": "The Goldman Sachs Group, Inc.",
+      "session": "unknown",
+      "hasTickerPage": true
+    },
+    {
+      "date": "2027-01-21",
+      "ticker": "MS",
+      "nameEn": "Morgan Stanley",
+      "session": "unknown",
+      "hasTickerPage": true
+    },
+    {
+      "date": "2027-01-21",
+      "ticker": "TSM",
+      "nameEn": "Taiwan Semiconductor Manufacturing Company Ltd.",
+      "session": "unknown",
+      "hasTickerPage": true
+    },
+    {
+      "date": "2027-01-22",
+      "ticker": "SLB",
+      "nameEn": "SLB Limited",
       "session": "unknown",
       "hasTickerPage": false
     }
