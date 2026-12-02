@@ -7712,12 +7712,12 @@ var GuideHtml_default = toNodeHandler(handler2);
 
 // shared/constants/marketData/marketData.generated.json
 var marketData_generated_default = {
-  asOf: "2026-11-08",
+  asOf: "2026-12-02",
   source: "yahoo",
   entries: {
     "033780.KS": {
-      initialPrice: 189900,
-      dividendYield: 3.48,
+      initialPrice: 170400,
+      dividendYield: 3.87,
       frequency: "quarterly",
       payoutMonths: [
         2,
@@ -7739,8 +7739,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     "104530.KS": {
-      initialPrice: 15990,
-      dividendYield: 5.35,
+      initialPrice: 15155,
+      dividendYield: 5.91,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -7759,20 +7759,20 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     "105560.KS": {
-      initialPrice: 151e3,
-      dividendYield: 3.2,
+      initialPrice: 148300,
+      dividendYield: 3.42,
       frequency: "quarterly",
       payoutMonths: [
         2,
         5,
         8,
-        9
+        11
       ],
       payoutMonthsSource: "ex"
     },
     "161510.KS": {
-      initialPrice: 22015,
-      dividendYield: 4.92,
+      initialPrice: 21580,
+      dividendYield: 5.14,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -7791,8 +7791,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     "210780.KS": {
-      initialPrice: 21545,
-      dividendYield: 5.06,
+      initialPrice: 20650,
+      dividendYield: 5.28,
       frequency: "quarterly",
       observedDividendCagr: 8.73,
       payoutMonths: [
@@ -7804,8 +7804,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     "211560.KS": {
-      initialPrice: 31135,
-      dividendYield: 2.94,
+      initialPrice: 30725,
+      dividendYield: 2.98,
       frequency: "quarterly",
       observedDividendCagr: 19.29,
       payoutMonths: [
@@ -7816,8 +7816,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     "266160.KS": {
-      initialPrice: 25645,
-      dividendYield: 2.81,
+      initialPrice: 26450,
+      dividendYield: 2.72,
       frequency: "quarterly",
       observedDividendCagr: 10.35,
       payoutMonths: [
@@ -7829,8 +7829,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     "279530.KS": {
-      initialPrice: 16160,
-      dividendYield: 4.81,
+      initialPrice: 15600,
+      dividendYield: 5.11,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -7849,20 +7849,20 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     "316140.KS": {
-      initialPrice: 31400,
-      dividendYield: 3.82,
+      initialPrice: 31500,
+      dividendYield: 4.51,
       frequency: "quarterly",
       payoutMonths: [
         2,
         5,
         8,
-        9
+        11
       ],
       payoutMonthsSource: "ex"
     },
     "322410.KS": {
-      initialPrice: 21080,
-      dividendYield: 3.38,
+      initialPrice: 20210,
+      dividendYield: 3.62,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -7881,8 +7881,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     "402970.KS": {
-      initialPrice: 15510,
-      dividendYield: 2.85,
+      initialPrice: 15085,
+      dividendYield: 2.95,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -7901,8 +7901,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     "441640.KS": {
-      initialPrice: 11930,
-      dividendYield: 9.93,
+      initialPrice: 11430,
+      dividendYield: 10.33,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -7921,8 +7921,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     "446720.KS": {
-      initialPrice: 13955,
-      dividendYield: 2.91,
+      initialPrice: 13585,
+      dividendYield: 2.92,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -7941,8 +7941,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     "458730.KS": {
-      initialPrice: 15250,
-      dividendYield: 2.88,
+      initialPrice: 14840,
+      dividendYield: 2.9,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -7961,8 +7961,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     "458760.KS": {
-      initialPrice: 11e3,
-      dividendYield: 9.96,
+      initialPrice: 10680,
+      dividendYield: 10.24,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -7981,8 +7981,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     "476850.KS": {
-      initialPrice: 15890,
-      dividendYield: 9.29,
+      initialPrice: 16990,
+      dividendYield: 9.13,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -8001,8 +8001,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     "483290.KS": {
-      initialPrice: 10300,
-      dividendYield: 12.22,
+      initialPrice: 9920,
+      dividendYield: 12.78,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -8021,8 +8021,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     "489250.KS": {
-      initialPrice: 13120,
-      dividendYield: 2.85,
+      initialPrice: 12775,
+      dividendYield: 2.97,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -8041,8 +8041,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     A: {
-      initialPrice: 174.76,
-      dividendYield: 0.58,
+      initialPrice: 185.1,
+      dividendYield: 0.55,
       frequency: "quarterly",
       observedDividendCagr: 5.62,
       payoutMonths: [
@@ -8061,10 +8061,10 @@ var marketData_generated_default = {
       }
     },
     AAPL: {
-      initialPrice: 342.37,
-      dividendYield: 0.31,
+      initialPrice: 351.77,
+      dividendYield: 0.3,
       frequency: "quarterly",
-      observedDividendCagr: 4.99,
+      observedDividendCagr: 4.35,
       payoutMonths: [
         2,
         5,
@@ -8081,8 +8081,8 @@ var marketData_generated_default = {
       }
     },
     ABBV: {
-      initialPrice: 291.31,
-      dividendYield: 2.38,
+      initialPrice: 289.04,
+      dividendYield: 2.39,
       frequency: "quarterly",
       observedDividendCagr: 5.88,
       payoutMonths: [
@@ -8101,8 +8101,8 @@ var marketData_generated_default = {
       }
     },
     ABT: {
-      initialPrice: 109.93,
-      dividendYield: 2.29,
+      initialPrice: 107.37,
+      dividendYield: 2.35,
       frequency: "quarterly",
       observedDividendCagr: 6.96,
       payoutMonths: [
@@ -8121,8 +8121,8 @@ var marketData_generated_default = {
       }
     },
     ACN: {
-      initialPrice: 260.5,
-      dividendYield: 1.91,
+      initialPrice: 232.68,
+      dividendYield: 2.14,
       frequency: "quarterly",
       observedDividendCagr: 6.24,
       payoutMonths: [
@@ -8134,8 +8134,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     ADC: {
-      initialPrice: 69.87,
-      dividendYield: 4.56,
+      initialPrice: 71.14,
+      dividendYield: 4.49,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -8169,8 +8169,8 @@ var marketData_generated_default = {
       }
     },
     ADI: {
-      initialPrice: 363.56,
-      dividendYield: 1.18,
+      initialPrice: 359.82,
+      dividendYield: 1.19,
       frequency: "quarterly",
       observedDividendCagr: 9.81,
       payoutMonths: [
@@ -8189,10 +8189,10 @@ var marketData_generated_default = {
       }
     },
     ADM: {
-      initialPrice: 69.97,
-      dividendYield: 2.96,
+      initialPrice: 68.19,
+      dividendYield: 3.05,
       frequency: "quarterly",
-      observedDividendCagr: 7.21,
+      observedDividendCagr: 7.04,
       payoutMonths: [
         2,
         5,
@@ -8202,8 +8202,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     ADP: {
-      initialPrice: 303.35,
-      dividendYield: 2.24,
+      initialPrice: 316.36,
+      dividendYield: 2.15,
       frequency: "quarterly",
       observedDividendCagr: 11.54,
       payoutMonths: [
@@ -8215,8 +8215,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     AEE: {
-      initialPrice: 112.85,
-      dividendYield: 2.62,
+      initialPrice: 114.77,
+      dividendYield: 2.58,
       frequency: "quarterly",
       observedDividendCagr: 7.26,
       payoutMonths: [
@@ -8228,10 +8228,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     AEP: {
-      initialPrice: 126.53,
-      dividendYield: 3,
+      initialPrice: 129.8,
+      dividendYield: 2.94,
       frequency: "quarterly",
-      observedDividendCagr: 5.66,
+      observedDividendCagr: 4.95,
       payoutMonths: [
         3,
         6,
@@ -8248,10 +8248,10 @@ var marketData_generated_default = {
       }
     },
     AFL: {
-      initialPrice: 124.06,
+      initialPrice: 125.9,
       dividendYield: 1.94,
       frequency: "quarterly",
-      observedDividendCagr: 15.68,
+      observedDividendCagr: 13.07,
       payoutMonths: [
         2,
         5,
@@ -8261,8 +8261,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     AIG: {
-      initialPrice: 77.75,
-      dividendYield: 2.44,
+      initialPrice: 81.6,
+      dividendYield: 2.33,
       frequency: "quarterly",
       observedDividendCagr: 6.45,
       payoutMonths: [
@@ -8274,7 +8274,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     AIQ: {
-      initialPrice: 56.89,
+      initialPrice: 56.95,
       dividendYield: 0.08,
       frequency: "semiannual",
       observedDividendCagr: -7.26,
@@ -8290,8 +8290,8 @@ var marketData_generated_default = {
       }
     },
     ALB: {
-      initialPrice: 99.25,
-      dividendYield: 1.64,
+      initialPrice: 84.91,
+      dividendYield: 1.91,
       frequency: "quarterly",
       observedDividendCagr: 1.02,
       payoutMonths: [
@@ -8310,10 +8310,10 @@ var marketData_generated_default = {
       }
     },
     ALL: {
-      initialPrice: 254.81,
-      dividendYield: 1.66,
+      initialPrice: 265.02,
+      dividendYield: 1.63,
       frequency: "quarterly",
-      observedDividendCagr: 13.12,
+      observedDividendCagr: 5.92,
       payoutMonths: [
         3,
         6,
@@ -8323,8 +8323,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     ALLY: {
-      initialPrice: 38.17,
-      dividendYield: 3.27,
+      initialPrice: 37.65,
+      dividendYield: 3.32,
       frequency: "quarterly",
       observedDividendCagr: 7.27,
       payoutMonths: [
@@ -8336,10 +8336,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     AMAT: {
-      initialPrice: 332.72,
-      dividendYield: 0.6,
+      initialPrice: 331.99,
+      dividendYield: 0.62,
       frequency: "quarterly",
-      observedDividendCagr: 15.39,
+      observedDividendCagr: 16.88,
       payoutMonths: [
         3,
         6,
@@ -8356,10 +8356,10 @@ var marketData_generated_default = {
       }
     },
     AMGN: {
-      initialPrice: 460.42,
-      dividendYield: 2.16,
+      initialPrice: 484.81,
+      dividendYield: 2.08,
       frequency: "quarterly",
-      observedDividendCagr: 8.27,
+      observedDividendCagr: 7.44,
       payoutMonths: [
         3,
         6,
@@ -8376,10 +8376,10 @@ var marketData_generated_default = {
       }
     },
     AMP: {
-      initialPrice: 501.49,
+      initialPrice: 509.5,
       dividendYield: 1.32,
       frequency: "quarterly",
-      observedDividendCagr: 8.96,
+      observedDividendCagr: 8.63,
       payoutMonths: [
         2,
         5,
@@ -8396,8 +8396,8 @@ var marketData_generated_default = {
       }
     },
     AMT: {
-      initialPrice: 188.79,
-      dividendYield: 3.74,
+      initialPrice: 183.13,
+      dividendYield: 3.86,
       frequency: "quarterly",
       observedDividendCagr: 8.46,
       payoutMonths: [
@@ -8409,18 +8409,18 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     AMZN: {
-      initialPrice: 259.3,
+      initialPrice: 261.72,
       dividendYield: 0,
       frequency: "none"
     },
     ANET: {
-      initialPrice: 170.8,
+      initialPrice: 195.07,
       dividendYield: 0,
       frequency: "quarterly"
     },
     AOS: {
-      initialPrice: 64.55,
-      dividendYield: 2.26,
+      initialPrice: 65.56,
+      dividendYield: 2.23,
       frequency: "quarterly",
       observedDividendCagr: 6.61,
       payoutMonths: [
@@ -8432,8 +8432,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     APD: {
-      initialPrice: 304.84,
-      dividendYield: 2.37,
+      initialPrice: 319.23,
+      dividendYield: 2.26,
       frequency: "quarterly",
       observedDividendCagr: 3.77,
       payoutMonths: [
@@ -8452,8 +8452,8 @@ var marketData_generated_default = {
       }
     },
     APH: {
-      initialPrice: 74.59,
-      dividendYield: 0.67,
+      initialPrice: 82.85,
+      dividendYield: 0.6,
       frequency: "quarterly",
       observedDividendCagr: 23.43,
       payoutMonths: [
@@ -8465,15 +8465,15 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     ARKK: {
-      initialPrice: 75.46,
+      initialPrice: 74.18,
       dividendYield: 0,
       frequency: "annual",
       observedDividendCagr: -20.8,
       payoutMonthsSource: "none"
     },
     ASEA: {
-      initialPrice: 19.24,
-      dividendYield: 4.03,
+      initialPrice: 18.99,
+      dividendYield: 4.09,
       frequency: "semiannual",
       observedDividendCagr: 17.16,
       payoutMonths: [
@@ -8483,8 +8483,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     ASML: {
-      initialPrice: 1424.75,
-      dividendYield: 0.65,
+      initialPrice: 1310.07,
+      dividendYield: 0.71,
       frequency: "quarterly",
       payoutMonths: [
         2,
@@ -8502,10 +8502,10 @@ var marketData_generated_default = {
       }
     },
     ATO: {
-      initialPrice: 173.22,
-      dividendYield: 2.31,
+      initialPrice: 173.79,
+      dividendYield: 2.35,
       frequency: "quarterly",
-      observedDividendCagr: 8.97,
+      observedDividendCagr: 9.87,
       payoutMonths: [
         2,
         5,
@@ -8525,8 +8525,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     AVGO: {
-      initialPrice: 293.69,
-      dividendYield: 0.89,
+      initialPrice: 337.64,
+      dividendYield: 0.77,
       frequency: "quarterly",
       observedDividendCagr: 12.63,
       payoutMonths: [
@@ -8545,7 +8545,7 @@ var marketData_generated_default = {
       }
     },
     AXP: {
-      initialPrice: 320.99,
+      initialPrice: 321.3,
       dividendYield: 1.14,
       frequency: "quarterly",
       observedDividendCagr: 16.37,
@@ -8558,7 +8558,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     AZN: {
-      initialPrice: 186.43,
+      initialPrice: 187.1,
       dividendYield: 1.15,
       frequency: "quarterly",
       payoutMonths: [
@@ -8568,10 +8568,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     B: {
-      initialPrice: 40.56,
-      dividendYield: 2.33,
+      initialPrice: 36.33,
+      dividendYield: 2.6,
       frequency: "quarterly",
-      observedDividendCagr: 11.11,
+      observedDividendCagr: 3.91,
       payoutMonths: [
         2,
         5,
@@ -8581,8 +8581,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     BAC: {
-      initialPrice: 49.42,
-      dividendYield: 2.35,
+      initialPrice: 49.04,
+      dividendYield: 2.37,
       frequency: "quarterly",
       observedDividendCagr: 8.45,
       payoutMonths: [
@@ -8594,8 +8594,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     BALI: {
-      initialPrice: 32.86,
-      dividendYield: 7.53,
+      initialPrice: 32.69,
+      dividendYield: 7.37,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -8614,10 +8614,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     BALL: {
-      initialPrice: 65.92,
-      dividendYield: 1.21,
+      initialPrice: 66.69,
+      dividendYield: 1.2,
       frequency: "quarterly",
-      observedDividendCagr: 5.92,
+      observedDividendCagr: 2.71,
       payoutMonths: [
         3,
         6,
@@ -8627,8 +8627,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     BBAX: {
-      initialPrice: 62.35,
-      dividendYield: 3.78,
+      initialPrice: 61.09,
+      dividendYield: 3.86,
       frequency: "quarterly",
       observedDividendCagr: 9.37,
       payoutMonths: [
@@ -8640,8 +8640,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     BDX: {
-      initialPrice: 211.88,
-      dividendYield: 1.88,
+      initialPrice: 216.21,
+      dividendYield: 1.84,
       frequency: "quarterly",
       observedDividendCagr: 5.96,
       payoutMonths: [
@@ -8660,8 +8660,8 @@ var marketData_generated_default = {
       }
     },
     BEN: {
-      initialPrice: 33.73,
-      dividendYield: 3.91,
+      initialPrice: 35.08,
+      dividendYield: 3.76,
       frequency: "quarterly",
       observedDividendCagr: 3.43,
       payoutMonths: [
@@ -8673,8 +8673,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     BLK: {
-      initialPrice: 1178.87,
-      dividendYield: 1.9,
+      initialPrice: 1175.46,
+      dividendYield: 1.91,
       frequency: "quarterly",
       observedDividendCagr: 7.49,
       payoutMonths: [
@@ -8686,8 +8686,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     BMY: {
-      initialPrice: 62.14,
-      dividendYield: 4.06,
+      initialPrice: 63.32,
+      dividendYield: 3.98,
       frequency: "quarterly",
       observedDividendCagr: 1.61,
       payoutMonths: [
@@ -8699,8 +8699,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     BNY: {
-      initialPrice: 147.72,
-      dividendYield: 1.64,
+      initialPrice: 151.65,
+      dividendYield: 1.6,
       frequency: "quarterly",
       observedDividendCagr: 13.25,
       payoutMonths: [
@@ -8712,10 +8712,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     BP: {
-      initialPrice: 44.53,
-      dividendYield: 4.53,
+      initialPrice: 45.12,
+      dividendYield: 4.52,
       frequency: "quarterly",
-      observedDividendCagr: 0.71,
+      observedDividendCagr: 9.65,
       payoutMonths: [
         2,
         5,
@@ -8725,8 +8725,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     BRO: {
-      initialPrice: 72.12,
-      dividendYield: 0.94,
+      initialPrice: 75.6,
+      dividendYield: 0.89,
       frequency: "quarterly",
       observedDividendCagr: 12.06,
       payoutMonths: [
@@ -8738,8 +8738,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     C: {
-      initialPrice: 119.05,
-      dividendYield: 2.13,
+      initialPrice: 119.72,
+      dividendYield: 2.12,
       frequency: "quarterly",
       observedDividendCagr: 4.48,
       payoutMonths: [
@@ -8751,8 +8751,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CAG: {
-      initialPrice: 15.24,
-      dividendYield: 6.89,
+      initialPrice: 14.83,
+      dividendYield: 7.08,
       frequency: "quarterly",
       observedDividendCagr: -2.24,
       payoutMonths: [
@@ -8771,8 +8771,8 @@ var marketData_generated_default = {
       }
     },
     CAH: {
-      initialPrice: 271.72,
-      dividendYield: 0.76,
+      initialPrice: 264.33,
+      dividendYield: 0.78,
       frequency: "quarterly",
       observedDividendCagr: 0.95,
       payoutMonths: [
@@ -8784,8 +8784,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CARZ: {
-      initialPrice: 90.25,
-      dividendYield: 1.19,
+      initialPrice: 87.83,
+      dividendYield: 1.23,
       frequency: "quarterly",
       observedDividendCagr: -10.9,
       payoutMonths: [
@@ -8797,8 +8797,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CAT: {
-      initialPrice: 558.63,
-      dividendYield: 1.12,
+      initialPrice: 595.5,
+      dividendYield: 1.05,
       frequency: "quarterly",
       observedDividendCagr: 7.97,
       payoutMonths: [
@@ -8810,8 +8810,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CB: {
-      initialPrice: 365.02,
-      dividendYield: 0.82,
+      initialPrice: 377.6,
+      dividendYield: 0.8,
       frequency: "quarterly",
       observedDividendCagr: -9.46,
       payoutMonths: [
@@ -8823,10 +8823,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CDW: {
-      initialPrice: 157,
-      dividendYield: 1.61,
+      initialPrice: 171.96,
+      dividendYield: 1.49,
       frequency: "quarterly",
-      observedDividendCagr: 10.22,
+      observedDividendCagr: 8.62,
       payoutMonths: [
         3,
         6,
@@ -8843,8 +8843,8 @@ var marketData_generated_default = {
       }
     },
     CEG: {
-      initialPrice: 249.95,
-      dividendYield: 0.67,
+      initialPrice: 259.94,
+      dividendYield: 0.66,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -8862,7 +8862,7 @@ var marketData_generated_default = {
       }
     },
     CGDV: {
-      initialPrice: 47.42,
+      initialPrice: 47.51,
       dividendYield: 1.27,
       frequency: "quarterly",
       payoutMonths: [
@@ -8881,8 +8881,8 @@ var marketData_generated_default = {
       }
     },
     CHAT: {
-      initialPrice: 67.56,
-      dividendYield: 2.49,
+      initialPrice: 69.8,
+      dividendYield: 2.41,
       frequency: "annual",
       payoutMonths: [
         12
@@ -8890,10 +8890,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CHD: {
-      initialPrice: 109.33,
-      dividendYield: 1.11,
+      initialPrice: 112.18,
+      dividendYield: 1.1,
       frequency: "quarterly",
-      observedDividendCagr: 4.21,
+      observedDividendCagr: 4.01,
       payoutMonths: [
         2,
         5,
@@ -8903,8 +8903,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CHRW: {
-      initialPrice: 125.33,
-      dividendYield: 2.01,
+      initialPrice: 145.58,
+      dividendYield: 1.73,
       frequency: "quarterly",
       observedDividendCagr: 4.07,
       payoutMonths: [
@@ -8916,8 +8916,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CI: {
-      initialPrice: 293.59,
-      dividendYield: 2.11,
+      initialPrice: 270.24,
+      dividendYield: 2.29,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -8928,8 +8928,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CINF: {
-      initialPrice: 185.48,
-      dividendYield: 1.99,
+      initialPrice: 190.23,
+      dividendYield: 1.94,
       frequency: "quarterly",
       observedDividendCagr: 7.71,
       payoutMonths: [
@@ -8941,8 +8941,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CL: {
-      initialPrice: 96.56,
-      dividendYield: 2.19,
+      initialPrice: 98.29,
+      dividendYield: 2.15,
       frequency: "quarterly",
       observedDividendCagr: 3.34,
       payoutMonths: [
@@ -8954,8 +8954,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CLX: {
-      initialPrice: 99.96,
-      dividendYield: 4.98,
+      initialPrice: 109.65,
+      dividendYield: 4.54,
       frequency: "quarterly",
       observedDividendCagr: 1.87,
       payoutMonths: [
@@ -8967,8 +8967,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CMCSA: {
-      initialPrice: 24.39,
-      dividendYield: 5.41,
+      initialPrice: 25.48,
+      dividendYield: 5.18,
       frequency: "quarterly",
       observedDividendCagr: 7.52,
       payoutMonths: [
@@ -8987,10 +8987,10 @@ var marketData_generated_default = {
       }
     },
     CMI: {
-      initialPrice: 450.07,
-      dividendYield: 1.82,
+      initialPrice: 454.9,
+      dividendYield: 1.85,
       frequency: "quarterly",
-      observedDividendCagr: 7.66,
+      observedDividendCagr: 8.45,
       payoutMonths: [
         3,
         6,
@@ -9007,8 +9007,8 @@ var marketData_generated_default = {
       }
     },
     CNI: {
-      initialPrice: 124.06,
-      dividendYield: 1.61,
+      initialPrice: 129.92,
+      dividendYield: 1.53,
       frequency: "quarterly",
       observedDividendCagr: 1.79,
       payoutMonths: [
@@ -9020,10 +9020,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     COF: {
-      initialPrice: 201.87,
-      dividendYield: 1.59,
+      initialPrice: 185.34,
+      dividendYield: 1.73,
       frequency: "quarterly",
-      observedDividendCagr: 21.06,
+      observedDividendCagr: 4.24,
       payoutMonths: [
         3,
         6,
@@ -9040,10 +9040,10 @@ var marketData_generated_default = {
       }
     },
     COP: {
-      initialPrice: 136.27,
-      dividendYield: 2.47,
+      initialPrice: 141.74,
+      dividendYield: 2.43,
       frequency: "quarterly",
-      observedDividendCagr: 13.48,
+      observedDividendCagr: 12.09,
       payoutMonths: [
         2,
         5,
@@ -9066,7 +9066,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     COWZ: {
-      initialPrice: 69.45,
+      initialPrice: 69.54,
       dividendYield: 1.96,
       frequency: "quarterly",
       observedDividendCagr: 9.13,
@@ -9079,8 +9079,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CPB: {
-      initialPrice: 23.13,
-      dividendYield: 6.14,
+      initialPrice: 23.89,
+      dividendYield: 5.94,
       frequency: "quarterly",
       observedDividendCagr: -0.82,
       payoutMonths: [
@@ -9092,8 +9092,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CSCO: {
-      initialPrice: 93.85,
-      dividendYield: 1.78,
+      initialPrice: 101.46,
+      dividendYield: 1.65,
       frequency: "quarterly",
       observedDividendCagr: 2.58,
       payoutMonths: [
@@ -9112,10 +9112,10 @@ var marketData_generated_default = {
       }
     },
     CSX: {
-      initialPrice: 49.12,
-      dividendYield: 1.12,
+      initialPrice: 52.59,
+      dividendYield: 1.06,
       frequency: "quarterly",
-      observedDividendCagr: 8.45,
+      observedDividendCagr: 8.49,
       payoutMonths: [
         2,
         5,
@@ -9125,9 +9125,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CTAS: {
-      initialPrice: 222.36,
-      dividendYield: 0.84,
+      initialPrice: 226.82,
+      dividendYield: 0.86,
       frequency: "quarterly",
+      observedDividendCagr: 17.94,
       payoutMonths: [
         2,
         5,
@@ -9137,8 +9138,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CVS: {
-      initialPrice: 83.85,
-      dividendYield: 3.17,
+      initialPrice: 83.03,
+      dividendYield: 3.2,
       frequency: "quarterly",
       observedDividendCagr: 5.87,
       payoutMonths: [
@@ -9150,10 +9151,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     CVX: {
-      initialPrice: 212.61,
-      dividendYield: 3.32,
+      initialPrice: 216.68,
+      dividendYield: 3.29,
       frequency: "quarterly",
-      observedDividendCagr: 5.8,
+      observedDividendCagr: 6.04,
       payoutMonths: [
         2,
         5,
@@ -9163,8 +9164,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     D: {
-      initialPrice: 68.6,
-      dividendYield: 3.9,
+      initialPrice: 69.91,
+      dividendYield: 3.82,
       frequency: "quarterly",
       observedDividendCagr: -4.98,
       payoutMonths: [
@@ -9176,8 +9177,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     DAL: {
-      initialPrice: 87.2,
-      dividendYield: 0.92,
+      initialPrice: 82.83,
+      dividendYield: 0.97,
       frequency: "quarterly",
       payoutMonths: [
         2,
@@ -9188,8 +9189,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     DE: {
-      initialPrice: 671.65,
-      dividendYield: 0.96,
+      initialPrice: 647.27,
+      dividendYield: 1,
       frequency: "quarterly",
       observedDividendCagr: 16.34,
       payoutMonths: [
@@ -9201,8 +9202,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     DELL: {
-      initialPrice: 328.53,
-      dividendYield: 0.74,
+      initialPrice: 352.06,
+      dividendYield: 0.69,
       frequency: "quarterly",
       payoutMonths: [
         1,
@@ -9213,8 +9214,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     DES: {
-      initialPrice: 38.55,
-      dividendYield: 2.34,
+      initialPrice: 38.59,
+      dividendYield: 2.38,
       frequency: "monthly",
       observedDividendCagr: 5.47,
       payoutMonths: [
@@ -9249,8 +9250,8 @@ var marketData_generated_default = {
       }
     },
     DG: {
-      initialPrice: 133.75,
-      dividendYield: 1.76,
+      initialPrice: 131.71,
+      dividendYield: 1.79,
       frequency: "quarterly",
       observedDividendCagr: 7.82,
       payoutMonths: [
@@ -9262,8 +9263,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     DGRO: {
-      initialPrice: 79.8,
-      dividendYield: 1.87,
+      initialPrice: 80.67,
+      dividendYield: 1.85,
       frequency: "quarterly",
       observedDividendCagr: 7.09,
       payoutMonths: [
@@ -9282,8 +9283,8 @@ var marketData_generated_default = {
       }
     },
     DGRW: {
-      initialPrice: 96.4,
-      dividendYield: 1.27,
+      initialPrice: 95.47,
+      dividendYield: 1.24,
       frequency: "monthly",
       observedDividendCagr: 4.4,
       payoutMonths: [
@@ -9318,7 +9319,7 @@ var marketData_generated_default = {
       }
     },
     DHR: {
-      initialPrice: 230.25,
+      initialPrice: 230.15,
       dividendYield: 0.66,
       frequency: "quarterly",
       observedDividendCagr: 14.93,
@@ -9331,8 +9332,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     DHS: {
-      initialPrice: 117.49,
-      dividendYield: 3.23,
+      initialPrice: 118.07,
+      dividendYield: 3.32,
       frequency: "monthly",
       observedDividendCagr: 3.32,
       payoutMonths: [
@@ -9367,8 +9368,8 @@ var marketData_generated_default = {
       }
     },
     DIA: {
-      initialPrice: 512.22,
-      dividendYield: 1.4,
+      initialPrice: 513.35,
+      dividendYield: 1.39,
       frequency: "monthly",
       observedDividendCagr: 3.73,
       payoutMonths: [
@@ -9403,8 +9404,8 @@ var marketData_generated_default = {
       }
     },
     DIS: {
-      initialPrice: 116.75,
-      dividendYield: 1.28,
+      initialPrice: 130.35,
+      dividendYield: 1.15,
       frequency: "semiannual",
       payoutMonths: [
         6,
@@ -9413,8 +9414,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     DIVB: {
-      initialPrice: 70.4,
-      dividendYield: 2.11,
+      initialPrice: 70.66,
+      dividendYield: 2.1,
       frequency: "quarterly",
       observedDividendCagr: 13.96,
       payoutMonths: [
@@ -9426,8 +9427,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     DIVG: {
-      initialPrice: 38.27,
-      dividendYield: 2.96,
+      initialPrice: 38,
+      dividendYield: 2.97,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -9460,8 +9461,8 @@ var marketData_generated_default = {
       }
     },
     DIVO: {
-      initialPrice: 46.61,
-      dividendYield: 6.49,
+      initialPrice: 46.24,
+      dividendYield: 6.47,
       frequency: "monthly",
       observedDividendCagr: 12.25,
       payoutMonths: [
@@ -9496,8 +9497,8 @@ var marketData_generated_default = {
       }
     },
     DJD: {
-      initialPrice: 67.43,
-      dividendYield: 2.25,
+      initialPrice: 68.1,
+      dividendYield: 2.23,
       frequency: "quarterly",
       observedDividendCagr: 2.46,
       payoutMonths: [
@@ -9509,8 +9510,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     DJIA: {
-      initialPrice: 22.21,
-      dividendYield: 10.05,
+      initialPrice: 21.84,
+      dividendYield: 9.81,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -9529,8 +9530,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     DLN: {
-      initialPrice: 98.26,
-      dividendYield: 1.77,
+      initialPrice: 98.76,
+      dividendYield: 1.79,
       frequency: "monthly",
       observedDividendCagr: 3.21,
       payoutMonths: [
@@ -9565,8 +9566,8 @@ var marketData_generated_default = {
       }
     },
     DLR: {
-      initialPrice: 174.2,
-      dividendYield: 2.8,
+      initialPrice: 170.25,
+      dividendYield: 2.87,
       frequency: "quarterly",
       observedDividendCagr: 1.73,
       payoutMonths: [
@@ -9578,8 +9579,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     DON: {
-      initialPrice: 56.95,
-      dividendYield: 2.33,
+      initialPrice: 57.55,
+      dividendYield: 2.38,
       frequency: "monthly",
       observedDividendCagr: 6.24,
       payoutMonths: [
@@ -9614,10 +9615,10 @@ var marketData_generated_default = {
       }
     },
     DOV: {
-      initialPrice: 203.85,
-      dividendYield: 1.02,
+      initialPrice: 212.33,
+      dividendYield: 0.98,
       frequency: "quarterly",
-      observedDividendCagr: 1,
+      observedDividendCagr: 0.99,
       payoutMonths: [
         2,
         5,
@@ -9627,8 +9628,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     DPZ: {
-      initialPrice: 334.28,
-      dividendYield: 2.31,
+      initialPrice: 351.83,
+      dividendYield: 2.19,
       frequency: "quarterly",
       observedDividendCagr: 17.41,
       payoutMonths: [
@@ -9640,8 +9641,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     DTCR: {
-      initialPrice: 24.87,
-      dividendYield: 0.99,
+      initialPrice: 23.8,
+      dividendYield: 1.04,
       frequency: "semiannual",
       payoutMonths: [
         6,
@@ -9650,8 +9651,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     DTE: {
-      initialPrice: 135.08,
-      dividendYield: 3.45,
+      initialPrice: 139.22,
+      dividendYield: 3.35,
       frequency: "quarterly",
       observedDividendCagr: 4.79,
       payoutMonths: [
@@ -9670,10 +9671,10 @@ var marketData_generated_default = {
       }
     },
     DUK: {
-      initialPrice: 127.78,
-      dividendYield: 3.35,
+      initialPrice: 131.55,
+      dividendYield: 3.27,
       frequency: "quarterly",
-      observedDividendCagr: 2.01,
+      observedDividendCagr: 1.97,
       payoutMonths: [
         2,
         5,
@@ -9683,8 +9684,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     DVY: {
-      initialPrice: 160.06,
-      dividendYield: 3.34,
+      initialPrice: 161.81,
+      dividendYield: 3.3,
       frequency: "quarterly",
       observedDividendCagr: 7.86,
       payoutMonths: [
@@ -9703,8 +9704,8 @@ var marketData_generated_default = {
       }
     },
     DWX: {
-      initialPrice: 47.19,
-      dividendYield: 4.08,
+      initialPrice: 47,
+      dividendYield: 4.09,
       frequency: "quarterly",
       observedDividendCagr: 6.78,
       payoutMonths: [
@@ -9742,8 +9743,8 @@ var marketData_generated_default = {
       }
     },
     ECL: {
-      initialPrice: 300.68,
-      dividendYield: 0.97,
+      initialPrice: 311.2,
+      dividendYield: 0.94,
       frequency: "quarterly",
       observedDividendCagr: 7.23,
       payoutMonths: [
@@ -9755,10 +9756,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     ED: {
-      initialPrice: 118.56,
-      dividendYield: 2.96,
+      initialPrice: 119.49,
+      dividendYield: 2.97,
       frequency: "quarterly",
-      observedDividendCagr: 2.13,
+      observedDividendCagr: 2.76,
       payoutMonths: [
         3,
         6,
@@ -9775,9 +9776,10 @@ var marketData_generated_default = {
       }
     },
     EL: {
-      initialPrice: 110.06,
-      dividendYield: 1.27,
+      initialPrice: 117.83,
+      dividendYield: 1.19,
       frequency: "quarterly",
+      observedDividendCagr: -8.56,
       payoutMonths: [
         3,
         6,
@@ -9794,8 +9796,8 @@ var marketData_generated_default = {
       }
     },
     ELV: {
-      initialPrice: 425.62,
-      dividendYield: 1.61,
+      initialPrice: 380.23,
+      dividendYield: 1.81,
       frequency: "quarterly",
       observedDividendCagr: 12.47,
       payoutMonths: [
@@ -9807,10 +9809,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     EMR: {
-      initialPrice: 162.35,
-      dividendYield: 1.37,
+      initialPrice: 169.49,
+      dividendYield: 1.33,
       frequency: "quarterly",
-      observedDividendCagr: 1.3,
+      observedDividendCagr: 2.17,
       payoutMonths: [
         2,
         5,
@@ -9820,10 +9822,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     ENB: {
-      initialPrice: 46.89,
-      dividendYield: 4.51,
+      initialPrice: 48.76,
+      dividendYield: 5.73,
       frequency: "quarterly",
-      observedDividendCagr: -3.39,
+      observedDividendCagr: 0.87,
       payoutMonths: [
         3,
         6,
@@ -9840,8 +9842,8 @@ var marketData_generated_default = {
       }
     },
     EOG: {
-      initialPrice: 147.13,
-      dividendYield: 2.77,
+      initialPrice: 155.17,
+      dividendYield: 2.63,
       frequency: "quarterly",
       observedDividendCagr: -2.43,
       payoutMonths: [
@@ -9853,8 +9855,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     EPD: {
-      initialPrice: 37.03,
-      dividendYield: 6,
+      initialPrice: 37.7,
+      dividendYield: 5.89,
       frequency: "quarterly",
       observedDividendCagr: 4.28,
       payoutMonths: [
@@ -9866,10 +9868,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     EQIX: {
-      initialPrice: 1012.71,
-      dividendYield: 1.99,
+      initialPrice: 1016.99,
+      dividendYield: 2.03,
       frequency: "quarterly",
-      observedDividendCagr: 12.01,
+      observedDividendCagr: 12.45,
       payoutMonths: [
         2,
         5,
@@ -9892,8 +9894,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     ES: {
-      initialPrice: 69.84,
-      dividendYield: 4.46,
+      initialPrice: 72.05,
+      dividendYield: 4.33,
       frequency: "quarterly",
       observedDividendCagr: 5.8,
       payoutMonths: [
@@ -9905,7 +9907,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     ESGU: {
-      initialPrice: 160.66,
+      initialPrice: 161.84,
       dividendYield: 0.96,
       frequency: "quarterly",
       observedDividendCagr: 6.18,
@@ -9918,8 +9920,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     ESS: {
-      initialPrice: 272.18,
-      dividendYield: 3.8,
+      initialPrice: 273.26,
+      dividendYield: 3.78,
       frequency: "quarterly",
       observedDividendCagr: 4.34,
       payoutMonths: [
@@ -9931,8 +9933,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     ET: {
-      initialPrice: 18.92,
-      dividendYield: 7.17,
+      initialPrice: 19.81,
+      dividendYield: 6.85,
       frequency: "quarterly",
       observedDividendCagr: 17.25,
       payoutMonths: [
@@ -9944,10 +9946,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     ETN: {
-      initialPrice: 341.72,
-      dividendYield: 0.97,
+      initialPrice: 351.3,
+      dividendYield: 1.25,
       frequency: "quarterly",
-      observedDividendCagr: 12.95,
+      observedDividendCagr: 7.68,
       payoutMonths: [
         3,
         5,
@@ -9964,8 +9966,8 @@ var marketData_generated_default = {
       }
     },
     EWBC: {
-      initialPrice: 128.84,
-      dividendYield: 2.48,
+      initialPrice: 124.81,
+      dividendYield: 2.56,
       frequency: "quarterly",
       observedDividendCagr: 19.38,
       payoutMonths: [
@@ -9977,8 +9979,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     EWJ: {
-      initialPrice: 88.26,
-      dividendYield: 4.04,
+      initialPrice: 91.21,
+      dividendYield: 3.91,
       frequency: "quarterly",
       payoutMonths: [
         6,
@@ -9992,8 +9994,8 @@ var marketData_generated_default = {
       }
     },
     EWJV: {
-      initialPrice: 45.5,
-      dividendYield: 4.91,
+      initialPrice: 46.63,
+      dividendYield: 4.79,
       frequency: "quarterly",
       payoutMonths: [
         6,
@@ -10002,8 +10004,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     EXC: {
-      initialPrice: 45.62,
-      dividendYield: 3.64,
+      initialPrice: 46.22,
+      dividendYield: 2.73,
       frequency: "quarterly",
       observedDividendCagr: 7.92,
       payoutMonths: [
@@ -10022,9 +10024,10 @@ var marketData_generated_default = {
       }
     },
     EXPD: {
-      initialPrice: 184.61,
-      dividendYield: 0.86,
-      frequency: "quarterly",
+      initialPrice: 206.86,
+      dividendYield: 0.78,
+      frequency: "semiannual",
+      observedDividendCagr: 6.91,
       payoutMonths: [
         6,
         12
@@ -10037,7 +10040,7 @@ var marketData_generated_default = {
       }
     },
     EXR: {
-      initialPrice: 159.19,
+      initialPrice: 159.05,
       dividendYield: 4.07,
       frequency: "quarterly",
       observedDividendCagr: 12.47,
@@ -10050,8 +10053,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     F: {
-      initialPrice: 12.44,
-      dividendYield: 3.62,
+      initialPrice: 11.79,
+      dividendYield: 5.09,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -10069,8 +10072,8 @@ var marketData_generated_default = {
       }
     },
     FAST: {
-      initialPrice: 52.99,
-      dividendYield: 1.89,
+      initialPrice: 53.41,
+      dividendYield: 1.87,
       frequency: "quarterly",
       observedDividendCagr: 12.3,
       payoutMonths: [
@@ -10082,8 +10085,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     FCX: {
-      initialPrice: 59.42,
-      dividendYield: 1.01,
+      initialPrice: 52.89,
+      dividendYield: 1.13,
       frequency: "quarterly",
       payoutMonths: [
         1,
@@ -10094,8 +10097,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     FDL: {
-      initialPrice: 53.28,
-      dividendYield: 3.64,
+      initialPrice: 53.8,
+      dividendYield: 3.6,
       frequency: "quarterly",
       observedDividendCagr: 6.17,
       payoutMonths: [
@@ -10107,8 +10110,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     FDVV: {
-      initialPrice: 61.51,
-      dividendYield: 2.79,
+      initialPrice: 61.17,
+      dividendYield: 2.8,
       frequency: "quarterly",
       observedDividendCagr: 9.8,
       payoutMonths: [
@@ -10127,8 +10130,8 @@ var marketData_generated_default = {
       }
     },
     FDX: {
-      initialPrice: 308.14,
-      dividendYield: 1.55,
+      initialPrice: 325.18,
+      dividendYield: 1.47,
       frequency: "quarterly",
       observedDividendCagr: 17.12,
       payoutMonths: [
@@ -10147,8 +10150,8 @@ var marketData_generated_default = {
       }
     },
     FERG: {
-      initialPrice: 233.7,
-      dividendYield: 1.52,
+      initialPrice: 259.16,
+      dividendYield: 1.72,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -10159,8 +10162,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     FLJP: {
-      initialPrice: 37.71,
-      dividendYield: 4.48,
+      initialPrice: 38.95,
+      dividendYield: 4.34,
       frequency: "semiannual",
       observedDividendCagr: 31.51,
       payoutMonths: [
@@ -10170,8 +10173,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     FRT: {
-      initialPrice: 112.58,
-      dividendYield: 4.04,
+      initialPrice: 113.09,
+      dividendYield: 4.02,
       frequency: "quarterly",
       observedDividendCagr: 1.33,
       payoutMonths: [
@@ -10183,8 +10186,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     FTHI: {
-      initialPrice: 22.62,
-      dividendYield: 9.35,
+      initialPrice: 22.37,
+      dividendYield: 9.45,
       frequency: "monthly",
       observedDividendCagr: 16.44,
       payoutMonths: [
@@ -10204,8 +10207,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     FTQI: {
-      initialPrice: 20.59,
-      dividendYield: 12.21,
+      initialPrice: 21.13,
+      dividendYield: 11.98,
       frequency: "monthly",
       observedDividendCagr: 29.3,
       payoutMonths: [
@@ -10225,8 +10228,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     FVD: {
-      initialPrice: 50.98,
-      dividendYield: 2.2,
+      initialPrice: 51.82,
+      dividendYield: 2.17,
       frequency: "quarterly",
       observedDividendCagr: 6.05,
       payoutMonths: [
@@ -10245,8 +10248,8 @@ var marketData_generated_default = {
       }
     },
     GD: {
-      initialPrice: 354.06,
-      dividendYield: 1.77,
+      initialPrice: 371.46,
+      dividendYield: 1.69,
       frequency: "quarterly",
       observedDividendCagr: 6.07,
       payoutMonths: [
@@ -10258,8 +10261,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     GE: {
-      initialPrice: 323.24,
-      dividendYield: 0.55,
+      initialPrice: 337.83,
+      dividendYield: 0.52,
       frequency: "quarterly",
       observedDividendCagr: 48.51,
       payoutMonths: [
@@ -10271,8 +10274,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     GILD: {
-      initialPrice: 166.89,
-      dividendYield: 1.95,
+      initialPrice: 175.79,
+      dividendYield: 1.85,
       frequency: "quarterly",
       observedDividendCagr: 3.04,
       payoutMonths: [
@@ -10291,8 +10294,8 @@ var marketData_generated_default = {
       }
     },
     GIS: {
-      initialPrice: 35.51,
-      dividendYield: 6.87,
+      initialPrice: 34.39,
+      dividendYield: 7.1,
       frequency: "quarterly",
       observedDividendCagr: 3.65,
       payoutMonths: [
@@ -10304,10 +10307,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     GLW: {
-      initialPrice: 106.13,
-      dividendYield: 1.06,
+      initialPrice: 116.19,
+      dividendYield: 0.96,
       frequency: "quarterly",
-      observedDividendCagr: 4.94,
+      observedDividendCagr: 3.13,
       payoutMonths: [
         2,
         5,
@@ -10317,8 +10320,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     GM: {
-      initialPrice: 86.16,
-      dividendYield: 0.8,
+      initialPrice: 84.26,
+      dividendYield: 0.82,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -10336,8 +10339,8 @@ var marketData_generated_default = {
       }
     },
     GOOGL: {
-      initialPrice: 284.78,
-      dividendYield: 0.3,
+      initialPrice: 292.64,
+      dividendYield: 0.29,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -10348,8 +10351,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     GPC: {
-      initialPrice: 122.8,
-      dividendYield: 3.44,
+      initialPrice: 123.39,
+      dividendYield: 3.42,
       frequency: "quarterly",
       observedDividendCagr: 5.45,
       payoutMonths: [
@@ -10361,8 +10364,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     GPIQ: {
-      initialPrice: 51.26,
-      dividendYield: 10.32,
+      initialPrice: 51.6,
+      dividendYield: 10.27,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -10381,8 +10384,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     GPIX: {
-      initialPrice: 53.36,
-      dividendYield: 7.89,
+      initialPrice: 53.28,
+      dividendYield: 7.93,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -10416,8 +10419,8 @@ var marketData_generated_default = {
       }
     },
     GS: {
-      initialPrice: 865.82,
-      dividendYield: 2.08,
+      initialPrice: 849.92,
+      dividendYield: 1.65,
       frequency: "quarterly",
       observedDividendCagr: 22.87,
       payoutMonths: [
@@ -10429,10 +10432,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     GWW: {
-      initialPrice: 1440.7,
-      dividendYield: 0.66,
+      initialPrice: 1449.97,
+      dividendYield: 0.67,
       frequency: "quarterly",
-      observedDividendCagr: 8.25,
+      observedDividendCagr: 8.77,
       payoutMonths: [
         2,
         5,
@@ -10442,8 +10445,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     HD: {
-      initialPrice: 343.47,
-      dividendYield: 2.7,
+      initialPrice: 358.2,
+      dividendYield: 2.59,
       frequency: "quarterly",
       observedDividendCagr: 8.92,
       payoutMonths: [
@@ -10455,8 +10458,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     HDV: {
-      initialPrice: 30.35,
-      dividendYield: 3.16,
+      initialPrice: 30.81,
+      dividendYield: 3.32,
       frequency: "monthly",
       observedDividendCagr: 1.86,
       payoutMonths: [
@@ -10475,10 +10478,10 @@ var marketData_generated_default = {
       }
     },
     HIG: {
-      initialPrice: 133.99,
-      dividendYield: 1.79,
+      initialPrice: 136.82,
+      dividendYield: 1.81,
       frequency: "quarterly",
-      observedDividendCagr: 10.69,
+      observedDividendCagr: 11.47,
       payoutMonths: [
         3,
         6,
@@ -10488,10 +10491,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     HON: {
-      initialPrice: 220.05,
-      dividendYield: 2.02,
+      initialPrice: 233.08,
+      dividendYield: 1.67,
       frequency: "quarterly",
-      observedDividendCagr: 5.09,
+      observedDividendCagr: 0.89,
       payoutMonths: [
         2,
         5,
@@ -10501,8 +10504,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     HPQ: {
-      initialPrice: 28.46,
-      dividendYield: 4.22,
+      initialPrice: 30.81,
+      dividendYield: 3.9,
       frequency: "quarterly",
       observedDividendCagr: 10.08,
       payoutMonths: [
@@ -10514,8 +10517,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     HRB: {
-      initialPrice: 52.69,
-      dividendYield: 3.26,
+      initialPrice: 44.9,
+      dividendYield: 3.83,
       frequency: "quarterly",
       observedDividendCagr: 8.86,
       payoutMonths: [
@@ -10527,8 +10530,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     HRL: {
-      initialPrice: 21.95,
-      dividendYield: 5.34,
+      initialPrice: 22.03,
+      dividendYield: 5.32,
       frequency: "quarterly",
       observedDividendCagr: 3.64,
       payoutMonths: [
@@ -10540,10 +10543,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     HSY: {
-      initialPrice: 178.08,
-      dividendYield: 3.22,
+      initialPrice: 178.91,
+      dividendYield: 3.25,
       frequency: "quarterly",
-      observedDividendCagr: 11.68,
+      observedDividendCagr: 11.24,
       payoutMonths: [
         2,
         5,
@@ -10553,8 +10556,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     HUM: {
-      initialPrice: 433.74,
-      dividendYield: 0.82,
+      initialPrice: 426.47,
+      dividendYield: 0.83,
       frequency: "quarterly",
       observedDividendCagr: 7.2,
       payoutMonths: [
@@ -10566,8 +10569,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     HYEM: {
-      initialPrice: 19.18,
-      dividendYield: 6.52,
+      initialPrice: 18.83,
+      dividendYield: 6.71,
       frequency: "monthly",
       observedDividendCagr: -0.03,
       payoutMonths: [
@@ -10587,10 +10590,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     IBM: {
-      initialPrice: 245,
-      dividendYield: 2.75,
+      initialPrice: 249.53,
+      dividendYield: 2.71,
       frequency: "quarterly",
-      observedDividendCagr: 1.52,
+      observedDividendCagr: 1.28,
       payoutMonths: [
         2,
         5,
@@ -10600,8 +10603,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     IDV: {
-      initialPrice: 42.22,
-      dividendYield: 5.74,
+      initialPrice: 41.69,
+      dividendYield: 5.82,
       frequency: "quarterly",
       observedDividendCagr: 3.87,
       payoutMonths: [
@@ -10620,8 +10623,8 @@ var marketData_generated_default = {
       }
     },
     IDVO: {
-      initialPrice: 38.83,
-      dividendYield: 6.42,
+      initialPrice: 37.48,
+      dividendYield: 6.64,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -10655,8 +10658,8 @@ var marketData_generated_default = {
       }
     },
     IGRO: {
-      initialPrice: 92,
-      dividendYield: 2.62,
+      initialPrice: 92.39,
+      dividendYield: 2.61,
       frequency: "quarterly",
       observedDividendCagr: 6.41,
       payoutMonths: [
@@ -10668,7 +10671,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     IGV: {
-      initialPrice: 98.88,
+      initialPrice: 99.2,
       dividendYield: 0.02,
       frequency: "annual",
       payoutMonths: [
@@ -10683,8 +10686,8 @@ var marketData_generated_default = {
       observedDividendCagr: -9.22
     },
     IQDG: {
-      initialPrice: 41.78,
-      dividendYield: 2.42,
+      initialPrice: 41.68,
+      dividendYield: 2.43,
       frequency: "quarterly",
       observedDividendCagr: 9.45,
       payoutMonths: [
@@ -10696,8 +10699,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     IRM: {
-      initialPrice: 106.52,
-      dividendYield: 3.24,
+      initialPrice: 107.33,
+      dividendYield: 3.22,
       frequency: "quarterly",
       observedDividendCagr: 5.39,
       payoutMonths: [
@@ -10709,8 +10712,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     ISPY: {
-      initialPrice: 46,
-      dividendYield: 5.61,
+      initialPrice: 45.6,
+      dividendYield: 5.73,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -10729,8 +10732,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     ITW: {
-      initialPrice: 280.95,
-      dividendYield: 2.33,
+      initialPrice: 286.82,
+      dividendYield: 2.28,
       frequency: "quarterly",
       observedDividendCagr: 7.07,
       payoutMonths: [
@@ -10742,8 +10745,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     IVV: {
-      initialPrice: 738.68,
-      dividendYield: 1.14,
+      initialPrice: 741.82,
+      dividendYield: 1.13,
       frequency: "quarterly",
       observedDividendCagr: 6.36,
       payoutMonths: [
@@ -10762,8 +10765,8 @@ var marketData_generated_default = {
       }
     },
     IWMI: {
-      initialPrice: 48.04,
-      dividendYield: 15.07,
+      initialPrice: 48.22,
+      dividendYield: 15.02,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -10782,7 +10785,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     IXN: {
-      initialPrice: 123.58,
+      initialPrice: 122.89,
       dividendYield: 0.89,
       frequency: "quarterly",
       payoutMonths: [
@@ -10792,8 +10795,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     IYK: {
-      initialPrice: 78.41,
-      dividendYield: 2.41,
+      initialPrice: 78.64,
+      dividendYield: 2.4,
       frequency: "quarterly",
       observedDividendCagr: 17.51,
       payoutMonths: [
@@ -10805,8 +10808,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     IYRI: {
-      initialPrice: 47.09,
-      dividendYield: 11.29,
+      initialPrice: 46.8,
+      dividendYield: 11.31,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -10825,8 +10828,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     JCI: {
-      initialPrice: 135.03,
-      dividendYield: 0.89,
+      initialPrice: 142.83,
+      dividendYield: 0.84,
       frequency: "quarterly",
       observedDividendCagr: -6.58,
       payoutMonths: [
@@ -10838,10 +10841,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     JEF: {
-      initialPrice: 47.38,
-      dividendYield: 3.38,
+      initialPrice: 43.15,
+      dividendYield: 3.71,
       frequency: "quarterly",
-      observedDividendCagr: 22.77,
+      observedDividendCagr: 13.21,
       payoutMonths: [
         2,
         5,
@@ -10851,8 +10854,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     JEPI: {
-      initialPrice: 56.43,
-      dividendYield: 7.47,
+      initialPrice: 57.12,
+      dividendYield: 7.34,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -10886,8 +10889,8 @@ var marketData_generated_default = {
       }
     },
     JEPQ: {
-      initialPrice: 54.34,
-      dividendYield: 11.8,
+      initialPrice: 54.47,
+      dividendYield: 11.75,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -10921,10 +10924,10 @@ var marketData_generated_default = {
       }
     },
     JNJ: {
-      initialPrice: 276.22,
-      dividendYield: 1.91,
+      initialPrice: 270.4,
+      dividendYield: 1.97,
       frequency: "quarterly",
-      observedDividendCagr: 5.25,
+      observedDividendCagr: 4.89,
       payoutMonths: [
         2,
         5,
@@ -10934,8 +10937,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     JPM: {
-      initialPrice: 334.49,
-      dividendYield: 1.84,
+      initialPrice: 326.65,
+      dividendYield: 1.88,
       frequency: "quarterly",
       observedDividendCagr: 10.7,
       payoutMonths: [
@@ -10954,8 +10957,8 @@ var marketData_generated_default = {
       }
     },
     KDP: {
-      initialPrice: 36.63,
-      dividendYield: 2.51,
+      initialPrice: 35.07,
+      dividendYield: 2.62,
       frequency: "quarterly",
       observedDividendCagr: 6.36,
       payoutMonths: [
@@ -10974,8 +10977,8 @@ var marketData_generated_default = {
       }
     },
     KHC: {
-      initialPrice: 24.61,
-      dividendYield: 6.5,
+      initialPrice: 25.47,
+      dividendYield: 4.71,
       frequency: "quarterly",
       observedDividendCagr: 0,
       payoutMonths: [
@@ -10987,8 +10990,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     KIM: {
-      initialPrice: 25.52,
-      dividendYield: 4.15,
+      initialPrice: 25.42,
+      dividendYield: 4.17,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -10999,10 +11002,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     KLAC: {
-      initialPrice: 138.49,
-      dividendYield: 0.61,
+      initialPrice: 148.11,
+      dividendYield: 0.59,
       frequency: "quarterly",
-      observedDividendCagr: 16.15,
+      observedDividendCagr: 17.67,
       payoutMonths: [
         3,
         6,
@@ -11019,8 +11022,8 @@ var marketData_generated_default = {
       }
     },
     KMB: {
-      initialPrice: 108.43,
-      dividendYield: 4.7,
+      initialPrice: 108.09,
+      dividendYield: 4.72,
       frequency: "quarterly",
       observedDividendCagr: 3.32,
       payoutMonths: [
@@ -11032,8 +11035,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     KMI: {
-      initialPrice: 29.96,
-      dividendYield: 3.96,
+      initialPrice: 33.54,
+      dividendYield: 3.54,
       frequency: "quarterly",
       observedDividendCagr: 2.04,
       payoutMonths: [
@@ -11052,8 +11055,8 @@ var marketData_generated_default = {
       }
     },
     KNG: {
-      initialPrice: 52.14,
-      dividendYield: 8.1,
+      initialPrice: 52.7,
+      dividendYield: 8.06,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -11072,10 +11075,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     KO: {
-      initialPrice: 95.67,
-      dividendYield: 2.2,
+      initialPrice: 95.34,
+      dividendYield: 2.22,
       frequency: "quarterly",
-      observedDividendCagr: 4.46,
+      observedDividendCagr: 4.76,
       payoutMonths: [
         4,
         7,
@@ -11092,10 +11095,10 @@ var marketData_generated_default = {
       }
     },
     KR: {
-      initialPrice: 67.7,
-      dividendYield: 2.13,
+      initialPrice: 66.74,
+      dividendYield: 2.22,
       frequency: "quarterly",
-      observedDividendCagr: 14.53,
+      observedDividendCagr: 13.67,
       payoutMonths: [
         2,
         5,
@@ -11105,8 +11108,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     LEN: {
-      initialPrice: 88.74,
-      dividendYield: 2.25,
+      initialPrice: 79.95,
+      dividendYield: 2.5,
       frequency: "quarterly",
       observedDividendCagr: 15.62,
       payoutMonths: [
@@ -11118,8 +11121,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     LHX: {
-      initialPrice: 259.89,
-      dividendYield: 1.9,
+      initialPrice: 267.59,
+      dividendYield: 1.4,
       frequency: "quarterly",
       observedDividendCagr: 7.14,
       payoutMonths: [
@@ -11138,8 +11141,8 @@ var marketData_generated_default = {
       }
     },
     LIN: {
-      initialPrice: 515.25,
-      dividendYield: 1.22,
+      initialPrice: 522.93,
+      dividendYield: 1.2,
       frequency: "quarterly",
       observedDividendCagr: 9.27,
       payoutMonths: [
@@ -11151,10 +11154,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     LLY: {
-      initialPrice: 1354,
+      initialPrice: 1416.82,
       dividendYield: 0.49,
       frequency: "quarterly",
-      observedDividendCagr: 15.18,
+      observedDividendCagr: 15.27,
       payoutMonths: [
         2,
         5,
@@ -11164,10 +11167,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     LMT: {
-      initialPrice: 567.08,
-      dividendYield: 2.43,
+      initialPrice: 605.8,
+      dividendYield: 2.3,
       frequency: "quarterly",
-      observedDividendCagr: 6.38,
+      observedDividendCagr: 5.65,
       payoutMonths: [
         3,
         6,
@@ -11184,8 +11187,8 @@ var marketData_generated_default = {
       }
     },
     LOW: {
-      initialPrice: 224.55,
-      dividendYield: 2.18,
+      initialPrice: 237.54,
+      dividendYield: 2.06,
       frequency: "quarterly",
       observedDividendCagr: 11.84,
       payoutMonths: [
@@ -11204,8 +11207,8 @@ var marketData_generated_default = {
       }
     },
     LRCX: {
-      initialPrice: 200.44,
-      dividendYield: 0.55,
+      initialPrice: 199.34,
+      dividendYield: 0.56,
       frequency: "quarterly",
       observedDividendCagr: 14.87,
       payoutMonths: [
@@ -11217,8 +11220,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     LUV: {
-      initialPrice: 44.45,
-      dividendYield: 1.62,
+      initialPrice: 45.98,
+      dividendYield: 1.57,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -11229,8 +11232,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     M: {
-      initialPrice: 23.08,
-      dividendYield: 3.28,
+      initialPrice: 21.4,
+      dividendYield: 3.54,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -11241,8 +11244,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     MA: {
-      initialPrice: 652.7,
-      dividendYield: 0.53,
+      initialPrice: 674.46,
+      dividendYield: 0.52,
       frequency: "quarterly",
       observedDividendCagr: 14.61,
       payoutMonths: [
@@ -11261,8 +11264,8 @@ var marketData_generated_default = {
       }
     },
     MAA: {
-      initialPrice: 118.93,
-      dividendYield: 5.15,
+      initialPrice: 116.66,
+      dividendYield: 5.25,
       frequency: "quarterly",
       observedDividendCagr: 8.34,
       payoutMonths: [
@@ -11274,8 +11277,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     MAS: {
-      initialPrice: 82.22,
-      dividendYield: 1.56,
+      initialPrice: 86.96,
+      dividendYield: 1.47,
       frequency: "quarterly",
       observedDividendCagr: 8.66,
       payoutMonths: [
@@ -11287,10 +11290,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     MCD: {
-      initialPrice: 276.52,
-      dividendYield: 2.69,
+      initialPrice: 276.1,
+      dividendYield: 2.72,
       frequency: "quarterly",
-      observedDividendCagr: 7.3,
+      observedDividendCagr: 7.42,
       payoutMonths: [
         3,
         6,
@@ -11300,10 +11303,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     MCK: {
-      initialPrice: 1060.84,
-      dividendYield: 0.32,
+      initialPrice: 1052.12,
+      dividendYield: 0.33,
       frequency: "quarterly",
-      observedDividendCagr: 13.01,
+      observedDividendCagr: 14.61,
       payoutMonths: [
         3,
         6,
@@ -11313,10 +11316,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     MCO: {
-      initialPrice: 505.67,
-      dividendYield: 0.8,
+      initialPrice: 487.52,
+      dividendYield: 0.85,
       frequency: "quarterly",
-      observedDividendCagr: 10.91,
+      observedDividendCagr: 10.69,
       payoutMonths: [
         3,
         6,
@@ -11333,8 +11336,8 @@ var marketData_generated_default = {
       }
     },
     MDLZ: {
-      initialPrice: 66.02,
-      dividendYield: 3.06,
+      initialPrice: 67.32,
+      dividendYield: 3,
       frequency: "quarterly",
       observedDividendCagr: 10.08,
       payoutMonths: [
@@ -11353,8 +11356,8 @@ var marketData_generated_default = {
       }
     },
     MDT: {
-      initialPrice: 101.8,
-      dividendYield: 2.81,
+      initialPrice: 94.11,
+      dividendYield: 3.04,
       frequency: "quarterly",
       observedDividendCagr: 4.42,
       payoutMonths: [
@@ -11366,8 +11369,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     MET: {
-      initialPrice: 98.27,
-      dividendYield: 2.39,
+      initialPrice: 101.43,
+      dividendYield: 2.31,
       frequency: "quarterly",
       observedDividendCagr: 4.32,
       payoutMonths: [
@@ -11379,8 +11382,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     META: {
-      initialPrice: 610.15,
-      dividendYield: 0.34,
+      initialPrice: 642.2,
+      dividendYield: 0.33,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -11391,7 +11394,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     MGK: {
-      initialPrice: 83.64,
+      initialPrice: 83.62,
       dividendYield: 0.36,
       frequency: "quarterly",
       observedDividendCagr: 1.93,
@@ -11411,8 +11414,8 @@ var marketData_generated_default = {
       }
     },
     MKC: {
-      initialPrice: 48.4,
-      dividendYield: 3.97,
+      initialPrice: 48.85,
+      dividendYield: 3.93,
       frequency: "quarterly",
       observedDividendCagr: 7.58,
       payoutMonths: [
@@ -11424,10 +11427,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     MMM: {
-      initialPrice: 185.15,
-      dividendYield: 1.66,
+      initialPrice: 191.72,
+      dividendYield: 1.63,
       frequency: "quarterly",
-      observedDividendCagr: -9.9,
+      observedDividendCagr: -8.82,
       payoutMonths: [
         2,
         5,
@@ -11437,8 +11440,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     MO: {
-      initialPrice: 76.12,
-      dividendYield: 5.64,
+      initialPrice: 76.99,
+      dividendYield: 5.57,
       frequency: "quarterly",
       observedDividendCagr: 4.12,
       payoutMonths: [
@@ -11450,10 +11453,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     MPC: {
-      initialPrice: 372.74,
-      dividendYield: 1.07,
+      initialPrice: 380.24,
+      dividendYield: 1.08,
       frequency: "quarterly",
-      observedDividendCagr: 9.96,
+      observedDividendCagr: 12.06,
       payoutMonths: [
         2,
         5,
@@ -11463,8 +11466,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     MPLX: {
-      initialPrice: 55.91,
-      dividendYield: 7.94,
+      initialPrice: 57.61,
+      dividendYield: 7.71,
       frequency: "quarterly",
       observedDividendCagr: 5.84,
       payoutMonths: [
@@ -11476,8 +11479,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     MRK: {
-      initialPrice: 146.73,
-      dividendYield: 2.32,
+      initialPrice: 145.14,
+      dividendYield: 2.34,
       frequency: "quarterly",
       observedDividendCagr: 6.75,
       payoutMonths: [
@@ -11489,8 +11492,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     MS: {
-      initialPrice: 181.44,
-      dividendYield: 2.37,
+      initialPrice: 176.57,
+      dividendYield: 2.44,
       frequency: "quarterly",
       observedDividendCagr: 15.41,
       payoutMonths: [
@@ -11502,10 +11505,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     MSCI: {
-      initialPrice: 641.01,
+      initialPrice: 662.6,
       dividendYield: 1.24,
       frequency: "quarterly",
-      observedDividendCagr: 19.78,
+      observedDividendCagr: 17.64,
       payoutMonths: [
         2,
         5,
@@ -11515,10 +11518,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     MSFT: {
-      initialPrice: 530.61,
-      dividendYield: 0.69,
+      initialPrice: 470.75,
+      dividendYield: 0.79,
       frequency: "quarterly",
-      observedDividendCagr: 10.22,
+      observedDividendCagr: 10.03,
       payoutMonths: [
         2,
         5,
@@ -11528,7 +11531,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     MU: {
-      initialPrice: 690,
+      initialPrice: 728.34,
       dividendYield: 0.08,
       frequency: "quarterly",
       payoutMonths: [
@@ -11547,8 +11550,8 @@ var marketData_generated_default = {
       }
     },
     NDSN: {
-      initialPrice: 309.86,
-      dividendYield: 1.1,
+      initialPrice: 336.43,
+      dividendYield: 1.01,
       frequency: "quarterly",
       observedDividendCagr: 20.91,
       payoutMonths: [
@@ -11560,10 +11563,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     NEE: {
-      initialPrice: 86.95,
-      dividendYield: 2.8,
+      initialPrice: 87.48,
+      dividendYield: 2.85,
       frequency: "quarterly",
-      observedDividendCagr: 10.13,
+      observedDividendCagr: 10.1,
       payoutMonths: [
         2,
         6,
@@ -11573,10 +11576,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     NEM: {
-      initialPrice: 120.91,
-      dividendYield: 0.85,
+      initialPrice: 107.45,
+      dividendYield: 0.97,
       frequency: "quarterly",
-      observedDividendCagr: -0.78,
+      observedDividendCagr: -13.92,
       payoutMonths: [
         3,
         5,
@@ -11586,10 +11589,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     NKE: {
-      initialPrice: 38.59,
-      dividendYield: 4.25,
+      initialPrice: 35.69,
+      dividendYield: 4.6,
       frequency: "quarterly",
-      observedDividendCagr: 9.77,
+      observedDividendCagr: 7.73,
       payoutMonths: [
         3,
         6,
@@ -11599,8 +11602,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     NNN: {
-      initialPrice: 41.12,
-      dividendYield: 5.93,
+      initialPrice: 41.23,
+      dividendYield: 5.92,
       frequency: "quarterly",
       observedDividendCagr: 3.05,
       payoutMonths: [
@@ -11612,8 +11615,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     NOBL: {
-      initialPrice: 59.77,
-      dividendYield: 1.96,
+      initialPrice: 60.89,
+      dividendYield: 1.93,
       frequency: "quarterly",
       observedDividendCagr: 5.44,
       payoutMonths: [
@@ -11625,10 +11628,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     NOC: {
-      initialPrice: 525.01,
-      dividendYield: 1.82,
+      initialPrice: 565,
+      dividendYield: 1.72,
       frequency: "quarterly",
-      observedDividendCagr: 9.66,
+      observedDividendCagr: 9.55,
       payoutMonths: [
         2,
         6,
@@ -11638,8 +11641,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     NSC: {
-      initialPrice: 319.94,
-      dividendYield: 1.69,
+      initialPrice: 335.44,
+      dividendYield: 1.61,
       frequency: "quarterly",
       observedDividendCagr: 5.36,
       payoutMonths: [
@@ -11658,8 +11661,8 @@ var marketData_generated_default = {
       }
     },
     NUE: {
-      initialPrice: 244.97,
-      dividendYield: 0.91,
+      initialPrice: 256.48,
+      dividendYield: 0.87,
       frequency: "quarterly",
       observedDividendCagr: 6.49,
       payoutMonths: [
@@ -11678,8 +11681,8 @@ var marketData_generated_default = {
       }
     },
     NVDA: {
-      initialPrice: 186.64,
-      dividendYield: 0.28,
+      initialPrice: 151.34,
+      dividendYield: 0.34,
       frequency: "quarterly",
       observedDividendCagr: 20.11,
       payoutMonths: [
@@ -11691,8 +11694,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     NVS: {
-      initialPrice: 162.55,
-      dividendYield: 2.94,
+      initialPrice: 153.55,
+      dividendYield: 3.11,
       frequency: "semiannual",
       payoutMonths: [
         3
@@ -11704,8 +11707,8 @@ var marketData_generated_default = {
       }
     },
     NYT: {
-      initialPrice: 68.36,
-      dividendYield: 1.27,
+      initialPrice: 70.95,
+      dividendYield: 1.23,
       frequency: "quarterly",
       observedDividendCagr: 26.37,
       payoutMonths: [
@@ -11717,8 +11720,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     O: {
-      initialPrice: 59.04,
-      dividendYield: 5.5,
+      initialPrice: 59.41,
+      dividendYield: 5.48,
       frequency: "monthly",
       observedDividendCagr: 5.13,
       payoutMonths: [
@@ -11738,8 +11741,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     ODFL: {
-      initialPrice: 164.92,
-      dividendYield: 0.7,
+      initialPrice: 184.62,
+      dividendYield: 0.62,
       frequency: "quarterly",
       observedDividendCagr: 30,
       payoutMonths: [
@@ -11758,8 +11761,8 @@ var marketData_generated_default = {
       }
     },
     OKE: {
-      initialPrice: 85.19,
-      dividendYield: 5.02,
+      initialPrice: 91.5,
+      dividendYield: 4.68,
       frequency: "quarterly",
       observedDividendCagr: 2.73,
       payoutMonths: [
@@ -11771,8 +11774,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     ORCL: {
-      initialPrice: 116.1,
-      dividendYield: 1.72,
+      initialPrice: 106.71,
+      dividendYield: 1.87,
       frequency: "quarterly",
       observedDividendCagr: 10.76,
       payoutMonths: [
@@ -11784,7 +11787,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     OXY: {
-      initialPrice: 56.38,
+      initialPrice: 56.5,
       dividendYield: 1.84,
       frequency: "quarterly",
       observedDividendCagr: 3.2,
@@ -11797,8 +11800,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     PAVE: {
-      initialPrice: 51.14,
-      dividendYield: 0.84,
+      initialPrice: 53.85,
+      dividendYield: 0.8,
       frequency: "semiannual",
       observedDividendCagr: 36.33,
       payoutMonths: [
@@ -11813,8 +11816,8 @@ var marketData_generated_default = {
       }
     },
     PAYX: {
-      initialPrice: 117.06,
-      dividendYield: 3.97,
+      initialPrice: 115.87,
+      dividendYield: 4.01,
       frequency: "quarterly",
       observedDividendCagr: 12.33,
       payoutMonths: [
@@ -11826,8 +11829,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     PBP: {
-      initialPrice: 22.56,
-      dividendYield: 12.48,
+      initialPrice: 21.97,
+      dividendYield: 12.62,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -11846,10 +11849,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     PCAR: {
-      initialPrice: 101.98,
-      dividendYield: 2.71,
+      initialPrice: 111.54,
+      dividendYield: 2.49,
       frequency: "quarterly",
-      observedDividendCagr: 15.56,
+      observedDividendCagr: -6.13,
       payoutMonths: [
         2,
         5,
@@ -11859,8 +11862,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     PEG: {
-      initialPrice: 72.61,
-      dividendYield: 3.64,
+      initialPrice: 76.6,
+      dividendYield: 3.45,
       frequency: "quarterly",
       observedDividendCagr: 5.15,
       payoutMonths: [
@@ -11872,8 +11875,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     PEP: {
-      initialPrice: 141.34,
-      dividendYield: 4.11,
+      initialPrice: 143.07,
+      dividendYield: 4.06,
       frequency: "quarterly",
       observedDividendCagr: 6.92,
       payoutMonths: [
@@ -11885,8 +11888,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     PEY: {
-      initialPrice: 24.68,
-      dividendYield: 4.25,
+      initialPrice: 24.33,
+      dividendYield: 4.38,
       frequency: "monthly",
       observedDividendCagr: 5.72,
       payoutMonths: [
@@ -11906,8 +11909,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     PFE: {
-      initialPrice: 29.39,
-      dividendYield: 5.85,
+      initialPrice: 28.82,
+      dividendYield: 5.97,
       frequency: "quarterly",
       observedDividendCagr: 1.97,
       payoutMonths: [
@@ -11926,8 +11929,8 @@ var marketData_generated_default = {
       }
     },
     PG: {
-      initialPrice: 165.4,
-      dividendYield: 2.61,
+      initialPrice: 173.65,
+      dividendYield: 2.49,
       frequency: "quarterly",
       observedDividendCagr: 4.92,
       payoutMonths: [
@@ -11939,8 +11942,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     PGR: {
-      initialPrice: 227.77,
-      dividendYield: 6.1,
+      initialPrice: 229.98,
+      dividendYield: 6.04,
       frequency: "quarterly",
       observedDividendCagr: 16.78,
       payoutMonths: [
@@ -11952,10 +11955,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     PH: {
-      initialPrice: 917.79,
-      dividendYield: 0.63,
+      initialPrice: 953.36,
+      dividendYield: 0.82,
       frequency: "quarterly",
-      observedDividendCagr: 14.84,
+      observedDividendCagr: 14.46,
       payoutMonths: [
         2,
         5,
@@ -11965,8 +11968,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     PLD: {
-      initialPrice: 126.96,
-      dividendYield: 3.32,
+      initialPrice: 128.45,
+      dividendYield: 3.29,
       frequency: "quarterly",
       observedDividendCagr: 11.73,
       payoutMonths: [
@@ -11978,8 +11981,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     PNC: {
-      initialPrice: 225.38,
-      dividendYield: 3.28,
+      initialPrice: 220.76,
+      dividendYield: 3.35,
       frequency: "quarterly",
       observedDividendCagr: 9.04,
       payoutMonths: [
@@ -11988,8 +11991,8 @@ var marketData_generated_default = {
         8,
         11
       ],
-      payoutMonthsSource: "pay",
       exToPayLagDays: 21,
+      payoutMonthsSource: "pay",
       estimatedPayDayByMonth: {
         "2": 5,
         "5": 5,
@@ -11998,8 +12001,8 @@ var marketData_generated_default = {
       }
     },
     PNR: {
-      initialPrice: 68.12,
-      dividendYield: 1.59,
+      initialPrice: 69.88,
+      dividendYield: 1.55,
       frequency: "quarterly",
       observedDividendCagr: 6.19,
       payoutMonths: [
@@ -12011,10 +12014,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     PPG: {
-      initialPrice: 122.38,
-      dividendYield: 2.35,
+      initialPrice: 124.04,
+      dividendYield: 2.34,
       frequency: "quarterly",
-      observedDividendCagr: 5.77,
+      observedDividendCagr: 5.11,
       payoutMonths: [
         2,
         5,
@@ -12024,8 +12027,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     PPL: {
-      initialPrice: 35.8,
-      dividendYield: 3.15,
+      initialPrice: 35.68,
+      dividendYield: 3.16,
       frequency: "quarterly",
       observedDividendCagr: -8.03,
       payoutMonths: [
@@ -12037,10 +12040,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     PRU: {
-      initialPrice: 119.24,
-      dividendYield: 4.65,
+      initialPrice: 121.62,
+      dividendYield: 4.6,
       frequency: "quarterly",
-      observedDividendCagr: 4.18,
+      observedDividendCagr: 4.01,
       payoutMonths: [
         2,
         5,
@@ -12050,8 +12053,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     PSA: {
-      initialPrice: 337.46,
-      dividendYield: 3.56,
+      initialPrice: 332.52,
+      dividendYield: 3.61,
       frequency: "quarterly",
       observedDividendCagr: 8.45,
       payoutMonths: [
@@ -12070,10 +12073,10 @@ var marketData_generated_default = {
       }
     },
     PSX: {
-      initialPrice: 245.72,
-      dividendYield: 2.04,
+      initialPrice: 252.78,
+      dividendYield: 2.03,
       frequency: "quarterly",
-      observedDividendCagr: 5.7,
+      observedDividendCagr: 7.26,
       payoutMonths: [
         2,
         5,
@@ -12083,8 +12086,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     QCOM: {
-      initialPrice: 165.41,
-      dividendYield: 2.19,
+      initialPrice: 167.98,
+      dividendYield: 2.16,
       frequency: "quarterly",
       observedDividendCagr: 6.49,
       payoutMonths: [
@@ -12096,7 +12099,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     QDIV: {
-      initialPrice: 42.07,
+      initialPrice: 42.2,
       dividendYield: 2.61,
       frequency: "monthly",
       observedDividendCagr: 6.3,
@@ -12117,8 +12120,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     QDVO: {
-      initialPrice: 27.38,
-      dividendYield: 11.58,
+      initialPrice: 27.37,
+      dividendYield: 11.5,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -12137,7 +12140,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     QLD: {
-      initialPrice: 74.11,
+      initialPrice: 74.71,
       dividendYield: 0.17,
       frequency: "quarterly",
       payoutMonths: [
@@ -12149,7 +12152,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     QQQ: {
-      initialPrice: 656.1,
+      initialPrice: 664.45,
       dividendYield: 0.47,
       frequency: "quarterly",
       payoutMonths: [
@@ -12161,8 +12164,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     QQQI: {
-      initialPrice: 49.48,
-      dividendYield: 15.42,
+      initialPrice: 49.67,
+      dividendYield: 15.27,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -12181,8 +12184,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     QQQM: {
-      initialPrice: 270.22,
-      dividendYield: 0.49,
+      initialPrice: 273.58,
+      dividendYield: 0.48,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -12193,8 +12196,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     QQQT: {
-      initialPrice: 15.67,
-      dividendYield: 20.96,
+      initialPrice: 15.59,
+      dividendYield: 20.9,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -12213,8 +12216,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     QTUM: {
-      initialPrice: 123.37,
-      dividendYield: 1.14,
+      initialPrice: 125.41,
+      dividendYield: 1.12,
       frequency: "quarterly",
       observedDividendCagr: 42.89,
       payoutMonths: [
@@ -12226,8 +12229,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     QYLD: {
-      initialPrice: 17.11,
-      dividendYield: 12.52,
+      initialPrice: 16.71,
+      dividendYield: 12.74,
       frequency: "monthly",
       observedDividendCagr: -4.33,
       payoutMonths: [
@@ -12247,7 +12250,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     RDVY: {
-      initialPrice: 77.72,
+      initialPrice: 77.92,
       dividendYield: 0.87,
       frequency: "quarterly",
       observedDividendCagr: 4.81,
@@ -12267,10 +12270,10 @@ var marketData_generated_default = {
       }
     },
     ROK: {
-      initialPrice: 375.86,
-      dividendYield: 1.47,
+      initialPrice: 402.22,
+      dividendYield: 1.39,
       frequency: "quarterly",
-      observedDividendCagr: 5.15,
+      observedDividendCagr: 5.24,
       payoutMonths: [
         3,
         6,
@@ -12287,8 +12290,8 @@ var marketData_generated_default = {
       }
     },
     ROP: {
-      initialPrice: 476.6,
-      dividendYield: 0.76,
+      initialPrice: 491.25,
+      dividendYield: 0.74,
       frequency: "quarterly",
       observedDividendCagr: 10.08,
       payoutMonths: [
@@ -12307,8 +12310,8 @@ var marketData_generated_default = {
       }
     },
     ROST: {
-      initialPrice: 231.09,
-      dividendYield: 0.75,
+      initialPrice: 210.13,
+      dividendYield: 0.83,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -12326,8 +12329,8 @@ var marketData_generated_default = {
       }
     },
     RSG: {
-      initialPrice: 246.85,
-      dividendYield: 1.03,
+      initialPrice: 250.32,
+      dividendYield: 1.02,
       frequency: "quarterly",
       observedDividendCagr: 7.53,
       payoutMonths: [
@@ -12339,10 +12342,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     RTX: {
-      initialPrice: 189.53,
-      dividendYield: 1.49,
+      initialPrice: 202.16,
+      dividendYield: 1.42,
       frequency: "quarterly",
-      observedDividendCagr: 7.18,
+      observedDividendCagr: 7.44,
       payoutMonths: [
         2,
         5,
@@ -12352,8 +12355,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     RYLD: {
-      initialPrice: 15.22,
-      dividendYield: 12.27,
+      initialPrice: 15.02,
+      dividendYield: 12.39,
       frequency: "monthly",
       observedDividendCagr: -5.45,
       payoutMonths: [
@@ -12373,8 +12376,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SAP: {
-      initialPrice: 233.45,
-      dividendYield: 1.25,
+      initialPrice: 204.66,
+      dividendYield: 1.43,
       frequency: "semiannual",
       payoutMonths: [
         5
@@ -12382,10 +12385,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SBUX: {
-      initialPrice: 105.41,
-      dividendYield: 2.35,
+      initialPrice: 111.64,
+      dividendYield: 2.23,
       frequency: "quarterly",
-      observedDividendCagr: 7.84,
+      observedDividendCagr: 6.24,
       payoutMonths: [
         2,
         5,
@@ -12402,8 +12405,8 @@ var marketData_generated_default = {
       }
     },
     SCHD: {
-      initialPrice: 35.17,
-      dividendYield: 3,
+      initialPrice: 35.73,
+      dividendYield: 2.95,
       frequency: "quarterly",
       observedDividendCagr: 9.13,
       payoutMonths: [
@@ -12415,7 +12418,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SCHG: {
-      initialPrice: 33.14,
+      initialPrice: 33.22,
       dividendYield: 0.42,
       frequency: "quarterly",
       observedDividendCagr: 6.85,
@@ -12435,7 +12438,7 @@ var marketData_generated_default = {
       }
     },
     SCHH: {
-      initialPrice: 23.49,
+      initialPrice: 23.44,
       dividendYield: 2.89,
       frequency: "quarterly",
       observedDividendCagr: 3.19,
@@ -12448,10 +12451,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SCHW: {
-      initialPrice: 91.49,
-      dividendYield: 1.34,
+      initialPrice: 93.98,
+      dividendYield: 1.36,
       frequency: "quarterly",
-      observedDividendCagr: 8.45,
+      observedDividendCagr: 12.2,
       payoutMonths: [
         2,
         5,
@@ -12461,8 +12464,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SCHY: {
-      initialPrice: 32.92,
-      dividendYield: 3.57,
+      initialPrice: 32.97,
+      dividendYield: 3.56,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -12480,8 +12483,8 @@ var marketData_generated_default = {
       }
     },
     SDVY: {
-      initialPrice: 41.93,
-      dividendYield: 1,
+      initialPrice: 42.39,
+      dividendYield: 0.99,
       frequency: "quarterly",
       observedDividendCagr: 7.42,
       payoutMonths: [
@@ -12493,8 +12496,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SDY: {
-      initialPrice: 160.87,
-      dividendYield: 2.35,
+      initialPrice: 164.01,
+      dividendYield: 2.3,
       frequency: "quarterly",
       observedDividendCagr: 3.75,
       payoutMonths: [
@@ -12513,10 +12516,10 @@ var marketData_generated_default = {
       }
     },
     SHEL: {
-      initialPrice: 99.09,
-      dividendYield: 3.05,
+      initialPrice: 99.4,
+      dividendYield: 3.11,
       frequency: "quarterly",
-      observedDividendCagr: 8.41,
+      observedDividendCagr: 13.49,
       payoutMonths: [
         3,
         6,
@@ -12533,10 +12536,10 @@ var marketData_generated_default = {
       }
     },
     SHW: {
-      initialPrice: 344.1,
-      dividendYield: 0.93,
+      initialPrice: 358.88,
+      dividendYield: 0.89,
       frequency: "quarterly",
-      observedDividendCagr: 12.08,
+      observedDividendCagr: 7.78,
       payoutMonths: [
         3,
         6,
@@ -12553,8 +12556,8 @@ var marketData_generated_default = {
       }
     },
     SIRI: {
-      initialPrice: 32.4,
-      dividendYield: 3.33,
+      initialPrice: 33.43,
+      dividendYield: 3.23,
       frequency: "quarterly",
       observedDividendCagr: 10.02,
       payoutMonths: [
@@ -12566,10 +12569,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SJM: {
-      initialPrice: 130.55,
-      dividendYield: 3.39,
+      initialPrice: 131.5,
+      dividendYield: 3.38,
       frequency: "quarterly",
-      observedDividendCagr: 4.14,
+      observedDividendCagr: 3.27,
       payoutMonths: [
         2,
         5,
@@ -12579,8 +12582,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SLB: {
-      initialPrice: 49.92,
-      dividendYield: 2.34,
+      initialPrice: 49.05,
+      dividendYield: 2.39,
       frequency: "quarterly",
       observedDividendCagr: 5.43,
       payoutMonths: [
@@ -12592,7 +12595,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SMH: {
-      initialPrice: 463.96,
+      initialPrice: 455.31,
       dividendYield: 0.24,
       frequency: "semiannual",
       payoutMonths: [
@@ -12601,10 +12604,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SO: {
-      initialPrice: 92.34,
-      dividendYield: 3.25,
+      initialPrice: 95.83,
+      dividendYield: 3.15,
       frequency: "quarterly",
-      observedDividendCagr: 2.97,
+      observedDividendCagr: 2.88,
       payoutMonths: [
         3,
         6,
@@ -12621,8 +12624,8 @@ var marketData_generated_default = {
       }
     },
     SPG: {
-      initialPrice: 228.42,
-      dividendYield: 3.9,
+      initialPrice: 233.3,
+      dividendYield: 3.81,
       frequency: "quarterly",
       observedDividendCagr: 7.34,
       payoutMonths: [
@@ -12641,10 +12644,10 @@ var marketData_generated_default = {
       }
     },
     SPGI: {
-      initialPrice: 467.8,
-      dividendYield: 0.79,
+      initialPrice: 468.88,
+      dividendYield: 0.81,
       frequency: "quarterly",
-      observedDividendCagr: 7.46,
+      observedDividendCagr: 5.32,
       payoutMonths: [
         2,
         5,
@@ -12654,8 +12657,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SPHD: {
-      initialPrice: 52.22,
-      dividendYield: 4.76,
+      initialPrice: 52.63,
+      dividendYield: 4.72,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -12674,8 +12677,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SPXL: {
-      initialPrice: 246.75,
-      dividendYield: 0.59,
+      initialPrice: 243.99,
+      dividendYield: 0.6,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -12693,7 +12696,7 @@ var marketData_generated_default = {
       }
     },
     SPY: {
-      initialPrice: 735.29,
+      initialPrice: 738.51,
       dividendYield: 1.03,
       frequency: "quarterly",
       observedDividendCagr: 5.05,
@@ -12713,8 +12716,8 @@ var marketData_generated_default = {
       }
     },
     SPYD: {
-      initialPrice: 49.41,
-      dividendYield: 4.17,
+      initialPrice: 49.65,
+      dividendYield: 4.15,
       frequency: "quarterly",
       observedDividendCagr: 3.69,
       payoutMonths: [
@@ -12726,8 +12729,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SPYI: {
-      initialPrice: 51.29,
-      dividendYield: 12.33,
+      initialPrice: 51.11,
+      dividendYield: 12.36,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -12746,8 +12749,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SPYT: {
-      initialPrice: 15.91,
-      dividendYield: 20.25,
+      initialPrice: 15.77,
+      dividendYield: 20.23,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -12766,8 +12769,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SRE: {
-      initialPrice: 78.17,
-      dividendYield: 3.35,
+      initialPrice: 81.36,
+      dividendYield: 3.22,
       frequency: "quarterly",
       observedDividendCagr: 4.3,
       payoutMonths: [
@@ -12786,8 +12789,8 @@ var marketData_generated_default = {
       }
     },
     SRVR: {
-      initialPrice: 27.92,
-      dividendYield: 4.94,
+      initialPrice: 27,
+      dividendYield: 5.11,
       frequency: "quarterly",
       observedDividendCagr: 6.16,
       payoutMonths: [
@@ -12806,7 +12809,7 @@ var marketData_generated_default = {
       }
     },
     SSO: {
-      initialPrice: 63.85,
+      initialPrice: 63.79,
       dividendYield: 0.75,
       frequency: "quarterly",
       payoutMonths: [
@@ -12818,8 +12821,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     STT: {
-      initialPrice: 165.56,
-      dividendYield: 2.08,
+      initialPrice: 166.9,
+      dividendYield: 2.06,
       frequency: "quarterly",
       observedDividendCagr: 9.55,
       payoutMonths: [
@@ -12831,8 +12834,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     STZ: {
-      initialPrice: 141.97,
-      dividendYield: 2.89,
+      initialPrice: 145.33,
+      dividendYield: 2.83,
       frequency: "quarterly",
       observedDividendCagr: 6.29,
       payoutMonths: [
@@ -12844,21 +12847,21 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SWK: {
-      initialPrice: 114.85,
-      dividendYield: 2.9,
+      initialPrice: 112.49,
+      dividendYield: 2.97,
       frequency: "quarterly",
-      observedDividendCagr: 3.49,
+      observedDividendCagr: 2.31,
       payoutMonths: [
         3,
         6,
         9,
-        11
+        12
       ],
       payoutMonthsSource: "ex"
     },
     SYK: {
-      initialPrice: 325.87,
-      dividendYield: 1.08,
+      initialPrice: 317.37,
+      dividendYield: 1.11,
       frequency: "quarterly",
       observedDividendCagr: 7.62,
       payoutMonths: [
@@ -12870,8 +12873,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     SYY: {
-      initialPrice: 76.86,
-      dividendYield: 2.84,
+      initialPrice: 81.77,
+      dividendYield: 2.67,
       frequency: "quarterly",
       observedDividendCagr: 3.45,
       payoutMonths: [
@@ -12883,8 +12886,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     T: {
-      initialPrice: 21.63,
-      dividendYield: 5.14,
+      initialPrice: 23.11,
+      dividendYield: 4.81,
       frequency: "quarterly",
       observedDividendCagr: -11.77,
       payoutMonths: [
@@ -12896,8 +12899,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     TAP: {
-      initialPrice: 40.33,
-      dividendYield: 4.74,
+      initialPrice: 39.33,
+      dividendYield: 4.86,
       frequency: "quarterly",
       payoutMonths: [
         2,
@@ -12908,8 +12911,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     TDVG: {
-      initialPrice: 49.92,
-      dividendYield: 0.98,
+      initialPrice: 50.47,
+      dividendYield: 0.97,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -12927,10 +12930,10 @@ var marketData_generated_default = {
       }
     },
     TFC: {
-      initialPrice: 49.38,
-      dividendYield: 4.21,
+      initialPrice: 47.62,
+      dividendYield: 4.37,
       frequency: "quarterly",
-      observedDividendCagr: 2.93,
+      observedDividendCagr: 2.26,
       payoutMonths: [
         3,
         6,
@@ -12947,10 +12950,10 @@ var marketData_generated_default = {
       }
     },
     TGT: {
-      initialPrice: 158.41,
-      dividendYield: 2.89,
+      initialPrice: 172.6,
+      dividendYield: 2.67,
       frequency: "quarterly",
-      observedDividendCagr: 11.02,
+      observedDividendCagr: 7.8,
       payoutMonths: [
         2,
         5,
@@ -12960,7 +12963,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     TMO: {
-      initialPrice: 694.76,
+      initialPrice: 699.35,
       dividendYield: 0.26,
       frequency: "quarterly",
       observedDividendCagr: 14.34,
@@ -12973,8 +12976,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     TMUS: {
-      initialPrice: 162.01,
-      dividendYield: 2.52,
+      initialPrice: 172.15,
+      dividendYield: 2.46,
       frequency: "quarterly",
       payoutMonths: [
         2,
@@ -12985,8 +12988,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     TNA: {
-      initialPrice: 53.73,
-      dividendYield: 0.34,
+      initialPrice: 54.43,
+      dividendYield: 0.33,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -12997,7 +13000,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     TQQQ: {
-      initialPrice: 52.25,
+      initialPrice: 51.87,
       dividendYield: 0.93,
       frequency: "quarterly",
       payoutMonths: [
@@ -13009,8 +13012,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     TROW: {
-      initialPrice: 108.41,
-      dividendYield: 4.77,
+      initialPrice: 105.49,
+      dividendYield: 4.9,
       frequency: "quarterly",
       observedDividendCagr: 7.13,
       payoutMonths: [
@@ -13022,8 +13025,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     TRV: {
-      initialPrice: 395.2,
-      dividendYield: 1.19,
+      initialPrice: 406.95,
+      dividendYield: 1.15,
       frequency: "quarterly",
       observedDividendCagr: 5.24,
       payoutMonths: [
@@ -13042,10 +13045,10 @@ var marketData_generated_default = {
       }
     },
     TSCO: {
-      initialPrice: 36.35,
-      dividendYield: 2.61,
+      initialPrice: 37.91,
+      dividendYield: 2.53,
       frequency: "quarterly",
-      observedDividendCagr: 25.12,
+      observedDividendCagr: 18.2,
       payoutMonths: [
         3,
         6,
@@ -13062,13 +13065,13 @@ var marketData_generated_default = {
       }
     },
     TSLA: {
-      initialPrice: 358.22,
+      initialPrice: 422.67,
       dividendYield: 0,
       frequency: "none"
     },
     TSM: {
-      initialPrice: 375.44,
-      dividendYield: 1.03,
+      initialPrice: 370.41,
+      dividendYield: 1.04,
       frequency: "quarterly",
       observedDividendCagr: 12.84,
       payoutMonths: [
@@ -13087,21 +13090,21 @@ var marketData_generated_default = {
       }
     },
     TSN: {
-      initialPrice: 59.68,
-      dividendYield: 3.42,
+      initialPrice: 62.26,
+      dividendYield: 3.29,
       frequency: "quarterly",
-      observedDividendCagr: 3.35,
+      observedDividendCagr: 2.69,
       payoutMonths: [
         2,
         5,
         8,
-        11
+        12
       ],
       payoutMonthsSource: "ex"
     },
     TT: {
-      initialPrice: 401.76,
-      dividendYield: 0.78,
+      initialPrice: 423.08,
+      dividendYield: 0.74,
       frequency: "quarterly",
       observedDividendCagr: 5.87,
       payoutMonths: [
@@ -13113,8 +13116,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     TXN: {
-      initialPrice: 277.36,
-      dividendYield: 2.08,
+      initialPrice: 286.76,
+      dividendYield: 2.02,
       frequency: "quarterly",
       observedDividendCagr: 6.54,
       payoutMonths: [
@@ -13126,8 +13129,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     UNH: {
-      initialPrice: 394.15,
-      dividendYield: 2.3,
+      initialPrice: 358.21,
+      dividendYield: 2.53,
       frequency: "quarterly",
       observedDividendCagr: 12.57,
       payoutMonths: [
@@ -13139,8 +13142,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     UNP: {
-      initialPrice: 290.16,
-      dividendYield: 1.92,
+      initialPrice: 304.25,
+      dividendYield: 1.83,
       frequency: "quarterly",
       observedDividendCagr: 6.99,
       payoutMonths: [
@@ -13152,8 +13155,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     UPRO: {
-      initialPrice: 128.94,
-      dividendYield: 0.88,
+      initialPrice: 127.47,
+      dividendYield: 0.89,
       frequency: "quarterly",
       payoutMonths: [
         3,
@@ -13164,10 +13167,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     UPS: {
-      initialPrice: 108.3,
-      dividendYield: 6.06,
+      initialPrice: 117.07,
+      dividendYield: 5.6,
       frequency: "quarterly",
-      observedDividendCagr: 10.18,
+      observedDividendCagr: 9.96,
       payoutMonths: [
         3,
         6,
@@ -13184,8 +13187,8 @@ var marketData_generated_default = {
       }
     },
     USB: {
-      initialPrice: 59.45,
-      dividendYield: 3.53,
+      initialPrice: 58.88,
+      dividendYield: 3.57,
       frequency: "quarterly",
       observedDividendCagr: 3.96,
       payoutMonths: [
@@ -13197,10 +13200,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     V: {
-      initialPrice: 422.65,
-      dividendYield: 0.63,
+      initialPrice: 432.12,
+      dividendYield: 0.65,
       frequency: "quarterly",
-      observedDividendCagr: 14.87,
+      observedDividendCagr: 15.88,
       payoutMonths: [
         2,
         5,
@@ -13210,8 +13213,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     VDC: {
-      initialPrice: 245.47,
-      dividendYield: 1.99,
+      initialPrice: 250,
+      dividendYield: 1.95,
       frequency: "quarterly",
       observedDividendCagr: 1.86,
       payoutMonths: [
@@ -13230,7 +13233,7 @@ var marketData_generated_default = {
       }
     },
     VGT: {
-      initialPrice: 108.51,
+      initialPrice: 106.96,
       dividendYield: 0.44,
       frequency: "quarterly",
       observedDividendCagr: 0.91,
@@ -13250,8 +13253,8 @@ var marketData_generated_default = {
       }
     },
     VICI: {
-      initialPrice: 24.79,
-      dividendYield: 7.3,
+      initialPrice: 24.54,
+      dividendYield: 7.38,
       frequency: "quarterly",
       observedDividendCagr: 7.05,
       payoutMonths: [
@@ -13270,8 +13273,8 @@ var marketData_generated_default = {
       }
     },
     VIG: {
-      initialPrice: 243.34,
-      dividendYield: 1.5,
+      initialPrice: 247.23,
+      dividendYield: 1.47,
       frequency: "quarterly",
       observedDividendCagr: 9.15,
       payoutMonths: [
@@ -13290,8 +13293,8 @@ var marketData_generated_default = {
       }
     },
     VIGI: {
-      initialPrice: 97.58,
-      dividendYield: 2.14,
+      initialPrice: 98.26,
+      dividendYield: 2.13,
       frequency: "quarterly",
       observedDividendCagr: 13.32,
       payoutMonths: [
@@ -13310,10 +13313,10 @@ var marketData_generated_default = {
       }
     },
     VLO: {
-      initialPrice: 346.45,
-      dividendYield: 1.37,
+      initialPrice: 352.83,
+      dividendYield: 1.36,
       frequency: "quarterly",
-      observedDividendCagr: 2.89,
+      observedDividendCagr: 4.13,
       payoutMonths: [
         3,
         6,
@@ -13330,8 +13333,8 @@ var marketData_generated_default = {
       }
     },
     VNQ: {
-      initialPrice: 95.73,
-      dividendYield: 3.56,
+      initialPrice: 95.56,
+      dividendYield: 3.57,
       frequency: "quarterly",
       observedDividendCagr: 0.81,
       payoutMonths: [
@@ -13343,8 +13346,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     VNQI: {
-      initialPrice: 43.53,
-      dividendYield: 4.95,
+      initialPrice: 43.08,
+      dividendYield: 5,
       frequency: "semiannual",
       observedDividendCagr: -14.54,
       payoutMonths: [
@@ -13353,8 +13356,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     VOO: {
-      initialPrice: 675.99,
-      dividendYield: 1.1,
+      initialPrice: 678.86,
+      dividendYield: 1.09,
       frequency: "quarterly",
       observedDividendCagr: 5.91,
       payoutMonths: [
@@ -13373,8 +13376,8 @@ var marketData_generated_default = {
       }
     },
     VPL: {
-      initialPrice: 103.14,
-      dividendYield: 2.35,
+      initialPrice: 105.79,
+      dividendYield: 2.29,
       frequency: "quarterly",
       observedDividendCagr: 20.31,
       payoutMonths: [
@@ -13393,20 +13396,20 @@ var marketData_generated_default = {
       }
     },
     VRT: {
-      initialPrice: 182.86,
-      dividendYield: 0.14,
+      initialPrice: 198.66,
+      dividendYield: 0.15,
       frequency: "quarterly",
       payoutMonths: [
         3,
         6,
         9,
-        12
+        11
       ],
       payoutMonthsSource: "ex"
     },
     VSDA: {
-      initialPrice: 61.39,
-      dividendYield: 2.43,
+      initialPrice: 62.46,
+      dividendYield: 2.39,
       frequency: "monthly",
       payoutMonths: [
         1,
@@ -13440,8 +13443,8 @@ var marketData_generated_default = {
       }
     },
     VT: {
-      initialPrice: 151.73,
-      dividendYield: 1.59,
+      initialPrice: 152.4,
+      dividendYield: 1.58,
       frequency: "quarterly",
       observedDividendCagr: 10.87,
       payoutMonths: [
@@ -13453,8 +13456,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     VTI: {
-      initialPrice: 361.93,
-      dividendYield: 1.09,
+      initialPrice: 364.33,
+      dividendYield: 1.08,
       frequency: "quarterly",
       observedDividendCagr: 6.28,
       payoutMonths: [
@@ -13473,8 +13476,8 @@ var marketData_generated_default = {
       }
     },
     VTR: {
-      initialPrice: 88.75,
-      dividendYield: 2.3,
+      initialPrice: 88.09,
+      dividendYield: 2.32,
       frequency: "quarterly",
       observedDividendCagr: -2.17,
       payoutMonths: [
@@ -13486,7 +13489,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     VUG: {
-      initialPrice: 82.17,
+      initialPrice: 82.3,
       dividendYield: 0.42,
       frequency: "quarterly",
       observedDividendCagr: 3.6,
@@ -13506,7 +13509,7 @@ var marketData_generated_default = {
       }
     },
     VXUS: {
-      initialPrice: 80.92,
+      initialPrice: 80.94,
       dividendYield: 2.45,
       frequency: "quarterly",
       observedDividendCagr: 13.26,
@@ -13526,8 +13529,8 @@ var marketData_generated_default = {
       }
     },
     VYM: {
-      initialPrice: 159.08,
-      dividendYield: 2.31,
+      initialPrice: 162.57,
+      dividendYield: 2.26,
       frequency: "quarterly",
       observedDividendCagr: 3.8,
       payoutMonths: [
@@ -13546,8 +13549,8 @@ var marketData_generated_default = {
       }
     },
     VYMI: {
-      initialPrice: 100.46,
-      dividendYield: 3.7,
+      initialPrice: 99.99,
+      dividendYield: 3.72,
       frequency: "quarterly",
       observedDividendCagr: 11.09,
       payoutMonths: [
@@ -13566,8 +13569,8 @@ var marketData_generated_default = {
       }
     },
     VZ: {
-      initialPrice: 45.69,
-      dividendYield: 6.16,
+      initialPrice: 47.57,
+      dividendYield: 5.92,
       frequency: "quarterly",
       observedDividendCagr: 2.2,
       payoutMonths: [
@@ -13579,10 +13582,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     WEC: {
-      initialPrice: 115.87,
-      dividendYield: 3.24,
+      initialPrice: 118.68,
+      dividendYield: 3.21,
       frequency: "quarterly",
-      observedDividendCagr: 7.12,
+      observedDividendCagr: 7.05,
       payoutMonths: [
         3,
         6,
@@ -13599,8 +13602,8 @@ var marketData_generated_default = {
       }
     },
     WELD: {
-      initialPrice: 47.24,
-      dividendYield: 0.28,
+      initialPrice: 50.19,
+      dividendYield: 0.26,
       frequency: "semiannual",
       payoutMonths: [
         12
@@ -13608,10 +13611,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     WELL: {
-      initialPrice: 245.01,
-      dividendYield: 1.25,
+      initialPrice: 244.9,
+      dividendYield: 1.3,
       frequency: "quarterly",
-      observedDividendCagr: 0.87,
+      observedDividendCagr: 5.44,
       payoutMonths: [
         3,
         5,
@@ -13628,10 +13631,10 @@ var marketData_generated_default = {
       }
     },
     WEN: {
-      initialPrice: 8.15,
-      dividendYield: 6.01,
+      initialPrice: 9.43,
+      dividendYield: 4.46,
       frequency: "quarterly",
-      observedDividendCagr: 18.23,
+      observedDividendCagr: -0.47,
       payoutMonths: [
         3,
         6,
@@ -13641,8 +13644,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     WFC: {
-      initialPrice: 83.94,
-      dividendYield: 2.26,
+      initialPrice: 82.95,
+      dividendYield: 2.29,
       frequency: "quarterly",
       observedDividendCagr: 25.93,
       payoutMonths: [
@@ -13654,8 +13657,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     WHR: {
-      initialPrice: 30.54,
-      dividendYield: 5.89,
+      initialPrice: 27.42,
+      dividendYield: 3.28,
       frequency: "quarterly",
       observedDividendCagr: 1.79,
       payoutMonths: [
@@ -13667,8 +13670,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     WM: {
-      initialPrice: 236.26,
-      dividendYield: 1.55,
+      initialPrice: 245.02,
+      dividendYield: 1.49,
       frequency: "quarterly",
       observedDividendCagr: 8.65,
       payoutMonths: [
@@ -13680,8 +13683,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     WMB: {
-      initialPrice: 64.08,
-      dividendYield: 3.24,
+      initialPrice: 72.43,
+      dividendYield: 2.87,
       frequency: "quarterly",
       observedDividendCagr: 4.56,
       payoutMonths: [
@@ -13700,8 +13703,8 @@ var marketData_generated_default = {
       }
     },
     WMT: {
-      initialPrice: 125.52,
-      dividendYield: 0.78,
+      initialPrice: 127.99,
+      dividendYield: 0.76,
       frequency: "quarterly",
       observedDividendCagr: 5.48,
       payoutMonths: [
@@ -13713,10 +13716,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     WST: {
-      initialPrice: 399.81,
-      dividendYield: 0.22,
+      initialPrice: 372.82,
+      dividendYield: 0.25,
       frequency: "quarterly",
-      observedDividendCagr: 5.51,
+      observedDividendCagr: 5.92,
       payoutMonths: [
         2,
         5,
@@ -13733,8 +13736,8 @@ var marketData_generated_default = {
       }
     },
     WTW: {
-      initialPrice: 328.86,
-      dividendYield: 1.16,
+      initialPrice: 354.4,
+      dividendYield: 1.07,
       frequency: "quarterly",
       observedDividendCagr: 6,
       payoutMonths: [
@@ -13746,8 +13749,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     XEL: {
-      initialPrice: 79.67,
-      dividendYield: 2.95,
+      initialPrice: 82.07,
+      dividendYield: 2.86,
       frequency: "quarterly",
       observedDividendCagr: 10.46,
       payoutMonths: [
@@ -13766,8 +13769,8 @@ var marketData_generated_default = {
       }
     },
     XLI: {
-      initialPrice: 162.67,
-      dividendYield: 1.16,
+      initialPrice: 171,
+      dividendYield: 1.1,
       frequency: "quarterly",
       observedDividendCagr: 7.8,
       payoutMonths: [
@@ -13779,7 +13782,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     XLK: {
-      initialPrice: 164.74,
+      initialPrice: 163.48,
       dividendYield: 0.51,
       frequency: "quarterly",
       observedDividendCagr: 5.56,
@@ -13792,8 +13795,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     XLP: {
-      initialPrice: 90.08,
-      dividendYield: 2.44,
+      initialPrice: 91.59,
+      dividendYield: 2.4,
       frequency: "quarterly",
       observedDividendCagr: 4.83,
       payoutMonths: [
@@ -13805,7 +13808,7 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     XLV: {
-      initialPrice: 184.8,
+      initialPrice: 184.59,
       dividendYield: 1.38,
       frequency: "quarterly",
       observedDividendCagr: 7.96,
@@ -13818,10 +13821,10 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     XOM: {
-      initialPrice: 165.87,
-      dividendYield: 2.48,
+      initialPrice: 164.19,
+      dividendYield: 2.53,
       frequency: "quarterly",
-      observedDividendCagr: 2.82,
+      observedDividendCagr: 3.57,
       payoutMonths: [
         2,
         5,
@@ -13831,8 +13834,8 @@ var marketData_generated_default = {
       payoutMonthsSource: "ex"
     },
     XYLD: {
-      initialPrice: 40.19,
-      dividendYield: 10.55,
+      initialPrice: 39.12,
+      dividendYield: 10.78,
       frequency: "monthly",
       observedDividendCagr: 3.02,
       payoutMonths: [
@@ -13867,10 +13870,10 @@ var marketData_generated_default = {
       }
     },
     YUM: {
-      initialPrice: 161.14,
-      dividendYield: 1.84,
+      initialPrice: 165.57,
+      dividendYield: 1.81,
       frequency: "quarterly",
-      observedDividendCagr: 8.6,
+      observedDividendCagr: 8.45,
       payoutMonths: [
         3,
         6,
@@ -13887,8 +13890,8 @@ var marketData_generated_default = {
       }
     },
     ZTS: {
-      initialPrice: 79.4,
-      dividendYield: 2.67,
+      initialPrice: 78.93,
+      dividendYield: 2.69,
       frequency: "quarterly",
       observedDividendCagr: 16.22,
       payoutMonths: [
