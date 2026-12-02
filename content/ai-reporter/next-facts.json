@@ -1,0 +1,41 @@
+{
+  "topic": "week-ahead",
+  "factKey": "week-ahead:2026-12-03",
+  "asOf": "2026-12-03",
+  "sourceNote": "미국 증시 캘린더(휴장·FOMC는 거래소·연준 공시, 실적·지표는 주간 수집분) · 12월 3일 기준",
+  "numbers": [
+    "12월 4일",
+    "다음 날 00:00",
+    "12월 9일",
+    "다음 날 04:00",
+    "12월 3일",
+    "5",
+    "12월 9일",
+    "2",
+    "7",
+    "7"
+  ],
+  "highlights": [
+    "12월 9일(수) FOMC 금리 결정 · 경제전망 발표, 한국시간 다음 날 04:00",
+    "12월 4일(금) ISM 서비스업 PMI 발표, 한국시간 다음 날 00:00",
+    "실적 발표가 가장 몰린 날은 12월 3일(목)로 5곳",
+    "이번 주 실적 발표 기업 7곳"
+  ],
+  "background": [
+    "FOMC는 미국 연방준비제도의 통화정책 회의다. 회의 마지막 날 미국 동부시간 오후 2시에 기준금리 결정 성명이 나온다.",
+    "DG = Dollar General Corporation, 배당률 1.76%(우리 데이터), 장 전 발표",
+    "HRL = Hormel Foods Corporation, 배당률 5.34%(우리 데이터), 장 전 발표",
+    "KR = Kroger Company (The), 배당률 2.13%(우리 데이터), 장 전 발표",
+    "RY = Royal Bank Of Canada, 장 전 발표",
+    "TD = Toronto Dominion Bank (The), 장 전 발표",
+    "AVGO = Broadcom Inc., 배당률 0.89%(우리 데이터), 장 후 발표",
+    "CPB = The Campbell's Company, 배당률 6.14%(우리 데이터), 장 전 발표"
+  ],
+  "links": [
+    {
+      "href": "/market/us-calendar",
+      "label": "미국 증시 캘린더 전체 보기"
+    }
+  ],
+  "category": "news"
+}
