@@ -1,4 +1,4 @@
-import { ListSourceError, USER_AGENT, canonicalTicker } from './sourceCommon';
+import { ListSourceError, WIKIMEDIA_USER_AGENT, canonicalTicker } from './sourceCommon';
 
 /**
  * 위키피디아 `S&P 500 Dividend Aristocrats` 구성종목 표.
@@ -69,7 +69,7 @@ export const fetchWikipediaAristocrats = async (
 ): Promise<WikipediaAristocrat[]> => {
   let response: Response;
   try {
-    response = await fetchImpl(WIKIPEDIA_API_URL, { headers: { 'user-agent': USER_AGENT } });
+    response = await fetchImpl(WIKIPEDIA_API_URL, { headers: { 'user-agent': WIKIMEDIA_USER_AGENT } });
   } catch (error) {
     throw new ListSourceError(`위키피디아 요청 실패: ${String(error)}`);
   }

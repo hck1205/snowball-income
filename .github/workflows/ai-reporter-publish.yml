@@ -86,13 +86,21 @@ jobs:
           drafts=("$dir"/inbox/*.json)
           if [ ${#drafts[@]} -eq 0 ]; then echo "초안 없음 — 할 일이 없다."; exit 0; fi
           flag=""; if [ "$PUBLIC" = "true" ]; then flag="--public"; fi
+          # 초안 계열: 시장 기사(market-news_*)는 next-facts.json 을 쓰지 않는다. 다른 계열의 준비물·오류 기록을
+          # 지우면 그 계열의 다음 회차가 사라진다(2026-12-04: 시장 기사 발행이 주간 기사 facts 를 지워 그 주 기사가 빠졌다).
+          family() { case "$1" in market-news_*) echo market ;; *) echo facts ;; esac; }
           failed=0
           for draft in "${drafts[@]}"; do
             echo "── $draft"
             if npm run reporter --silent -- publish --ledger "$dir/ledger.json" --draft "$draft" $flag > out.txt 2>&1; then
               cat out.txt
               git -C reporter mv -f "content/ai-reporter/inbox/$(basename "$draft")" "content/ai-reporter/published/$(basename "$draft")"
-              rm -f "$dir/next-facts.json" "$dir/last-error.json"
+              base=$(basename "$draft")
+              if [ "$(family "$base")" = facts ]; then rm -f "$dir/next-facts.json"; fi
+              if [ -f "$dir/last-error.json" ]; then
+                prev=$(node -e "process.stdout.write(String(JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).draft||''))" "$dir/last-error.json" || true)
+                if [ "$(family "$prev")" = "$(family "$base")" ]; then rm -f "$dir/last-error.json"; fi
+              fi
             else
               cat out.txt
               node -e "const fs=require('fs');fs.writeFileSync(process.argv[1], JSON.stringify({draft: process.argv[2], at: new Date().toISOString(), output: fs.readFileSync('out.txt','utf8')}, null, 2))" "$dir/last-error.json" "$(basename "$draft")"

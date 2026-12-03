@@ -1,4 +1,4 @@
-import { ListSourceError, USER_AGENT, canonicalTicker } from './sourceCommon';
+import { ListSourceError, WIKIMEDIA_USER_AGENT, canonicalTicker } from './sourceCommon';
 
 /**
  * 위키피디아 `List of S&P 500 / 400 / 600 companies` 세 문서의 구성종목 표에서 **섹터 사전**을 만든다.
@@ -129,7 +129,7 @@ const fetchSectorPage = async (page: string, fetchImpl: typeof fetch): Promise<W
     '&prop=text&section=1&format=json&formatversion=2';
   let response: Response;
   try {
-    response = await fetchImpl(url, { headers: { 'user-agent': USER_AGENT } });
+    response = await fetchImpl(url, { headers: { 'user-agent': WIKIMEDIA_USER_AGENT } });
   } catch (error) {
     throw new ListSourceError(`위키피디아 ${page} 요청 실패: ${String(error)}`);
   }
