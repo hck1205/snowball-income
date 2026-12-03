@@ -94,6 +94,16 @@
       "title": "월 100만원에 필요한 원금, 최대 8.3배 차이",
       "publishedAt": "2026-12-02T02:57:32.605Z",
       "postId": "64be72dc-4b4c-4274-9a4a-5c0bb66f3d86"
+    },
+    {
+      "factKey": "market-news:2026-12-04:alphabet-rebound",
+      "topic": "market-news",
+      "title": "알파벳 7% 급등, 뚜렷한 발표 없이 오른 이유",
+      "publishedAt": "2026-12-03T22:57:40.016Z",
+      "postId": "cb216458-dc67-49e3-aa39-fa025c69ba38",
+      "tickers": [
+        "GOOGL"
+      ]
     }
   ]
 }
