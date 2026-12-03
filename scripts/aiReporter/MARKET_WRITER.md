@@ -16,6 +16,15 @@
 - `content/ai-reporter/ledger.json` 에서 **최근 30일 market-news 회차**의 제목과 겹치는 주제는 고르지 않는다.
 - **전제부터 확인한다.** 사건이 실제로 있었는지 서로 다른 매체 2곳 이상에서 확인되지 않으면 그 주제를 버리고 다른 것을 고른다.
   검색 결과 요약만 보고 쓰지 말고 **기사 원문을 열어(WebFetch) 읽는다.**
+- 🔴 **원문이 403·페이월로 안 열리는 것은 "확인 실패"가 아니다 — 다른 매체를 더 찾는다**(2026-12-04).
+  12/1 회차는 Seeking Alpha·Kalkine·IR 페이지가 403 이라 출처 한 곳에서 멈추고 기사를 쓰지 않았다.
+  포기하기 전에 최소한 이만큼은 해 본다:
+  1. 같은 사건을 다른 표현으로 2~3번 더 검색한다(회사명 + "shares"·"stock"·"earnings"·"guidance", 날짜 넣고 빼고).
+  2. 잘 열리는 곳을 먼저 시도한다: SEC EDGAR(8-K·보도자료 첨부, `sec.gov`), 회사 보도자료 배포처(`businesswire.com`·
+     `prnewswire.com`·`globenewswire.com`), `apnews.com`, `cnbc.com`, `marketwatch.com`, `investing.com`, `finance.yahoo.com`,
+     `fool.com`, `barrons.com`, 국내는 `yna.co.kr`·`hankyung.com`·`mk.co.kr`.
+  3. 실적 발표가 원인이면 **회사 보도자료(1차 출처) + 언론 1곳**으로 두 곳이 된다.
+  4. 그래도 안 되면 다음 후보로, 후보가 다 안 되면 위의 **시장 전체 이벤트**로 간다. 그것까지 안 될 때만 쓰지 않고 끝낸다.
 
 ## 2. 출처
 - 3~8개. 전부 https, **최근 10일 안** 보도, **서로 다른 매체 2곳 이상**.
