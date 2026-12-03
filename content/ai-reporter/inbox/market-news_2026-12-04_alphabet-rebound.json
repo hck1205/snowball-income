@@ -1,0 +1,16 @@
+{
+  "factKey": "market-news:2026-12-04:alphabet-rebound",
+  "title": "알파벳 7% 급등, 뚜렷한 발표 없이 오른 이유",
+  "description": "11월 30일 알파벳이 7.35% 올랐습니다. 회사 발표가 없던 날, 보도된 배경을 출처별로 정리했습니다.",
+  "introHtml": "<p>알파벳(GOOGL) 주가가 11월 30일(현지시간) 7.35% 올라 295.16달러로 마감했습니다 [3]. 같은 날 나스닥100을 따르는 QQQ는 1.10%, S&amp;P500을 따르는 SPY는 0.63% 올랐습니다 [3]. 이날 알파벳은 실적이나 공시를 내지 않았다고 트레피스는 전했습니다 [5]. 그래서 보도된 배경을 출처별로 나눠 봅니다.</p>",
+  "bodyHtml": "<h3>무슨 일이 있었나</h3><p>알파벳 A주는 11월 30일 장을 278.46달러에 시작해 295.16달러에 마쳤고, 거래량은 7050만 주로 30일 평균 3960만 주를 크게 웃돌았다고 고트레이드는 집계했습니다 [3]. 트레피스에 따르면 이날 알파벳은 실적 발표나 SEC 공시 없이 올랐고, 같은 업종의 비슷한 규모 기업 8곳 중 5곳은 내렸습니다 [5].</p><p>종가 295.16달러는 52주 최고가 408.61달러보다 27.76% 낮은 수준입니다 [3]. 즉 큰 하루였지만 고점을 회복한 것은 아닙니다 [3].</p><h3>보도된 배경 세 가지</h3><ul><li>모틀리풀을 인용한 고트레이드에 따르면, AI 관련 업종이 최근의 압박에서 계속 회복하는 흐름이었습니다 [3].</li><li>일론 머스크는 11월 28일 토요일 X에서 \"구글이 우리에게서 더 많은 컴퓨팅을 임대하는 데 관심을 표했다\"고 썼습니다 [2]. 로이터에 따르면 머스크는 세부 내용을 밝히지 않았고, 머스크·스페이스X·구글은 논평 요청에 바로 답하지 않았습니다 [1].</li><li>인사이트파이낸스에 따르면 제프리스가 매수 의견을 유지하며 최근 주가 약세가 매력적인 진입 시점을 만들었다고 평가했습니다 [4].</li></ul><p>다만 이 셋 중 어느 것이 주가를 움직였는지는 출처마다 단정하지 않습니다. 트레피스는 특정한 원인을 짚지 못했습니다 [5].</p><h3>왜 눈여겨볼 만한가</h3><p>구글 클라우드의 3분기 매출은 103% 늘어난 307억 달러였고, 수주 잔고는 5610억 달러라고 인사이트파이낸스는 전했습니다 [4]. 같은 분기 알파벳의 잉여현금흐름은 약 마이너스 91억 달러였으며, 회사는 AI 인프라 지출 때문이라고 밝혔다고 트레피스는 썼습니다 [5].</p><p>스페이스X와의 기존 계약은 6월에 발표됐고, 구글은 2026년 10월부터 2029년 6월까지 매달 9억 2000만 달러를 낸다고 로이터는 전했습니다 [1]. 더 힐은 같은 계약을 월 8억 달러 이상으로 적었습니다 [2]. 매체마다 금액이 다릅니다.</p><h3>시장은 어떻게 움직였나</h3><p>고트레이드에 따르면 같은 날 코어위브는 8.63%, 마이크론은 6.73% 올랐고 마이크로소프트는 1.15%, 애플은 1.27% 내렸습니다 [3]. 트레피스는 커뮤니케이션 서비스 업종 펀드가 1.7% 올랐다고 적었습니다 [5].</p><p>알파벳은 10월 29일 실적 발표 다음 날 12.6% 떨어진 적이 있고, 11월 23일에는 6.3% 올랐다고 트레피스는 정리했습니다 [5]. 다음 실적 발표는 2027년 2월로 예정돼 있습니다 [5].</p>",
+  "sources": [
+    { "id": 1, "url": "https://www.timeslive.co.za/news/world/2026-11-28-musk-says-google-is-interested-in-renting-more-computing-capacity-from-spacex/", "publisher": "TimesLIVE(로이터)", "title": "Musk says Google is interested in renting more computing capacity from SpaceX", "publishedAt": "2026-11-28" },
+    { "id": 2, "url": "https://thehill.com/business/6246205-musk-google-spacex-ai-compute/amp/", "publisher": "The Hill", "title": "Musk says Google wants to rent more compute from SpaceX", "publishedAt": "2026-11-28" },
+    { "id": 3, "url": "https://www.heygotrade.com/en/news/google-googl-stock-news-december-1-2026/", "publisher": "Gotrade", "title": "Google Stock (GOOGL) Rises 7.3% as AI Stocks Rebound (Nov 30)", "publishedAt": "2026-12-01" },
+    { "id": 4, "url": "https://www.insiderfinance.io/news/alphabet-rises-7-35-on-nov-30-as-jefferies-reiterates-buy", "publisher": "InsiderFinance", "title": "Alphabet Rises 7.35% on Nov. 30 as Jefferies Reiterates Buy", "publishedAt": "2026-11-30" },
+    { "id": 5, "url": "https://www.trefis.com/stock/googl/articles/630114/what-is-behind-alphabet-stock-s-monday-jump/2026-12-01", "publisher": "Trefis", "title": "What Is Behind Alphabet Stock's Monday Jump?", "publishedAt": "2026-12-01" }
+  ],
+  "priceMoves": [{ "ticker": "GOOGL", "date": "2026-11-30", "changePercent": 7.35 }],
+  "tickers": ["GOOGL"]
+}
