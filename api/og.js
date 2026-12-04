@@ -1682,8 +1682,8 @@ var marketData_generated_default = {
         8,
         11
       ],
-      payoutMonthsSource: "pay",
       exToPayLagDays: 35,
+      payoutMonthsSource: "pay",
       estimatedPayDayByMonth: {
         "2": 14,
         "5": 15,
@@ -3501,7 +3501,14 @@ var marketData_generated_default = {
         8,
         11
       ],
-      payoutMonthsSource: "ex"
+      payoutMonthsSource: "pay",
+      exToPayLagDays: 12,
+      estimatedPayDayByMonth: {
+        "2": 19,
+        "5": 20,
+        "8": 19,
+        "11": 19
+      }
     },
     ETN: {
       initialPrice: 351.3,
