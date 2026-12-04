@@ -1,14 +1,14 @@
 {
-  "asOf": "2026-11-03",
+  "asOf": "2026-12-03",
   "sourceAsOf": {
-    "proShares": "2026-10-30",
-    "sdy": "2026-10-30"
+    "proShares": "2026-12-02",
+    "sdy": "2026-12-02"
   },
   "memberCountByEtf": {
     "NOBL": 68,
-    "SDY": 155,
+    "SDY": 154,
     "SMDV": 70,
-    "REGL": 65
+    "REGL": 64
   },
   "entries": [
     {
@@ -22,17 +22,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 288.84,
+        "price": 285.6,
         "currency": "USD",
         "latestDividend": 1.73,
         "latestDividendDate": "2026-10-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 6.92,
-        "forwardYieldPercent": 2.3957900567788397,
+        "forwardYieldPercent": 2.42296918767507,
         "fiveYearGrowthPercent": 6.8051927565147885,
         "recentCut": null,
         "firstDividendYear": 2013,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -46,17 +46,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 54,
+        "price": 54.74,
         "currency": "USD",
         "latestDividend": 0.29,
         "latestDividendDate": "2026-10-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.16,
-        "forwardYieldPercent": 2.148148148148148,
+        "forwardYieldPercent": 2.1191085129704055,
         "fiveYearGrowthPercent": 7.4520805832128945,
         "recentCut": null,
         "firstDividendYear": 1985,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -70,17 +70,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 110.16,
+        "price": 102.11,
         "currency": "USD",
         "latestDividend": 0.63,
         "latestDividendDate": "2026-10-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.52,
-        "forwardYieldPercent": 2.2875816993464055,
+        "forwardYieldPercent": 2.467926745666438,
         "fiveYearGrowthPercent": 10.384959381787073,
         "recentCut": null,
         "firstDividendYear": 1983,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -93,17 +93,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 260.94,
+        "price": 249.7,
         "currency": "USD",
         "latestDividend": 1.71,
         "latestDividendDate": "2026-10-13",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 6.84,
-        "forwardYieldPercent": 2.621292251092205,
+        "forwardYieldPercent": 2.7392871445734883,
         "fiveYearGrowthPercent": 13.09264089979596,
         "recentCut": null,
         "firstDividendYear": 2005,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -116,17 +116,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 412.85,
+        "price": 365.89,
         "currency": "USD",
         "latestDividend": 1.1,
         "latestDividendDate": "2026-09-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 4.4,
-        "forwardYieldPercent": 1.0657623834322394,
+        "forwardYieldPercent": 1.202547213643445,
         "fiveYearGrowthPercent": 9.811721768013415,
         "recentCut": null,
         "firstDividendYear": 2003,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -140,17 +140,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 75.77,
+        "price": 67.23,
         "currency": "USD",
         "latestDividend": 0.52,
-        "latestDividendDate": "2026-08-19",
+        "latestDividendDate": "2026-11-18",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.08,
-        "forwardYieldPercent": 2.745149795433549,
+        "forwardYieldPercent": 3.093856909117953,
         "fiveYearGrowthPercent": 7.214502590085092,
         "recentCut": null,
         "firstDividendYear": 1983,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -164,17 +164,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 298.78,
+        "price": 315.21,
         "currency": "USD",
         "latestDividend": 1.7,
         "latestDividendDate": "2026-09-11",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 6.8,
-        "forwardYieldPercent": 2.275922083138095,
+        "forwardYieldPercent": 2.1572919640874337,
         "fiveYearGrowthPercent": 11.09534595426207,
         "recentCut": null,
         "firstDividendYear": 1983,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -187,19 +187,7 @@
         "REGL"
       ],
       "minimumStreakYears": 20,
-      "metrics": {
-        "price": 155.17,
-        "currency": "USD",
-        "latestDividend": 0.97,
-        "latestDividendDate": "2026-10-15",
-        "paymentsPerYear": 6,
-        "forwardAnnualDividend": 5.82,
-        "forwardYieldPercent": 3.7507250112779533,
-        "fiveYearGrowthPercent": 12.195514544619957,
-        "recentCut": null,
-        "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
-      }
+      "metrics": null
     },
     {
       "ticker": "AFL",
@@ -212,17 +200,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 124.59,
+        "price": 123.51,
         "currency": "USD",
         "latestDividend": 0.61,
-        "latestDividendDate": "2026-08-19",
+        "latestDividendDate": "2026-11-18",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.44,
-        "forwardYieldPercent": 1.9584236295047754,
+        "forwardYieldPercent": 1.975548538579872,
         "fiveYearGrowthPercent": 15.678857972406712,
         "recentCut": null,
         "firstDividendYear": 1984,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -235,17 +223,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 71.93,
+        "price": 71.01,
         "currency": "USD",
         "latestDividend": 0.38,
-        "latestDividendDate": "2026-08-20",
+        "latestDividendDate": "2026-11-18",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.52,
-        "forwardYieldPercent": 2.1131655776449323,
+        "forwardYieldPercent": 2.1405435854105055,
         "fiveYearGrowthPercent": null,
         "recentCut": null,
         "firstDividendYear": 2004,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -258,17 +246,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 298.5,
+        "price": 303.64,
         "currency": "USD",
         "latestDividend": 0.51,
-        "latestDividendDate": "2026-08-14",
+        "latestDividendDate": "2026-11-13",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.04,
-        "forwardYieldPercent": 0.6834170854271358,
+        "forwardYieldPercent": 0.6718482413384271,
         "fiveYearGrowthPercent": 7.528000640556964,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -281,17 +269,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 297.23,
+        "price": 312.18,
         "currency": "USD",
         "latestDividend": 0.88,
         "latestDividendDate": "2026-08-31",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.52,
-        "forwardYieldPercent": 1.184268075227938,
+        "forwardYieldPercent": 1.127554615926709,
         "fiveYearGrowthPercent": 4.893816562469966,
         "recentCut": null,
         "firstDividendYear": 2004,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -305,17 +293,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 90.56,
+        "price": 85.76,
         "currency": "USD",
         "latestDividend": 0.41,
         "latestDividendDate": "2026-09-11",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.64,
-        "forwardYieldPercent": 1.81095406360424,
+        "forwardYieldPercent": 1.9123134328358204,
         "fiveYearGrowthPercent": 1.0180215943888626,
         "recentCut": null,
         "firstDividendYear": 1994,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -328,17 +316,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 152.73,
+        "price": 143.91,
         "currency": "USD",
         "latestDividend": 0.34,
         "latestDividendDate": "2026-10-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.36,
-        "forwardYieldPercent": 0.8904602893995942,
+        "forwardYieldPercent": 0.945035091376555,
         "fiveYearGrowthPercent": 18.204927370905,
         "recentCut": null,
         "firstDividendYear": 1993,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -352,17 +340,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 49.02,
+        "price": 44.69,
         "currency": "USD",
-        "latestDividend": 0.65,
-        "latestDividendDate": "2026-09-04",
+        "latestDividend": 0.66,
+        "latestDividendDate": "2026-11-25",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 2.6,
-        "forwardYieldPercent": 5.303957568339453,
+        "forwardAnnualDividend": 2.64,
+        "forwardYieldPercent": 5.9073618259118374,
         "fiveYearGrowthPercent": 2.1650674021522764,
         "recentCut": null,
         "firstDividendYear": 2014,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -375,17 +363,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 504.31,
+        "price": 499.05,
         "currency": "USD",
         "latestDividend": 1.7,
-        "latestDividendDate": "2026-08-03",
+        "latestDividendDate": "2026-11-09",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 6.8,
-        "forwardYieldPercent": 1.3483769903432412,
+        "forwardYieldPercent": 1.3625889189459972,
         "fiveYearGrowthPercent": 8.997698704834534,
         "recentCut": null,
         "firstDividendYear": 2005,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -398,17 +386,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 63.97,
+        "price": 45.04,
         "currency": "USD",
         "latestDividend": 0.2,
         "latestDividendDate": "2026-10-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 0.8,
-        "forwardYieldPercent": 1.2505862122870095,
+        "forwardYieldPercent": 1.7761989342806397,
         "fiveYearGrowthPercent": 2.1878619308387304,
         "recentCut": null,
         "firstDividendYear": 1996,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -422,17 +410,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 65.42,
+        "price": 66.37,
         "currency": "USD",
         "latestDividend": 0.38,
         "latestDividendDate": "2026-10-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.52,
-        "forwardYieldPercent": 2.3234484867013143,
+        "forwardYieldPercent": 2.2901913515142382,
         "fiveYearGrowthPercent": 7.214502590085092,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -446,17 +434,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 316.03,
+        "price": 323.63,
         "currency": "USD",
         "latestDividend": 1.81,
         "latestDividendDate": "2026-10-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 7.24,
-        "forwardYieldPercent": 2.290921747935323,
+        "forwardYieldPercent": 2.2371226400519113,
         "fiveYearGrowthPercent": 5.961877920522696,
         "recentCut": null,
         "firstDividendYear": 1983,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -469,17 +457,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 46.95,
+        "price": 48.5,
         "currency": "USD",
         "latestDividend": 0.27,
         "latestDividendDate": "2026-10-20",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.08,
-        "forwardYieldPercent": 2.3003194888178915,
+        "forwardYieldPercent": 2.2268041237113403,
         "fiveYearGrowthPercent": 6.699675773069802,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -493,17 +481,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 174.65,
+        "price": 173.21,
         "currency": "USD",
-        "latestDividend": 1,
-        "latestDividendDate": "2026-08-24",
+        "latestDividend": 1.09,
+        "latestDividendDate": "2026-11-23",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 4,
-        "forwardYieldPercent": 2.290294875465216,
+        "forwardAnnualDividend": 4.36,
+        "forwardYieldPercent": 2.517175682697304,
         "fiveYearGrowthPercent": 8.635128294875848,
         "recentCut": null,
         "firstDividendYear": 1989,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -517,17 +505,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 143.86,
+        "price": 142.23,
         "currency": "USD",
-        "latestDividend": 0.48,
-        "latestDividendDate": "2026-07-30",
+        "latestDividend": 0.5,
+        "latestDividendDate": "2026-11-12",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 1.92,
-        "forwardYieldPercent": 1.3346308911441678,
+        "forwardAnnualDividend": 2,
+        "forwardYieldPercent": 1.4061730999085988,
         "fiveYearGrowthPercent": 4.563955259127317,
         "recentCut": null,
         "firstDividendYear": 1993,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -540,17 +528,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 40.4,
+        "price": 35.73,
         "currency": "USD",
-        "latestDividend": 0.37,
-        "latestDividendDate": "2026-08-07",
+        "latestDividend": 0.4,
+        "latestDividendDate": "2026-11-13",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 1.48,
-        "forwardYieldPercent": 3.663366336633663,
+        "forwardAnnualDividend": 1.6,
+        "forwardYieldPercent": 4.478029666946544,
         "fiveYearGrowthPercent": 6.342724238285391,
         "recentCut": null,
         "firstDividendYear": 1994,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -564,17 +552,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 38.37,
+        "price": 39.63,
         "currency": "USD",
         "latestDividend": 0.493,
-        "latestDividendDate": "2026-08-18",
+        "latestDividendDate": "2026-11-24",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.972,
-        "forwardYieldPercent": 5.139431847797759,
+        "forwardYieldPercent": 4.976028261418118,
         "fiveYearGrowthPercent": 3.8838918325118765,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -587,17 +575,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 43.45,
+        "price": 46.42,
         "currency": "USD",
         "latestDividend": 0.275,
         "latestDividendDate": "2026-09-11",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.1,
-        "forwardYieldPercent": 2.5316455696202533,
+        "forwardYieldPercent": 2.3696682464454977,
         "fiveYearGrowthPercent": 5.870154107037795,
         "recentCut": null,
         "firstDividendYear": 2000,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -611,17 +599,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 87.59,
+        "price": 89.61,
         "currency": "USD",
         "latestDividend": 0.546,
-        "latestDividendDate": "2026-08-17",
+        "latestDividendDate": "2026-11-16",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.184,
-        "forwardYieldPercent": 2.4934353236670854,
+        "forwardYieldPercent": 2.437227987947774,
         "fiveYearGrowthPercent": 8.847188420259112,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -635,17 +623,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 113.35,
+        "price": 117.44,
         "currency": "USD",
         "latestDividend": 0.52,
         "latestDividendDate": "2026-09-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.08,
-        "forwardYieldPercent": 1.835024261138068,
+        "forwardYieldPercent": 1.7711171662125342,
         "fiveYearGrowthPercent": 7.528000640556964,
         "recentCut": null,
         "firstDividendYear": 1991,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -658,17 +646,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 96.14,
+        "price": 104.43,
         "currency": "USD",
         "latestDividend": 0.96,
         "latestDividendDate": "2026-09-17",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.84,
-        "forwardYieldPercent": 3.994175161223216,
+        "forwardYieldPercent": 3.6771042803792007,
         "fiveYearGrowthPercent": 11.550670014054099,
         "recentCut": null,
         "firstDividendYear": 2003,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -681,17 +669,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 174.6,
+        "price": 165.1,
         "currency": "USD",
         "latestDividend": 0.96,
         "latestDividendDate": "2025-12-23",
         "paymentsPerYear": 1,
         "forwardAnnualDividend": 0.96,
-        "forwardYieldPercent": 0.549828178694158,
+        "forwardYieldPercent": 0.5814657783161721,
         "fiveYearGrowthPercent": 10.603443372707044,
         "recentCut": null,
         "firstDividendYear": 1988,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -705,17 +693,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 198.6,
+        "price": 215.12,
         "currency": "USD",
         "latestDividend": 1.05,
         "latestDividendDate": "2026-09-09",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 4.2,
-        "forwardYieldPercent": 2.1148036253776437,
+        "forwardYieldPercent": 1.9523986612123467,
         "fiveYearGrowthPercent": 6.175921278168928,
         "recentCut": null,
         "firstDividendYear": 1973,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -729,17 +717,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 31.97,
+        "price": 34.7,
         "currency": "USD",
         "latestDividend": 0.33,
         "latestDividendDate": "2026-09-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.32,
-        "forwardYieldPercent": 4.128870816390366,
+        "forwardYieldPercent": 3.804034582132565,
         "fiveYearGrowthPercent": 3.4563715943573214,
         "recentCut": null,
         "firstDividendYear": 1985,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -753,41 +741,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 30,
+        "price": 29.61,
         "currency": "USD",
         "latestDividend": 0.231,
         "latestDividendDate": "2026-09-03",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 0.924,
-        "forwardYieldPercent": 3.08,
+        "forwardYieldPercent": 3.1205673758865253,
         "fiveYearGrowthPercent": 5.4618345495144105,
         "recentCut": null,
         "firstDividendYear": 1985,
-        "measuredAt": "2026-11-03"
-      }
-    },
-    {
-      "ticker": "BKH",
-      "name": "Black Hills Corporation",
-      "sector": "utilities",
-      "sourceSectorLabel": "Utilities",
-      "sourceEtfs": [
-        "SDY",
-        "REGL"
-      ],
-      "minimumStreakYears": 20,
-      "metrics": {
-        "price": 82.51,
-        "currency": "USD",
-        "latestDividend": 0.703,
-        "latestDividendDate": "2026-08-17",
-        "paymentsPerYear": 4,
-        "forwardAnnualDividend": 2.812,
-        "forwardYieldPercent": 3.4080717488789234,
-        "fiveYearGrowthPercent": 4.789696563246326,
-        "recentCut": null,
-        "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -801,17 +765,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 157.69,
+        "price": 164.32,
         "currency": "USD",
         "latestDividend": 0.44,
-        "latestDividendDate": "2026-08-28",
+        "latestDividendDate": "2026-11-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.76,
-        "forwardYieldPercent": 1.1161138943496736,
+        "forwardYieldPercent": 1.071080817916261,
         "fiveYearGrowthPercent": 14.869835499703509,
         "recentCut": null,
         "firstDividendYear": 1990,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -825,17 +789,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 85.03,
+        "price": 74.93,
         "currency": "USD",
         "latestDividend": 0.25,
         "latestDividendDate": "2026-10-09",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1,
-        "forwardYieldPercent": 1.1760555098200633,
+        "forwardYieldPercent": 1.3345789403443213,
         "fiveYearGrowthPercent": 1.9414835626552218,
         "recentCut": null,
         "firstDividendYear": 1992,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -849,17 +813,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 71.88,
+        "price": 75.61,
         "currency": "USD",
-        "latestDividend": 0.165,
-        "latestDividendDate": "2026-08-12",
+        "latestDividend": 0.18,
+        "latestDividendDate": "2026-11-04",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 0.66,
-        "forwardYieldPercent": 0.9181969949916529,
+        "forwardAnnualDividend": 0.72,
+        "forwardYieldPercent": 0.9522549927258299,
         "fiveYearGrowthPercent": 12.030033714161736,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -873,17 +837,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 254.33,
+        "price": 268.23,
         "currency": "USD",
         "latestDividend": 0.516,
         "latestDividendDate": "2026-10-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.064,
-        "forwardYieldPercent": 0.8115440569339047,
+        "forwardYieldPercent": 0.7694888714908847,
         "fiveYearGrowthPercent": 0.8098223728997489,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -896,17 +860,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 668.17,
+        "price": 710.59,
         "currency": "USD",
         "latestDividend": 0.65,
         "latestDividendDate": "2026-10-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.6,
-        "forwardYieldPercent": 0.3891225286977865,
+        "forwardYieldPercent": 0.365893131060105,
         "fiveYearGrowthPercent": 9.336207394327811,
         "recentCut": null,
         "firstDividendYear": 1990,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -920,17 +884,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 613.62,
+        "price": 596.11,
         "currency": "USD",
         "latestDividend": 1.63,
         "latestDividendDate": "2026-10-26",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 6.52,
-        "forwardYieldPercent": 1.0625468531012676,
+        "forwardYieldPercent": 1.0937578634815721,
         "fiveYearGrowthPercent": 6.482043619009503,
         "recentCut": null,
         "firstDividendYear": 1962,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -944,17 +908,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 368.98,
+        "price": 373.87,
         "currency": "USD",
         "latestDividend": 1.02,
         "latestDividendDate": "2026-09-11",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 4.08,
-        "forwardYieldPercent": 1.1057509892135073,
+        "forwardYieldPercent": 1.0912884157594887,
         "fiveYearGrowthPercent": null,
         "recentCut": null,
         "firstDividendYear": 1993,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -968,17 +932,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 55.8,
+        "price": 48.48,
         "currency": "USD",
         "latestDividend": 0.275,
-        "latestDividendDate": "2026-09-04",
+        "latestDividendDate": "2026-12-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.1,
-        "forwardYieldPercent": 1.9713261648745521,
+        "forwardYieldPercent": 2.2689768976897695,
         "fiveYearGrowthPercent": 4.362705881874529,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -991,17 +955,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 75.72,
+        "price": 74.61,
         "currency": "USD",
         "latestDividend": 0.473,
-        "latestDividendDate": "2026-08-28",
+        "latestDividendDate": "2026-11-27",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.892,
-        "forwardYieldPercent": 2.4986793449550975,
+        "forwardYieldPercent": 2.5358531028012328,
         "fiveYearGrowthPercent": 5.154749679728043,
         "recentCut": null,
         "firstDividendYear": 1985,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1015,17 +979,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 64.48,
+        "price": 60.22,
         "currency": "USD",
         "latestDividend": 0.49,
         "latestDividendDate": "2026-09-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.96,
-        "forwardYieldPercent": 3.0397022332506203,
+        "forwardYieldPercent": 3.2547326469611426,
         "fiveYearGrowthPercent": 2.328072821538041,
         "recentCut": null,
         "firstDividendYear": 1991,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1039,17 +1003,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 160.3,
+        "price": 138.38,
         "currency": "USD",
         "latestDividend": 1.03,
-        "latestDividendDate": "2026-08-31",
+        "latestDividendDate": "2026-11-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 4.12,
-        "forwardYieldPercent": 2.5701809107922644,
+        "forwardYieldPercent": 2.977308859661801,
         "fiveYearGrowthPercent": 7.0898549322000015,
         "recentCut": null,
         "firstDividendYear": 1994,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1062,17 +1026,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 145.47,
+        "price": 134.98,
         "currency": "USD",
         "latestDividend": 1,
         "latestDividendDate": "2026-10-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 4,
-        "forwardYieldPercent": 2.749707843541624,
+        "forwardYieldPercent": 2.9634019854793308,
         "fiveYearGrowthPercent": 6.745714159561755,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1086,17 +1050,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 110.45,
+        "price": 113.48,
         "currency": "USD",
         "latestDividend": 0.308,
-        "latestDividendDate": "2026-08-14",
+        "latestDividendDate": "2026-11-13",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.232,
-        "forwardYieldPercent": 1.1154368492530555,
+        "forwardYieldPercent": 1.0856538597109622,
         "fiveYearGrowthPercent": 4.21306158714021,
         "recentCut": null,
         "firstDividendYear": 1990,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1109,17 +1073,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 99.01,
+        "price": 94.41,
         "currency": "USD",
         "latestDividend": 0.438,
         "latestDividendDate": "2025-12-05",
         "paymentsPerYear": 1,
         "forwardAnnualDividend": 0.438,
-        "forwardYieldPercent": 0.4423795576204424,
+        "forwardYieldPercent": 0.46393390530664125,
         "fiveYearGrowthPercent": 7.088477535289894,
         "recentCut": null,
         "firstDividendYear": 1993,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1132,17 +1096,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 542.18,
+        "price": 540.4,
         "currency": "USD",
         "latestDividend": 0.7,
-        "latestDividendDate": "2026-08-17",
+        "latestDividendDate": "2026-11-16",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.8,
-        "forwardYieldPercent": 0.5164336567191707,
+        "forwardYieldPercent": 0.5181347150259068,
         "fiveYearGrowthPercent": 9.336207394327811,
         "recentCut": null,
         "firstDividendYear": 1988,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1156,17 +1120,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 128.71,
+        "price": 147.75,
         "currency": "USD",
         "latestDividend": 0.63,
         "latestDividendDate": "2026-09-04",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.52,
-        "forwardYieldPercent": 1.9578898298500502,
+        "forwardYieldPercent": 1.7055837563451774,
         "fiveYearGrowthPercent": 3.9834691942561395,
         "recentCut": null,
         "firstDividendYear": 1997,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1180,17 +1144,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 183.78,
+        "price": 186.57,
         "currency": "USD",
         "latestDividend": 0.94,
         "latestDividendDate": "2026-09-23",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.76,
-        "forwardYieldPercent": 2.04592447491566,
+        "forwardYieldPercent": 2.0153293669936216,
         "fiveYearGrowthPercent": 7.714358779274311,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1204,17 +1168,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 97.43,
+        "price": 98.46,
         "currency": "USD",
         "latestDividend": 0.53,
         "latestDividendDate": "2026-10-20",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.12,
-        "forwardYieldPercent": 2.175921174176332,
+        "forwardYieldPercent": 2.153158643103799,
         "fiveYearGrowthPercent": 3.3975226531950176,
         "recentCut": null,
         "firstDividendYear": 1973,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1228,17 +1192,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 89.9,
+        "price": 111.99,
         "currency": "USD",
         "latestDividend": 1.25,
         "latestDividendDate": "2026-10-28",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 5,
-        "forwardYieldPercent": 5.561735261401557,
+        "forwardYieldPercent": 4.46468434681668,
         "fiveYearGrowthPercent": 2.851538648883478,
         "recentCut": null,
         "firstDividendYear": 1983,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1251,17 +1215,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 500.6,
+        "price": 456.51,
         "currency": "USD",
         "latestDividend": 2.2,
-        "latestDividendDate": "2026-08-21",
+        "latestDividendDate": "2026-11-20",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 8.8,
-        "forwardYieldPercent": 1.7578905313623654,
+        "forwardYieldPercent": 1.9276686162406083,
         "fiveYearGrowthPercent": 6.780939900647831,
         "recentCut": null,
         "firstDividendYear": 1973,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1274,17 +1238,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 74.38,
+        "price": 67.66,
         "currency": "USD",
         "latestDividend": 0.67,
-        "latestDividendDate": "2026-08-10",
+        "latestDividendDate": "2026-11-09",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.68,
-        "forwardYieldPercent": 3.603119118042485,
+        "forwardYieldPercent": 3.9609813774756133,
         "fiveYearGrowthPercent": 9.714850709074053,
         "recentCut": null,
         "firstDividendYear": 2004,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1297,17 +1261,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 337.84,
+        "price": 352.2,
         "currency": "USD",
-        "latestDividend": 0.6,
-        "latestDividendDate": "2026-08-14",
+        "latestDividend": 0.66,
+        "latestDividendDate": "2026-11-13",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 2.4,
-        "forwardYieldPercent": 0.7103954534690978,
+        "forwardAnnualDividend": 2.64,
+        "forwardYieldPercent": 0.7495741056218058,
         "fiveYearGrowthPercent": null,
         "recentCut": null,
         "firstDividendYear": 2001,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1319,19 +1283,7 @@
         "SDY"
       ],
       "minimumStreakYears": 20,
-      "metrics": {
-        "price": 1040.55,
-        "currency": "USD",
-        "latestDividend": 1.47,
-        "latestDividendDate": "2026-10-30",
-        "paymentsPerYear": 4,
-        "forwardAnnualDividend": 5.88,
-        "forwardYieldPercent": 0.5650857719475277,
-        "fiveYearGrowthPercent": 13.179836563100178,
-        "recentCut": null,
-        "firstDividendYear": 2004,
-        "measuredAt": "2026-11-03"
-      }
+      "metrics": null
     },
     {
       "ticker": "CPK",
@@ -1344,17 +1296,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 139.29,
+        "price": 136.52,
         "currency": "USD",
         "latestDividend": 0.735,
         "latestDividendDate": "2026-09-14",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.94,
-        "forwardYieldPercent": 2.1107042860219685,
+        "forwardYieldPercent": 2.153530618224436,
         "fiveYearGrowthPercent": 9.256574238147586,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1368,17 +1320,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 392.38,
+        "price": 420.47,
         "currency": "USD",
         "latestDividend": 1.25,
-        "latestDividendDate": "2026-08-19",
+        "latestDividendDate": "2026-11-18",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 5,
-        "forwardYieldPercent": 1.274274937560528,
+        "forwardYieldPercent": 1.1891454800580303,
         "fiveYearGrowthPercent": 14.869835499703509,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1391,17 +1343,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 51.62,
+        "price": 52.68,
         "currency": "USD",
         "latestDividend": 0.14,
-        "latestDividendDate": "2026-08-31",
+        "latestDividendDate": "2026-11-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 0.56,
-        "forwardYieldPercent": 1.0848508330104611,
+        "forwardYieldPercent": 1.0630220197418376,
         "fiveYearGrowthPercent": 8.447093699056897,
         "recentCut": null,
         "firstDividendYear": 1981,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1415,17 +1367,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 224.77,
+        "price": 218.39,
         "currency": "USD",
         "latestDividend": 0.52,
-        "latestDividendDate": "2026-08-14",
+        "latestDividendDate": "2026-11-13",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.08,
-        "forwardYieldPercent": 0.9253903990746095,
+        "forwardYieldPercent": 0.9524245615641743,
         "fiveYearGrowthPercent": null,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1438,17 +1390,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 44.27,
+        "price": 44.95,
         "currency": "USD",
         "latestDividend": 0.53,
         "latestDividendDate": "2026-10-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.12,
-        "forwardYieldPercent": 4.7887960243957535,
+        "forwardYieldPercent": 4.7163515016685205,
         "fiveYearGrowthPercent": 9.521121099648798,
         "recentCut": null,
         "firstDividendYear": 2005,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1462,17 +1414,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 227.77,
+        "price": 212.33,
         "currency": "USD",
         "latestDividend": 1.78,
-        "latestDividendDate": "2026-08-19",
+        "latestDividendDate": "2026-11-18",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 7.12,
-        "forwardYieldPercent": 3.1259603986477584,
+        "forwardYieldPercent": 3.353270851975698,
         "fiveYearGrowthPercent": 5.79893110716263,
         "recentCut": null,
         "firstDividendYear": 1962,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1486,17 +1438,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 49.48,
+        "price": 50.44,
         "currency": "USD",
         "latestDividend": 0.335,
-        "latestDividendDate": "2026-08-10",
+        "latestDividendDate": "2026-11-09",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.34,
-        "forwardYieldPercent": 2.7081649151172194,
+        "forwardYieldPercent": 2.6566217287866776,
         "fiveYearGrowthPercent": 7.0898549322000015,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1510,17 +1462,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 85.33,
+        "price": 92.15,
         "currency": "USD",
         "latestDividend": 0.32,
         "latestDividendDate": "2026-08-17",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.28,
-        "forwardYieldPercent": 1.5000585960389077,
+        "forwardYieldPercent": 1.3890396093326098,
         "fiveYearGrowthPercent": 7.394092378577932,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1534,17 +1486,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 215.91,
+        "price": 211.75,
         "currency": "USD",
         "latestDividend": 0.525,
-        "latestDividendDate": "2026-08-31",
+        "latestDividendDate": "2026-11-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.1,
-        "forwardYieldPercent": 0.972627483673753,
+        "forwardYieldPercent": 0.9917355371900827,
         "fiveYearGrowthPercent": 1.0001990771193014,
         "recentCut": null,
         "firstDividendYear": 1982,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1557,17 +1509,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 120.98,
+        "price": 122.85,
         "currency": "USD",
         "latestDividend": 0.88,
         "latestDividendDate": "2026-09-21",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.52,
-        "forwardYieldPercent": 2.909571830054554,
+        "forwardYieldPercent": 2.8652828652828655,
         "fiveYearGrowthPercent": null,
         "recentCut": null,
         "firstDividendYear": 2021,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1581,17 +1533,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 308.38,
+        "price": 312.3,
         "currency": "USD",
         "latestDividend": 0.73,
         "latestDividendDate": "2026-09-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.92,
-        "forwardYieldPercent": 0.9468837148972047,
+        "forwardYieldPercent": 0.9349983989753442,
         "fiveYearGrowthPercent": 6.699675773069802,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1605,17 +1557,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 118.48,
+        "price": 120.39,
         "currency": "USD",
         "latestDividend": 0.888,
-        "latestDividendDate": "2026-08-19",
+        "latestDividendDate": "2026-11-18",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.552,
-        "forwardYieldPercent": 2.99797434166104,
+        "forwardYieldPercent": 2.9504111637179165,
         "fiveYearGrowthPercent": 2.1295687600135116,
         "recentCut": null,
         "firstDividendYear": 1962,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1628,17 +1580,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 200.85,
+        "price": 195.82,
         "currency": "USD",
         "latestDividend": 1.75,
         "latestDividendDate": "2026-09-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 7,
-        "forwardYieldPercent": 3.485187951207369,
+        "forwardYieldPercent": 3.574711469717087,
         "fiveYearGrowthPercent": 13.29568106011707,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1651,17 +1603,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 59.71,
+        "price": 64.2,
         "currency": "USD",
         "latestDividend": 0.878,
         "latestDividendDate": "2026-10-07",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.512,
-        "forwardYieldPercent": 5.881761848936526,
+        "forwardYieldPercent": 5.470404984423675,
         "fiveYearGrowthPercent": 5.351793066568655,
         "recentCut": null,
         "firstDividendYear": 1973,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1675,17 +1627,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 60.45,
+        "price": 63.37,
         "currency": "USD",
         "latestDividend": 0.543,
         "latestDividendDate": "2026-09-25",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.172,
-        "forwardYieldPercent": 3.593052109181141,
+        "forwardYieldPercent": 3.427489348272053,
         "fiveYearGrowthPercent": 8.468247099429128,
         "recentCut": null,
         "firstDividendYear": 1993,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1698,17 +1650,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 66.78,
+        "price": 61.43,
         "currency": "USD",
         "latestDividend": 0.84,
         "latestDividendDate": "2026-09-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.36,
-        "forwardYieldPercent": 5.031446540880503,
+        "forwardYieldPercent": 5.46964024092463,
         "fiveYearGrowthPercent": 4.690393301267948,
         "recentCut": null,
         "firstDividendYear": 1994,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1722,17 +1674,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 165.96,
+        "price": 169.5,
         "currency": "USD",
-        "latestDividend": 0.555,
-        "latestDividendDate": "2026-08-14",
+        "latestDividend": 0.595,
+        "latestDividendDate": "2026-11-13",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 2.22,
-        "forwardYieldPercent": 1.3376717281272597,
+        "forwardAnnualDividend": 2.38,
+        "forwardYieldPercent": 1.4041297935103245,
         "fiveYearGrowthPercent": 1.0957232590283805,
         "recentCut": null,
         "firstDividendYear": 1972,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1745,17 +1697,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 179.06,
+        "price": 187.81,
         "currency": "USD",
         "latestDividend": 0.065,
         "latestDividendDate": "2026-09-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 0.26,
-        "forwardYieldPercent": 0.1452027253434603,
+        "forwardYieldPercent": 0.1384377828656621,
         "fiveYearGrowthPercent": 4.730724775551032,
         "recentCut": null,
         "firstDividendYear": 2007,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1769,17 +1721,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 273.93,
+        "price": 275.03,
         "currency": "USD",
         "latestDividend": 1.463,
         "latestDividendDate": "2026-10-05",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 5.852,
-        "forwardYieldPercent": 2.136312196546563,
+        "forwardYieldPercent": 2.127767879867651,
         "fiveYearGrowthPercent": 7.181805266957131,
         "recentCut": null,
         "firstDividendYear": 1996,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1793,17 +1745,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 69.55,
+        "price": 71.87,
         "currency": "USD",
         "latestDividend": 0.788,
         "latestDividendDate": "2026-09-21",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.152,
-        "forwardYieldPercent": 4.531991373112869,
+        "forwardYieldPercent": 4.385696396271046,
         "fiveYearGrowthPercent": 5.800891726323898,
         "recentCut": null,
         "firstDividendYear": 1984,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1817,17 +1769,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 265.56,
+        "price": 274.04,
         "currency": "USD",
         "latestDividend": 2.59,
         "latestDividendDate": "2026-09-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 10.36,
-        "forwardYieldPercent": 3.901189938243711,
+        "forwardYieldPercent": 3.7804700043789228,
         "fiveYearGrowthPercent": 4.341605767379386,
         "recentCut": null,
         "firstDividendYear": 1995,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1840,17 +1792,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 303.26,
+        "price": 303.13,
         "currency": "USD",
         "latestDividend": 0.89,
-        "latestDividendDate": "2026-08-28",
+        "latestDividendDate": "2026-11-27",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.56,
-        "forwardYieldPercent": 1.1739101760865265,
+        "forwardYieldPercent": 1.1744136179197044,
         "fiveYearGrowthPercent": 7.688730806165611,
         "recentCut": null,
         "firstDividendYear": 2007,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1863,17 +1815,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 86.55,
+        "price": 88.26,
         "currency": "USD",
-        "latestDividend": 0.695,
-        "latestDividendDate": "2026-08-18",
+        "latestDividend": 0.723,
+        "latestDividendDate": "2026-11-20",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 2.78,
-        "forwardYieldPercent": 3.212016175621028,
+        "forwardAnnualDividend": 2.892,
+        "forwardYieldPercent": 3.2766825288919095,
         "fiveYearGrowthPercent": 5.754052091282724,
         "recentCut": null,
         "firstDividendYear": 1973,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1887,17 +1839,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 200.56,
+        "price": 207.94,
         "currency": "USD",
         "latestDividend": 0.81,
-        "latestDividendDate": "2026-06-01",
+        "latestDividendDate": "2026-12-01",
         "paymentsPerYear": 2,
         "forwardAnnualDividend": 1.62,
-        "forwardYieldPercent": 0.8077383326685281,
+        "forwardYieldPercent": 0.7790708858324518,
         "fiveYearGrowthPercent": 8.16767036783399,
         "recentCut": null,
         "firstDividendYear": 1993,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1910,17 +1862,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 66.16,
+        "price": 61.74,
         "currency": "USD",
         "latestDividend": 0.61,
         "latestDividendDate": "2026-09-28",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.44,
-        "forwardYieldPercent": 3.688029020556227,
+        "forwardYieldPercent": 3.952057013281503,
         "fiveYearGrowthPercent": 4.180926810264429,
         "recentCut": null,
         "firstDividendYear": 2010,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1934,17 +1886,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 52.55,
+        "price": 53.61,
         "currency": "USD",
         "latestDividend": 0.26,
         "latestDividendDate": "2026-10-28",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.04,
-        "forwardYieldPercent": 1.9790675547098002,
+        "forwardYieldPercent": 1.939936578996456,
         "fiveYearGrowthPercent": 11.970220528043152,
         "recentCut": null,
         "firstDividendYear": 1991,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1969,17 +1921,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 343.74,
+        "price": 324.19,
         "currency": "USD",
         "latestDividend": 1.16,
-        "latestDividendDate": "2026-08-31",
+        "latestDividendDate": "2026-11-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 4.64,
-        "forwardYieldPercent": 1.349857450398557,
+        "forwardYieldPercent": 1.4312594466208088,
         "fiveYearGrowthPercent": 7.394092378577932,
         "recentCut": null,
         "firstDividendYear": 1999,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -1993,17 +1945,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 100.3,
+        "price": 101.11,
         "currency": "USD",
         "latestDividend": 0.28,
-        "latestDividendDate": "2026-08-06",
+        "latestDividendDate": "2026-11-05",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.12,
-        "forwardYieldPercent": 1.1166500498504488,
+        "forwardYieldPercent": 1.1077044802690141,
         "fiveYearGrowthPercent": 11.322470345537216,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2016,17 +1968,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 31.44,
+        "price": 28.28,
         "currency": "USD",
         "latestDividend": 0.22,
         "latestDividendDate": "2026-09-14",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 0.88,
-        "forwardYieldPercent": 2.7989821882951653,
+        "forwardYieldPercent": 3.1117397454031117,
         "fiveYearGrowthPercent": 7.8852443962371455,
         "recentCut": null,
         "firstDividendYear": 1993,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2040,17 +1992,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 111.37,
+        "price": 112.38,
         "currency": "USD",
         "latestDividend": 1.16,
         "latestDividendDate": "2026-10-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 4.64,
-        "forwardYieldPercent": 4.166292538385561,
+        "forwardYieldPercent": 4.12884854956398,
         "fiveYearGrowthPercent": 0.9347419909568888,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2064,17 +2016,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 51.56,
+        "price": 50.67,
         "currency": "USD",
         "latestDividend": 0.245,
         "latestDividendDate": "2026-10-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 0.98,
-        "forwardYieldPercent": 1.9006982156710626,
+        "forwardYieldPercent": 1.9340832839944742,
         "fiveYearGrowthPercent": 7.591026634030995,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2087,17 +2039,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 188.68,
+        "price": 195.28,
         "currency": "USD",
         "latestDividend": 0.66,
         "latestDividendDate": "2026-09-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.64,
-        "forwardYieldPercent": 1.3991944032223873,
+        "forwardYieldPercent": 1.3519049569848423,
         "fiveYearGrowthPercent": 4.910201101938982,
         "recentCut": null,
         "firstDividendYear": 1982,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2111,17 +2063,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 373.46,
+        "price": 374.17,
         "currency": "USD",
         "latestDividend": 1.59,
         "latestDividendDate": "2026-10-09",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 6.36,
-        "forwardYieldPercent": 1.702993627162213,
+        "forwardYieldPercent": 1.699762140203651,
         "fiveYearGrowthPercent": 6.399531281508364,
         "recentCut": null,
         "firstDividendYear": 1965,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2134,17 +2086,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 104.13,
+        "price": 106.18,
         "currency": "USD",
-        "latestDividend": 0.22,
-        "latestDividendDate": "2026-08-31",
+        "latestDividend": 0.25,
+        "latestDividendDate": "2026-11-27",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 0.88,
-        "forwardYieldPercent": 0.8450974743109576,
+        "forwardAnnualDividend": 1,
+        "forwardYieldPercent": 0.9417969485778865,
         "fiveYearGrowthPercent": 19.13578981670916,
         "recentCut": null,
         "firstDividendYear": 2011,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2158,17 +2110,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 69,
+        "price": 72.77,
         "currency": "USD",
         "latestDividend": 0.295,
         "latestDividendDate": "2026-10-19",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.18,
-        "forwardYieldPercent": 1.7101449275362317,
+        "forwardYieldPercent": 1.6215473409371997,
         "fiveYearGrowthPercent": 9.460878422315755,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2181,17 +2133,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 159.79,
+        "price": 154.05,
         "currency": "USD",
         "latestDividend": 0.33,
         "latestDividendDate": "2026-10-05",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.32,
-        "forwardYieldPercent": 0.8260842355591715,
+        "forwardYieldPercent": 0.8568646543330086,
         "fiveYearGrowthPercent": 7.508099102891208,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2205,17 +2157,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 124.61,
+        "price": 122.84,
         "currency": "USD",
         "latestDividend": 1.063,
         "latestDividendDate": "2026-09-04",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 4.252,
-        "forwardYieldPercent": 3.4122462081694884,
+        "forwardYieldPercent": 3.461413220449365,
         "fiveYearGrowthPercent": 5.4488934362653785,
         "recentCut": null,
         "firstDividendYear": 1983,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2228,17 +2180,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 28.56,
+        "price": 28.36,
         "currency": "USD",
         "latestDividend": 0.485,
         "latestDividendDate": "2026-09-24",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.94,
-        "forwardYieldPercent": 6.792717086834734,
+        "forwardYieldPercent": 6.840620592383639,
         "fiveYearGrowthPercent": 4.900903024942593,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2252,17 +2204,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 1377.66,
+        "price": 1448.99,
         "currency": "USD",
         "latestDividend": 2.49,
-        "latestDividendDate": "2026-08-10",
+        "latestDividendDate": "2026-11-09",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 9.96,
-        "forwardYieldPercent": 0.7229650276555899,
+        "forwardYieldPercent": 0.687375344205274,
         "fiveYearGrowthPercent": 9.43322281534289,
         "recentCut": null,
         "firstDividendYear": 1985,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2275,17 +2227,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 29.23,
+        "price": 25.94,
         "currency": "USD",
         "latestDividend": 0.25,
-        "latestDividendDate": "2026-08-05",
+        "latestDividendDate": "2026-11-04",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1,
-        "forwardYieldPercent": 3.4211426616489904,
+        "forwardYieldPercent": 3.855050115651503,
         "fiveYearGrowthPercent": 3.713728933664817,
         "recentCut": null,
         "firstDividendYear": 1998,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2298,17 +2250,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 47.78,
+        "price": 50.35,
         "currency": "USD",
         "latestDividend": 0.36,
         "latestDividendDate": "2026-09-16",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.44,
-        "forwardYieldPercent": 3.01381331100879,
+        "forwardYieldPercent": 2.859980139026812,
         "fiveYearGrowthPercent": 3.131030647754507,
         "recentCut": null,
         "firstDividendYear": 1992,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2321,17 +2273,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 49.67,
+        "price": 49.23,
         "currency": "USD",
         "latestDividend": 0.35,
-        "latestDividendDate": "2026-08-28",
+        "latestDividendDate": "2026-11-23",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.4,
-        "forwardYieldPercent": 2.818602778337024,
+        "forwardYieldPercent": 2.8437944342880357,
         "fiveYearGrowthPercent": 2.196451311638481,
         "recentCut": null,
         "firstDividendYear": 1990,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2344,17 +2296,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 30.42,
+        "price": 27.82,
         "currency": "USD",
         "latestDividend": 0.23,
-        "latestDividendDate": "2026-08-12",
+        "latestDividendDate": "2026-11-10",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 0.92,
-        "forwardYieldPercent": 3.0243261012491782,
+        "forwardYieldPercent": 3.3069734004313442,
         "fiveYearGrowthPercent": 8.997698704834534,
         "recentCut": null,
         "firstDividendYear": 2006,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2368,17 +2320,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 21.47,
+        "price": 19.51,
         "currency": "USD",
         "latestDividend": 0.293,
         "latestDividendDate": "2026-10-13",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.172,
-        "forwardYieldPercent": 5.458779692594318,
+        "forwardYieldPercent": 6.007175807278318,
         "fiveYearGrowthPercent": 4.474046308188906,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2391,17 +2343,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 61.19,
+        "price": 60.39,
         "currency": "USD",
         "latestDividend": 0.44,
-        "latestDividendDate": "2026-08-10",
+        "latestDividendDate": "2026-11-09",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.76,
-        "forwardYieldPercent": 2.876286974995914,
+        "forwardYieldPercent": 2.914389799635701,
         "fiveYearGrowthPercent": 5.589288248337687,
         "recentCut": null,
         "firstDividendYear": 1980,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2415,17 +2367,41 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 152.11,
+        "price": 159.15,
         "currency": "USD",
         "latestDividend": 0.2,
-        "latestDividendDate": "2026-08-14",
+        "latestDividendDate": "2026-11-10",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 0.8,
-        "forwardYieldPercent": 0.5259351784892512,
+        "forwardYieldPercent": 0.5026704366949418,
         "fiveYearGrowthPercent": 9.091098755138827,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
+      }
+    },
+    {
+      "ticker": "HZN",
+      "name": "Bright Horizon Energy Corporation",
+      "sector": "utilities",
+      "sourceSectorLabel": "Utilities",
+      "sourceEtfs": [
+        "SDY",
+        "REGL"
+      ],
+      "minimumStreakYears": 20,
+      "metrics": {
+        "price": 81.44,
+        "currency": "USD",
+        "latestDividend": 0.703,
+        "latestDividendDate": "2026-11-17",
+        "paymentsPerYear": 4,
+        "forwardAnnualDividend": 2.812,
+        "forwardYieldPercent": 3.4528487229862472,
+        "fiveYearGrowthPercent": 4.789696563246326,
+        "recentCut": null,
+        "firstDividendYear": 1986,
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2439,17 +2415,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 252.51,
+        "price": 274.67,
         "currency": "USD",
         "latestDividend": 1.69,
-        "latestDividendDate": "2026-08-10",
+        "latestDividendDate": "2026-11-10",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 6.76,
-        "forwardYieldPercent": 2.677121698150568,
+        "forwardYieldPercent": 2.461135180398296,
         "fiveYearGrowthPercent": 1.5151111904639025,
         "recentCut": null,
         "firstDividendYear": 1962,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2462,17 +2438,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 68.89,
+        "price": 61.89,
         "currency": "USD",
         "latestDividend": 0.73,
         "latestDividendDate": "2026-08-14",
         "paymentsPerYear": 2,
         "forwardAnnualDividend": 1.46,
-        "forwardYieldPercent": 2.11932065611845,
+        "forwardYieldPercent": 2.3590240749717237,
         "fiveYearGrowthPercent": 4.941452284458392,
         "recentCut": null,
         "firstDividendYear": 1996,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2485,17 +2461,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 147.01,
+        "price": 145.06,
         "currency": "USD",
-        "latestDividend": 0.88,
-        "latestDividendDate": "2026-08-05",
+        "latestDividend": 0.9,
+        "latestDividendDate": "2026-11-05",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 3.52,
-        "forwardYieldPercent": 2.394394939119788,
+        "forwardAnnualDividend": 3.6,
+        "forwardYieldPercent": 2.481731697228733,
         "fiveYearGrowthPercent": 5.119849323654324,
         "recentCut": null,
         "firstDividendYear": 1973,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2508,17 +2484,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 84.91,
+        "price": 77.61,
         "currency": "USD",
         "latestDividend": 0.64,
         "latestDividendDate": "2026-09-28",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.56,
-        "forwardYieldPercent": 3.0149570133082086,
+        "forwardYieldPercent": 3.29854400206159,
         "fiveYearGrowthPercent": 5.103901130952315,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2531,17 +2507,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 98.93,
+        "price": 87.97,
         "currency": "USD",
         "latestDividend": 0.83,
         "latestDividendDate": "2026-10-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.32,
-        "forwardYieldPercent": 3.355908217931871,
+        "forwardYieldPercent": 3.774013868364215,
         "fiveYearGrowthPercent": 4.893816562469966,
         "recentCut": null,
         "firstDividendYear": 1998,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2554,17 +2530,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 99.55,
+        "price": 80.28,
         "currency": "USD",
-        "latestDividend": 0.92,
-        "latestDividendDate": "2026-05-19",
+        "latestDividend": 0.94,
+        "latestDividendDate": "2026-11-17",
         "paymentsPerYear": 2,
-        "forwardAnnualDividend": 1.84,
-        "forwardYieldPercent": 1.8483174284279258,
+        "forwardAnnualDividend": 1.88,
+        "forwardYieldPercent": 2.3418036870951666,
         "fiveYearGrowthPercent": 10.066508085209659,
         "recentCut": null,
         "firstDividendYear": 2002,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2578,17 +2554,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 290.05,
+        "price": 285.65,
         "currency": "USD",
         "latestDividend": 1.72,
         "latestDividendDate": "2026-09-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 6.88,
-        "forwardYieldPercent": 2.372004826754008,
+        "forwardYieldPercent": 2.408541921932435,
         "fiveYearGrowthPercent": 6.989583356549334,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2601,17 +2577,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 223.8,
+        "price": 238.93,
         "currency": "USD",
         "latestDividend": 0.45,
-        "latestDividendDate": "2026-08-07",
+        "latestDividendDate": "2026-11-06",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.8,
-        "forwardYieldPercent": 0.8042895442359249,
+        "forwardYieldPercent": 0.7533587243125601,
         "fiveYearGrowthPercent": 10.25994778190622,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2624,17 +2600,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 89.18,
+        "price": 93.12,
         "currency": "USD",
         "latestDividend": 0.8,
         "latestDividendDate": "2026-09-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.2,
-        "forwardYieldPercent": 3.5882484862076702,
+        "forwardYieldPercent": 3.436426116838488,
         "fiveYearGrowthPercent": 6.288273250054988,
         "recentCut": null,
         "firstDividendYear": 2004,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2647,17 +2623,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 163.42,
+        "price": 172.65,
         "currency": "USD",
         "latestDividend": 0.61,
         "latestDividendDate": "2026-09-04",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.44,
-        "forwardYieldPercent": 1.4930853016766614,
+        "forwardYieldPercent": 1.4132638285548798,
         "fiveYearGrowthPercent": 6.167577433485083,
         "recentCut": null,
         "firstDividendYear": 1991,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2671,17 +2647,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 270.56,
+        "price": 264.38,
         "currency": "USD",
         "latestDividend": 1.34,
-        "latestDividendDate": "2026-08-25",
+        "latestDividendDate": "2026-11-24",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 5.36,
-        "forwardYieldPercent": 1.981076286221171,
+        "forwardYieldPercent": 2.0273848248732884,
         "fiveYearGrowthPercent": 5.177875863992543,
         "recentCut": null,
         "firstDividendYear": 1962,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2694,17 +2670,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 283.63,
+        "price": 288.84,
         "currency": "USD",
         "latestDividend": 0.36,
         "latestDividendDate": "2026-10-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.44,
-        "forwardYieldPercent": 0.5077036984804146,
+        "forwardYieldPercent": 0.4985459077690071,
         "fiveYearGrowthPercent": 7.214502590085092,
         "recentCut": null,
         "firstDividendYear": 2013,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2718,17 +2694,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 108.25,
+        "price": 109.56,
         "currency": "USD",
         "latestDividend": 1.28,
         "latestDividendDate": "2026-09-04",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 5.12,
-        "forwardYieldPercent": 4.7297921478060045,
+        "forwardYieldPercent": 4.673238408178167,
         "fiveYearGrowthPercent": 3.3230823149103417,
         "recentCut": null,
         "firstDividendYear": 1985,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2742,40 +2718,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 95.83,
+        "price": 94.85,
         "currency": "USD",
         "latestDividend": 0.53,
-        "latestDividendDate": "2026-09-15",
+        "latestDividendDate": "2026-12-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.12,
-        "forwardYieldPercent": 2.2122508608995095,
+        "forwardYieldPercent": 2.235108065366368,
         "fiveYearGrowthPercent": 4.4617420086995985,
         "recentCut": null,
         "firstDividendYear": 1962,
-        "measuredAt": "2026-11-03"
-      }
-    },
-    {
-      "ticker": "KVUE",
-      "name": "Kenvue",
-      "sector": "consumerStaples",
-      "sourceSectorLabel": "Consumer Staples",
-      "sourceEtfs": [
-        "SDY"
-      ],
-      "minimumStreakYears": 20,
-      "metrics": {
-        "price": 19.31,
-        "currency": "USD",
-        "latestDividend": 0.21,
-        "latestDividendDate": "2026-09-21",
-        "paymentsPerYear": 4,
-        "forwardAnnualDividend": 0.84,
-        "forwardYieldPercent": 4.350077679958571,
-        "fiveYearGrowthPercent": null,
-        "recentCut": null,
-        "firstDividendYear": 2023,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2788,17 +2741,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 148.05,
+        "price": 156.56,
         "currency": "USD",
         "latestDividend": 0.53,
         "latestDividendDate": "2026-10-16",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.12,
-        "forwardYieldPercent": 1.4319486659912193,
+        "forwardYieldPercent": 1.3541134389371488,
         "fiveYearGrowthPercent": 4.726406516979642,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2811,17 +2764,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 309.66,
+        "price": 288.5,
         "currency": "USD",
-        "latestDividend": 0.7,
-        "latestDividendDate": "2026-08-07",
+        "latestDividend": 0.75,
+        "latestDividendDate": "2026-11-06",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 2.8,
-        "forwardYieldPercent": 0.9042175289026674,
+        "forwardAnnualDividend": 3,
+        "forwardYieldPercent": 1.0398613518197575,
         "fiveYearGrowthPercent": 12.888132073019754,
         "recentCut": null,
         "firstDividendYear": 2003,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2835,17 +2788,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 285.5,
+        "price": 269.085,
         "currency": "USD",
         "latestDividend": 0.79,
         "latestDividendDate": "2026-09-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.16,
-        "forwardYieldPercent": 1.1068301225919441,
+        "forwardYieldPercent": 1.1743501124180094,
         "fiveYearGrowthPercent": 8.88624888199654,
         "recentCut": null,
         "firstDividendYear": 1995,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2858,17 +2811,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 394.54,
+        "price": 404.35,
         "currency": "USD",
         "latestDividend": 0.8,
-        "latestDividendDate": "2026-08-20",
+        "latestDividendDate": "2026-11-19",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.2,
-        "forwardYieldPercent": 0.8110711207989051,
+        "forwardYieldPercent": 0.7913935946580932,
         "fiveYearGrowthPercent": 7.8378847447948985,
         "recentCut": null,
         "firstDividendYear": 2010,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2881,17 +2834,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 278.96,
+        "price": 269.82,
         "currency": "USD",
         "latestDividend": 1.25,
         "latestDividendDate": "2026-09-04",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 5,
-        "forwardYieldPercent": 1.792371666188701,
+        "forwardYieldPercent": 1.853087243347417,
         "fiveYearGrowthPercent": 7.140202794100703,
         "recentCut": null,
         "firstDividendYear": 1982,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2905,17 +2858,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 519.72,
+        "price": 528.14,
         "currency": "USD",
         "latestDividend": 1.6,
         "latestDividendDate": "2026-09-03",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 6.4,
-        "forwardYieldPercent": 1.231432309705226,
+        "forwardYieldPercent": 1.2117999015412582,
         "fiveYearGrowthPercent": 9.26800010017903,
         "recentCut": null,
         "firstDividendYear": 1992,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2928,17 +2881,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 61.84,
+        "price": 58.12,
         "currency": "USD",
         "latestDividend": 0.52,
         "latestDividendDate": "2026-10-23",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.08,
-        "forwardYieldPercent": 3.363518758085381,
+        "forwardYieldPercent": 3.5788024776324847,
         "fiveYearGrowthPercent": 10.756634324829006,
         "recentCut": null,
         "firstDividendYear": 1997,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2951,17 +2904,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 81.26,
+        "price": 73.3,
         "currency": "USD",
         "latestDividend": 0.25,
-        "latestDividendDate": "2026-08-20",
+        "latestDividendDate": "2026-11-19",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1,
-        "forwardYieldPercent": 1.2306177701206005,
+        "forwardYieldPercent": 1.364256480218281,
         "fiveYearGrowthPercent": 16.054311135316702,
         "recentCut": null,
         "firstDividendYear": 2011,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2974,17 +2927,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 643.15,
+        "price": 618.28,
         "currency": "USD",
-        "latestDividend": 3.45,
-        "latestDividendDate": "2026-09-01",
+        "latestDividend": 3.6,
+        "latestDividendDate": "2026-12-01",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 13.8,
-        "forwardYieldPercent": 2.145689186037472,
+        "forwardAnnualDividend": 14.4,
+        "forwardYieldPercent": 2.3290418580578383,
         "fiveYearGrowthPercent": 6.576275663547415,
         "recentCut": null,
         "firstDividendYear": 1962,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -2997,17 +2950,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 109.74,
+        "price": 101.95,
         "currency": "USD",
         "latestDividend": 0.38,
-        "latestDividendDate": "2026-08-17",
+        "latestDividendDate": "2026-11-16",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.52,
-        "forwardYieldPercent": 1.3850920357207945,
+        "forwardYieldPercent": 1.490926924963217,
         "fiveYearGrowthPercent": 2.3836255539609663,
         "recentCut": null,
         "firstDividendYear": 1996,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3020,17 +2973,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 73.02,
+        "price": 73.86,
         "currency": "USD",
         "latestDividend": 0.535,
         "latestDividendDate": "2026-10-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.14,
-        "forwardYieldPercent": 2.9307039167351414,
+        "forwardYieldPercent": 2.8973734091524506,
         "fiveYearGrowthPercent": 5.9363175944590285,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3044,17 +2997,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 218.15,
+        "price": 238.08,
         "currency": "USD",
         "latestDividend": 1.25,
         "latestDividendDate": "2026-10-21",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 5,
-        "forwardYieldPercent": 2.292000916800367,
+        "forwardYieldPercent": 2.1001344086021505,
         "fiveYearGrowthPercent": 15.895621875417865,
         "recentCut": null,
         "firstDividendYear": 1985,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3067,17 +3020,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 221.04,
+        "price": 199.88,
         "currency": "USD",
         "latestDividend": 0.38,
-        "latestDividendDate": "2026-08-06",
+        "latestDividendDate": "2026-11-05",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.52,
-        "forwardYieldPercent": 0.6876583423814695,
+        "forwardYieldPercent": 0.7604562737642585,
         "fiveYearGrowthPercent": 9.096607850144967,
         "recentCut": null,
         "firstDividendYear": 1988,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3102,17 +3055,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 265.64,
+        "price": 281,
         "currency": "USD",
-        "latestDividend": 1.86,
-        "latestDividendDate": "2026-09-01",
+        "latestDividend": 1.93,
+        "latestDividendDate": "2026-12-01",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 7.44,
-        "forwardYieldPercent": 2.8007830146062345,
+        "forwardAnnualDividend": 7.72,
+        "forwardYieldPercent": 2.7473309608540926,
         "fiveYearGrowthPercent": 7.2044099133939055,
         "recentCut": null,
         "firstDividendYear": 1976,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3125,17 +3078,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 76.11,
+        "price": 66.835,
         "currency": "USD",
         "latestDividend": 0.455,
-        "latestDividendDate": "2026-08-24",
+        "latestDividendDate": "2026-11-23",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.82,
-        "forwardYieldPercent": 2.3912757850479567,
+        "forwardYieldPercent": 2.7231241116181644,
         "fiveYearGrowthPercent": 19.850186651669844,
         "recentCut": null,
         "firstDividendYear": 2002,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3149,17 +3102,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 99.29,
+        "price": 92.97,
         "currency": "USD",
         "latestDividend": 0.72,
         "latestDividendDate": "2026-09-25",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.88,
-        "forwardYieldPercent": 2.900594218954577,
+        "forwardYieldPercent": 3.0977734753146176,
         "fiveYearGrowthPercent": 4.127650931301274,
         "recentCut": null,
         "firstDividendYear": 1982,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3173,17 +3126,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 75.33,
+        "price": 79.79,
         "currency": "USD",
         "latestDividend": 0.508,
-        "latestDividendDate": "2026-09-01",
+        "latestDividendDate": "2026-12-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.032,
-        "forwardYieldPercent": 2.697464489579185,
+        "forwardYieldPercent": 2.5466850482516605,
         "fiveYearGrowthPercent": 4.97540568549435,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3197,17 +3150,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 48.82,
+        "price": 48.37,
         "currency": "USD",
         "latestDividend": 0.48,
         "latestDividendDate": "2026-10-13",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.92,
-        "forwardYieldPercent": 3.9328144203195405,
+        "forwardYieldPercent": 3.9694025222245197,
         "fiveYearGrowthPercent": 7.738311274144394,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3220,17 +3173,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 165.48,
+        "price": 165.72,
         "currency": "USD",
         "latestDividend": 0.78,
-        "latestDividendDate": "2026-08-19",
+        "latestDividendDate": "2026-11-10",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.12,
-        "forwardYieldPercent": 1.8854242204496015,
+        "forwardYieldPercent": 1.8826937002172341,
         "fiveYearGrowthPercent": 4.841317128472156,
         "recentCut": null,
         "firstDividendYear": 2009,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3244,17 +3197,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 186.44,
+        "price": 186.65,
         "currency": "USD",
         "latestDividend": 0.54,
-        "latestDividendDate": "2026-08-14",
+        "latestDividendDate": "2026-11-13",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.16,
-        "forwardYieldPercent": 1.1585496674533362,
+        "forwardYieldPercent": 1.1572461826948834,
         "fiveYearGrowthPercent": 4.270506415417863,
         "recentCut": null,
         "firstDividendYear": 1990,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3267,17 +3220,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 58.33,
+        "price": 58.7,
         "currency": "USD",
-        "latestDividend": 0.36,
-        "latestDividendDate": "2026-08-17",
+        "latestDividend": 0.38,
+        "latestDividendDate": "2026-11-16",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 1.44,
-        "forwardYieldPercent": 2.4687124978570205,
+        "forwardAnnualDividend": 1.52,
+        "forwardYieldPercent": 2.5894378194207834,
         "fiveYearGrowthPercent": 5.839502638636529,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3290,17 +3243,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 507.12,
+        "price": 467.11,
         "currency": "USD",
-        "latestDividend": 0.91,
-        "latestDividendDate": "2026-08-20",
+        "latestDividend": 0.98,
+        "latestDividendDate": "2026-11-19",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 3.64,
-        "forwardYieldPercent": 0.7177788294683705,
+        "forwardAnnualDividend": 3.92,
+        "forwardYieldPercent": 0.8392027573804886,
         "fiveYearGrowthPercent": 10.230450734403206,
         "recentCut": null,
         "firstDividendYear": 2003,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3313,17 +3266,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 216.84,
+        "price": 217.55,
         "currency": "USD",
         "latestDividend": 0.145,
-        "latestDividendDate": "2026-08-20",
+        "latestDividendDate": "2026-11-19",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 0.58,
-        "forwardYieldPercent": 0.26747832503228186,
+        "forwardYieldPercent": 0.2666053780740059,
         "fiveYearGrowthPercent": 4.012620718096094,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3336,17 +3289,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 24.02,
+        "price": 23.85,
         "currency": "USD",
-        "latestDividend": 0.07,
-        "latestDividendDate": "2026-08-10",
+        "latestDividend": 0.08,
+        "latestDividendDate": "2026-11-09",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 0.28,
-        "forwardYieldPercent": 1.1656952539550376,
+        "forwardAnnualDividend": 0.32,
+        "forwardYieldPercent": 1.341719077568134,
         "fiveYearGrowthPercent": 4.799638992804445,
         "recentCut": null,
         "firstDividendYear": 2006,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3360,17 +3313,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 110.93,
+        "price": 113.64,
         "currency": "USD",
         "latestDividend": 1,
         "latestDividendDate": "2026-09-08",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 4,
-        "forwardYieldPercent": 3.605877580456143,
+        "forwardYieldPercent": 3.5198873636043646,
         "fiveYearGrowthPercent": 6.298004826234438,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3383,17 +3336,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 38.06,
+        "price": 33.22,
         "currency": "USD",
-        "latestDividend": 0.32,
-        "latestDividendDate": "2026-08-28",
+        "latestDividend": 0.33,
+        "latestDividendDate": "2026-11-27",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 1.28,
-        "forwardYieldPercent": 3.3631108775617444,
+        "forwardAnnualDividend": 1.32,
+        "forwardYieldPercent": 3.9735099337748347,
         "fiveYearGrowthPercent": 8.447177119769854,
         "recentCut": null,
         "firstDividendYear": 2012,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3406,17 +3359,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 53.46,
+        "price": 48.98,
         "currency": "USD",
         "latestDividend": 0.4,
-        "latestDividendDate": "2026-09-01",
+        "latestDividendDate": "2026-12-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.6,
-        "forwardYieldPercent": 2.992891881780771,
+        "forwardYieldPercent": 3.2666394446712945,
         "fiveYearGrowthPercent": 4.718407860618323,
         "recentCut": null,
         "firstDividendYear": 1992,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3430,17 +3383,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 327.58,
+        "price": 338.59,
         "currency": "USD",
         "latestDividend": 0.94,
         "latestDividendDate": "2026-09-10",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.76,
-        "forwardYieldPercent": 1.1478112216863057,
+        "forwardYieldPercent": 1.1104876103842405,
         "fiveYearGrowthPercent": 15.468148270605052,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3454,17 +3407,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 85.03,
+        "price": 87.44,
         "currency": "USD",
         "latestDividend": 0.623,
-        "latestDividendDate": "2026-08-28",
+        "latestDividendDate": "2026-11-27",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.492,
-        "forwardYieldPercent": 2.930730330471598,
+        "forwardYieldPercent": 2.849954254345837,
         "fiveYearGrowthPercent": 10.129331475495595,
         "recentCut": null,
         "firstDividendYear": 1983,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3478,17 +3431,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 79.67,
+        "price": 73.97,
         "currency": "USD",
         "latestDividend": 0.555,
         "latestDividendDate": "2026-09-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.22,
-        "forwardYieldPercent": 2.7864942889418853,
+        "forwardYieldPercent": 3.001216709476815,
         "fiveYearGrowthPercent": 3.752543962849475,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3501,17 +3454,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 202.09,
+        "price": 189.16,
         "currency": "USD",
         "latestDividend": 0.67,
         "latestDividendDate": "2026-09-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.68,
-        "forwardYieldPercent": 1.3261418180018805,
+        "forwardYieldPercent": 1.416790019031508,
         "fiveYearGrowthPercent": 4.24022162772979,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3525,17 +3478,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 54.18,
+        "price": 55.5,
         "currency": "USD",
         "latestDividend": 0.5,
         "latestDividendDate": "2026-09-24",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2,
-        "forwardYieldPercent": 3.69139904023625,
+        "forwardYieldPercent": 3.6036036036036037,
         "fiveYearGrowthPercent": 7.530987778396425,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3548,17 +3501,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 39.12,
+        "price": 36.07,
         "currency": "USD",
         "latestDividend": 0.41,
-        "latestDividendDate": "2026-09-01",
+        "latestDividendDate": "2026-12-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.64,
-        "forwardYieldPercent": 4.192229038854806,
+        "forwardYieldPercent": 4.546714721375103,
         "fiveYearGrowthPercent": 10.300830235778413,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3572,17 +3525,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 41.7,
+        "price": 41.34,
         "currency": "USD",
         "latestDividend": 0.62,
         "latestDividendDate": "2026-10-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.48,
-        "forwardYieldPercent": 5.947242206235011,
+        "forwardYieldPercent": 5.999032414126753,
         "fiveYearGrowthPercent": 2.4057052682322944,
         "recentCut": null,
         "firstDividendYear": 1990,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3595,17 +3548,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 555.32,
+        "price": 585.63,
         "currency": "USD",
         "latestDividend": 2.47,
-        "latestDividendDate": "2026-08-31",
+        "latestDividendDate": "2026-11-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 9.88,
-        "forwardYieldPercent": 1.7791543614492544,
+        "forwardYieldPercent": 1.6870720420743472,
         "fiveYearGrowthPercent": 9.761187130052008,
         "recentCut": null,
         "firstDividendYear": 1982,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3618,17 +3571,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 268.98,
+        "price": 280.37,
         "currency": "USD",
         "latestDividend": 0.32,
-        "latestDividendDate": "2026-09-02",
+        "latestDividendDate": "2026-12-02",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.28,
-        "forwardYieldPercent": 0.4758718120306342,
+        "forwardYieldPercent": 0.4565395727074937,
         "fiveYearGrowthPercent": 3.580420358021419,
         "recentCut": null,
         "firstDividendYear": 2015,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3641,17 +3594,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 53.18,
+        "price": 49.51,
         "currency": "USD",
         "latestDividend": 0.6,
-        "latestDividendDate": "2026-09-02",
+        "latestDividendDate": "2026-12-02",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.4,
-        "forwardYieldPercent": 4.512974802557352,
+        "forwardYieldPercent": 4.8475055544334475,
         "fiveYearGrowthPercent": 8.447177119769854,
         "recentCut": null,
         "firstDividendYear": 2005,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3665,40 +3618,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 277.65,
+        "price": 262.9,
         "currency": "USD",
         "latestDividend": 0.56,
         "latestDividendDate": "2026-09-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.24,
-        "forwardYieldPercent": 0.806771114712768,
+        "forwardYieldPercent": 0.8520349942944088,
         "fiveYearGrowthPercent": 6.417126706859877,
         "recentCut": null,
         "firstDividendYear": 1983,
-        "measuredAt": "2026-11-03"
-      }
-    },
-    {
-      "ticker": "NWE",
-      "name": "NorthWestern Energy",
-      "sector": "utilities",
-      "sourceSectorLabel": "Utilities",
-      "sourceEtfs": [
-        "REGL"
-      ],
-      "minimumStreakYears": 15,
-      "metrics": {
-        "price": 80.29,
-        "currency": "USD",
-        "latestDividend": 0.67,
-        "latestDividendDate": "2026-08-17",
-        "paymentsPerYear": 4,
-        "forwardAnnualDividend": 2.68,
-        "forwardYieldPercent": 3.3379001120936604,
-        "fiveYearGrowthPercent": 1.9244876491456564,
-        "recentCut": null,
-        "firstDividendYear": 2008,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3711,17 +3641,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 50.73,
+        "price": 51.72,
         "currency": "USD",
         "latestDividend": 0.5,
         "latestDividendDate": "2026-10-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2,
-        "forwardYieldPercent": 3.942440370589395,
+        "forwardYieldPercent": 3.8669760247486464,
         "fiveYearGrowthPercent": 0.4971247573964499,
         "recentCut": null,
         "firstDividendYear": 1990,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3735,17 +3665,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 57.58,
+        "price": 59.6,
         "currency": "USD",
-        "latestDividend": 0.272,
-        "latestDividendDate": "2026-10-30",
+        "latestDividend": 0.274,
+        "latestDividendDate": "2026-11-30",
         "paymentsPerYear": 12,
-        "forwardAnnualDividend": 3.2640000000000002,
-        "forwardYieldPercent": 5.668634942688434,
+        "forwardAnnualDividend": 3.2880000000000003,
+        "forwardYieldPercent": 5.516778523489934,
         "fiveYearGrowthPercent": 3.476872781650542,
         "recentCut": null,
         "firstDividendYear": 1994,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3758,17 +3688,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 50.21,
+        "price": 52.09,
         "currency": "USD",
         "latestDividend": 0.429,
         "latestDividendDate": "2026-10-05",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.716,
-        "forwardYieldPercent": 3.4176458872734514,
+        "forwardYieldPercent": 3.294298329813784,
         "fiveYearGrowthPercent": 1.6459487920844396,
         "recentCut": null,
         "firstDividendYear": 1973,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3782,17 +3712,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 79.94,
+        "price": 85.55,
         "currency": "USD",
         "latestDividend": 0.68,
-        "latestDividendDate": "2026-08-17",
+        "latestDividendDate": "2026-11-16",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.72,
-        "forwardYieldPercent": 3.4025519139354516,
+        "forwardYieldPercent": 3.1794272355347757,
         "fiveYearGrowthPercent": 4.408584653882852,
         "recentCut": null,
         "firstDividendYear": 2014,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3806,17 +3736,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 38.93,
+        "price": 39.69,
         "currency": "USD",
         "latestDividend": 0.315,
         "latestDividendDate": "2026-09-04",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.26,
-        "forwardYieldPercent": 3.2365784741844337,
+        "forwardYieldPercent": 3.1746031746031753,
         "fiveYearGrowthPercent": 6.668390127527379,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3829,17 +3759,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 91.51,
+        "price": 77.95,
         "currency": "USD",
         "latestDividend": 0.578,
-        "latestDividendDate": "2026-08-14",
+        "latestDividendDate": "2026-11-13",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.312,
-        "forwardYieldPercent": 2.526499836083488,
+        "forwardYieldPercent": 2.9660038486209106,
         "fiveYearGrowthPercent": 7.2485713934655305,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3853,17 +3783,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 51.96,
+        "price": 46.76,
         "currency": "USD",
         "latestDividend": 0.49,
         "latestDividendDate": "2026-10-13",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.96,
-        "forwardYieldPercent": 3.7721324095458044,
+        "forwardYieldPercent": 4.1916167664670665,
         "fiveYearGrowthPercent": 10.066508085209659,
         "recentCut": null,
         "firstDividendYear": 1998,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3877,17 +3807,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 73.91,
+        "price": 69.09,
         "currency": "USD",
         "latestDividend": 0.6,
         "latestDividendDate": "2026-09-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.4,
-        "forwardYieldPercent": 3.247192531457178,
+        "forwardYieldPercent": 3.4737299174989142,
         "fiveYearGrowthPercent": 4.745176373283,
         "recentCut": null,
         "firstDividendYear": 1999,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3901,17 +3831,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 140.42,
+        "price": 139.51,
         "currency": "USD",
         "latestDividend": 1.48,
         "latestDividendDate": "2026-09-04",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 5.92,
-        "forwardYieldPercent": 4.215923657598633,
+        "forwardYieldPercent": 4.243423410508208,
         "fiveYearGrowthPercent": 6.82326633892727,
         "recentCut": null,
         "firstDividendYear": 1972,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3925,17 +3855,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 163.56,
+        "price": 175.15,
         "currency": "USD",
         "latestDividend": 1.089,
         "latestDividendDate": "2026-10-23",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 4.356,
-        "forwardYieldPercent": 2.6632428466617752,
+        "forwardYieldPercent": 2.487011133314302,
         "fiveYearGrowthPercent": 5.969210995022167,
         "recentCut": null,
         "firstDividendYear": 1962,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3949,17 +3879,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 62.57,
+        "price": 61.25,
         "currency": "USD",
         "latestDividend": 0.68,
-        "latestDividendDate": "2026-09-01",
+        "latestDividendDate": "2026-12-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.72,
-        "forwardYieldPercent": 4.347131213041394,
+        "forwardYieldPercent": 4.440816326530612,
         "fiveYearGrowthPercent": 1.5632576929179187,
         "recentCut": null,
         "firstDividendYear": 1989,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3973,17 +3903,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 70.56,
+        "price": 70.79,
         "currency": "USD",
         "latestDividend": 0.27,
         "latestDividendDate": "2026-10-23",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.08,
-        "forwardYieldPercent": 1.5306122448979593,
+        "forwardYieldPercent": 1.5256392145783302,
         "fiveYearGrowthPercent": 5.642162229904302,
         "recentCut": null,
         "firstDividendYear": 1990,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -3996,17 +3926,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 45.52,
+        "price": 46.84,
         "currency": "USD",
         "latestDividend": 0.551,
         "latestDividendDate": "2026-09-25",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.204,
-        "forwardYieldPercent": 4.84182776801406,
+        "forwardYieldPercent": 4.705380017079419,
         "fiveYearGrowthPercent": 6.399531281508364,
         "recentCut": null,
         "firstDividendYear": 2006,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4019,17 +3949,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 44.85,
+        "price": 44.76,
         "currency": "USD",
         "latestDividend": 0.215,
-        "latestDividendDate": "2026-08-31",
+        "latestDividendDate": "2026-11-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 0.86,
-        "forwardYieldPercent": 1.9175027870680044,
+        "forwardYieldPercent": 1.9213583556747096,
         "fiveYearGrowthPercent": 13.80604263098537,
         "recentCut": null,
         "firstDividendYear": 2008,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4043,17 +3973,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 124.89,
+        "price": 124.41,
         "currency": "USD",
         "latestDividend": 0.74,
-        "latestDividendDate": "2026-08-10",
+        "latestDividendDate": "2026-11-10",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.96,
-        "forwardYieldPercent": 2.370085675394347,
+        "forwardYieldPercent": 2.379229965436862,
         "fiveYearGrowthPercent": 5.922384104881218,
         "recentCut": null,
         "firstDividendYear": 1983,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4067,17 +3997,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 15.75,
+        "price": 16.11,
         "currency": "USD",
         "latestDividend": 0.29,
-        "latestDividendDate": "2026-08-28",
+        "latestDividendDate": "2026-11-27",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.16,
-        "forwardYieldPercent": 7.365079365079365,
+        "forwardYieldPercent": 7.200496585971446,
         "fiveYearGrowthPercent": 5.206626739843068,
         "recentCut": null,
         "firstDividendYear": 2003,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4090,17 +4020,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 283.52,
+        "price": 283.53,
         "currency": "USD",
         "latestDividend": 1.2,
-        "latestDividendDate": "2026-08-21",
+        "latestDividendDate": "2026-11-20",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 4.8,
-        "forwardYieldPercent": 1.6930022573363432,
+        "forwardYieldPercent": 1.6929425457623535,
         "fiveYearGrowthPercent": 21.05832751075947,
         "recentCut": null,
         "firstDividendYear": 2010,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4113,17 +4043,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 162.08,
+        "price": 169.03,
         "currency": "USD",
         "latestDividend": 0.92,
         "latestDividendDate": "2026-09-03",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.68,
-        "forwardYieldPercent": 2.270483711747285,
+        "forwardYieldPercent": 2.177128320416494,
         "fiveYearGrowthPercent": 6.48669054754929,
         "recentCut": null,
         "firstDividendYear": 1998,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4137,17 +4067,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 285.58,
+        "price": 302.12,
         "currency": "USD",
         "latestDividend": 1.01,
-        "latestDividendDate": "2026-08-24",
+        "latestDividendDate": "2026-11-23",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 4.04,
-        "forwardYieldPercent": 1.414664892499475,
+        "forwardYieldPercent": 1.3372169998676025,
         "fiveYearGrowthPercent": 7.661245164297736,
         "recentCut": null,
         "firstDividendYear": 1980,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4161,17 +4091,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 93.43,
+        "price": 95.62,
         "currency": "USD",
         "latestDividend": 0.33,
-        "latestDividendDate": "2026-08-25",
+        "latestDividendDate": "2026-11-25",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.32,
-        "forwardYieldPercent": 1.4128224339077384,
+        "forwardYieldPercent": 1.3804643380046016,
         "fiveYearGrowthPercent": null,
         "recentCut": null,
         "firstDividendYear": 2003,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4184,17 +4114,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 267.41,
+        "price": 268.11,
         "currency": "USD",
         "latestDividend": 0.98,
-        "latestDividendDate": "2026-08-18",
+        "latestDividendDate": "2026-11-17",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.92,
-        "forwardYieldPercent": 1.4659137653790058,
+        "forwardYieldPercent": 1.4620864570512102,
         "fiveYearGrowthPercent": 4.9200269147087194,
         "recentCut": null,
         "firstDividendYear": 2008,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4208,17 +4138,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 235.99,
+        "price": 259.16,
         "currency": "USD",
         "latestDividend": 0.475,
         "latestDividendDate": "2026-10-02",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.9,
-        "forwardYieldPercent": 0.805118860968685,
+        "forwardYieldPercent": 0.7331378299120234,
         "fiveYearGrowthPercent": 9.953965407958165,
         "recentCut": null,
         "firstDividendYear": 2000,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4232,17 +4162,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 44.77,
+        "price": 37.43,
         "currency": "USD",
         "latestDividend": 0.59,
-        "latestDividendDate": "2026-08-25",
+        "latestDividendDate": "2026-11-25",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.36,
-        "forwardYieldPercent": 5.271387089568908,
+        "forwardYieldPercent": 6.305102858669516,
         "fiveYearGrowthPercent": 11.654085522403058,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4255,19 +4185,7 @@
         "REGL"
       ],
       "minimumStreakYears": 20,
-      "metrics": {
-        "price": 67.24,
-        "currency": "USD",
-        "latestDividend": 0.18,
-        "latestDividendDate": "2026-08-31",
-        "paymentsPerYear": 4,
-        "forwardAnnualDividend": 0.72,
-        "forwardYieldPercent": 1.0707911957168352,
-        "fiveYearGrowthPercent": 5.922384104881218,
-        "recentCut": null,
-        "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
-      }
+      "metrics": null
     },
     {
       "ticker": "RNR",
@@ -4280,17 +4198,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 350.94,
+        "price": 326.27,
         "currency": "USD",
         "latestDividend": 0.41,
         "latestDividendDate": "2026-09-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.64,
-        "forwardYieldPercent": 0.4673163503732832,
+        "forwardYieldPercent": 0.5026511784718178,
         "fiveYearGrowthPercent": 2.7066087089351765,
         "recentCut": null,
         "firstDividendYear": 1996,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4304,17 +4222,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 479.54,
+        "price": 485.5,
         "currency": "USD",
         "latestDividend": 0.91,
         "latestDividendDate": "2026-10-02",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.64,
-        "forwardYieldPercent": 0.759060766567961,
+        "forwardYieldPercent": 0.7497425334706489,
         "fiveYearGrowthPercent": 9.96825070990952,
         "recentCut": null,
         "firstDividendYear": 1992,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4328,17 +4246,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 107.8,
+        "price": 107.85,
         "currency": "USD",
         "latestDividend": 0.57,
         "latestDividendDate": "2026-10-20",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.28,
-        "forwardYieldPercent": 2.1150278293135436,
+        "forwardYieldPercent": 2.1140472878998606,
         "fiveYearGrowthPercent": 7.214502590085092,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4351,17 +4269,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 448.08,
+        "price": 419.52,
         "currency": "USD",
         "latestDividend": 1.25,
-        "latestDividendDate": "2026-08-14",
+        "latestDividendDate": "2026-11-20",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 5,
-        "forwardYieldPercent": 1.1158721656846993,
+        "forwardYieldPercent": 1.1918382913806254,
         "fiveYearGrowthPercent": 13.935810405670246,
         "recentCut": null,
         "firstDividendYear": 1994,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4374,17 +4292,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 245.97,
+        "price": 247.2,
         "currency": "USD",
         "latestDividend": 0.67,
         "latestDividendDate": "2026-10-02",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.68,
-        "forwardYieldPercent": 1.0895637679391796,
+        "forwardYieldPercent": 1.0841423948220066,
         "fiveYearGrowthPercent": 7.447074196358794,
         "recentCut": null,
         "firstDividendYear": 2003,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4397,17 +4315,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 77.66,
+        "price": 73.72,
         "currency": "USD",
         "latestDividend": 0.36,
         "latestDividendDate": "2026-09-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.44,
-        "forwardYieldPercent": 1.854236415142931,
+        "forwardYieldPercent": 1.9533369506239826,
         "fiveYearGrowthPercent": 10.98883056567086,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4420,17 +4338,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 70.3,
+        "price": 68.46,
         "currency": "USD",
-        "latestDividend": 0.395,
-        "latestDividendDate": "2026-09-01",
+        "latestDividend": 0.405,
+        "latestDividendDate": "2026-12-01",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 1.58,
-        "forwardYieldPercent": 2.2475106685633004,
+        "forwardAnnualDividend": 1.62,
+        "forwardYieldPercent": 2.3663453111305874,
         "fiveYearGrowthPercent": 6.9610375725068785,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4444,17 +4362,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 105.89,
+        "price": 107.97,
         "currency": "USD",
         "latestDividend": 0.52,
         "latestDividendDate": "2026-06-08",
         "paymentsPerYear": 2,
         "forwardAnnualDividend": 1.04,
-        "forwardYieldPercent": 0.9821512890735669,
+        "forwardYieldPercent": 0.9632305269982403,
         "fiveYearGrowthPercent": 6.9610375725068785,
         "recentCut": null,
         "firstDividendYear": 1988,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4467,17 +4385,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 41.42,
+        "price": 37.27,
         "currency": "USD",
         "latestDividend": 0.19,
         "latestDividendDate": "2026-10-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 0.76,
-        "forwardYieldPercent": 1.834862385321101,
+        "forwardYieldPercent": 2.0391735980681513,
         "fiveYearGrowthPercent": 13.867910589603927,
         "recentCut": null,
         "firstDividendYear": 2014,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4490,17 +4408,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 23.82,
+        "price": 20.68,
         "currency": "USD",
         "latestDividend": 0.215,
         "latestDividendDate": "2026-09-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 0.86,
-        "forwardYieldPercent": 3.6104114189756507,
+        "forwardYieldPercent": 4.158607350096712,
         "fiveYearGrowthPercent": 4.613115579519111,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4514,17 +4432,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 352.37,
+        "price": 360.52,
         "currency": "USD",
         "latestDividend": 0.8,
-        "latestDividendDate": "2026-08-21",
+        "latestDividendDate": "2026-11-13",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.2,
-        "forwardYieldPercent": 0.9081363339671368,
+        "forwardYieldPercent": 0.887606790191945,
         "fiveYearGrowthPercent": 12.080134825877398,
         "recentCut": null,
         "firstDividendYear": 1985,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4538,17 +4456,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 131.35,
+        "price": 132.58,
         "currency": "USD",
         "latestDividend": 1.12,
-        "latestDividendDate": "2026-08-14",
+        "latestDividendDate": "2026-11-13",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 4.48,
-        "forwardYieldPercent": 3.4107346783403125,
+        "forwardYieldPercent": 3.37909186906019,
         "fiveYearGrowthPercent": 4.180926810264429,
         "recentCut": null,
         "firstDividendYear": 2000,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4562,17 +4480,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 42.55,
+        "price": 41.35,
         "currency": "USD",
         "latestDividend": 0.21,
-        "latestDividendDate": "2026-09-01",
+        "latestDividendDate": "2026-12-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 0.84,
-        "forwardYieldPercent": 1.9741480611045832,
+        "forwardYieldPercent": 2.031438935912938,
         "fiveYearGrowthPercent": 10.756634324829006,
         "recentCut": null,
         "firstDividendYear": 2004,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4585,17 +4503,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 94.61,
+        "price": 96.15,
         "currency": "USD",
         "latestDividend": 0.76,
-        "latestDividendDate": "2026-08-17",
+        "latestDividendDate": "2026-11-16",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.04,
-        "forwardYieldPercent": 3.2131909946094495,
+        "forwardYieldPercent": 3.1617264690587623,
         "fiveYearGrowthPercent": 2.9462068239258565,
         "recentCut": null,
         "firstDividendYear": 1982,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4609,17 +4527,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 50.21,
+        "price": 47.13,
         "currency": "USD",
         "latestDividend": 0.54,
-        "latestDividendDate": "2026-08-10",
+        "latestDividendDate": "2026-11-10",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.16,
-        "forwardYieldPercent": 4.301931886078471,
+        "forwardYieldPercent": 4.583068109484405,
         "fiveYearGrowthPercent": 4.270506415417863,
         "recentCut": null,
         "firstDividendYear": 1990,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4633,17 +4551,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 475.17,
+        "price": 461.07,
         "currency": "USD",
         "latestDividend": 0.97,
-        "latestDividendDate": "2026-08-26",
+        "latestDividendDate": "2026-11-25",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.88,
-        "forwardYieldPercent": 0.8165498663636173,
+        "forwardYieldPercent": 0.8415208102891101,
         "fiveYearGrowthPercent": 7.458150553823173,
         "recentCut": null,
         "firstDividendYear": 1985,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4657,17 +4575,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 88.87,
+        "price": 85.52,
         "currency": "USD",
         "latestDividend": 0.825,
         "latestDividendDate": "2026-09-11",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.3,
-        "forwardYieldPercent": 3.7132890739282094,
+        "forwardYieldPercent": 3.858746492048644,
         "fiveYearGrowthPercent": 4.7312584434531235,
         "recentCut": null,
         "firstDividendYear": 1973,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4691,17 +4609,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 52.03,
+        "price": 48.42,
         "currency": "USD",
-        "latestDividend": 0.37,
-        "latestDividendDate": "2026-08-18",
+        "latestDividend": 0.38,
+        "latestDividendDate": "2026-11-12",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 1.48,
-        "forwardYieldPercent": 2.844512781087834,
+        "forwardAnnualDividend": 1.52,
+        "forwardYieldPercent": 3.1391986782321357,
         "fiveYearGrowthPercent": 3.9594988207552584,
         "recentCut": null,
         "firstDividendYear": 1992,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4714,17 +4632,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 233.35,
+        "price": 255.99,
         "currency": "USD",
         "latestDividend": 0.69,
-        "latestDividendDate": "2026-09-04",
+        "latestDividendDate": "2026-11-17",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.76,
-        "forwardYieldPercent": 1.1827726590957788,
+        "forwardYieldPercent": 1.0781671159029649,
         "fiveYearGrowthPercent": 9.027141631525293,
         "recentCut": null,
         "firstDividendYear": 2005,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4738,17 +4656,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 106.71,
+        "price": 109.36,
         "currency": "USD",
         "latestDividend": 0.84,
-        "latestDividendDate": "2026-09-08",
+        "latestDividendDate": "2026-12-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.36,
-        "forwardYieldPercent": 3.1487208321619344,
+        "forwardYieldPercent": 3.0724213606437454,
         "fiveYearGrowthPercent": 3.5125368671915957,
         "recentCut": null,
         "firstDividendYear": 1985,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4761,17 +4679,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 253.64,
+        "price": 223.01,
         "currency": "USD",
-        "latestDividend": 0.34,
-        "latestDividendDate": "2026-08-07",
+        "latestDividend": 0.36,
+        "latestDividendDate": "2026-11-06",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 1.36,
-        "forwardYieldPercent": 0.5361930294906168,
+        "forwardAnnualDividend": 1.44,
+        "forwardYieldPercent": 0.64571095466571,
         "fiveYearGrowthPercent": 7.781806771272581,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4785,17 +4703,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 81.74,
+        "price": 82.16,
         "currency": "USD",
         "latestDividend": 0.55,
         "latestDividendDate": "2026-10-02",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.2,
-        "forwardYieldPercent": 2.6914607291411796,
+        "forwardYieldPercent": 2.6777020447906525,
         "fiveYearGrowthPercent": 2.534857565773274,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4809,17 +4727,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 158.38,
+        "price": 175.95,
         "currency": "USD",
         "latestDividend": 1.16,
-        "latestDividendDate": "2026-08-12",
+        "latestDividendDate": "2026-11-10",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 4.64,
-        "forwardYieldPercent": 2.929662836216694,
+        "forwardYieldPercent": 2.637112816140949,
         "fiveYearGrowthPercent": 11.15648817398467,
         "recentCut": null,
         "firstDividendYear": 1983,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4833,17 +4751,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 248.4,
+        "price": 240.52,
         "currency": "USD",
         "latestDividend": 0.95,
         "latestDividendDate": "2026-09-11",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.8,
-        "forwardYieldPercent": 1.5297906602254427,
+        "forwardYieldPercent": 1.5799101945784135,
         "fiveYearGrowthPercent": 6.724918187953888,
         "recentCut": null,
         "firstDividendYear": 1996,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4856,17 +4774,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 79.49,
+        "price": 72.76,
         "currency": "USD",
         "latestDividend": 0.54,
         "latestDividendDate": "2026-10-27",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.16,
-        "forwardYieldPercent": 2.7173229337023526,
+        "forwardYieldPercent": 2.9686641011544803,
         "fiveYearGrowthPercent": 4.563955259127317,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4879,17 +4797,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 101.48,
+        "price": 93.37,
         "currency": "USD",
-        "latestDividend": 0.7,
-        "latestDividendDate": "2026-08-07",
+        "latestDividend": 0.74,
+        "latestDividendDate": "2026-11-06",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 2.8,
-        "forwardYieldPercent": 2.759164367363027,
+        "forwardAnnualDividend": 2.96,
+        "forwardYieldPercent": 3.170183142336939,
         "fiveYearGrowthPercent": 3.580420358021419,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4902,17 +4820,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 68.73,
+        "price": 76.1,
         "currency": "USD",
-        "latestDividend": 0.31,
-        "latestDividendDate": "2026-08-31",
+        "latestDividend": 0.325,
+        "latestDividendDate": "2026-11-30",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 1.24,
-        "forwardYieldPercent": 1.8041612105339735,
+        "forwardAnnualDividend": 1.3,
+        "forwardYieldPercent": 1.7082785808147176,
         "fiveYearGrowthPercent": 6.042477819475911,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4925,17 +4843,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 329.95,
+        "price": 273.84,
         "currency": "USD",
         "latestDividend": 0.6,
-        "latestDividendDate": "2026-09-01",
+        "latestDividendDate": "2026-12-01",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.4,
-        "forwardYieldPercent": 0.7273829368086073,
+        "forwardYieldPercent": 0.8764241893076249,
         "fiveYearGrowthPercent": null,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4948,17 +4866,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 38.21,
+        "price": 36.7,
         "currency": "USD",
         "latestDividend": 0.09,
         "latestDividendDate": "2026-10-07",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 0.36,
-        "forwardYieldPercent": 0.942161737764983,
+        "forwardYieldPercent": 0.9809264305177111,
         "fiveYearGrowthPercent": 2.999970748470915,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4971,17 +4889,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 30.5,
+        "price": 30.85,
         "currency": "USD",
         "latestDividend": 0.31,
         "latestDividendDate": "2026-10-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.24,
-        "forwardYieldPercent": 4.065573770491803,
+        "forwardYieldPercent": 4.019448946515397,
         "fiveYearGrowthPercent": 9.565425774785385,
         "recentCut": null,
         "firstDividendYear": 1973,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -4994,17 +4912,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 66.76,
+        "price": 65.18,
         "currency": "USD",
         "latestDividend": 0.57,
         "latestDividendDate": "2026-09-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.28,
-        "forwardYieldPercent": 3.4152186938286393,
+        "forwardYieldPercent": 3.498005523166615,
         "fiveYearGrowthPercent": 12.659148174514279,
         "recentCut": null,
         "firstDividendYear": 2011,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5018,17 +4936,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 105.85,
+        "price": 104.54,
         "currency": "USD",
         "latestDividend": 1.3,
         "latestDividendDate": "2026-09-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 5.2,
-        "forwardYieldPercent": 4.912612187057157,
+        "forwardYieldPercent": 4.974172565525158,
         "fiveYearGrowthPercent": 7.1302805673335135,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5041,17 +4959,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 398.8,
+        "price": 402.18,
         "currency": "USD",
         "latestDividend": 1.25,
         "latestDividendDate": "2026-09-10",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 5,
-        "forwardYieldPercent": 1.2537612838515546,
+        "forwardYieldPercent": 1.2432244268735393,
         "fiveYearGrowthPercent": 5.291848906511043,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5065,17 +4983,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 108.84,
+        "price": 106.61,
         "currency": "USD",
         "latestDividend": 0.39,
         "latestDividendDate": "2026-10-06",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.56,
-        "forwardYieldPercent": 1.4332965821389196,
+        "forwardYieldPercent": 1.463277366100741,
         "fiveYearGrowthPercent": 8.73483945710749,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5088,17 +5006,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 302.02,
+        "price": 294.63,
         "currency": "USD",
         "latestDividend": 1.52,
         "latestDividendDate": "2026-10-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 6.08,
-        "forwardYieldPercent": 2.0131117144559965,
+        "forwardYieldPercent": 2.063605199742049,
         "fiveYearGrowthPercent": 8.60736567221123,
         "recentCut": null,
         "firstDividendYear": 1972,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5112,17 +5030,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 49.31,
+        "price": 44.79,
         "currency": "USD",
         "latestDividend": 0.38,
         "latestDividendDate": "2026-09-11",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.52,
-        "forwardYieldPercent": 3.0825390387345366,
+        "forwardYieldPercent": 3.3936146461263674,
         "fiveYearGrowthPercent": 1.11759598354646,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5135,17 +5053,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 37.64,
+        "price": 34.27,
         "currency": "USD",
         "latestDividend": 0.26,
         "latestDividendDate": "2026-09-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.04,
-        "forwardYieldPercent": 2.763018065887354,
+        "forwardYieldPercent": 3.034724248613948,
         "fiveYearGrowthPercent": 5.922384104881218,
         "recentCut": null,
         "firstDividendYear": 2002,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5159,17 +5077,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 137.46,
+        "price": 124.4,
         "currency": "USD",
         "latestDividend": 0.5,
         "latestDividendDate": "2026-09-10",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2,
-        "forwardYieldPercent": 1.4549687181725592,
+        "forwardYieldPercent": 1.607717041800643,
         "fiveYearGrowthPercent": 5.2300215891077695,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5182,17 +5100,17 @@
       ],
       "minimumStreakYears": 15,
       "metrics": {
-        "price": 91.02,
+        "price": 82.17,
         "currency": "USD",
         "latestDividend": 0.505,
         "latestDividendDate": "2026-10-30",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.02,
-        "forwardYieldPercent": 2.2192924631949023,
+        "forwardYieldPercent": 2.4583181209687233,
         "fiveYearGrowthPercent": 8.063961960040022,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5205,17 +5123,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 56.44,
+        "price": 55.19,
         "currency": "USD",
         "latestDividend": 0.475,
-        "latestDividendDate": "2026-08-17",
+        "latestDividendDate": "2026-11-13",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.9,
-        "forwardYieldPercent": 3.36640680368533,
+        "forwardYieldPercent": 3.442652654466389,
         "fiveYearGrowthPercent": 3.713728933664817,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5228,17 +5146,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 40.65,
+        "price": 36.26,
         "currency": "USD",
         "latestDividend": 0.83,
         "latestDividendDate": "2026-10-09",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.32,
-        "forwardYieldPercent": 8.167281672816728,
+        "forwardYieldPercent": 9.156094870380585,
         "fiveYearGrowthPercent": 1.2824702968712964,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5251,17 +5169,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 45.05,
+        "price": 47.43,
         "currency": "USD",
         "latestDividend": 0.708,
         "latestDividendDate": "2026-10-09",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.832,
-        "forwardYieldPercent": 6.286348501664817,
+        "forwardYieldPercent": 5.970904490828589,
         "fiveYearGrowthPercent": 1.9696469436327746,
         "recentCut": null,
         "firstDividendYear": 1984,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5274,17 +5192,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 61.24,
+        "price": 56.93,
         "currency": "USD",
         "latestDividend": 0.48,
-        "latestDividendDate": "2026-08-03",
+        "latestDividendDate": "2026-11-02",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.92,
-        "forwardYieldPercent": 3.1352057478772046,
+        "forwardYieldPercent": 3.372562796416652,
         "fiveYearGrowthPercent": 2.328072821538041,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5297,17 +5215,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 30.35,
+        "price": 25.49,
         "currency": "USD",
         "latestDividend": 0.27,
-        "latestDividendDate": "2026-08-21",
+        "latestDividendDate": "2026-11-20",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.08,
-        "forwardYieldPercent": 3.558484349258649,
+        "forwardYieldPercent": 4.236955668889761,
         "fiveYearGrowthPercent": 4.180926810264429,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5320,17 +5238,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 227.83,
+        "price": 228.34,
         "currency": "USD",
         "latestDividend": 1.02,
         "latestDividendDate": "2026-10-19",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 4.08,
-        "forwardYieldPercent": 1.7908089364877322,
+        "forwardYieldPercent": 1.7868091442585616,
         "fiveYearGrowthPercent": 7.006611103141647,
         "recentCut": null,
         "firstDividendYear": 1990,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5343,17 +5261,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 116.9,
+        "price": 119.33,
         "currency": "USD",
         "latestDividend": 0.953,
-        "latestDividendDate": "2026-08-14",
+        "latestDividendDate": "2026-11-13",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.812,
-        "forwardYieldPercent": 3.260906757912746,
+        "forwardYieldPercent": 3.1945026397385403,
         "fiveYearGrowthPercent": 7.124682997948595,
         "recentCut": null,
         "firstDividendYear": 1986,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5367,17 +5285,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 71.17,
+        "price": 61.07,
         "currency": "USD",
         "latestDividend": 0.533,
-        "latestDividendDate": "2026-08-25",
+        "latestDividendDate": "2026-11-24",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.132,
-        "forwardYieldPercent": 2.9956442321202754,
+        "forwardYieldPercent": 3.4910758146389393,
         "fiveYearGrowthPercent": 14.826125503976373,
         "recentCut": null,
         "firstDividendYear": 2004,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5390,17 +5308,17 @@
       ],
       "minimumStreakYears": 10,
       "metrics": {
-        "price": 51.12,
+        "price": 46.78,
         "currency": "USD",
         "latestDividend": 0.3575,
         "latestDividendDate": "2026-10-06",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.43,
-        "forwardYieldPercent": 2.7973395931142413,
+        "forwardYieldPercent": 3.056861906797777,
         "fiveYearGrowthPercent": 0.7194986781870805,
         "recentCut": null,
         "firstDividendYear": 1984,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5413,17 +5331,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 237.71,
+        "price": 242.12,
         "currency": "USD",
         "latestDividend": 0.945,
         "latestDividendDate": "2026-09-11",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 3.78,
-        "forwardYieldPercent": 1.590172899751798,
+        "forwardYieldPercent": 1.5612093176937054,
         "fiveYearGrowthPercent": 8.645436537245299,
         "recentCut": null,
         "firstDividendYear": 1998,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5437,17 +5355,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 127.69,
+        "price": 126.04,
         "currency": "USD",
         "latestDividend": 0.248,
         "latestDividendDate": "2026-08-21",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 0.992,
-        "forwardYieldPercent": 0.7768815099068056,
+        "forwardYieldPercent": 0.7870517296096478,
         "fiveYearGrowthPercent": 5.4773163227226584,
         "recentCut": null,
         "firstDividendYear": 1974,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5483,17 +5401,17 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 407.88,
+        "price": 365.77,
         "currency": "USD",
-        "latestDividend": 0.22,
-        "latestDividendDate": "2026-07-29",
+        "latestDividend": 0.26,
+        "latestDividendDate": "2026-11-10",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 0.88,
-        "forwardYieldPercent": 0.21574973031283715,
+        "forwardAnnualDividend": 1.04,
+        "forwardYieldPercent": 0.28433168384503926,
         "fiveYearGrowthPercent": 5.589288248337687,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5507,17 +5425,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 44.44,
+        "price": 46.89,
         "currency": "USD",
         "latestDividend": 0.361,
-        "latestDividendDate": "2026-08-11",
+        "latestDividendDate": "2026-11-10",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 1.444,
-        "forwardYieldPercent": 3.2493249324932494,
+        "forwardYieldPercent": 3.0795478780123693,
         "fiveYearGrowthPercent": 6.8563532147040585,
         "recentCut": null,
         "firstDividendYear": 1987,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5530,17 +5448,17 @@
       ],
       "minimumStreakYears": 20,
       "metrics": {
-        "price": 79.33,
+        "price": 82.41,
         "currency": "USD",
         "latestDividend": 0.593,
         "latestDividendDate": "2026-09-15",
         "paymentsPerYear": 4,
         "forwardAnnualDividend": 2.372,
-        "forwardYieldPercent": 2.9900415983864868,
+        "forwardYieldPercent": 2.878291469481859,
         "fiveYearGrowthPercent": 5.79893110716263,
         "recentCut": null,
         "firstDividendYear": 1973,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     },
     {
@@ -5554,21 +5472,27 @@
       ],
       "minimumStreakYears": 25,
       "metrics": {
-        "price": 179.67,
+        "price": 161.37,
         "currency": "USD",
-        "latestDividend": 1.03,
-        "latestDividendDate": "2026-08-17",
+        "latestDividend": 1.07,
+        "latestDividendDate": "2026-11-16",
         "paymentsPerYear": 4,
-        "forwardAnnualDividend": 4.12,
-        "forwardYieldPercent": 2.2930928925251854,
+        "forwardAnnualDividend": 4.28,
+        "forwardYieldPercent": 2.652289768854186,
         "fiveYearGrowthPercent": 2.6179154775372693,
         "recentCut": null,
         "firstDividendYear": 1962,
-        "measuredAt": "2026-11-03"
+        "measuredAt": "2026-12-03"
       }
     }
   ],
   "issues": [
+    {
+      "ticker": "AFG",
+      "kind": "abnormalLatestPayment",
+      "detail": "최신 지급액 3.5(2026-11-16)가 최근 지급 대비 이상치다 (특별배당 또는 지급주기 변경) — 선행 배당률을 계산하지 않는다",
+      "blocking": true
+    },
     {
       "ticker": "AGO",
       "kind": "growthUnavailable",
@@ -5588,6 +5512,12 @@
       "blocking": false
     },
     {
+      "ticker": "COST",
+      "kind": "abnormalLatestPayment",
+      "detail": "최신 지급액 30(2026-11-24)가 최근 지급 대비 이상치다 (특별배당 또는 지급주기 변경) — 선행 배당률을 계산하지 않는다",
+      "blocking": true
+    },
+    {
       "ticker": "CTAS",
       "kind": "growthUnavailable",
       "detail": "2020년과 2025년을 비교할 수 없어 5년 성장률을 낼 수 없다(완결 6개 연도가 없거나, 그 사이에 지급 빈도 체계가 바뀌었다)",
@@ -5601,15 +5531,9 @@
     },
     {
       "ticker": "FCPT",
-      "kind": "abnormalLatestPayment",
-      "detail": "최신 지급액 0.127(2026-10-30)가 최근 지급 대비 이상치다 (특별배당 또는 지급주기 변경) — 선행 배당률을 계산하지 않는다",
+      "kind": "streakContradiction",
+      "detail": "SMDV 편입(연속 증배 하한 10년)인데 1회 지급액이 줄었다(2025년 0.3550 → 2026년 0.1220). 편입 사실과 배당이력 중 하나가 틀렸다.",
       "blocking": true
-    },
-    {
-      "ticker": "KVUE",
-      "kind": "growthUnavailable",
-      "detail": "2020년과 2025년을 비교할 수 없어 5년 성장률을 낼 수 없다(완결 6개 연도가 없거나, 그 사이에 지급 빈도 체계가 바뀌었다)",
-      "blocking": false
     },
     {
       "ticker": "MBGL",
@@ -5628,6 +5552,12 @@
       "kind": "growthUnavailable",
       "detail": "2020년과 2025년을 비교할 수 없어 5년 성장률을 낼 수 없다(완결 6개 연도가 없거나, 그 사이에 지급 빈도 체계가 바뀌었다)",
       "blocking": false
+    },
+    {
+      "ticker": "RLI",
+      "kind": "abnormalLatestPayment",
+      "detail": "최신 지급액 3.18(2026-11-30)가 최근 지급 대비 이상치다 (특별배당 또는 지급주기 변경) — 선행 배당률을 계산하지 않는다",
+      "blocking": true
     },
     {
       "ticker": "STAG",
@@ -5655,9 +5585,9 @@
     }
   ],
   "coverage": {
-    "total": 239,
-    "withMetrics": 234,
-    "withSector": 239,
-    "withGrowth": 226
+    "total": 237,
+    "withMetrics": 229,
+    "withSector": 237,
+    "withGrowth": 222
   }
 }
