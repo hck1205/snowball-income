@@ -9950,8 +9950,8 @@ var marketData_generated_default = {
         8,
         11
       ],
-      payoutMonthsSource: "pay",
       exToPayLagDays: 12,
+      payoutMonthsSource: "pay",
       estimatedPayDayByMonth: {
         "2": 19,
         "5": 20,
@@ -11785,7 +11785,14 @@ var marketData_generated_default = {
         8,
         11
       ],
-      payoutMonthsSource: "ex"
+      payoutMonthsSource: "pay",
+      exToPayLagDays: 11,
+      estimatedPayDayByMonth: {
+        "2": 14,
+        "5": 15,
+        "8": 14,
+        "11": 14
+      }
     },
     ORCL: {
       initialPrice: 106.71,
