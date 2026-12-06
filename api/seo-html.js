@@ -326,25 +326,25 @@ var withSiteTitleSuffix = (title) => `${title} - ${SITE_NAME}`;
 
 // shared/constants/dividendLists/dividendLists.generated.json
 var dividendLists_generated_default = {
-  asOf: "2026-11-06",
+  asOf: "2026-12-06",
   source: "proshares-nobl+wikipedia",
   lists: {
     aristocrats: {
       id: "aristocrats",
       minimumStreakYears: 25,
-      asOf: "2026-11-06",
+      asOf: "2026-12-06",
       sources: [
         {
           label: "ProShares NOBL \uBCF4\uC720\uB0B4\uC5ED",
           url: "https://accounts.profunds.com/etfdata/psdlyhld.csv",
           role: "primary",
-          retrievedAt: "2026-11-06"
+          retrievedAt: "2026-12-06"
         },
         {
           label: "Wikipedia",
           url: "https://en.wikipedia.org/wiki/S%26P_500_Dividend_Aristocrats",
           role: "crosscheck",
-          retrievedAt: "2026-11-06"
+          retrievedAt: "2026-12-06"
         }
       ],
       coverageNote: "S&P 500 \uBC30\uB2F9\uADC0\uC871 \uC9C0\uC218\uB97C \uCD94\uC885\uD558\uB294 ETF(NOBL)\uC758 \uBCF4\uC720\uB0B4\uC5ED\uC5D0\uC11C \uD3B8\uC785 \uC885\uBAA9\uC744 \uD655\uC778\uD558\uACE0, \uC704\uD0A4\uD53C\uB514\uC544 \uAD6C\uC131\uC885\uBAA9 \uD45C\uC640 \uB300\uC870\uD588\uC2B5\uB2C8\uB2E4. \uB450 \uC18C\uC2A4\uB294 68\uC885\uC5D0\uC11C \uC77C\uCE58\uD588\uC2B5\uB2C8\uB2E4.",
@@ -1036,599 +1036,599 @@ var dividendLists_generated_default = {
 
 // shared/constants/dividendLists/dividendLists.metrics.generated.json
 var dividendLists_metrics_generated_default = {
-  asOf: "2026-11-06",
+  asOf: "2026-12-06",
   note: "\uC218\uC9D1\uAE30(npm run dividend:metrics)\uAC00 \uBC30\uB2F9 \uBAA9\uB85D \uB124 \uAC1C(\uD0B9\xB7\uADC0\uC871\xB7\uCC54\uD53C\uC5B8\xB7\uD788\uB4E0\uC2A4\uD0C0) \uC885\uBAA9\uC744 \uC57C\uD6C4\uB85C \uC9C1\uC811 \uC7AC\uC11C \uB9CC\uB4E0\uB2E4. \uC190\uC73C\uB85C \uACE0\uCE58\uC9C0 \uB9C8\uB77C. \uC7AC\uB294 \uBC29\uBC95\uC740 scripts/dividendLists/metrics.ts \uBA38\uB9AC\uB9D0.",
   metrics: {
     ABBV: {
-      forwardYieldPercent: 2.4008,
+      forwardYieldPercent: 2.3899,
       fiveYearGrowthPercent: 6.8052
     },
     ABM: {
-      forwardYieldPercent: 2.1614,
+      forwardYieldPercent: 2.0852,
       fiveYearGrowthPercent: 7.4521
     },
     ABT: {
-      forwardYieldPercent: 2.2183,
+      forwardYieldPercent: 2.4275,
       fiveYearGrowthPercent: 10.385
     },
     ACN: {
-      forwardYieldPercent: 2.5796,
+      forwardYieldPercent: 2.6653,
       fiveYearGrowthPercent: 13.0926
     },
     ADM: {
-      forwardYieldPercent: 2.9516,
+      forwardYieldPercent: 3.1506,
       fiveYearGrowthPercent: 7.2145
     },
     ADP: {
-      forwardYieldPercent: 2.214,
+      forwardYieldPercent: 2.1246,
       fiveYearGrowthPercent: 11.0953
     },
     AFG: {
-      forwardYieldPercent: 3.7224,
-      fiveYearGrowthPercent: 12.1955
+      forwardYieldPercent: null,
+      fiveYearGrowthPercent: null
     },
     AFL: {
-      forwardYieldPercent: 1.9328,
+      forwardYieldPercent: 1.9693,
       fiveYearGrowthPercent: 15.6789
     },
     ALB: {
-      forwardYieldPercent: 1.6672,
+      forwardYieldPercent: 1.9349,
       fiveYearGrowthPercent: 1.018
     },
     ALRS: {
-      forwardYieldPercent: 2.5997,
+      forwardYieldPercent: 2.8269,
       fiveYearGrowthPercent: 6.961
     },
     AMCR: {
-      forwardYieldPercent: 5.6719,
+      forwardYieldPercent: 5.8175,
       fiveYearGrowthPercent: 2.1651
     },
     ANDE: {
-      forwardYieldPercent: 1.4503,
+      forwardYieldPercent: 1.81,
       fiveYearGrowthPercent: 2.1879
     },
     AOS: {
-      forwardYieldPercent: 2.2833,
+      forwardYieldPercent: 2.2697,
       fiveYearGrowthPercent: 7.2145
     },
     APD: {
-      forwardYieldPercent: 2.3393,
+      forwardYieldPercent: 2.2733,
       fiveYearGrowthPercent: 5.9619
     },
     AROW: {
-      forwardYieldPercent: 3.108,
+      forwardYieldPercent: 3.3324,
       fiveYearGrowthPercent: 2.095
     },
     ATO: {
-      forwardYieldPercent: 2.2857,
+      forwardYieldPercent: 2.5255,
       fiveYearGrowthPercent: 8.6351
     },
     ATR: {
-      forwardYieldPercent: 1.333,
+      forwardYieldPercent: 1.3974,
       fiveYearGrowthPercent: 4.564
     },
     AUB: {
-      forwardYieldPercent: 3.7745,
+      forwardYieldPercent: 4.4931,
       fiveYearGrowthPercent: 6.3427
     },
     AVNT: {
-      forwardYieldPercent: 2.4272,
+      forwardYieldPercent: 2.3379,
       fiveYearGrowthPercent: 5.8702
     },
     AWR: {
-      forwardYieldPercent: 2.4584,
+      forwardYieldPercent: 2.4291,
       fiveYearGrowthPercent: 8.8472
     },
     BANF: {
-      forwardYieldPercent: 1.8068,
+      forwardYieldPercent: 1.7654,
       fiveYearGrowthPercent: 7.528
     },
     BBY: {
-      forwardYieldPercent: 3.8632,
+      forwardYieldPercent: 3.636,
       fiveYearGrowthPercent: 11.5507
     },
     BDX: {
-      forwardYieldPercent: 1.9668,
+      forwardYieldPercent: 1.9303,
       fiveYearGrowthPercent: 6.1759
     },
     BEN: {
-      forwardYieldPercent: 4.0981,
+      forwardYieldPercent: 3.8664,
       fiveYearGrowthPercent: 3.4564
     },
     "BF.B": {
-      forwardYieldPercent: 2.9845,
+      forwardYieldPercent: 3.0345,
       fiveYearGrowthPercent: 5.4618
     },
     BKH: {
-      forwardYieldPercent: 3.3227,
-      fiveYearGrowthPercent: 4.7897
+      forwardYieldPercent: null,
+      fiveYearGrowthPercent: null
     },
     BMI: {
-      forwardYieldPercent: 1.1031,
+      forwardYieldPercent: 1.0667,
       fiveYearGrowthPercent: 14.8698
     },
     BRC: {
-      forwardYieldPercent: 1.2533,
+      forwardYieldPercent: 1.3055,
       fiveYearGrowthPercent: 1.9415
     },
     BRO: {
-      forwardYieldPercent: 0.968,
+      forwardYieldPercent: 0.9567,
       fiveYearGrowthPercent: 12.03
     },
     CAH: {
-      forwardYieldPercent: 0.7707,
+      forwardYieldPercent: 0.7641,
       fiveYearGrowthPercent: 0.8098
     },
     CASY: {
-      forwardYieldPercent: 0.3771,
+      forwardYieldPercent: 0.3599,
       fiveYearGrowthPercent: 9.3362
     },
     CAT: {
-      forwardYieldPercent: 1.1777,
+      forwardYieldPercent: 1.1118,
       fiveYearGrowthPercent: 6.482
     },
     CB: {
-      forwardYieldPercent: 1.0979,
+      forwardYieldPercent: 1.0814,
       fiveYearGrowthPercent: null
     },
     CBSH: {
-      forwardYieldPercent: 1.992,
+      forwardYieldPercent: 2.2583,
       fiveYearGrowthPercent: 4.3627
     },
     CBU: {
-      forwardYieldPercent: 3.0322,
+      forwardYieldPercent: 3.2607,
       fiveYearGrowthPercent: 2.3281
     },
     CFR: {
-      forwardYieldPercent: 2.6296,
+      forwardYieldPercent: 2.9536,
       fiveYearGrowthPercent: 7.0899
     },
     CHCO: {
-      forwardYieldPercent: 2.8159,
+      forwardYieldPercent: 2.9685,
       fiveYearGrowthPercent: 6.7457
     },
     CHD: {
-      forwardYieldPercent: 1.1066,
+      forwardYieldPercent: 1.0781,
       fiveYearGrowthPercent: 4.2131
     },
     CHRW: {
-      forwardYieldPercent: 1.964,
+      forwardYieldPercent: 1.7403,
       fiveYearGrowthPercent: 3.9835
     },
     CINF: {
-      forwardYieldPercent: 1.9967,
+      forwardYieldPercent: 1.9936,
       fiveYearGrowthPercent: 7.7144
     },
     CL: {
-      forwardYieldPercent: 2.1481,
+      forwardYieldPercent: 2.1397,
       fiveYearGrowthPercent: 3.3975
     },
     CLX: {
-      forwardYieldPercent: 5.015,
+      forwardYieldPercent: 4.4362,
       fiveYearGrowthPercent: 2.8515
     },
     CNI: {
-      forwardYieldPercent: 2.0966,
+      forwardYieldPercent: 2.0565,
       fiveYearGrowthPercent: 7.5891
     },
     CNS: {
-      forwardYieldPercent: 3.6597,
+      forwardYieldPercent: 3.874,
       fiveYearGrowthPercent: 9.7149
     },
     CSL: {
-      forwardYieldPercent: 1.3194,
+      forwardYieldPercent: 1.188,
       fiveYearGrowthPercent: 14.8698
     },
     CTAS: {
-      forwardYieldPercent: 0.9187,
+      forwardYieldPercent: 0.9353,
       fiveYearGrowthPercent: null
     },
     CTBI: {
-      forwardYieldPercent: 4.0952,
+      forwardYieldPercent: 4.322,
       fiveYearGrowthPercent: 4.3429
     },
     CUBE: {
-      forwardYieldPercent: 4.6727,
+      forwardYieldPercent: 4.708,
       fiveYearGrowthPercent: 9.5211
     },
     CVX: {
-      forwardYieldPercent: 3.3438,
+      forwardYieldPercent: 3.3536,
       fiveYearGrowthPercent: 5.7989
     },
     CWT: {
-      forwardYieldPercent: 2.6362,
+      forwardYieldPercent: 2.6399,
       fiveYearGrowthPercent: 7.0899
     },
     DCI: {
-      forwardYieldPercent: 1.5372,
+      forwardYieldPercent: 1.4322,
       fiveYearGrowthPercent: 7.3941
     },
     DOV: {
-      forwardYieldPercent: 1.0367,
+      forwardYieldPercent: 0.9947,
       fiveYearGrowthPercent: 1.0002
     },
     ECL: {
-      forwardYieldPercent: 0.9548,
+      forwardYieldPercent: 0.9319,
       fiveYearGrowthPercent: 6.6997
     },
     ED: {
-      forwardYieldPercent: 2.9249,
+      forwardYieldPercent: 2.9189,
       fiveYearGrowthPercent: 2.1296
     },
     EGP: {
-      forwardYieldPercent: 3.6109,
+      forwardYieldPercent: 3.4817,
       fiveYearGrowthPercent: 13.2957
     },
     ELS: {
-      forwardYieldPercent: 3.4487,
+      forwardYieldPercent: 3.4108,
       fiveYearGrowthPercent: 8.4682
     },
     EMN: {
-      forwardYieldPercent: 5.1134,
+      forwardYieldPercent: 5.4929,
       fiveYearGrowthPercent: 4.6904
     },
     EMR: {
-      forwardYieldPercent: 1.3652,
+      forwardYieldPercent: 1.4253,
       fiveYearGrowthPercent: 1.0957
     },
     ENB: {
-      forwardYieldPercent: 5.7867,
+      forwardYieldPercent: 5.5841,
       fiveYearGrowthPercent: 1.8607
     },
     EPD: {
-      forwardYieldPercent: 6.1169,
+      forwardYieldPercent: 6.0118,
       fiveYearGrowthPercent: 3.7525
     },
     ERIE: {
-      forwardYieldPercent: 2.0488,
+      forwardYieldPercent: 2.1073,
       fiveYearGrowthPercent: 7.1818
     },
     ES: {
-      forwardYieldPercent: 4.3826,
+      forwardYieldPercent: 4.3626,
       fiveYearGrowthPercent: 5.8009
     },
     ESS: {
-      forwardYieldPercent: 3.8181,
+      forwardYieldPercent: 3.7475,
       fiveYearGrowthPercent: 4.3416
     },
     EVRG: {
-      forwardYieldPercent: 3.1804,
+      forwardYieldPercent: 3.2808,
       fiveYearGrowthPercent: 5.7541
     },
     EXPD: {
-      forwardYieldPercent: 0.8577,
+      forwardYieldPercent: 0.7827,
       fiveYearGrowthPercent: 8.1677
     },
     FAF: {
-      forwardYieldPercent: 3.5777,
+      forwardYieldPercent: 3.9482,
       fiveYearGrowthPercent: 4.1809
     },
     FAST: {
-      forwardYieldPercent: 1.966,
+      forwardYieldPercent: 1.9142,
       fiveYearGrowthPercent: 11.9702
     },
     FDS: {
-      forwardYieldPercent: 1.3628,
+      forwardYieldPercent: 1.3973,
       fiveYearGrowthPercent: 7.3941
     },
     FELE: {
-      forwardYieldPercent: 1.1678,
+      forwardYieldPercent: 1.1077,
       fiveYearGrowthPercent: 11.3225
     },
     FFIN: {
-      forwardYieldPercent: 2.8683,
+      forwardYieldPercent: 3.1317,
       fiveYearGrowthPercent: 7.8852
     },
     FRT: {
-      forwardYieldPercent: 3.9915,
+      forwardYieldPercent: 4.0997,
       fiveYearGrowthPercent: 0.9347
     },
     FUL: {
-      forwardYieldPercent: 1.9514,
+      forwardYieldPercent: 1.9518,
       fiveYearGrowthPercent: 7.591
     },
     GD: {
-      forwardYieldPercent: 1.7848,
+      forwardYieldPercent: 1.6865,
       fiveYearGrowthPercent: 6.3995
     },
     GGG: {
-      forwardYieldPercent: 1.7361,
+      forwardYieldPercent: 1.6198,
       fiveYearGrowthPercent: 9.4609
     },
     GPC: {
-      forwardYieldPercent: 3.4169,
+      forwardYieldPercent: 3.3948,
       fiveYearGrowthPercent: 5.4489
     },
     GWW: {
-      forwardYieldPercent: 0.6862,
+      forwardYieldPercent: 0.6727,
       fiveYearGrowthPercent: 9.4332
     },
     HOMB: {
-      forwardYieldPercent: 3.0595,
+      forwardYieldPercent: 3.3046,
       fiveYearGrowthPercent: 8.9977
     },
     HRL: {
-      forwardYieldPercent: 5.1858,
+      forwardYieldPercent: 5.7734,
       fiveYearGrowthPercent: 4.474
     },
     HTO: {
-      forwardYieldPercent: 2.8102,
+      forwardYieldPercent: 2.9173,
       fiveYearGrowthPercent: 5.5893
     },
     IBM: {
-      forwardYieldPercent: 2.7356,
+      forwardYieldPercent: 2.4981,
       fiveYearGrowthPercent: 1.5151
     },
     INDB: {
-      forwardYieldPercent: 3.0332,
+      forwardYieldPercent: 3.3126,
       fiveYearGrowthPercent: 5.1039
     },
     INGR: {
-      forwardYieldPercent: 3.3669,
+      forwardYieldPercent: 3.7375,
       fiveYearGrowthPercent: 4.8938
     },
     ITW: {
-      forwardYieldPercent: 2.4106,
+      forwardYieldPercent: 2.387,
       fiveYearGrowthPercent: 6.9896
     },
     JJSF: {
-      forwardYieldPercent: 3.5115,
+      forwardYieldPercent: 3.4324,
       fiveYearGrowthPercent: 6.2883
     },
     JKHY: {
-      forwardYieldPercent: 1.3536,
+      forwardYieldPercent: 1.398,
       fiveYearGrowthPercent: 6.1676
     },
     JNJ: {
-      forwardYieldPercent: 1.9683,
+      forwardYieldPercent: 1.9978,
       fiveYearGrowthPercent: 5.1779
     },
     KMB: {
-      forwardYieldPercent: 4.6352,
+      forwardYieldPercent: 4.6643,
       fiveYearGrowthPercent: 3.3231
     },
     KO: {
-      forwardYieldPercent: 2.2146,
+      forwardYieldPercent: 2.2148,
       fiveYearGrowthPercent: 4.4617
     },
     LECO: {
-      forwardYieldPercent: 1.1612,
+      forwardYieldPercent: 1.1617,
       fiveYearGrowthPercent: 8.8862
     },
     LIN: {
-      forwardYieldPercent: 1.2279,
+      forwardYieldPercent: 1.21,
       fiveYearGrowthPercent: 9.268
     },
     LKFN: {
-      forwardYieldPercent: 3.3893,
+      forwardYieldPercent: 3.6105,
       fiveYearGrowthPercent: 10.7566
     },
     LNT: {
-      forwardYieldPercent: 2.9139,
+      forwardYieldPercent: 2.908,
       fiveYearGrowthPercent: 5.9363
     },
     LOW: {
-      forwardYieldPercent: 2.2003,
+      forwardYieldPercent: 2.0874,
       fiveYearGrowthPercent: 15.8956
     },
     MATW: {
-      forwardYieldPercent: 5.1515,
+      forwardYieldPercent: 5.9259,
       fiveYearGrowthPercent: 3.5486
     },
     MCD: {
-      forwardYieldPercent: 2.6759,
+      forwardYieldPercent: 2.7122,
       fiveYearGrowthPercent: 7.2044
     },
     MDT: {
-      forwardYieldPercent: 2.747,
+      forwardYieldPercent: 3.0619,
       fiveYearGrowthPercent: 4.1277
     },
     MGEE: {
-      forwardYieldPercent: 2.5932,
+      forwardYieldPercent: 2.5579,
       fiveYearGrowthPercent: 4.9754
     },
     MGRC: {
-      forwardYieldPercent: 1.5532,
+      forwardYieldPercent: 1.5582,
       fiveYearGrowthPercent: 2.9197
     },
     MKC: {
-      forwardYieldPercent: 3.8354,
+      forwardYieldPercent: 3.9072,
       fiveYearGrowthPercent: 7.7383
     },
     MO: {
-      forwardYieldPercent: 5.7231,
+      forwardYieldPercent: 5.6004,
       fiveYearGrowthPercent: 3.9595
     },
     MSA: {
-      forwardYieldPercent: 1.2707,
+      forwardYieldPercent: 1.1565,
       fiveYearGrowthPercent: 4.2705
     },
     MZTI: {
-      forwardYieldPercent: 3.6866,
+      forwardYieldPercent: 3.5563,
       fiveYearGrowthPercent: 6.298
     },
     NBHC: {
-      forwardYieldPercent: 3.4381,
+      forwardYieldPercent: 4.0766,
       fiveYearGrowthPercent: 8.4472
     },
     NBTB: {
-      forwardYieldPercent: 3.0206,
+      forwardYieldPercent: 3.2673,
       fiveYearGrowthPercent: 4.7184
     },
     NDSN: {
-      forwardYieldPercent: 1.211,
+      forwardYieldPercent: 1.1183,
       fiveYearGrowthPercent: 15.4681
     },
     NEE: {
-      forwardYieldPercent: 2.8238,
+      forwardYieldPercent: 2.85,
       fiveYearGrowthPercent: 10.1293
     },
     NFG: {
-      forwardYieldPercent: 3.0012,
+      forwardYieldPercent: 3.0151,
       fiveYearGrowthPercent: 3.7525
     },
     NJR: {
-      forwardYieldPercent: 3.657,
+      forwardYieldPercent: 3.5817,
       fiveYearGrowthPercent: 7.531
     },
     NKE: {
-      forwardYieldPercent: 4.1456,
+      forwardYieldPercent: 4.7208,
       fiveYearGrowthPercent: 10.3008
     },
     NNN: {
-      forwardYieldPercent: 5.9817,
+      forwardYieldPercent: 6.0399,
       fiveYearGrowthPercent: 2.4057
     },
     NSP: {
-      forwardYieldPercent: 4.7226,
+      forwardYieldPercent: 4.6548,
       fiveYearGrowthPercent: 8.4472
     },
     NUE: {
-      forwardYieldPercent: 0.9118,
+      forwardYieldPercent: 0.817,
       fiveYearGrowthPercent: 6.4171
     },
     NWFL: {
-      forwardYieldPercent: 3.5684,
+      forwardYieldPercent: 3.8141,
       fiveYearGrowthPercent: 4.3961
     },
     NWN: {
-      forwardYieldPercent: 3.8603,
+      forwardYieldPercent: 3.8417,
       fiveYearGrowthPercent: 0.4971
     },
     O: {
-      forwardYieldPercent: 5.4857,
+      forwardYieldPercent: 5.4573,
       fiveYearGrowthPercent: 3.4769
     },
     OGS: {
-      forwardYieldPercent: 3.3232,
+      forwardYieldPercent: 3.1702,
       fiveYearGrowthPercent: 4.4086
     },
     ORI: {
-      forwardYieldPercent: 3.1196,
+      forwardYieldPercent: 3.1907,
       fiveYearGrowthPercent: 6.6684
     },
     OTTR: {
-      forwardYieldPercent: 2.89,
+      forwardYieldPercent: 2.979,
       fiveYearGrowthPercent: 7.2486
     },
     OZK: {
-      forwardYieldPercent: 3.8364,
+      forwardYieldPercent: 4.226,
       fiveYearGrowthPercent: 10.0665
     },
     PB: {
-      forwardYieldPercent: 3.3347,
+      forwardYieldPercent: 3.5006,
       fiveYearGrowthPercent: 4.7452
     },
     PEP: {
-      forwardYieldPercent: 4.1483,
+      forwardYieldPercent: 4.2846,
       fiveYearGrowthPercent: 6.8233
     },
     PG: {
-      forwardYieldPercent: 2.6068,
+      forwardYieldPercent: 2.4767,
       fiveYearGrowthPercent: 5.9692
     },
     PH: {
-      forwardYieldPercent: 0.8966,
+      forwardYieldPercent: 0.8411,
       fiveYearGrowthPercent: 15.3873
     },
     PII: {
-      forwardYieldPercent: 4.2302,
+      forwardYieldPercent: 4.3667,
       fiveYearGrowthPercent: 1.5633
     },
     PNR: {
-      forwardYieldPercent: 1.5479,
+      forwardYieldPercent: 1.5169,
       fiveYearGrowthPercent: 5.6422
     },
     POR: {
-      forwardYieldPercent: 4.7903,
+      forwardYieldPercent: 4.6814,
       fiveYearGrowthPercent: 6.3995
     },
     PPG: {
-      forwardYieldPercent: 2.4012,
+      forwardYieldPercent: 2.3597,
       fiveYearGrowthPercent: 5.9224
     },
     RGCO: {
-      forwardYieldPercent: 3.7684,
+      forwardYieldPercent: 3.9121,
       fiveYearGrowthPercent: 3.5154
     },
     RHI: {
-      forwardYieldPercent: 5.4896,
+      forwardYieldPercent: 6.3322,
       fiveYearGrowthPercent: 11.6541
     },
     RLI: {
-      forwardYieldPercent: 1.0327,
-      fiveYearGrowthPercent: 5.9224
+      forwardYieldPercent: null,
+      fiveYearGrowthPercent: null
     },
     RNR: {
-      forwardYieldPercent: 0.463,
+      forwardYieldPercent: 0.4987,
       fiveYearGrowthPercent: 2.7066
     },
     ROP: {
-      forwardYieldPercent: 0.7414,
+      forwardYieldPercent: 0.739,
       fiveYearGrowthPercent: 9.9683
     },
     RPM: {
-      forwardYieldPercent: 2.1622,
+      forwardYieldPercent: 2.0954,
       fiveYearGrowthPercent: 7.2145
     },
     RTX: {
-      forwardYieldPercent: 1.5218,
+      forwardYieldPercent: 1.4157,
       fiveYearGrowthPercent: 7.4393
     },
     SBSI: {
-      forwardYieldPercent: 4.3073,
+      forwardYieldPercent: 4.6207,
       fiveYearGrowthPercent: 3.0358
     },
     SCL: {
-      forwardYieldPercent: 2.3287,
+      forwardYieldPercent: 2.3922,
       fiveYearGrowthPercent: 6.961
     },
     SEIC: {
-      forwardYieldPercent: 0.9888,
+      forwardYieldPercent: 0.9607,
       fiveYearGrowthPercent: 6.961
     },
     SFNC: {
-      forwardYieldPercent: 3.7021,
+      forwardYieldPercent: 4.1768,
       fiveYearGrowthPercent: 4.6131
     },
     SHW: {
-      forwardYieldPercent: 0.9169,
+      forwardYieldPercent: 0.8828,
       fiveYearGrowthPercent: 12.0801
     },
     SJM: {
-      forwardYieldPercent: 3.3621,
+      forwardYieldPercent: 3.2902,
       fiveYearGrowthPercent: 4.1809
     },
     SON: {
-      forwardYieldPercent: 4.2048,
+      forwardYieldPercent: 4.486,
       fiveYearGrowthPercent: 4.2705
     },
     SPGI: {
-      forwardYieldPercent: 0.8213,
+      forwardYieldPercent: 0.827,
       fiveYearGrowthPercent: 7.4582
     },
     SR: {
-      forwardYieldPercent: 3.6979,
+      forwardYieldPercent: 3.9053,
       fiveYearGrowthPercent: 4.7313
     },
     SRCE: {
-      forwardYieldPercent: 2.0607,
+      forwardYieldPercent: 2.1134,
       fiveYearGrowthPercent: 6.298
     },
     SWK: {
-      forwardYieldPercent: 2.9149,
+      forwardYieldPercent: 3.0663,
       fiveYearGrowthPercent: 3.5125
     },
     SYK: {
-      forwardYieldPercent: 1.0505,
+      forwardYieldPercent: 1.1129,
       fiveYearGrowthPercent: 7.8754
     },
     SYY: {
-      forwardYieldPercent: 2.924,
+      forwardYieldPercent: 2.6385,
       fiveYearGrowthPercent: 2.5349
     },
     TGT: {
-      forwardYieldPercent: 2.9376,
+      forwardYieldPercent: 2.6238,
       fiveYearGrowthPercent: 11.1565
     },
     THFF: {
@@ -1636,99 +1636,99 @@ var dividendLists_metrics_generated_default = {
       fiveYearGrowthPercent: null
     },
     THO: {
-      forwardYieldPercent: 2.6236,
+      forwardYieldPercent: 2.9056,
       fiveYearGrowthPercent: 4.564
     },
     TMP: {
-      forwardYieldPercent: 2.7994,
+      forwardYieldPercent: 3.1845,
       fiveYearGrowthPercent: 3.5804
     },
     TNC: {
-      forwardYieldPercent: 1.7499,
+      forwardYieldPercent: 1.7,
       fiveYearGrowthPercent: 6.0425
     },
     TR: {
-      forwardYieldPercent: 0.9212,
+      forwardYieldPercent: 0.9788,
       fiveYearGrowthPercent: 3
     },
     TRN: {
-      forwardYieldPercent: 4.0656,
+      forwardYieldPercent: 4.0221,
       fiveYearGrowthPercent: 9.5654
     },
     TRNO: {
-      forwardYieldPercent: 3.3984,
+      forwardYieldPercent: 3.4656,
       fiveYearGrowthPercent: 12.6591
     },
     TROW: {
-      forwardYieldPercent: 4.7834,
+      forwardYieldPercent: 4.9818,
       fiveYearGrowthPercent: 7.1303
     },
     UCB: {
-      forwardYieldPercent: 2.8139,
+      forwardYieldPercent: 3.0507,
       fiveYearGrowthPercent: 5.9224
     },
     UGI: {
-      forwardYieldPercent: 4.0301,
+      forwardYieldPercent: 4.4431,
       fiveYearGrowthPercent: 2.5896
     },
     UHT: {
-      forwardYieldPercent: 7.6825,
+      forwardYieldPercent: 7.8431,
       fiveYearGrowthPercent: 1.409
     },
     UMBF: {
-      forwardYieldPercent: 1.4848,
+      forwardYieldPercent: 1.6104,
       fiveYearGrowthPercent: 5.23
     },
     UVV: {
-      forwardYieldPercent: 8.0916,
+      forwardYieldPercent: 9.1561,
       fiveYearGrowthPercent: 1.2825
     },
     WABC: {
-      forwardYieldPercent: 3.2123,
+      forwardYieldPercent: 3.3898,
       fiveYearGrowthPercent: 2.3281
     },
     WAFD: {
-      forwardYieldPercent: 3.6623,
+      forwardYieldPercent: 4.2419,
       fiveYearGrowthPercent: 4.1809
     },
     WEC: {
-      forwardYieldPercent: 3.2218,
+      forwardYieldPercent: 3.1948,
       fiveYearGrowthPercent: 7.1247
     },
     WLK: {
-      forwardYieldPercent: 3.2167,
+      forwardYieldPercent: 3.4991,
       fiveYearGrowthPercent: 14.8261
     },
     WLY: {
-      forwardYieldPercent: 2.8334,
+      forwardYieldPercent: 3.0322,
       fiveYearGrowthPercent: 0.7195
     },
     WLYB: {
-      forwardYieldPercent: 2.8139,
+      forwardYieldPercent: 3.0367,
       fiveYearGrowthPercent: 0.7195
     },
     WMT: {
-      forwardYieldPercent: 0.7767,
+      forwardYieldPercent: 0.7826,
       fiveYearGrowthPercent: 5.4773
     },
     WST: {
-      forwardYieldPercent: 0.2242,
+      forwardYieldPercent: 0.2835,
       fiveYearGrowthPercent: 5.5893
     },
     WTRG: {
-      forwardYieldPercent: 3.1357,
+      forwardYieldPercent: 3.0355,
       fiveYearGrowthPercent: 6.8564
     },
     XEL: {
-      forwardYieldPercent: 2.9514,
+      forwardYieldPercent: 2.9012,
       fiveYearGrowthPercent: 5.7989
     },
     XOM: {
-      forwardYieldPercent: 2.4924,
+      forwardYieldPercent: 2.6371,
       fiveYearGrowthPercent: 2.6179
     },
     YORW: {
-      forwardYieldPercent: 2.8305,
+      forwardYieldPercent: 2.8634,
       fiveYearGrowthPercent: 4.0002
     }
   }
@@ -1736,19 +1736,30 @@ var dividendLists_metrics_generated_default = {
 
 // shared/constants/dividendLists/dividendLists.hiddenStars.generated.json
 var dividendLists_hiddenStars_generated_default = {
-  asOf: "2026-11-03",
+  asOf: "2026-12-03",
   note: "\uC218\uC9D1\uAE30(npm run dividend:hidden-stars)\uAC00 \uC720\uB2C8\uBC84\uC2A4\uC5D0 \uC120\uC815 \uADDC\uCE59\uC744 \uB3CC\uB824 \uB9CC\uB4E0\uB2E4. \uC190\uC73C\uB85C \uACE0\uCE58\uC9C0 \uB9C8\uB77C. \uADDC\uCE59\uC740 shared/constants/dividendLists/dividendLists.hiddenStars.ts \uAC00 \uC815\uBCF8\uC774\uB2E4.",
   members: [
+    {
+      ticker: "MCHP",
+      name: "Microchip Technology",
+      sector: "informationTechnology",
+      sourceSectorLabel: "Information Technology",
+      minimumStreakYears: 20,
+      forwardYieldPercent: 2.7231241116181644,
+      fiveYearGrowthPercent: 19.850186651669844,
+      score: 12.648217437453086,
+      isHighYieldOutlier: false
+    },
     {
       ticker: "RHI",
       name: "Robert Half",
       sector: "industrials",
       sourceSectorLabel: "Industrials",
       minimumStreakYears: 20,
-      forwardYieldPercent: 5.271387089568908,
+      forwardYieldPercent: 6.305102858669516,
       fiveYearGrowthPercent: 11.654085522403058,
-      score: 11.098429850770437,
-      isHighYieldOutlier: false
+      score: 12.132145619871045,
+      isHighYieldOutlier: true
     },
     {
       ticker: "WLK",
@@ -1756,9 +1767,9 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "materials",
       sourceSectorLabel: "Materials",
       minimumStreakYears: 20,
-      forwardYieldPercent: 2.9956442321202754,
+      forwardYieldPercent: 3.4910758146389393,
       fiveYearGrowthPercent: 14.826125503976373,
-      score: 10.408706984108463,
+      score: 10.904138566627125,
       isHighYieldOutlier: false
     },
     {
@@ -1767,31 +1778,9 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "realEstate",
       sourceSectorLabel: "Real Estate",
       minimumStreakYears: 15,
-      forwardYieldPercent: 3.485187951207369,
+      forwardYieldPercent: 3.574711469717087,
       fiveYearGrowthPercent: 13.29568106011707,
-      score: 10.133028481265905,
-      isHighYieldOutlier: false
-    },
-    {
-      ticker: "AFG",
-      name: "American Financial Group",
-      sector: "financials",
-      sourceSectorLabel: "Financials",
-      minimumStreakYears: 20,
-      forwardYieldPercent: 3.7507250112779533,
-      fiveYearGrowthPercent: 12.195514544619957,
-      score: 9.848482283587932,
-      isHighYieldOutlier: false
-    },
-    {
-      ticker: "BBY",
-      name: "Best Buy",
-      sector: "consumerDiscretionary",
-      sourceSectorLabel: "Consumer Discretionary",
-      minimumStreakYears: 20,
-      forwardYieldPercent: 3.994175161223216,
-      fiveYearGrowthPercent: 11.550670014054099,
-      score: 9.769510168250266,
+      score: 10.222551999775622,
       isHighYieldOutlier: false
     },
     {
@@ -1800,20 +1789,9 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "realEstate",
       sourceSectorLabel: "Real Estate",
       minimumStreakYears: 10,
-      forwardYieldPercent: 3.4152186938286393,
+      forwardYieldPercent: 3.498005523166615,
       fiveYearGrowthPercent: 12.659148174514279,
-      score: 9.744792781085778,
-      isHighYieldOutlier: false
-    },
-    {
-      ticker: "CUBE",
-      name: "CubeSmart",
-      sector: "realEstate",
-      sourceSectorLabel: "Real Estate",
-      minimumStreakYears: 15,
-      forwardYieldPercent: 4.7887960243957535,
-      fiveYearGrowthPercent: 9.521121099648798,
-      score: 9.549356574220152,
+      score: 9.827579610423754,
       isHighYieldOutlier: false
     },
     {
@@ -1822,9 +1800,31 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "consumerDiscretionary",
       sourceSectorLabel: "Consumer Discretionary",
       minimumStreakYears: 20,
-      forwardYieldPercent: 4.192229038854806,
+      forwardYieldPercent: 4.546714721375103,
       fiveYearGrowthPercent: 10.300830235778413,
-      score: 9.342644156744011,
+      score: 9.69712983926431,
+      isHighYieldOutlier: false
+    },
+    {
+      ticker: "CUBE",
+      name: "CubeSmart",
+      sector: "realEstate",
+      sourceSectorLabel: "Real Estate",
+      minimumStreakYears: 15,
+      forwardYieldPercent: 4.7163515016685205,
+      fiveYearGrowthPercent: 9.521121099648798,
+      score: 9.47691205149292,
+      isHighYieldOutlier: false
+    },
+    {
+      ticker: "BBY",
+      name: "Best Buy",
+      sector: "consumerDiscretionary",
+      sourceSectorLabel: "Consumer Discretionary",
+      minimumStreakYears: 20,
+      forwardYieldPercent: 3.6771042803792007,
+      fiveYearGrowthPercent: 11.550670014054099,
+      score: 9.45243928740625,
       isHighYieldOutlier: false
     },
     {
@@ -1833,31 +1833,9 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "informationTechnology",
       sourceSectorLabel: "Information Technology",
       minimumStreakYears: 20,
-      forwardYieldPercent: 2.621292251092205,
+      forwardYieldPercent: 2.7392871445734883,
       fiveYearGrowthPercent: 13.09264089979596,
-      score: 9.167612700990185,
-      isHighYieldOutlier: false
-    },
-    {
-      ticker: "TRN",
-      name: "Trinity Industries, Inc.",
-      sector: "industrials",
-      sourceSectorLabel: "Industrials",
-      minimumStreakYears: 10,
-      forwardYieldPercent: 4.065573770491803,
-      fiveYearGrowthPercent: 9.565425774785385,
-      score: 8.848286657884497,
-      isHighYieldOutlier: false
-    },
-    {
-      ticker: "LKFN",
-      name: "Lakeland Financial",
-      sector: "financials",
-      sourceSectorLabel: "Financials",
-      minimumStreakYears: 10,
-      forwardYieldPercent: 3.363518758085381,
-      fiveYearGrowthPercent: 10.756634324829006,
-      score: 8.741835920499884,
+      score: 9.285607594471468,
       isHighYieldOutlier: false
     },
     {
@@ -1866,9 +1844,20 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "industrials",
       sourceSectorLabel: "Industrials",
       minimumStreakYears: 10,
-      forwardYieldPercent: 4.512974802557352,
+      forwardYieldPercent: 4.8475055544334475,
       fiveYearGrowthPercent: 8.447177119769854,
-      score: 8.73656336244228,
+      score: 9.071094114318374,
+      isHighYieldOutlier: false
+    },
+    {
+      ticker: "LKFN",
+      name: "Lakeland Financial",
+      sector: "financials",
+      sourceSectorLabel: "Financials",
+      minimumStreakYears: 10,
+      forwardYieldPercent: 3.5788024776324847,
+      fiveYearGrowthPercent: 10.756634324829006,
+      score: 8.957119640046988,
       isHighYieldOutlier: false
     },
     {
@@ -1877,31 +1866,20 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "financials",
       sourceSectorLabel: "Financials",
       minimumStreakYears: 10,
-      forwardYieldPercent: 3.603119118042485,
+      forwardYieldPercent: 3.9609813774756133,
       fiveYearGrowthPercent: 9.714850709074053,
-      score: 8.460544472579512,
+      score: 8.81840673201264,
       isHighYieldOutlier: false
     },
     {
-      ticker: "POR",
-      name: "Portland General Electric",
-      sector: "utilities",
-      sourceSectorLabel: "Utilities",
-      minimumStreakYears: 15,
-      forwardYieldPercent: 4.84182776801406,
-      fiveYearGrowthPercent: 6.399531281508364,
-      score: 8.041593408768241,
-      isHighYieldOutlier: false
-    },
-    {
-      ticker: "ELS",
-      name: "Equity Lifestyle Properties",
-      sector: "realEstate",
-      sourceSectorLabel: "Real Estate",
-      minimumStreakYears: 20,
-      forwardYieldPercent: 3.593052109181141,
-      fiveYearGrowthPercent: 8.468247099429128,
-      score: 7.827175658895705,
+      ticker: "TRN",
+      name: "Trinity Industries, Inc.",
+      sector: "industrials",
+      sourceSectorLabel: "Industrials",
+      minimumStreakYears: 10,
+      forwardYieldPercent: 4.019448946515397,
+      fiveYearGrowthPercent: 9.565425774785385,
+      score: 8.802161833908091,
       isHighYieldOutlier: false
     },
     {
@@ -1910,9 +1888,20 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "financials",
       sourceSectorLabel: "Financials",
       minimumStreakYears: 10,
-      forwardYieldPercent: 3.3631108775617444,
+      forwardYieldPercent: 3.9735099337748347,
       fiveYearGrowthPercent: 8.447177119769854,
-      score: 7.586699437446672,
+      score: 8.197098493659762,
+      isHighYieldOutlier: false
+    },
+    {
+      ticker: "POR",
+      name: "Portland General Electric",
+      sector: "utilities",
+      sourceSectorLabel: "Utilities",
+      minimumStreakYears: 15,
+      forwardYieldPercent: 4.705380017079419,
+      fiveYearGrowthPercent: 6.399531281508364,
+      score: 7.9051456578336,
       isHighYieldOutlier: false
     },
     {
@@ -1921,20 +1910,20 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "financials",
       sourceSectorLabel: "Financials",
       minimumStreakYears: 15,
-      forwardYieldPercent: 3.0243261012491782,
+      forwardYieldPercent: 3.3069734004313442,
       fiveYearGrowthPercent: 8.997698704834534,
-      score: 7.523175453666445,
+      score: 7.805822752848611,
       isHighYieldOutlier: false
     },
     {
-      ticker: "EMN",
-      name: "Eastman Chemical Company",
-      sector: "materials",
-      sourceSectorLabel: "Materials",
-      minimumStreakYears: 10,
-      forwardYieldPercent: 5.031446540880503,
-      fiveYearGrowthPercent: 4.690393301267948,
-      score: 7.376643191514477,
+      ticker: "ELS",
+      name: "Equity Lifestyle Properties",
+      sector: "realEstate",
+      sourceSectorLabel: "Real Estate",
+      minimumStreakYears: 20,
+      forwardYieldPercent: 3.427489348272053,
+      fiveYearGrowthPercent: 8.468247099429128,
+      score: 7.6616128979866165,
       isHighYieldOutlier: false
     },
     {
@@ -1943,20 +1932,9 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "financials",
       sourceSectorLabel: "Financials",
       minimumStreakYears: 10,
-      forwardYieldPercent: 3.663366336633663,
+      forwardYieldPercent: 4.478029666946544,
       fiveYearGrowthPercent: 6.342724238285391,
-      score: 6.834728455776359,
-      isHighYieldOutlier: false
-    },
-    {
-      ticker: "WEC",
-      name: "WEC Energy Group",
-      sector: "utilities",
-      sourceSectorLabel: "Utilities",
-      minimumStreakYears: 20,
-      forwardYieldPercent: 3.260906757912746,
-      fiveYearGrowthPercent: 7.124682997948595,
-      score: 6.823248256887044,
+      score: 7.6493917860892395,
       isHighYieldOutlier: false
     },
     {
@@ -1965,20 +1943,20 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "financials",
       sourceSectorLabel: "Financials",
       minimumStreakYears: 15,
-      forwardYieldPercent: 2.7989821882951653,
+      forwardYieldPercent: 3.1117397454031117,
       fiveYearGrowthPercent: 7.8852443962371455,
-      score: 6.741604386413738,
+      score: 7.054361943521684,
       isHighYieldOutlier: false
     },
     {
-      ticker: "JJSF",
-      name: "J&J Snack Foods Corp.",
-      sector: "consumerStaples",
-      sourceSectorLabel: "Consumer Staples",
-      minimumStreakYears: 10,
-      forwardYieldPercent: 3.5882484862076702,
-      fiveYearGrowthPercent: 6.288273250054988,
-      score: 6.732385111235164,
+      ticker: "WEC",
+      name: "WEC Energy Group",
+      sector: "utilities",
+      sourceSectorLabel: "Utilities",
+      minimumStreakYears: 20,
+      forwardYieldPercent: 3.1945026397385403,
+      fiveYearGrowthPercent: 7.124682997948595,
+      score: 6.756844138712838,
       isHighYieldOutlier: false
     },
     {
@@ -1987,42 +1965,20 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "utilities",
       sourceSectorLabel: "Utilities",
       minimumStreakYears: 10,
-      forwardYieldPercent: 2.526499836083488,
+      forwardYieldPercent: 2.9660038486209106,
       fiveYearGrowthPercent: 7.2485713934655305,
-      score: 6.150785532816253,
+      score: 6.590289545353675,
       isHighYieldOutlier: false
     },
     {
-      ticker: "CHCO",
-      name: "City Holding Company",
-      sector: "financials",
-      sourceSectorLabel: "Financials",
+      ticker: "JJSF",
+      name: "J&J Snack Foods Corp.",
+      sector: "consumerStaples",
+      sourceSectorLabel: "Consumer Staples",
       minimumStreakYears: 10,
-      forwardYieldPercent: 2.749707843541624,
-      fiveYearGrowthPercent: 6.745714159561755,
-      score: 6.122564923322502,
-      isHighYieldOutlier: false
-    },
-    {
-      ticker: "EVRG",
-      name: "Evergy",
-      sector: "utilities",
-      sourceSectorLabel: "Utilities",
-      minimumStreakYears: 20,
-      forwardYieldPercent: 3.212016175621028,
-      fiveYearGrowthPercent: 5.754052091282724,
-      score: 6.089042221262391,
-      isHighYieldOutlier: false
-    },
-    {
-      ticker: "SR",
-      name: "Spire",
-      sector: "utilities",
-      sourceSectorLabel: "Utilities",
-      minimumStreakYears: 20,
-      forwardYieldPercent: 3.7132890739282094,
-      fiveYearGrowthPercent: 4.7312584434531235,
-      score: 6.078918295654772,
+      forwardYieldPercent: 3.436426116838488,
+      fiveYearGrowthPercent: 6.288273250054988,
+      score: 6.5805627418659824,
       isHighYieldOutlier: false
     },
     {
@@ -2031,64 +1987,20 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "financials",
       sourceSectorLabel: "Financials",
       minimumStreakYears: 10,
-      forwardYieldPercent: 3.6104114189756507,
+      forwardYieldPercent: 4.158607350096712,
       fiveYearGrowthPercent: 4.613115579519111,
-      score: 5.916969208735207,
+      score: 6.465165139856268,
       isHighYieldOutlier: false
     },
     {
-      ticker: "LNT",
-      name: "Alliant Energy",
-      sector: "utilities",
-      sourceSectorLabel: "Utilities",
-      minimumStreakYears: 20,
-      forwardYieldPercent: 2.9307039167351414,
-      fiveYearGrowthPercent: 5.9363175944590285,
-      score: 5.898862713964656,
-      isHighYieldOutlier: false
-    },
-    {
-      ticker: "XEL",
-      name: "Xcel Energy",
-      sector: "utilities",
-      sourceSectorLabel: "Utilities",
-      minimumStreakYears: 20,
-      forwardYieldPercent: 2.9900415983864868,
-      fiveYearGrowthPercent: 5.79893110716263,
-      score: 5.889507151967802,
-      isHighYieldOutlier: false
-    },
-    {
-      ticker: "INGR",
-      name: "Ingredion",
-      sector: "consumerStaples",
-      sourceSectorLabel: "Consumer Staples",
-      minimumStreakYears: 15,
-      forwardYieldPercent: 3.355908217931871,
-      fiveYearGrowthPercent: 4.893816562469966,
-      score: 5.802816499166854,
-      isHighYieldOutlier: false
-    },
-    {
-      ticker: "FAF",
-      name: "First American Financial Corporation",
-      sector: "financials",
-      sourceSectorLabel: "Financials",
-      minimumStreakYears: 15,
-      forwardYieldPercent: 3.688029020556227,
-      fiveYearGrowthPercent: 4.180926810264429,
-      score: 5.778492425688442,
-      isHighYieldOutlier: false
-    },
-    {
-      ticker: "UCB",
-      name: "United Community Banks, Inc.",
+      ticker: "CHCO",
+      name: "City Holding Company",
       sector: "financials",
       sourceSectorLabel: "Financials",
       minimumStreakYears: 10,
-      forwardYieldPercent: 2.763018065887354,
-      fiveYearGrowthPercent: 5.922384104881218,
-      score: 5.724210118327963,
+      forwardYieldPercent: 2.9634019854793308,
+      fiveYearGrowthPercent: 6.745714159561755,
+      score: 6.336259065260208,
       isHighYieldOutlier: false
     },
     {
@@ -2097,20 +2009,75 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "financials",
       sourceSectorLabel: "Financials",
       minimumStreakYears: 10,
-      forwardYieldPercent: 3.558484349258649,
+      forwardYieldPercent: 4.236955668889761,
       fiveYearGrowthPercent: 4.180926810264429,
-      score: 5.648947754390864,
+      score: 6.327419074021976,
       isHighYieldOutlier: false
     },
     {
-      ticker: "OGS",
-      name: "One Gas",
+      ticker: "SR",
+      name: "Spire",
       sector: "utilities",
       sourceSectorLabel: "Utilities",
       minimumStreakYears: 20,
-      forwardYieldPercent: 3.4025519139354516,
-      fiveYearGrowthPercent: 4.408584653882852,
-      score: 5.606844240876878,
+      forwardYieldPercent: 3.858746492048644,
+      fiveYearGrowthPercent: 4.7312584434531235,
+      score: 6.224375713775206,
+      isHighYieldOutlier: false
+    },
+    {
+      ticker: "INGR",
+      name: "Ingredion",
+      sector: "consumerStaples",
+      sourceSectorLabel: "Consumer Staples",
+      minimumStreakYears: 15,
+      forwardYieldPercent: 3.774013868364215,
+      fiveYearGrowthPercent: 4.893816562469966,
+      score: 6.220922149599198,
+      isHighYieldOutlier: false
+    },
+    {
+      ticker: "EVRG",
+      name: "Evergy",
+      sector: "utilities",
+      sourceSectorLabel: "Utilities",
+      minimumStreakYears: 20,
+      forwardYieldPercent: 3.2766825288919095,
+      fiveYearGrowthPercent: 5.754052091282724,
+      score: 6.153708574533272,
+      isHighYieldOutlier: false
+    },
+    {
+      ticker: "FAF",
+      name: "First American Financial Corporation",
+      sector: "financials",
+      sourceSectorLabel: "Financials",
+      minimumStreakYears: 15,
+      forwardYieldPercent: 3.952057013281503,
+      fiveYearGrowthPercent: 4.180926810264429,
+      score: 6.042520418413718,
+      isHighYieldOutlier: false
+    },
+    {
+      ticker: "UCB",
+      name: "United Community Banks, Inc.",
+      sector: "financials",
+      sourceSectorLabel: "Financials",
+      minimumStreakYears: 10,
+      forwardYieldPercent: 3.034724248613948,
+      fiveYearGrowthPercent: 5.922384104881218,
+      score: 5.995916301054557,
+      isHighYieldOutlier: false
+    },
+    {
+      ticker: "LNT",
+      name: "Alliant Energy",
+      sector: "utilities",
+      sourceSectorLabel: "Utilities",
+      minimumStreakYears: 20,
+      forwardYieldPercent: 2.8973734091524506,
+      fiveYearGrowthPercent: 5.9363175944590285,
+      score: 5.865532206381965,
       isHighYieldOutlier: false
     },
     {
@@ -2119,20 +2086,31 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "financials",
       sourceSectorLabel: "Financials",
       minimumStreakYears: 10,
-      forwardYieldPercent: 3.0149570133082086,
+      forwardYieldPercent: 3.29854400206159,
       fiveYearGrowthPercent: 5.103901130952315,
-      score: 5.566907578784367,
+      score: 5.850494567537748,
       isHighYieldOutlier: false
     },
     {
-      ticker: "AVNT",
-      name: "Avient",
-      sector: "materials",
-      sourceSectorLabel: "Materials",
-      minimumStreakYears: 15,
-      forwardYieldPercent: 2.5316455696202533,
-      fiveYearGrowthPercent: 5.870154107037795,
-      score: 5.466722623139151,
+      ticker: "HZN",
+      name: "Bright Horizon Energy Corporation",
+      sector: "utilities",
+      sourceSectorLabel: "Utilities",
+      minimumStreakYears: 20,
+      forwardYieldPercent: 3.4528487229862472,
+      fiveYearGrowthPercent: 4.789696563246326,
+      score: 5.84769700460941,
+      isHighYieldOutlier: false
+    },
+    {
+      ticker: "XEL",
+      name: "Xcel Energy",
+      sector: "utilities",
+      sourceSectorLabel: "Utilities",
+      minimumStreakYears: 20,
+      forwardYieldPercent: 2.878291469481859,
+      fiveYearGrowthPercent: 5.79893110716263,
+      score: 5.777757023063174,
       isHighYieldOutlier: false
     },
     {
@@ -2141,9 +2119,31 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "financials",
       sourceSectorLabel: "Financials",
       minimumStreakYears: 10,
-      forwardYieldPercent: 2.992891881780771,
+      forwardYieldPercent: 3.2666394446712945,
       fiveYearGrowthPercent: 4.718407860618323,
-      score: 5.3520958120899325,
+      score: 5.625843374980456,
+      isHighYieldOutlier: false
+    },
+    {
+      ticker: "MSEX",
+      name: "Middlesex Water Company",
+      sector: "utilities",
+      sourceSectorLabel: "Utilities",
+      minimumStreakYears: 10,
+      forwardYieldPercent: 2.5894378194207834,
+      fiveYearGrowthPercent: 5.839502638636529,
+      score: 5.509189138739048,
+      isHighYieldOutlier: false
+    },
+    {
+      ticker: "OGS",
+      name: "One Gas",
+      sector: "utilities",
+      sourceSectorLabel: "Utilities",
+      minimumStreakYears: 20,
+      forwardYieldPercent: 3.1794272355347757,
+      fiveYearGrowthPercent: 4.408584653882852,
+      score: 5.383719562476202,
       isHighYieldOutlier: false
     },
     {
@@ -2152,9 +2152,20 @@ var dividendLists_hiddenStars_generated_default = {
       sector: "consumerDiscretionary",
       sourceSectorLabel: "Consumer Discretionary",
       minimumStreakYears: 15,
-      forwardYieldPercent: 2.7173229337023526,
+      forwardYieldPercent: 2.9686641011544803,
       fiveYearGrowthPercent: 4.563955259127317,
-      score: 4.9993005632660115,
+      score: 5.250641730718138,
+      isHighYieldOutlier: false
+    },
+    {
+      ticker: "CBT",
+      name: "Cabot Corp",
+      sector: "materials",
+      sourceSectorLabel: "Materials",
+      minimumStreakYears: 15,
+      forwardYieldPercent: 2.5358531028012328,
+      fiveYearGrowthPercent: 5.154749679728043,
+      score: 5.1132279426652545,
       isHighYieldOutlier: false
     }
   ],
@@ -2186,6 +2197,21 @@ var dividendLists_hiddenStars_generated_default = {
         forwardYieldPercent: 5.271387089568908,
         fiveYearGrowthPercent: 11.654085522403058,
         score: 11.098429850770437,
+        isHighYieldOutlier: false
+      }
+    },
+    {
+      month: "2026-12",
+      asOf: "2026-12-03",
+      star: {
+        ticker: "MCHP",
+        name: "Microchip Technology",
+        sector: "informationTechnology",
+        sourceSectorLabel: "Information Technology",
+        minimumStreakYears: 20,
+        forwardYieldPercent: 2.7231241116181644,
+        fiveYearGrowthPercent: 19.850186651669844,
+        score: 12.648217437453086,
         isHighYieldOutlier: false
       }
     }
