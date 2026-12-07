@@ -1,0 +1,76 @@
+{
+  "factKey": "market-news:2026-12-08:ai-selloff-openai-nvidia",
+  "title": "오픈AI 매출 보도에 AI주 급락, 엔비디아는 보고서까지 늦췄다",
+  "description": "오픈AI 매출 부진 보도와 엔비디아 보고서 지연이 겹쳐 12월 4일 반도체지수가 6.4% 내렸습니다.",
+  "introHtml": "<p>12월 4일 금요일 미국 증시에서 반도체와 AI 관련주가 크게 내렸습니다. 월스트리트저널은 전날 저녁 오픈AI의 11월 말 연환산 매출이 약 500억 달러로 내부 4분기 목표에 20% 가까이 못 미친다고 보도했고[2], 장 마감 뒤에는 엔비디아가 분기보고서를 제때 내지 못한다고 공시했습니다[4]. 이날 나스닥100은 2.6%, S&P 500은 1.5% 내렸고 필라델피아 반도체지수는 6.4% 하락했습니다[1].</p>",
+  "bodyHtml": "<h3>무슨 일이 있었나</h3><p>월스트리트저널 보도에 따르면 오픈AI는 11월을 연환산 매출 약 500억 달러로 마쳤고, 이는 9월과 거의 같은 수준이며 내부 목표보다 20% 가까이 낮았습니다[2]. 보도는 주된 원인으로 최신 모델 GPT-6.2의 부진한 출시를 꼽았다고 전해졌습니다[3].</p><p>오픈AI 대변인은 저널에 회사가 이 기술의 경제적 잠재력을 실현하는 \"아주 초기 단계\"에 있다고 말했습니다[3].</p><p>같은 날 장 마감 뒤 엔비디아는 3분기 분기보고서(10-Q) 제출 기한을 지키지 못한다는 지연 통지서를 증권거래위원회에 냈습니다[4]. 회사는 재무보고 내부통제에 중대한 미비점을 발견했다고 밝혔고, 새 제출 기한은 12월 9일입니다[4]. 분기보고서가 늦어진 것은 2006년 9월 이후 처음이라고 전해졌습니다[5].</p><h3>왜 이 소식이 중요했나</h3><p>오라클은 오픈AI와 약 3000억 달러 규모 계약을 맺은 것으로 알려졌고, 이는 오라클 수주잔고 6640억 달러의 약 45%에 해당합니다[3]. 오라클이 AI 인프라 확충 자금의 상당 부분을 빚으로 마련했다는 점도 함께 거론됐습니다[2].</p><p>엔비디아는 11월 17일 오픈AI 같은 프런티어 연구소가 올해 데이터센터 매출의 약 15%를 차지한다고 밝혔습니다[3]. 브로드컴, AMD, 코어위브도 오픈AI와 계약이 있는 업체로 소개됐습니다[3].</p><p>엔비디아는 이사회가 11월 8일 젠슨 황 CEO의 관계 등을 조사하기 시작했고, 이 조사 때문에 보고서가 늦어졌다고 설명했습니다[4]. 회사는 이미 발표한 재무제표에 오류를 일으키지는 않았다고 밝혔습니다[5].</p><h3>시장은 어떻게 움직였나</h3><p>오라클은 9.44% 내려 3년 넘게 가장 낮은 수준이 됐습니다[1]. 엔비디아는 7.81%, 인텔은 7.22% 내렸습니다[1].</p><p>나스닥100을 따르는 QQQ는 2.64%, S&P 500을 따르는 SPY는 1.5% 내렸습니다[1]. S&P 500의 11개 업종 가운데 기술주가 3.8% 내려 가장 부진했지만, 지수 구성 종목은 오른 쪽이 더 많았습니다[1].</p><p>같은 날 발표된 11월 고용 지표에서는 일자리가 6000개 줄었다고 합니다[1]. 엔비디아는 공시 뒤 시간외 거래에서 2.7% 더 내렸습니다[4].</p><h3>회사 안팎의 말</h3><p>엔비디아는 공시에서 고위 경영진이 이해충돌 관계를 정책대로 보고하지 않았고 적절한 기조를 세우지 못했다고 밝혔습니다[4].</p><p>콜레트 크레스 CFO는 화요일 UBS 콘퍼런스에서 10-Q 작성을 거의 마쳤고 제때 낼 것으로 본다고 말했습니다[4]. 개리 겐슬러 전 SEC 위원장은 CNN에 \"대중이 정보가 정확한지 어떻게 알 수 있느냐\"고 말했다고 합니다[5].</p><p>푸루 삭세나 알파타깃 창업자는 이번 둔화가 AI 도입 약화가 아니라 오픈AI 한 회사의 시장점유율 문제일 수 있다고 X에 썼습니다[3].</p><h3>같이 볼 것</h3><p>엔비디아의 지연된 보고서는 12월 9일까지 나와야 하고, 같은 날 연준의 금리 결정도 예정돼 있습니다[1]. 오라클은 12월 14일 장 마감 뒤 2분기 실적을 발표할 예정입니다[2].</p>",
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://stockanalysis.com/news/stocks-fall-chip-selloff-openai-nvidia-jobs/",
+      "publisher": "StockAnalysis",
+      "title": "Nasdaq 100 and S&P 500 fell on Friday as chip stocks sank 6.4% on AI worries",
+      "publishedAt": "2026-12-07"
+    },
+    {
+      "id": 2,
+      "url": "https://www.fool.com/investing/2026/12/04/why-oracle-stock-is-falling-today/",
+      "publisher": "The Motley Fool",
+      "title": "Why Oracle Stock Is Falling Today",
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "id": 3,
+      "url": "https://247wallst.com/investing/2026/12/04/why-nvidia-stock-is-down-today-and-broadcom-oracle-and-amd-are-falling-with-it-after-a-report-that-openais-revenue-stalled-at-50-billion/",
+      "publisher": "24/7 Wall St.",
+      "title": "Why Nvidia Stock Is Down Today and Broadcom, Oracle and AMD Are Falling With It After a Report That OpenAI's Revenue Stalled at $50 Billion",
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "id": 4,
+      "url": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses/",
+      "publisher": "StockAnalysis",
+      "title": "Nvidia delays its 10-Q and reports material weaknesses in its financial controls, citing the Huang investigation",
+      "publishedAt": "2026-12-04"
+    },
+    {
+      "id": 5,
+      "url": "https://thenextweb.com/news/nvidia-material-weaknesses-10-q-delay-puri-board-investigation",
+      "publisher": "TNW",
+      "title": "Nvidia misses 10-Q deadline after finding 'material weaknesses' in controls",
+      "publishedAt": "2026-12-05"
+    }
+  ],
+  "priceMoves": [
+    {
+      "ticker": "ORCL",
+      "date": "2026-12-04",
+      "changePercent": -9.44
+    },
+    {
+      "ticker": "NVDA",
+      "date": "2026-12-04",
+      "changePercent": -7.81
+    },
+    {
+      "ticker": "INTC",
+      "date": "2026-12-04",
+      "changePercent": -7.22
+    },
+    {
+      "ticker": "SPY",
+      "date": "2026-12-04",
+      "changePercent": -1.5
+    },
+    {
+      "ticker": "QQQ",
+      "date": "2026-12-04",
+      "changePercent": -2.64
+    }
+  ],
+  "tickers": [
+    "ORCL",
+    "NVDA",
+    "INTC"
+  ]
+}
