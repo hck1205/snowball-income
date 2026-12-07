@@ -1,13 +1,27 @@
 {
-  "generatedAt": "2026-12-04",
+  "generatedAt": "2026-12-08",
   "note": "등락률은 Yahoo 일봉 종가로 계산한 값 — 기사에 쓸 때 priceMoves 에 그대로 옮긴다(직접 계산하지 않는다).",
   "candidates": [
+    {
+      "ticker": "ORCL",
+      "date": "2026-12-04",
+      "changePercent": -9.44,
+      "close": 97.52,
+      "name": "오라클"
+    },
     {
       "ticker": "IBM",
       "date": "2026-12-03",
       "changePercent": 8.71,
       "close": 274.67,
       "name": "IBM 배당률·31년 연속 증배·1916년부터 이어진 지급 이력 총정리"
+    },
+    {
+      "ticker": "NVDA",
+      "date": "2026-12-04",
+      "changePercent": -7.81,
+      "close": 138.81,
+      "name": "엔비디아"
     },
     {
       "ticker": "CSCO",
@@ -18,10 +32,24 @@
     },
     {
       "ticker": "INTC",
-      "date": "2026-12-01",
-      "changePercent": 5.64,
-      "close": 62.54,
+      "date": "2026-12-04",
+      "changePercent": -7.22,
+      "close": 58.51,
       "name": "인텔"
+    },
+    {
+      "ticker": "SMH",
+      "date": "2026-12-04",
+      "changePercent": -6.05,
+      "close": 440.79,
+      "name": "반에크 반도체 ETF"
+    },
+    {
+      "ticker": "TSM",
+      "date": "2026-12-04",
+      "changePercent": -4.69,
+      "close": 358.41,
+      "name": "TSMC(대만 반도체)"
     },
     {
       "ticker": "ASML",
@@ -34,11 +62,6 @@
   "indexMoves": [
     {
       "ticker": "SPY",
-      "date": "2026-12-01",
-      "changePercent": 0.84
-    },
-    {
-      "ticker": "SPY",
       "date": "2026-12-02",
       "changePercent": -0.03
     },
@@ -48,9 +71,9 @@
       "changePercent": 0.04
     },
     {
-      "ticker": "QQQ",
-      "date": "2026-12-01",
-      "changePercent": 1.8
+      "ticker": "SPY",
+      "date": "2026-12-04",
+      "changePercent": -1.5
     },
     {
       "ticker": "QQQ",
@@ -63,9 +86,9 @@
       "changePercent": 0.89
     },
     {
-      "ticker": "DIA",
-      "date": "2026-12-01",
-      "changePercent": 0.34
+      "ticker": "QQQ",
+      "date": "2026-12-04",
+      "changePercent": -2.64
     },
     {
       "ticker": "DIA",
@@ -76,6 +99,11 @@
       "ticker": "DIA",
       "date": "2026-12-03",
       "changePercent": -0.17
+    },
+    {
+      "ticker": "DIA",
+      "date": "2026-12-04",
+      "changePercent": -0.81
     }
   ]
 }
