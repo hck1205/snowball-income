@@ -111,6 +111,18 @@
       "title": "KO·PG·JNJ·PEP, 이름을 아는 회사 넷을 25%씩",
       "publishedAt": "2026-12-07T02:57:35.985Z",
       "postId": "50b49b7c-629c-4970-9707-89c64d75874c"
+    },
+    {
+      "factKey": "market-news:2026-12-08:ai-selloff-openai-nvidia",
+      "topic": "market-news",
+      "title": "오픈AI 매출 보도에 AI주 급락, 엔비디아는 보고서까지 늦췄다",
+      "publishedAt": "2026-12-07T22:57:25.866Z",
+      "postId": "f6862ea0-3e98-46f9-b0b1-805b1518d717",
+      "tickers": [
+        "ORCL",
+        "NVDA",
+        "INTC"
+      ]
     }
   ]
 }
