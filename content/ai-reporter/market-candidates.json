@@ -3,11 +3,11 @@
   "note": "등락률은 Yahoo 일봉 종가로 계산한 값 — 기사에 쓸 때 priceMoves 에 그대로 옮긴다(직접 계산하지 않는다).",
   "candidates": [
     {
-      "ticker": "ORCL",
-      "date": "2026-12-04",
-      "changePercent": -9.44,
-      "close": 97.52,
-      "name": "오라클"
+      "ticker": "TSLA",
+      "date": "2026-12-07",
+      "changePercent": -10.36,
+      "close": 368.12,
+      "name": "테슬라"
     },
     {
       "ticker": "IBM",
@@ -17,25 +17,11 @@
       "name": "IBM 배당률·31년 연속 증배·1916년부터 이어진 지급 이력 총정리"
     },
     {
-      "ticker": "NVDA",
-      "date": "2026-12-04",
-      "changePercent": -7.81,
-      "close": 138.81,
-      "name": "엔비디아"
-    },
-    {
       "ticker": "CSCO",
       "date": "2026-12-03",
       "changePercent": 7.51,
       "close": 109.06,
       "name": "시스코 시스템즈"
-    },
-    {
-      "ticker": "INTC",
-      "date": "2026-12-04",
-      "changePercent": -7.22,
-      "close": 58.51,
-      "name": "인텔"
     },
     {
       "ticker": "SMH",
@@ -46,9 +32,9 @@
     },
     {
       "ticker": "TSM",
-      "date": "2026-12-04",
-      "changePercent": -4.69,
-      "close": 358.41,
+      "date": "2026-12-07",
+      "changePercent": -4.91,
+      "close": 340.8,
       "name": "TSMC(대만 반도체)"
     },
     {
@@ -57,14 +43,23 @@
       "changePercent": 4.33,
       "close": 1368.22,
       "name": "EUV 노광장비 독점 기업"
+    },
+    {
+      "ticker": "TXN",
+      "date": "2026-12-04",
+      "changePercent": -4.22,
+      "close": 282.19,
+      "name": "텍사스 인스트루먼트"
+    },
+    {
+      "ticker": "QCOM",
+      "date": "2026-12-04",
+      "changePercent": -4.18,
+      "close": 161.97,
+      "name": "퀄컴"
     }
   ],
   "indexMoves": [
-    {
-      "ticker": "SPY",
-      "date": "2026-12-02",
-      "changePercent": -0.03
-    },
     {
       "ticker": "SPY",
       "date": "2026-12-03",
@@ -76,9 +71,9 @@
       "changePercent": -1.5
     },
     {
-      "ticker": "QQQ",
-      "date": "2026-12-02",
-      "changePercent": -0.56
+      "ticker": "SPY",
+      "date": "2026-12-07",
+      "changePercent": -0.95
     },
     {
       "ticker": "QQQ",
@@ -91,9 +86,9 @@
       "changePercent": -2.64
     },
     {
-      "ticker": "DIA",
-      "date": "2026-12-02",
-      "changePercent": 0.68
+      "ticker": "QQQ",
+      "date": "2026-12-07",
+      "changePercent": -1.57
     },
     {
       "ticker": "DIA",
@@ -104,6 +99,11 @@
       "ticker": "DIA",
       "date": "2026-12-04",
       "changePercent": -0.81
+    },
+    {
+      "ticker": "DIA",
+      "date": "2026-12-07",
+      "changePercent": -0.62
     }
   ]
 }
