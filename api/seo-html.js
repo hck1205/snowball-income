@@ -9431,7 +9431,14 @@ var marketData_generated_default = {
         9,
         12
       ],
-      payoutMonthsSource: "ex"
+      payoutMonthsSource: "pay",
+      exToPayLagDays: 3,
+      estimatedPayDayByMonth: {
+        "3": 21,
+        "6": 18,
+        "9": 19,
+        "12": 20
+      }
     },
     DIVG: {
       initialPrice: 38,
@@ -13800,8 +13807,8 @@ var marketData_generated_default = {
         9,
         12
       ],
-      payoutMonthsSource: "pay",
       exToPayLagDays: 2,
+      payoutMonthsSource: "pay",
       estimatedPayDayByMonth: {
         "3": 25,
         "6": 25,
