@@ -9431,8 +9431,8 @@ var marketData_generated_default = {
         9,
         12
       ],
-      payoutMonthsSource: "pay",
       exToPayLagDays: 3,
+      payoutMonthsSource: "pay",
       estimatedPayDayByMonth: {
         "3": 21,
         "6": 18,
@@ -11466,12 +11466,19 @@ var marketData_generated_default = {
       frequency: "quarterly",
       observedDividendCagr: 4.12,
       payoutMonths: [
-        3,
-        6,
-        9,
-        12
+        1,
+        4,
+        7,
+        10
       ],
-      payoutMonthsSource: "ex"
+      payoutMonthsSource: "pay",
+      exToPayLagDays: 25,
+      estimatedPayDayByMonth: {
+        "1": 10,
+        "4": 30,
+        "7": 10,
+        "10": 10
+      }
     },
     MPC: {
       initialPrice: 380.24,
