@@ -50,6 +50,7 @@
     { "source": "/portfolio/nps", "destination": "/portfolio/nps.html" },
     { "source": "/portfolio/investors", "destination": "/portfolio/investors.html" },
     { "source": "/community/firenow", "destination": "/community/firenow.html" },
+    { "source": "/community/firenow/:id", "destination": "/api/post-html?kind=fire&id=:id" },
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/sitemap-posts.xml", "destination": "/api/sitemap" },

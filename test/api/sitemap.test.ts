@@ -56,6 +56,18 @@ describe('api/sitemap', () => {
     expect(xml).toContain('<urlset');
   });
 
+  it('🔴 파이어족들 영상 글(kind=fire)은 사이트맵에 넣지 않는다 (2026-12-10: 제목·설명만, 색인 보류)', async () => {
+    stubRest([
+      { id: uuid(1), kind: 'fire', updated_at: '2026-12-10T00:00:00Z' },
+      { id: uuid(2), kind: 'board', updated_at: '2026-12-10T00:00:00Z' }
+    ]);
+
+    const xml = await (await handler(new Request('https://x.test/api/sitemap'))).text();
+
+    expect(xml).not.toContain(uuid(1));
+    expect(xml).toContain(uuid(2));
+  });
+
   it('is_public=true 만 요청한다 (RLS 위에 코드 게이트를 이중으로 건다)', async () => {
     const stub = stubRest([]);
     await handler(new Request('https://x.test/api/sitemap'));

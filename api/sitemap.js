@@ -99,13 +99,14 @@ var restHeaders = (anonKey) => ({
   authorization: `Bearer ${anonKey}`,
   accept: "application/json"
 });
-var toRef = (row) => {
+var toRefWith = (row, isKind) => {
   const { id, kind, updated_at: updatedAt } = row;
   if (typeof id !== "string" || !POST_ID_PATTERN.test(id)) return null;
-  if (typeof kind !== "string" || !isPublicPostKind(kind)) return null;
+  if (typeof kind !== "string" || !isKind(kind)) return null;
   if (typeof updatedAt !== "string" || updatedAt.length === 0) return null;
   return { id, kind, updatedAt, userId: typeof row.user_id === "string" ? row.user_id : null };
 };
+var toRef = (row) => toRefWith(row, isPublicPostKind);
 var SITEMAP_POST_LIMIT = 45e3;
 var fetchPublicPostRefs = async (limit = SITEMAP_POST_LIMIT) => {
   const config = readSupabaseRestConfig();

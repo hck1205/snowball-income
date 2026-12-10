@@ -9,14 +9,15 @@ import {
   escapeHtmlText,
   fetchPublicPostMeta,
   injectIntoRoot,
-  isPublicPostKind,
+  isPostDetailKind,
+  POST_DETAIL_SEGMENT,
   POST_ID_PATTERN,
   replaceLinkHref,
   replaceMetaContent,
   replaceTitleTag,
   resolveSiteUrl
 } from '@/shared/lib/og';
-import type { PublicPostKind, PublicPostMeta } from '@/shared/lib/og';
+import type { PostDetailKind, PublicPostMeta } from '@/shared/lib/og';
 /**
  * 🔴 **정적 콘텐츠 캐시를 쓰지 않는다.** 글 제목·요약 수정이 검색·SNS 미리보기에 **5분 내** 반영돼야
  * 한다 — 배포로만 바뀌는 티커·가이드와 신선도 요구가 다르다.
@@ -89,9 +90,10 @@ import { sanitizePostBody } from './serverSanitize';
 
 
 /** description 이 없는 글(첨부만 있는 포트폴리오 등)의 기본 설명. 종류별로 문맥이 다르다. */
-const FALLBACK_DESCRIPTION: Record<PublicPostKind, string> = {
+const FALLBACK_DESCRIPTION: Record<PostDetailKind, string> = {
   portfolio: 'Hungry Hippo 커뮤니티에 공유된 배당 포트폴리오 시나리오입니다. 월 배당·목표 달성 시점을 확인해 보세요.',
-  board: 'Hungry Hippo 자유게시판에 올라온 글입니다.'
+  board: 'Hungry Hippo 자유게시판에 올라온 글입니다.',
+  fire: 'Hungry Hippo 파이어족들에 소개된 배당·조기 은퇴 영상입니다.'
 };
 
 
@@ -108,7 +110,7 @@ const FALLBACK_DESCRIPTION: Record<PublicPostKind, string> = {
 const applyPostMeta = (shell: string, post: PublicPostMeta, siteUrl: string): string => {
   const title = withSiteTitleSuffix(post.title);
   const description = post.description ?? FALLBACK_DESCRIPTION[post.kind];
-  const canonical = `${siteUrl}/community/${post.kind}/${post.id}`;
+  const canonical = `${siteUrl}/community/${POST_DETAIL_SEGMENT[post.kind]}/${post.id}`;
 
   let html = shell;
   html = replaceTitleTag(html, title);
@@ -121,7 +123,8 @@ const applyPostMeta = (shell: string, post: PublicPostMeta, siteUrl: string): st
   html = replaceMetaContent(html, 'name', 'twitter:description', description);
 
   // AI 리포터 글은 색인 허용 전까지 noindex(링크는 따라가게 follow). 셸의 robots 메타를 바꾼다(2026-11-10).
-  if (!isPostIndexable(post.userId)) {
+  // 파이어족들 영상 글은 제목·설명만 고치고 색인은 아직 막는다(2026-12-10 사용자 결정, PostDetailKind 주석).
+  if (post.kind === 'fire' || !isPostIndexable(post.userId)) {
     html = replaceMetaContent(html, 'name', 'robots', 'noindex, follow');
   }
 
@@ -170,7 +173,7 @@ export async function handler(request: Request): Promise<Response> {
   if (shell === null) return redirectToRoot(origin);
 
   // 2) kind 가 아니면(방어) 무치환 셸 200. 앱이 부팅해 라우터가 알아서 처리한다.
-  if (!isPublicPostKind(kindParam)) return htmlResponse(shell, 200, CACHE_NO_STORE);
+  if (!isPostDetailKind(kindParam)) return htmlResponse(shell, 200, CACHE_NO_STORE);
 
   // 3) id 가 uuid 형식이 아니면 애초에 글 id 가 아니다 — rewrite 의 `:id` 는 `/community/portfolio/write`
   //    같은 **예약 세그먼트도 함께 잡는다**(path-to-regexp 로는 구분할 수 없다). 여기서 셸 200 으로 돌려

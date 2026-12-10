@@ -300,3 +300,58 @@ describe('api/post-html — 본문 주입 (PR-B)', () => {
     expect(html).not.toContain('<article>');
   });
 });
+
+describe('api/post-html — 파이어족들 영상 글 (2026-12-10: 제목·설명만, 색인은 보류)', () => {
+  const FIRE_SHELL = SHELL.replace('</head>', '<meta name="robots" content="index, follow" /></head>');
+  const stubFire = (row: Record<string, unknown>) =>
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: unknown) =>
+        String(input).endsWith('/index.html')
+          ? new Response(FIRE_SHELL, { status: 200 })
+          : new Response(JSON.stringify([row]), { status: 200, headers: { 'content-type': 'application/json' } })
+      )
+    );
+
+  it('🔴 제목·설명을 그 글로 바꾸고 canonical 은 /community/firenow/<id>', async () => {
+    stubFire(publicRow({ kind: 'fire', title: '계좌가 30% 빠져도 버틴다는 월배당 이야기', description: '영상 요약' }));
+    const res = await call(`kind=fire&id=${POST_ID}`);
+    const html = await res.text();
+
+    expect(res.status).toBe(200);
+    expect(html).toContain('<title>계좌가 30% 빠져도 버틴다는 월배당 이야기 - Hungry Hippo</title>');
+    expect(html).toContain('content="영상 요약"');
+    expect(html).toContain(`href="https://snowball.test/community/firenow/${POST_ID}"`);
+    expect(html).not.toContain('/community/fire/');
+  });
+
+  it('🔴 사람 글이어도 noindex, follow — 색인은 아직 막는다', async () => {
+    stubFire(publicRow({ kind: 'fire' }));
+    const html = await (await call(`kind=fire&id=${POST_ID}`)).text();
+    expect(html).toContain('<meta name="robots" content="noindex, follow"');
+  });
+
+  it('설명이 없으면 파이어족들 기본 설명', async () => {
+    stubFire(publicRow({ kind: 'fire', description: null }));
+    const html = await (await call(`kind=fire&id=${POST_ID}`)).text();
+    expect(html).toContain('파이어족들에 소개된');
+  });
+
+  it('kind=fire 로 조회한다 (다른 종류 글이 firenow 주소로 열리지 않는다)', async () => {
+    stubFire(publicRow({ kind: 'fire' }));
+    await call(`kind=fire&id=${POST_ID}`);
+    const restCall = vi.mocked(fetch).mock.calls.map(([input]) => String(input)).find((url) => url.includes('/rest/v1/posts'));
+    expect(restCall).toContain('kind=eq.fire');
+  });
+
+  it('🔴 vercel.json: /community/firenow/:id 는 post-html 의 fire 로 간다', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { fileURLToPath } = await import('node:url');
+    const config = JSON.parse(readFileSync(fileURLToPath(new URL('../../vercel.json', import.meta.url)), 'utf8')) as {
+      rewrites: { source: string; destination: string }[];
+    };
+    const index = config.rewrites.findIndex((item) => item.source === '/community/firenow/:id');
+    expect(config.rewrites[index]?.destination).toBe('/api/post-html?kind=fire&id=:id');
+    expect(index).toBeLessThan(config.rewrites.findIndex((item) => item.source === '/(.*)'));
+  });
+});

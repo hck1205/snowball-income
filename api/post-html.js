@@ -155,16 +155,22 @@ var readSupabaseRestConfig = () => {
 // shared/lib/og/postsRest.ts
 var PUBLIC_POST_KINDS = ["portfolio", "board"];
 var isPublicPostKind = (value) => value !== null && PUBLIC_POST_KINDS.includes(value);
+var isPostDetailKind = (value) => value === "fire" || isPublicPostKind(value);
+var POST_DETAIL_SEGMENT = {
+  portfolio: "portfolio",
+  board: "board",
+  fire: "firenow"
+};
 var POST_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 var restHeaders = (anonKey) => ({
   apikey: anonKey,
   authorization: `Bearer ${anonKey}`,
   accept: "application/json"
 });
-var toRef = (row) => {
+var toRefWith = (row, isKind) => {
   const { id, kind, updated_at: updatedAt } = row;
   if (typeof id !== "string" || !POST_ID_PATTERN.test(id)) return null;
-  if (typeof kind !== "string" || !isPublicPostKind(kind)) return null;
+  if (typeof kind !== "string" || !isKind(kind)) return null;
   if (typeof updatedAt !== "string" || updatedAt.length === 0) return null;
   return { id, kind, updatedAt, userId: typeof row.user_id === "string" ? row.user_id : null };
 };
@@ -188,7 +194,7 @@ var fetchPublicPostMeta = async (kind, id) => {
     if (!Array.isArray(rows)) return { status: "unavailable" };
     if (rows.length === 0) return { status: "not-found" };
     const row = rows[0];
-    const ref = toRef(row);
+    const ref = toRefWith(row, isPostDetailKind);
     if (!ref || typeof row.title !== "string" || row.title.length === 0) return { status: "unavailable" };
     return {
       status: "ok",
@@ -2001,12 +2007,13 @@ var sanitizePostBody = (html2) => {
 var CACHE_POST = "public, max-age=0, s-maxage=300, stale-while-revalidate=604800";
 var FALLBACK_DESCRIPTION = {
   portfolio: "Hungry Hippo \uCEE4\uBBA4\uB2C8\uD2F0\uC5D0 \uACF5\uC720\uB41C \uBC30\uB2F9 \uD3EC\uD2B8\uD3F4\uB9AC\uC624 \uC2DC\uB098\uB9AC\uC624\uC785\uB2C8\uB2E4. \uC6D4 \uBC30\uB2F9\xB7\uBAA9\uD45C \uB2EC\uC131 \uC2DC\uC810\uC744 \uD655\uC778\uD574 \uBCF4\uC138\uC694.",
-  board: "Hungry Hippo \uC790\uC720\uAC8C\uC2DC\uD310\uC5D0 \uC62C\uB77C\uC628 \uAE00\uC785\uB2C8\uB2E4."
+  board: "Hungry Hippo \uC790\uC720\uAC8C\uC2DC\uD310\uC5D0 \uC62C\uB77C\uC628 \uAE00\uC785\uB2C8\uB2E4.",
+  fire: "Hungry Hippo \uD30C\uC774\uC5B4\uC871\uB4E4\uC5D0 \uC18C\uAC1C\uB41C \uBC30\uB2F9\xB7\uC870\uAE30 \uC740\uD1F4 \uC601\uC0C1\uC785\uB2C8\uB2E4."
 };
 var applyPostMeta = (shell, post, siteUrl) => {
   const title = withSiteTitleSuffix(post.title);
   const description = post.description ?? FALLBACK_DESCRIPTION[post.kind];
-  const canonical = `${siteUrl}/community/${post.kind}/${post.id}`;
+  const canonical = `${siteUrl}/community/${POST_DETAIL_SEGMENT[post.kind]}/${post.id}`;
   let html2 = shell;
   html2 = replaceTitleTag(html2, title);
   html2 = replaceMetaContent(html2, "name", "description", description);
@@ -2016,7 +2023,7 @@ var applyPostMeta = (shell, post, siteUrl) => {
   html2 = replaceMetaContent(html2, "property", "og:url", canonical);
   html2 = replaceMetaContent(html2, "name", "twitter:title", title);
   html2 = replaceMetaContent(html2, "name", "twitter:description", description);
-  if (!isPostIndexable(post.userId)) {
+  if (post.kind === "fire" || !isPostIndexable(post.userId)) {
     html2 = replaceMetaContent(html2, "name", "robots", "noindex, follow");
   }
   if (post.kind === "portfolio" && post.simSummary != null && typeof post.simSummary === "object") {
@@ -2037,7 +2044,7 @@ async function handler(request) {
   const id = searchParams.get("id") ?? "";
   const shell = await fetchShellHtml(origin);
   if (shell === null) return redirectToRoot(origin);
-  if (!isPublicPostKind(kindParam)) return htmlResponse(shell, 200, CACHE_NO_STORE);
+  if (!isPostDetailKind(kindParam)) return htmlResponse(shell, 200, CACHE_NO_STORE);
   if (!POST_ID_PATTERN.test(id)) return htmlResponse(shell, 200, CACHE_NO_STORE);
   const result = await fetchPublicPostMeta(kindParam, id);
   if (result.status === "unavailable") return htmlResponse(shell, 200, CACHE_NO_STORE);

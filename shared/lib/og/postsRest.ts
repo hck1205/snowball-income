@@ -27,6 +27,26 @@ export const isPublicPostKind = (value: string | null): value is PublicPostKind 
   value !== null && (PUBLIC_POST_KINDS as readonly string[]).includes(value);
 
 /**
+ * **상세 HTML(제목·설명)** 을 서버에서 박는 글 종류 — 사이트맵·목록 ISR(`PublicPostKind`)보다 넓다.
+ *
+ * `fire`(파이어족들 영상 글)는 2026-12-10 사용자 결정으로 **제목·설명만** 고친다: 크롤러·SNS 가 홈 제목을
+ * 보던 것을 글 제목으로 바꾸되, 사이트맵에는 넣지 않고 `noindex, follow` 로 둔다(영상 소개라 얇은 콘텐츠로
+ * 보일 수 있어 색인은 따로 정한다). 그래서 `PublicPostKind` 를 넓히지 않고 별도 타입으로 둔다 —
+ * 넓히면 사이트맵·목록에 조용히 딸려 들어간다.
+ */
+export type PostDetailKind = PublicPostKind | 'fire';
+
+export const isPostDetailKind = (value: string | null): value is PostDetailKind =>
+  value === 'fire' || isPublicPostKind(value);
+
+/** 종류 → 화면 경로 세그먼트. `fire` 만 이름이 다르다(`/community/firenow/<id>`, 라우터와 같은 값). */
+export const POST_DETAIL_SEGMENT: Record<PostDetailKind, string> = {
+  portfolio: 'portfolio',
+  board: 'board',
+  fire: 'firenow'
+};
+
+/**
  * posts.id 는 uuid(gen_random_uuid) 다. 형식 검사는 두 가지를 동시에 한다:
  *   1) PostgREST 에 쓰레기 값을 던지지 않는다(uuid 캐스트 에러 = 400).
  *   2) `/community/portfolio/write` 처럼 **id 가 아닌 예약 세그먼트**를 라우팅 단계가 아니라 여기서 걸러낸다
@@ -55,7 +75,9 @@ export type PublicPostListItem = {
 };
 
 /** 상세 메타 치환에 필요한 필드. description 은 본문 자동 발췌(글쓰기 트랙 결정)라 없을 수 있다. */
-export type PublicPostMeta = PublicPostRef & {
+export type PublicPostMeta = Omit<PublicPostRef, 'kind'> & {
+  /** 상세는 `fire` 까지 받는다(`PostDetailKind` 주석). */
+  kind: PostDetailKind;
   title: string;
   description: string | null;
   /**
@@ -103,13 +125,16 @@ type PostRestRow = {
   user_id?: unknown;
 };
 
-const toRef = (row: PostRestRow): PublicPostRef | null => {
+const toRefWith = <K extends string>(row: PostRestRow, isKind: (value: string | null) => value is K) => {
   const { id, kind, updated_at: updatedAt } = row;
   if (typeof id !== 'string' || !POST_ID_PATTERN.test(id)) return null;
-  if (typeof kind !== 'string' || !isPublicPostKind(kind)) return null;
+  if (typeof kind !== 'string' || !isKind(kind)) return null;
   if (typeof updatedAt !== 'string' || updatedAt.length === 0) return null;
   return { id, kind, updatedAt, userId: typeof row.user_id === 'string' ? row.user_id : null };
 };
+
+/** 사이트맵용 — `portfolio`·`board` 만(`fire` 는 사이트맵 제외, `PostDetailKind` 주석). */
+const toRef = (row: PostRestRow): PublicPostRef | null => toRefWith(row, isPublicPostKind);
 
 /** 목록 한 줄: id/kind 형식 + 비어 있지 않은 제목만 통과(updatedAt 은 목록에 불필요해 검증 안 함). */
 const toListItem = (row: PostRestRow): PublicPostListItem | null => {
@@ -161,7 +186,7 @@ export const fetchPublicPostRefs = async (limit: number = SITEMAP_POST_LIMIT): P
  * 상세 메타용 단건 조회. `kind` 까지 조건에 넣어 `/community/board/<포트폴리오 글 id>` 같은 **교차 경로**가
  * 성립하지 않게 한다(같은 글이 두 URL 로 색인되는 중복 콘텐츠 방지).
  */
-export const fetchPublicPostMeta = async (kind: PublicPostKind, id: string): Promise<PublicPostMetaResult> => {
+export const fetchPublicPostMeta = async (kind: PostDetailKind, id: string): Promise<PublicPostMetaResult> => {
   if (!POST_ID_PATTERN.test(id)) return { status: 'not-found' };
 
   const config = readSupabaseRestConfig();
@@ -188,7 +213,7 @@ export const fetchPublicPostMeta = async (kind: PublicPostKind, id: string): Pro
     if (rows.length === 0) return { status: 'not-found' };
 
     const row = rows[0];
-    const ref = toRef(row);
+    const ref = toRefWith(row, isPostDetailKind);
     if (!ref || typeof row.title !== 'string' || row.title.length === 0) return { status: 'unavailable' };
 
     return {
