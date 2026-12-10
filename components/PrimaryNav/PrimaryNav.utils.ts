@@ -38,7 +38,7 @@ import {
   DIVIDEND_TAX_PATH,
   RETIREMENT_INCOME_PATH,
   MARKET_FOMC_GUIDE_PATH,
-  MARKET_HOLIDAY_GUIDE_YEARS,
+  featuredHolidayGuideYear,
   MARKET_WEEK_GUIDE_PATH,
   SIMULATOR_PATH,
   dividendListPath,
@@ -183,9 +183,8 @@ export const PERSONAL_GROUP_ITEMS = [
  * 캘린더 — 배당 캘린더 + 미국 증시 캘린더. 둘 다 "언제"를 묻는 한 축이다.
  * 순서는 **내 것 → 시장 것**: 내가 고른 종목의 지급일, 그다음 시장 전체의 개폐장·발표 일정.
  */
-/** 올해(목록 안이면) 휴장일 지면. 목록 밖 해에는 첫 해. */
-const HOLIDAY_GUIDE_YEAR =
-  (MARKET_HOLIDAY_GUIDE_YEARS as readonly number[]).find((year) => year === new Date().getFullYear()) ?? MARKET_HOLIDAY_GUIDE_YEARS[0];
+/** 휴장일 지면 연도 — 12월엔 다음 해(`featuredHolidayGuideYear`). */
+const HOLIDAY_GUIDE_YEAR = featuredHolidayGuideYear();
 
 /*
  * 2026-11-11: 미국 증시 안내 지면 셋(이번 주 일정 · FOMC · 휴장일)을 미국 증시 캘린더 **뒤**에 붙였다 —

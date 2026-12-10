@@ -152,6 +152,20 @@ export const marketHolidayGuidePath = (year: number): string => `/market/us-holi
 export const MARKET_FOMC_GUIDE_PATH = '/market/fomc';
 export const MARKET_WEEK_GUIDE_PATH = '/market/this-week';
 
+/**
+ * 메뉴·캘린더가 "미국 증시 휴장일"로 가리킬 한 해(2026-12-11).
+ *
+ * 평소엔 올해다. 🔴 **12월에는 다음 해**다 — "2027 미국 증시 휴장일" 검색은 연말에 몰리는데, 메뉴가 올해
+ * 지면만 가리키면 다음 해 지면은 다른 안내 지면 안쪽에서만 링크돼 크롤러가 늦게 찾는다(2026-11-11 공개 뒤
+ * 한 달 동안 2027 지면 검색 유입 0). 목록 밖 해면 목록의 첫 해.
+ */
+export const featuredHolidayGuideYear = (today: Date = new Date()): number => {
+  const years = MARKET_HOLIDAY_GUIDE_YEARS as readonly number[];
+  const current = today.getFullYear();
+  const preferred = today.getMonth() === 11 ? current + 1 : current;
+  return years.includes(preferred) ? preferred : years.includes(current) ? current : years[0]!;
+};
+
 /** 주소의 연도 조각이 휴장일 지면인가. 목록에 있는 연도만. */
 export const parseMarketHolidayGuideYear = (segment: string | undefined): number | null => {
   if (!segment || !/^\d{4}$/.test(segment)) return null;

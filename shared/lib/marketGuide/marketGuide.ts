@@ -3,6 +3,9 @@ import {
   FOMC_MEETINGS,
   FOMC_STATEMENT_ET,
   MARKET_CALENDAR,
+  REGULAR_CLOSE_ET,
+  REGULAR_OPEN_ET,
+  daylightSavingRange,
   earlyClosesOfYear,
   etToKst,
   holidaysOfYear,
@@ -73,6 +76,65 @@ export const buildHolidayGuide = (year: number): HolidayGuideRow[] => {
   return [...holidays, ...earlyCloses].sort((a, b) => a.date.localeCompare(b.date));
 };
 
+/** 주말과 이어져 사흘을 쉬는 휴장일 — 월요일 휴장(토~월) · 금요일 휴장(금~일). */
+export type LongWeekendRow = {
+  readonly date: string;
+  readonly name: string;
+  /** `1월 16일 (토) ~ 1월 18일 (월)` */
+  readonly rangeLabel: string;
+};
+
+/** 정규장(미 동부 09:30~16:00)의 한국시각 — 서머타임 시작 · 종료일과 그 뒤의 시간. */
+export type SessionChangeRow = {
+  readonly date: string;
+  readonly dateLabel: string;
+  readonly kind: 'dstStart' | 'dstEnd';
+  /** `22:30 ~ 다음 날 05:00` */
+  readonly sessionKst: string;
+};
+
+export type HolidayGuideSummary = {
+  readonly holidayCount: number;
+  readonly earlyCloseCount: number;
+  readonly longWeekends: readonly LongWeekendRow[];
+  readonly sessionChanges: readonly SessionChangeRow[];
+};
+
+const shiftDays = (date: Date, days: number): Date => new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+
+const sessionKst = (daylightSaving: boolean): string =>
+  `${formatGuideKst(etToKst(REGULAR_OPEN_ET, daylightSaving))} ~ ${formatGuideKst(etToKst(REGULAR_CLOSE_ET, daylightSaving))}`;
+
+/**
+ * 휴장일 지면의 **요약과 덧붙임**(2026-12-11) — 휴장·조기폐장 일수, 주말과 이어지는 연휴, 서머타임에 따른
+ * 정규장 한국시각. 같은 검색어("미국 증시 휴장일 2027")로 경쟁하는 글들은 표 하나가 아니라 이것들을 함께
+ * 말한다 — 표 하나와 두 문장뿐이던 지면은 한 달 동안 검색 유입이 0이었다.
+ * 전부 휴장 큐레이션과 서머타임 규칙에서 **계산**한다(손으로 적은 날짜 없음).
+ */
+export const buildHolidaySummary = (year: number): HolidayGuideSummary => {
+  const holidays = holidaysOfYear(year);
+  const longWeekends = holidays.flatMap((holiday): LongWeekendRow[] => {
+    const parsed = parseCalendarDate(holiday.date);
+    if (!parsed) return [];
+    const weekday = parsed.getDay();
+    if (weekday !== 1 && weekday !== 5) return [];
+    const [from, to] = weekday === 1 ? [shiftDays(parsed, -2), parsed] : [parsed, shiftDays(parsed, 2)];
+    return [
+      {
+        date: holiday.date,
+        name: holiday.nameKo,
+        rangeLabel: `${formatGuideDate(toCalendarDate(from))} ~ ${formatGuideDate(toCalendarDate(to))}`
+      }
+    ];
+  });
+  const { start, end } = daylightSavingRange(year);
+  const sessionChanges: SessionChangeRow[] = [
+    { date: toCalendarDate(start), dateLabel: formatGuideDate(toCalendarDate(start)), kind: 'dstStart', sessionKst: sessionKst(true) },
+    { date: toCalendarDate(end), dateLabel: formatGuideDate(toCalendarDate(end)), kind: 'dstEnd', sessionKst: sessionKst(false) }
+  ];
+  return { holidayCount: holidays.length, earlyCloseCount: earlyClosesOfYear(year).length, longWeekends, sessionChanges };
+};
+
 // ── FOMC ─────────────────────────────────────────────────────────────────────
 
 export type FomcGuideRow = {
@@ -99,6 +161,30 @@ export const buildFomcGuide = (today: Date): FomcGuideRow[] => {
 
 /** 다음 FOMC(오늘 포함 이후 첫 회의). 없으면 null. */
 export const nextFomc = (today: Date): FomcGuideRow | null => buildFomcGuide(today).find((row) => !row.past) ?? null;
+
+export type FomcGuidePage = {
+  /** 지면이 다루는 해 — 남은 회의가 있는 해들. 전부 지났으면 마지막 해 하나. */
+  readonly years: readonly number[];
+  readonly rows: readonly FomcGuideRow[];
+  /** 연준이 아직 공시하지 않은 첫 해. */
+  readonly unannouncedYear: number;
+};
+
+const yearOf = (date: string): number => Number(date.slice(0, 4));
+
+/**
+ * `/market/fomc` 지면 — **남은 회의가 있는 해만** 보인다(2026-12-11).
+ * 2026년 마지막 회의(12/9)가 지나자 지면이 "지남" 여덟 줄만 남았고 제목은 "FOMC 일정 2026"이었다 —
+ * 연말에 사람들이 찾는 것은 다음 해 일정이다. 해가 바뀌는 것은 제목·표·안내가 모두 이 결과를 따른다.
+ */
+export const buildFomcGuidePage = (today: Date): FomcGuidePage => {
+  const all = buildFomcGuide(today);
+  const last = all[all.length - 1];
+  const lastYear = last ? yearOf(last.decisionDate) : today.getFullYear();
+  const upcoming = [...new Set(all.filter((row) => !row.past).map((row) => yearOf(row.decisionDate)))];
+  const years = upcoming.length > 0 ? upcoming : [lastYear];
+  return { years, rows: all.filter((row) => years.includes(yearOf(row.decisionDate))), unannouncedYear: lastYear + 1 };
+};
 
 // ── 이번 주 ───────────────────────────────────────────────────────────────────
 

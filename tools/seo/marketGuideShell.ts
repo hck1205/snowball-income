@@ -5,7 +5,7 @@ import {
   MARKET_WEEK_GUIDE_PATH,
   marketHolidayGuidePath
 } from '../../shared/constants/routes';
-import { buildFomcGuide, buildHolidayGuide, buildWeekGuide } from '../../shared/lib/marketGuide';
+import { buildFomcGuidePage, buildHolidayGuide, buildHolidaySummary, buildWeekGuide } from '../../shared/lib/marketGuide';
 import { escapeHtmlText } from '../../shared/lib/og';
 
 /**
@@ -40,33 +40,55 @@ const relatedNav = (current: string): string => {
 
 const wrap = (inner: string): string => `<div class="app-shell-fallback">${inner}</div>`;
 
-export const renderHolidayGuideShellBody = (year: number): string =>
-  wrap(
-    `<h1>${escapeHtmlText(copy.holidays.heroTitle(year))}</h1>` +
-      `<p>${escapeHtmlText(copy.holidays.lede(year))}</p>` +
+export const renderHolidayGuideShellBody = (year: number): string => {
+  const summary = buildHolidaySummary(year);
+  const holidays = copy.holidays;
+  const standard = summary.sessionChanges.find((row) => row.kind === 'dstEnd')?.sessionKst ?? '';
+  return wrap(
+    `<h1>${escapeHtmlText(holidays.heroTitle(year))}</h1>` +
+      `<p>${escapeHtmlText(holidays.lede(year, summary.holidayCount, summary.earlyCloseCount))}</p>` +
       table(
-        copy.holidays.tableCaption(year),
+        holidays.tableCaption(year),
         ['날짜', '휴장 사유', '거래'],
         buildHolidayGuide(year).map((row) => [row.dateLabel, row.name, row.note])
       ) +
-      `<p>${escapeHtmlText(copy.holidays.source)}</p>` +
+      (summary.longWeekends.length > 0
+        ? `<h2>${escapeHtmlText(holidays.longWeekends.title(year))}</h2>` +
+          `<p>${escapeHtmlText(holidays.longWeekends.lede(summary.longWeekends.length))}</p>` +
+          table(
+            holidays.longWeekends.title(year),
+            ['쉬는 기간', '휴장 사유'],
+            summary.longWeekends.map((row) => [row.rangeLabel, row.name])
+          )
+        : '') +
+      `<h2>${escapeHtmlText(holidays.session.title(year))}</h2>` +
+      table(
+        holidays.session.title(year),
+        ['구분', '날짜', '정규장 (한국시간)'],
+        summary.sessionChanges.map((row) => [holidays.session.kind[row.kind], row.dateLabel, row.sessionKst])
+      ) +
+      `<p>${escapeHtmlText(holidays.session.note(standard))}</p>` +
+      `<p>${escapeHtmlText(holidays.source)}</p>` +
       relatedNav(marketHolidayGuidePath(year))
   );
+};
 
-export const renderFomcGuideShellBody = (today: Date = new Date()): string =>
-  wrap(
-    `<h1>${escapeHtmlText(copy.fomc.heroTitle)}</h1>` +
+export const renderFomcGuideShellBody = (today: Date = new Date()): string => {
+  const page = buildFomcGuidePage(today);
+  return wrap(
+    `<h1>${escapeHtmlText(copy.fomc.heroTitle(page.years))}</h1>` +
       `<p>${escapeHtmlText(copy.fomc.lede)}</p>` +
       table(
-        copy.fomc.tableCaption,
+        copy.fomc.tableCaption(page.years),
         ['회의', '결정 발표 (한국시간)', '점도표'],
-        buildFomcGuide(today).map((row) => [row.meetingLabel, row.kstLabel, row.withProjections ? '발표' : '—'])
+        page.rows.map((row) => [row.meetingLabel, row.kstLabel, row.withProjections ? '발표' : '—'])
       ) +
       `<p>${escapeHtmlText(copy.fomc.projectionsNote)}</p>` +
-      `<p>${escapeHtmlText(copy.fomc.nextYearNote)}</p>` +
+      `<p>${escapeHtmlText(copy.fomc.nextYearNote(page.unannouncedYear))}</p>` +
       `<p>${escapeHtmlText(copy.fomc.source)}</p>` +
       relatedNav(MARKET_FOMC_GUIDE_PATH)
   );
+};
 
 export const renderWeekGuideShellBody = (today: Date = new Date()): string => {
   const rows = buildWeekGuide(today);

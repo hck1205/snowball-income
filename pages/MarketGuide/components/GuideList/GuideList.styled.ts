@@ -103,6 +103,21 @@ export const Note = styled.p`
   color: ${color.textSecondary};
 `;
 
+/** 지면 안의 두 번째 · 세 번째 덩어리(휴장일 지면의 연휴 · 정규장 시간, 2026-12-11). */
+export const Section = styled.section`
+  display: grid;
+  gap: ${space[2]};
+`;
+
+export const SectionHead = styled.h2`
+  margin: 0;
+  padding-bottom: ${space[1]};
+  border-bottom: 1px solid ${color.border};
+  font-size: ${font.size.lg};
+  font-weight: ${font.weight.bold};
+  color: ${color.text};
+`;
+
 export const Footnotes = styled.div`
   display: grid;
   gap: ${space[2]};

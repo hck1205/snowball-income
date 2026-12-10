@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Landmark } from 'lucide-react';
 import { PageHero } from '@/components/common';
-import { buildFomcGuide } from '@/shared/lib/marketGuide';
+import { buildFomcGuidePage } from '@/shared/lib/marketGuide';
 import { MARKET_GUIDE_COPY } from '../../copy';
 import { DateBadge } from '../DateBadge';
 import { Badge, Footnotes, List, Note, Row, RowMain, RowSide, RowSub, RowTitle, SideValue } from '../GuideList';
@@ -13,13 +13,14 @@ export type FomcSectionProps = {
   readonly today: Date;
 };
 
-/** `/market/fomc` — 공시된 FOMC 회의와 성명 발표 한국시각. */
+/** `/market/fomc` — 남은 회의가 있는 해의 FOMC 회의와 성명 발표 한국시각(`buildFomcGuidePage`). */
 export default function FomcSection({ today }: FomcSectionProps) {
-  const rows = useMemo(() => buildFomcRowViews(buildFomcGuide(today)), [today]);
+  const page = useMemo(() => buildFomcGuidePage(today), [today]);
+  const rows = useMemo(() => buildFomcRowViews(page.rows), [page]);
   return (
     <>
-      <PageHero title={copy.heroTitle} titleAs="h1" lede={copy.lede} icon={<Landmark aria-hidden />} />
-      <List aria-label={copy.tableCaption}>
+      <PageHero title={copy.heroTitle(page.years)} titleAs="h1" lede={copy.lede} icon={<Landmark aria-hidden />} />
+      <List aria-label={copy.tableCaption(page.years)}>
         {rows.map((row) => (
           <Row key={row.key} state={row.state}>
             <DateBadge date={row.date} />
@@ -37,7 +38,7 @@ export default function FomcSection({ today }: FomcSectionProps) {
       </List>
       <Footnotes>
         <Note>{copy.projectionsNote}</Note>
-        <Note>{copy.nextYearNote}</Note>
+        <Note>{copy.nextYearNote(page.unannouncedYear)}</Note>
         <Note>{copy.source}</Note>
       </Footnotes>
     </>

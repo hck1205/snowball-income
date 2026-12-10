@@ -20,7 +20,7 @@ export default function MarketGuidePage({ guide }: MarketGuidePageProps) {
   const year = guide === 'holidays' ? parseMarketHolidayGuideYear(yearSegment) : null;
   const today = useMemo(() => new Date(), []);
   const currentPath = guidePath(guide, year);
-  useDocumentMeta({ ...guideMeta(guide, year), pathname: currentPath });
+  useDocumentMeta({ ...guideMeta(guide, year, today), pathname: currentPath });
 
   if (guide === 'holidays' && !year) return <Navigate to={marketHolidayGuidePath(MARKET_HOLIDAY_GUIDE_YEARS[0])} replace />;
 
