@@ -114,6 +114,8 @@ const ROUTES = [
   { path: '/dividend/how-much', priority: '0.7', changefreq: 'weekly' },
   /* 미국 배당 세금·건보료 계산기(2026-11-12). 세법·보험료율은 연 단위로 바뀌어 monthly. */
   { path: '/dividend/tax', priority: '0.7', changefreq: 'monthly' },
+  /* 이번 달 배당락일(2026-12-11). 배당 공시를 매주 갱신하므로 weekly. */
+  { path: '/dividend/ex-dates', priority: '0.7', changefreq: 'weekly' },
   /* 은퇴 후 월 소득 계산기(2026-11-13). 세율·보험료율 연 단위 → monthly. */
   { path: '/retirement/income', priority: '0.7', changefreq: 'monthly' },
   /*

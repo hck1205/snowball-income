@@ -24,6 +24,7 @@ import { COMMUNITY_COPY } from '@/shared/constants/community';
 import { ABOUT_PATH,
   INVESTOR_TYPE_PATH,
   DIVIDEND_LIST_HUB_PATH,
+  DIVIDEND_EX_DATES_PATH,
   DIVIDEND_LIST_IDS,
   DIVIDEND_TARGET_PATH,
   DIVIDEND_TAX_PATH,
@@ -188,6 +189,9 @@ const HippoStatsPage = lazy(() => import('@/pages/HippoStats/HippoStatsPage'));
  * 등록은 노출 결정 전까지 하지 않는다(주소를 아는 사람만 들어오는 상태).
  */
 const DividendCalendarPage = lazy(() => import('@/pages/DividendCalendar/DividendCalendarPage'));
+
+/** 이번 달 배당락일(`/dividend/ex-dates`, 2026-12-11) — 종목 공시를 날짜순으로 모은 검색 지면. 같은 `lazy` 격리. */
+const DividendExDatesPage = lazy(() => import('@/pages/DividendExDates/DividendExDatesPage'));
 
 /**
  * 내 포트폴리오(`/dividend/portfolio`) — 배당 캘린더와 같은 `lazy` 격리.
@@ -628,6 +632,14 @@ export const routes: RouteObject[] = [
         element: (
           <Suspense fallback={null}>
             <DividendCalendarPage />
+          </Suspense>
+        )
+      },
+      {
+        path: DIVIDEND_EX_DATES_PATH,
+        element: (
+          <Suspense fallback={null}>
+            <DividendExDatesPage />
           </Suspense>
         )
       },
