@@ -14126,6 +14126,1327 @@ var withPayDateTitle = (metaTitle, ticker, hasSchedule) => {
   return metaTitle.startsWith(`${ticker} `) ? `${ticker} \uBC30\uB2F9\uC77C\xB7${metaTitle.slice(ticker.length + 1)}` : metaTitle;
 };
 
+// shared/constants/dividendSchedule/dividendSchedule.generated.json
+var dividendSchedule_generated_default = {
+  generatedAt: "2026-12-10",
+  rangeStart: "2026-09-02",
+  rangeEnd: "2027-01-22",
+  dividends: [
+    {
+      ticker: "AAPL",
+      exDate: "2026-11-12",
+      payDate: "2026-11-16",
+      amount: 0.27,
+      announcedDate: "2026-11-02"
+    },
+    {
+      ticker: "ABBV",
+      exDate: "2026-10-15",
+      payDate: null,
+      amount: 1.73,
+      announcedDate: null
+    },
+    {
+      ticker: "ADP",
+      exDate: "2026-09-11",
+      payDate: "2026-10-01",
+      amount: 1.7,
+      announcedDate: "2026-08-05"
+    },
+    {
+      ticker: "ADP",
+      exDate: "2026-12-11",
+      payDate: "2027-01-01",
+      amount: 1.9,
+      announcedDate: "2026-11-10"
+    },
+    {
+      ticker: "AMGN",
+      exDate: "2026-11-20",
+      payDate: "2026-12-11",
+      amount: 2.52,
+      announcedDate: "2026-10-27"
+    },
+    {
+      ticker: "AMT",
+      exDate: "2026-09-30",
+      payDate: null,
+      amount: 1.79,
+      announcedDate: null
+    },
+    {
+      ticker: "ASML",
+      exDate: "2026-10-27",
+      payDate: "2026-11-04",
+      amount: 2.095824,
+      announcedDate: "2026-10-15"
+    },
+    {
+      ticker: "AVGO",
+      exDate: "2026-09-21",
+      payDate: "2026-09-30",
+      amount: 0.65,
+      announcedDate: "2026-09-01"
+    },
+    {
+      ticker: "AXP",
+      exDate: "2026-10-09",
+      payDate: null,
+      amount: 0.95,
+      announcedDate: null
+    },
+    {
+      ticker: "BAC",
+      exDate: "2026-09-04",
+      payDate: null,
+      amount: 0.32,
+      announcedDate: null
+    },
+    {
+      ticker: "BAC",
+      exDate: "2026-12-04",
+      payDate: null,
+      amount: 0.32,
+      announcedDate: null
+    },
+    {
+      ticker: "CAT",
+      exDate: "2026-10-26",
+      payDate: null,
+      amount: 1.63,
+      announcedDate: null
+    },
+    {
+      ticker: "CGDV",
+      exDate: "2026-09-30",
+      payDate: null,
+      amount: 0.152,
+      announcedDate: null
+    },
+    {
+      ticker: "CL",
+      exDate: "2026-10-20",
+      payDate: null,
+      amount: 0.53,
+      announcedDate: null
+    },
+    {
+      ticker: "COST",
+      exDate: "2026-10-30",
+      payDate: "2026-11-13",
+      amount: 1.47,
+      announcedDate: "2026-10-14"
+    },
+    {
+      ticker: "COST",
+      exDate: "2026-11-24",
+      payDate: "2026-12-04",
+      amount: 30,
+      announcedDate: "2026-11-10"
+    },
+    {
+      ticker: "CSCO",
+      exDate: "2026-10-02",
+      payDate: "2026-10-21",
+      amount: 0.42,
+      announcedDate: "2026-08-12"
+    },
+    {
+      ticker: "CSCO",
+      exDate: "2027-01-04",
+      payDate: "2027-01-20",
+      amount: 0.42,
+      announcedDate: "2026-11-12"
+    },
+    {
+      ticker: "CVS",
+      exDate: "2026-10-22",
+      payDate: null,
+      amount: 0.665,
+      announcedDate: null
+    },
+    {
+      ticker: "CVX",
+      exDate: "2026-11-18",
+      payDate: null,
+      amount: 1.78,
+      announcedDate: null
+    },
+    {
+      ticker: "DE",
+      exDate: "2026-09-30",
+      payDate: null,
+      amount: 1.62,
+      announcedDate: null
+    },
+    {
+      ticker: "DES",
+      exDate: "2026-09-25",
+      payDate: null,
+      amount: 0.12,
+      announcedDate: null
+    },
+    {
+      ticker: "DES",
+      exDate: "2026-10-27",
+      payDate: null,
+      amount: 0.05,
+      announcedDate: null
+    },
+    {
+      ticker: "DES",
+      exDate: "2026-11-24",
+      payDate: null,
+      amount: 0.06,
+      announcedDate: null
+    },
+    {
+      ticker: "DGRO",
+      exDate: "2026-09-15",
+      payDate: null,
+      amount: 0.385,
+      announcedDate: null
+    },
+    {
+      ticker: "DGRW",
+      exDate: "2026-09-25",
+      payDate: "2026-09-29",
+      amount: 0.17,
+      announcedDate: "2026-09-24"
+    },
+    {
+      ticker: "DGRW",
+      exDate: "2026-10-27",
+      payDate: "2026-10-29",
+      amount: 0.07,
+      announcedDate: "2026-10-26"
+    },
+    {
+      ticker: "DGRW",
+      exDate: "2026-11-24",
+      payDate: "2026-11-27",
+      amount: 0.055,
+      announcedDate: "2026-11-23"
+    },
+    {
+      ticker: "DHS",
+      exDate: "2026-09-25",
+      payDate: null,
+      amount: 0.315,
+      announcedDate: null
+    },
+    {
+      ticker: "DHS",
+      exDate: "2026-10-27",
+      payDate: null,
+      amount: 0.31,
+      announcedDate: null
+    },
+    {
+      ticker: "DHS",
+      exDate: "2026-11-24",
+      payDate: null,
+      amount: 0.32,
+      announcedDate: null
+    },
+    {
+      ticker: "DIA",
+      exDate: "2026-09-18",
+      payDate: null,
+      amount: 1.192,
+      announcedDate: null
+    },
+    {
+      ticker: "DIA",
+      exDate: "2026-10-16",
+      payDate: null,
+      amount: 0.114,
+      announcedDate: null
+    },
+    {
+      ticker: "DIA",
+      exDate: "2026-11-20",
+      payDate: null,
+      amount: 0.546,
+      announcedDate: null
+    },
+    {
+      ticker: "DIVO",
+      exDate: "2026-09-29",
+      payDate: null,
+      amount: 0.189,
+      announcedDate: null
+    },
+    {
+      ticker: "DIVO",
+      exDate: "2026-10-29",
+      payDate: null,
+      amount: 0.191,
+      announcedDate: null
+    },
+    {
+      ticker: "DIVO",
+      exDate: "2026-11-27",
+      payDate: null,
+      amount: 0.181,
+      announcedDate: null
+    },
+    {
+      ticker: "DLN",
+      exDate: "2026-09-25",
+      payDate: null,
+      amount: 0.195,
+      announcedDate: null
+    },
+    {
+      ticker: "DLN",
+      exDate: "2026-10-27",
+      payDate: null,
+      amount: 0.115,
+      announcedDate: null
+    },
+    {
+      ticker: "DLN",
+      exDate: "2026-11-24",
+      payDate: null,
+      amount: 0.125,
+      announcedDate: null
+    },
+    {
+      ticker: "DON",
+      exDate: "2026-09-25",
+      payDate: null,
+      amount: 0.12,
+      announcedDate: null
+    },
+    {
+      ticker: "DON",
+      exDate: "2026-10-27",
+      payDate: null,
+      amount: 0.085,
+      announcedDate: null
+    },
+    {
+      ticker: "DON",
+      exDate: "2026-11-24",
+      payDate: null,
+      amount: 0.125,
+      announcedDate: null
+    },
+    {
+      ticker: "DVY",
+      exDate: "2026-09-15",
+      payDate: "2026-09-18",
+      amount: 1.329141,
+      announcedDate: "2026-09-14"
+    },
+    {
+      ticker: "DWX",
+      exDate: "2026-09-21",
+      payDate: null,
+      amount: 0.375,
+      announcedDate: null
+    },
+    {
+      ticker: "ED",
+      exDate: "2026-11-18",
+      payDate: null,
+      amount: 0.888,
+      announcedDate: null
+    },
+    {
+      ticker: "ENB",
+      exDate: "2026-11-13",
+      payDate: null,
+      amount: 0.68,
+      announcedDate: null
+    },
+    {
+      ticker: "FDL",
+      exDate: "2026-09-24",
+      payDate: null,
+      amount: 0.514,
+      announcedDate: null
+    },
+    {
+      ticker: "FDVV",
+      exDate: "2026-09-18",
+      payDate: null,
+      amount: 0.362,
+      announcedDate: null
+    },
+    {
+      ticker: "GD",
+      exDate: "2026-10-09",
+      payDate: null,
+      amount: 1.59,
+      announcedDate: null
+    },
+    {
+      ticker: "GOOGL",
+      exDate: "2026-09-04",
+      payDate: "2026-09-14",
+      amount: 0.22,
+      announcedDate: "2026-07-22"
+    },
+    {
+      ticker: "GOOGL",
+      exDate: "2026-12-07",
+      payDate: "2026-12-14",
+      amount: 0.22,
+      announcedDate: "2026-10-27"
+    },
+    {
+      ticker: "GS",
+      exDate: "2026-12-02",
+      payDate: null,
+      amount: 5,
+      announcedDate: null
+    },
+    {
+      ticker: "HD",
+      exDate: "2026-09-03",
+      payDate: null,
+      amount: 2.33,
+      announcedDate: null
+    },
+    {
+      ticker: "HD",
+      exDate: "2026-12-03",
+      payDate: null,
+      amount: 2.33,
+      announcedDate: null
+    },
+    {
+      ticker: "HDV",
+      exDate: "2026-09-16",
+      payDate: null,
+      amount: 0.056,
+      announcedDate: null
+    },
+    {
+      ticker: "HDV",
+      exDate: "2026-10-21",
+      payDate: null,
+      amount: 0.106,
+      announcedDate: null
+    },
+    {
+      ticker: "HDV",
+      exDate: "2026-11-18",
+      payDate: null,
+      amount: 0.065,
+      announcedDate: null
+    },
+    {
+      ticker: "IBM",
+      exDate: "2026-11-10",
+      payDate: null,
+      amount: 1.69,
+      announcedDate: null
+    },
+    {
+      ticker: "IDV",
+      exDate: "2026-09-15",
+      payDate: null,
+      amount: 0.53,
+      announcedDate: null
+    },
+    {
+      ticker: "IDVO",
+      exDate: "2026-09-29",
+      payDate: null,
+      amount: 0.212,
+      announcedDate: null
+    },
+    {
+      ticker: "IDVO",
+      exDate: "2026-10-29",
+      payDate: null,
+      amount: 0.202,
+      announcedDate: null
+    },
+    {
+      ticker: "IDVO",
+      exDate: "2026-11-27",
+      payDate: null,
+      amount: 0.181,
+      announcedDate: null
+    },
+    {
+      ticker: "ITW",
+      exDate: "2026-09-30",
+      payDate: null,
+      amount: 1.72,
+      announcedDate: null
+    },
+    {
+      ticker: "IVV",
+      exDate: "2026-09-15",
+      payDate: null,
+      amount: 2.203,
+      announcedDate: null
+    },
+    {
+      ticker: "JEPI",
+      exDate: "2026-10-01",
+      payDate: null,
+      amount: 0.341,
+      announcedDate: null
+    },
+    {
+      ticker: "JEPI",
+      exDate: "2026-11-02",
+      payDate: null,
+      amount: 0.347,
+      announcedDate: null
+    },
+    {
+      ticker: "JEPI",
+      exDate: "2026-12-01",
+      payDate: null,
+      amount: 0.409,
+      announcedDate: null
+    },
+    {
+      ticker: "JEPQ",
+      exDate: "2026-10-01",
+      payDate: "2026-10-05",
+      amount: 0.56687,
+      announcedDate: "2026-09-30"
+    },
+    {
+      ticker: "JEPQ",
+      exDate: "2026-11-02",
+      payDate: "2026-11-04",
+      amount: 0.53922,
+      announcedDate: "2026-10-30"
+    },
+    {
+      ticker: "JEPQ",
+      exDate: "2026-12-01",
+      payDate: "2026-12-03",
+      amount: 0.64041,
+      announcedDate: "2026-11-30"
+    },
+    {
+      ticker: "JNJ",
+      exDate: "2026-11-24",
+      payDate: null,
+      amount: 1.34,
+      announcedDate: null
+    },
+    {
+      ticker: "JPM",
+      exDate: "2026-10-06",
+      payDate: null,
+      amount: 1.65,
+      announcedDate: null
+    },
+    {
+      ticker: "KMB",
+      exDate: "2026-09-04",
+      payDate: "2026-10-02",
+      amount: 1.28,
+      announcedDate: "2026-08-03"
+    },
+    {
+      ticker: "KMB",
+      exDate: "2026-12-04",
+      payDate: "2027-01-05",
+      amount: 1.28,
+      announcedDate: "2026-11-11"
+    },
+    {
+      ticker: "KO",
+      exDate: "2026-09-15",
+      payDate: null,
+      amount: 0.53,
+      announcedDate: null
+    },
+    {
+      ticker: "KO",
+      exDate: "2026-12-01",
+      payDate: null,
+      amount: 0.53,
+      announcedDate: null
+    },
+    {
+      ticker: "LLY",
+      exDate: "2026-11-13",
+      payDate: null,
+      amount: 1.73,
+      announcedDate: null
+    },
+    {
+      ticker: "LOW",
+      exDate: "2026-10-21",
+      payDate: null,
+      amount: 1.25,
+      announcedDate: null
+    },
+    {
+      ticker: "MA",
+      exDate: "2026-10-09",
+      payDate: null,
+      amount: 0.87,
+      announcedDate: null
+    },
+    {
+      ticker: "MCD",
+      exDate: "2026-12-01",
+      payDate: null,
+      amount: 1.93,
+      announcedDate: null
+    },
+    {
+      ticker: "META",
+      exDate: "2026-09-21",
+      payDate: "2026-09-28",
+      amount: 0.525,
+      announcedDate: "2026-09-10"
+    },
+    {
+      ticker: "META",
+      exDate: "2026-12-14",
+      payDate: "2026-12-22",
+      amount: 0.525,
+      announcedDate: "2026-12-03"
+    },
+    {
+      ticker: "MGK",
+      exDate: "2026-09-28",
+      payDate: null,
+      amount: 0.077,
+      announcedDate: null
+    },
+    {
+      ticker: "MMM",
+      exDate: "2026-11-13",
+      payDate: null,
+      amount: 0.78,
+      announcedDate: null
+    },
+    {
+      ticker: "MO",
+      exDate: "2026-09-15",
+      payDate: null,
+      amount: 1.11,
+      announcedDate: null
+    },
+    {
+      ticker: "MRK",
+      exDate: "2026-09-15",
+      payDate: null,
+      amount: 0.85,
+      announcedDate: null
+    },
+    {
+      ticker: "MS",
+      exDate: "2026-10-30",
+      payDate: null,
+      amount: 1.15,
+      announcedDate: null
+    },
+    {
+      ticker: "MSFT",
+      exDate: "2026-11-19",
+      payDate: "2026-12-10",
+      amount: 0.98,
+      announcedDate: "2026-09-15"
+    },
+    {
+      ticker: "NEE",
+      exDate: "2026-11-27",
+      payDate: null,
+      amount: 0.623,
+      announcedDate: null
+    },
+    {
+      ticker: "NOBL",
+      exDate: "2026-09-23",
+      payDate: null,
+      amount: 0.283,
+      announcedDate: null
+    },
+    {
+      ticker: "NVDA",
+      exDate: "2026-09-10",
+      payDate: "2026-10-01",
+      amount: 0.25,
+      announcedDate: "2026-08-26"
+    },
+    {
+      ticker: "NVDA",
+      exDate: "2026-12-02",
+      payDate: "2026-12-23",
+      amount: 0.25,
+      announcedDate: "2026-11-17"
+    },
+    {
+      ticker: "O",
+      exDate: "2026-09-30",
+      payDate: null,
+      amount: 0.272,
+      announcedDate: null
+    },
+    {
+      ticker: "O",
+      exDate: "2026-10-30",
+      payDate: null,
+      amount: 0.272,
+      announcedDate: null
+    },
+    {
+      ticker: "O",
+      exDate: "2026-11-30",
+      payDate: null,
+      amount: 0.274,
+      announcedDate: null
+    },
+    {
+      ticker: "ORCL",
+      exDate: "2026-10-09",
+      payDate: null,
+      amount: 0.5,
+      announcedDate: null
+    },
+    {
+      ticker: "PEP",
+      exDate: "2026-09-04",
+      payDate: "2026-09-30",
+      amount: 1.48,
+      announcedDate: "2026-07-17"
+    },
+    {
+      ticker: "PEP",
+      exDate: "2026-12-04",
+      payDate: "2027-01-06",
+      amount: 1.48,
+      announcedDate: "2026-11-18"
+    },
+    {
+      ticker: "PEY",
+      exDate: "2026-09-21",
+      payDate: "2026-09-25",
+      amount: 0.09315,
+      announcedDate: "2026-12-10"
+    },
+    {
+      ticker: "PEY",
+      exDate: "2026-10-19",
+      payDate: "2026-10-23",
+      amount: 0.09881,
+      announcedDate: "2026-12-10"
+    },
+    {
+      ticker: "PEY",
+      exDate: "2026-11-23",
+      payDate: "2026-11-27",
+      amount: 0.09952,
+      announcedDate: "2026-12-10"
+    },
+    {
+      ticker: "PFE",
+      exDate: "2026-11-06",
+      payDate: null,
+      amount: 0.43,
+      announcedDate: null
+    },
+    {
+      ticker: "PG",
+      exDate: "2026-10-23",
+      payDate: null,
+      amount: 1.089,
+      announcedDate: null
+    },
+    {
+      ticker: "PLD",
+      exDate: "2026-09-16",
+      payDate: null,
+      amount: 1.07,
+      announcedDate: null
+    },
+    {
+      ticker: "QCOM",
+      exDate: "2026-09-03",
+      payDate: "2026-09-24",
+      amount: 0.92,
+      announcedDate: "2026-07-09"
+    },
+    {
+      ticker: "QCOM",
+      exDate: "2026-12-03",
+      payDate: "2026-12-17",
+      amount: 0.92,
+      announcedDate: "2026-10-08"
+    },
+    {
+      ticker: "QLD",
+      exDate: "2026-09-23",
+      payDate: null,
+      amount: 0.027,
+      announcedDate: null
+    },
+    {
+      ticker: "QQQ",
+      exDate: "2026-09-21",
+      payDate: "2026-10-08",
+      amount: 0.75143,
+      announcedDate: "2026-12-10"
+    },
+    {
+      ticker: "QQQI",
+      exDate: "2026-09-16",
+      payDate: "2026-09-18",
+      amount: 0.6339,
+      announcedDate: "2026-09-15"
+    },
+    {
+      ticker: "QQQI",
+      exDate: "2026-10-21",
+      payDate: "2026-10-23",
+      amount: 0.6343,
+      announcedDate: "2026-10-20"
+    },
+    {
+      ticker: "QQQI",
+      exDate: "2026-11-18",
+      payDate: "2026-11-20",
+      amount: 0.5838,
+      announcedDate: "2026-11-17"
+    },
+    {
+      ticker: "QQQM",
+      exDate: "2026-09-21",
+      payDate: "2026-09-25",
+      amount: 0.31266,
+      announcedDate: "2026-12-10"
+    },
+    {
+      ticker: "QYLD",
+      exDate: "2026-09-21",
+      payDate: "2026-09-24",
+      amount: 0.1767,
+      announcedDate: "2026-09-18"
+    },
+    {
+      ticker: "QYLD",
+      exDate: "2026-10-19",
+      payDate: "2026-10-22",
+      amount: 0.1826,
+      announcedDate: "2026-10-16"
+    },
+    {
+      ticker: "QYLD",
+      exDate: "2026-11-23",
+      payDate: "2026-11-27",
+      amount: 0.1587,
+      announcedDate: "2026-11-20"
+    },
+    {
+      ticker: "RDVY",
+      exDate: "2026-09-24",
+      payDate: "2026-09-30",
+      amount: 0.1521,
+      announcedDate: "2026-09-23"
+    },
+    {
+      ticker: "RTX",
+      exDate: "2026-11-20",
+      payDate: null,
+      amount: 0.73,
+      announcedDate: null
+    },
+    {
+      ticker: "RYLD",
+      exDate: "2026-09-21",
+      payDate: null,
+      amount: 0.148,
+      announcedDate: null
+    },
+    {
+      ticker: "RYLD",
+      exDate: "2026-10-19",
+      payDate: null,
+      amount: 0.148,
+      announcedDate: null
+    },
+    {
+      ticker: "RYLD",
+      exDate: "2026-11-23",
+      payDate: null,
+      amount: 0.145,
+      announcedDate: null
+    },
+    {
+      ticker: "SBUX",
+      exDate: "2026-11-13",
+      payDate: "2026-11-27",
+      amount: 0.63,
+      announcedDate: "2026-09-16"
+    },
+    {
+      ticker: "SCHD",
+      exDate: "2026-09-23",
+      payDate: null,
+      amount: 0.267,
+      announcedDate: null
+    },
+    {
+      ticker: "SCHD",
+      exDate: "2026-12-09",
+      payDate: null,
+      amount: 0.28,
+      announcedDate: null
+    },
+    {
+      ticker: "SCHG",
+      exDate: "2026-09-23",
+      payDate: null,
+      amount: 0.037,
+      announcedDate: null
+    },
+    {
+      ticker: "SCHG",
+      exDate: "2026-12-09",
+      payDate: null,
+      amount: 0.052,
+      announcedDate: null
+    },
+    {
+      ticker: "SCHH",
+      exDate: "2026-09-23",
+      payDate: null,
+      amount: 0.173,
+      announcedDate: null
+    },
+    {
+      ticker: "SCHH",
+      exDate: "2026-12-09",
+      payDate: null,
+      amount: 0.233,
+      announcedDate: null
+    },
+    {
+      ticker: "SCHY",
+      exDate: "2026-09-23",
+      payDate: null,
+      amount: 0.316,
+      announcedDate: null
+    },
+    {
+      ticker: "SDVY",
+      exDate: "2026-09-24",
+      payDate: "2026-09-30",
+      amount: 0.1002,
+      announcedDate: "2026-09-23"
+    },
+    {
+      ticker: "SDY",
+      exDate: "2026-09-21",
+      payDate: null,
+      amount: 0.917,
+      announcedDate: null
+    },
+    {
+      ticker: "SOXL",
+      exDate: "2026-09-22",
+      payDate: null,
+      amount: 0.093,
+      announcedDate: null
+    },
+    {
+      ticker: "SPGI",
+      exDate: "2026-11-25",
+      payDate: null,
+      amount: 0.97,
+      announcedDate: null
+    },
+    {
+      ticker: "SPHD",
+      exDate: "2026-09-21",
+      payDate: null,
+      amount: 0.202,
+      announcedDate: null
+    },
+    {
+      ticker: "SPHD",
+      exDate: "2026-10-19",
+      payDate: null,
+      amount: 0.201,
+      announcedDate: null
+    },
+    {
+      ticker: "SPHD",
+      exDate: "2026-11-23",
+      payDate: null,
+      amount: 0.194,
+      announcedDate: null
+    },
+    {
+      ticker: "SPXL",
+      exDate: "2026-09-22",
+      payDate: null,
+      amount: 0.31,
+      announcedDate: null
+    },
+    {
+      ticker: "SPY",
+      exDate: "2026-09-18",
+      payDate: null,
+      amount: 1.889,
+      announcedDate: null
+    },
+    {
+      ticker: "SPYD",
+      exDate: "2026-09-21",
+      payDate: null,
+      amount: 0.518,
+      announcedDate: null
+    },
+    {
+      ticker: "SPYI",
+      exDate: "2026-09-16",
+      payDate: null,
+      amount: 0.534,
+      announcedDate: null
+    },
+    {
+      ticker: "SPYI",
+      exDate: "2026-10-21",
+      payDate: null,
+      amount: 0.509,
+      announcedDate: null
+    },
+    {
+      ticker: "SPYI",
+      exDate: "2026-11-18",
+      payDate: null,
+      amount: 0.516,
+      announcedDate: null
+    },
+    {
+      ticker: "SSO",
+      exDate: "2026-09-23",
+      payDate: null,
+      amount: 0.118,
+      announcedDate: null
+    },
+    {
+      ticker: "T",
+      exDate: "2026-10-09",
+      payDate: null,
+      amount: 0.278,
+      announcedDate: null
+    },
+    {
+      ticker: "TGT",
+      exDate: "2026-11-10",
+      payDate: null,
+      amount: 1.16,
+      announcedDate: null
+    },
+    {
+      ticker: "TNA",
+      exDate: "2026-09-22",
+      payDate: null,
+      amount: 0.042,
+      announcedDate: null
+    },
+    {
+      ticker: "TQQQ",
+      exDate: "2026-09-23",
+      payDate: "2026-09-29",
+      amount: 0.156012,
+      announcedDate: "2026-09-22"
+    },
+    {
+      ticker: "TSM",
+      exDate: "2026-09-16",
+      payDate: null,
+      amount: 1.107,
+      announcedDate: null
+    },
+    {
+      ticker: "TXN",
+      exDate: "2026-10-30",
+      payDate: "2026-11-10",
+      amount: 1.52,
+      announcedDate: "2026-10-15"
+    },
+    {
+      ticker: "UNH",
+      exDate: "2026-09-14",
+      payDate: null,
+      amount: 2.32,
+      announcedDate: null
+    },
+    {
+      ticker: "UNH",
+      exDate: "2026-12-07",
+      payDate: null,
+      amount: 2.32,
+      announcedDate: null
+    },
+    {
+      ticker: "UNP",
+      exDate: "2026-12-04",
+      payDate: null,
+      amount: 1.42,
+      announcedDate: null
+    },
+    {
+      ticker: "UPRO",
+      exDate: "2026-09-23",
+      payDate: null,
+      amount: 0.27,
+      announcedDate: null
+    },
+    {
+      ticker: "UPS",
+      exDate: "2026-11-16",
+      payDate: null,
+      amount: 1.64,
+      announcedDate: null
+    },
+    {
+      ticker: "USD",
+      exDate: "2026-09-23",
+      payDate: null,
+      amount: 0.132,
+      announcedDate: null
+    },
+    {
+      ticker: "V",
+      exDate: "2026-11-10",
+      payDate: null,
+      amount: 0.78,
+      announcedDate: null
+    },
+    {
+      ticker: "VGT",
+      exDate: "2026-09-23",
+      payDate: null,
+      amount: 0.147,
+      announcedDate: null
+    },
+    {
+      ticker: "VICI",
+      exDate: "2026-09-17",
+      payDate: null,
+      amount: 0.46,
+      announcedDate: null
+    },
+    {
+      ticker: "VIG",
+      exDate: "2026-09-28",
+      payDate: null,
+      amount: 0.93,
+      announcedDate: null
+    },
+    {
+      ticker: "VIGI",
+      exDate: "2026-09-18",
+      payDate: "2026-09-22",
+      amount: 0.4579,
+      announcedDate: "2026-09-16"
+    },
+    {
+      ticker: "VNQ",
+      exDate: "2026-09-23",
+      payDate: null,
+      amount: 0.805,
+      announcedDate: null
+    },
+    {
+      ticker: "VOO",
+      exDate: "2026-09-28",
+      payDate: null,
+      amount: 1.823,
+      announcedDate: null
+    },
+    {
+      ticker: "VT",
+      exDate: "2026-09-18",
+      payDate: null,
+      amount: 0.408,
+      announcedDate: null
+    },
+    {
+      ticker: "VTI",
+      exDate: "2026-09-28",
+      payDate: null,
+      amount: 0.956,
+      announcedDate: null
+    },
+    {
+      ticker: "VUG",
+      exDate: "2026-09-28",
+      payDate: null,
+      amount: 0.091,
+      announcedDate: null
+    },
+    {
+      ticker: "VXUS",
+      exDate: "2026-09-18",
+      payDate: "2026-09-22",
+      amount: 0.1562,
+      announcedDate: "2026-09-16"
+    },
+    {
+      ticker: "VYM",
+      exDate: "2026-09-18",
+      payDate: null,
+      amount: 0.887,
+      announcedDate: null
+    },
+    {
+      ticker: "VYMI",
+      exDate: "2026-09-18",
+      payDate: "2026-09-22",
+      amount: 0.817,
+      announcedDate: "2026-09-16"
+    },
+    {
+      ticker: "VZ",
+      exDate: "2026-10-09",
+      payDate: null,
+      amount: 0.708,
+      announcedDate: null
+    },
+    {
+      ticker: "WFC",
+      exDate: "2026-11-06",
+      payDate: null,
+      amount: 0.5,
+      announcedDate: null
+    },
+    {
+      ticker: "WMT",
+      exDate: "2026-12-11",
+      payDate: "2027-01-04",
+      amount: 0.2475,
+      announcedDate: "2026-02-19"
+    },
+    {
+      ticker: "XLK",
+      exDate: "2026-09-21",
+      payDate: null,
+      amount: 0.221,
+      announcedDate: null
+    },
+    {
+      ticker: "XOM",
+      exDate: "2026-11-16",
+      payDate: null,
+      amount: 1.07,
+      announcedDate: null
+    },
+    {
+      ticker: "XYLD",
+      exDate: "2026-09-21",
+      payDate: null,
+      amount: 0.296,
+      announcedDate: null
+    },
+    {
+      ticker: "XYLD",
+      exDate: "2026-10-19",
+      payDate: null,
+      amount: 0.314,
+      announcedDate: null
+    },
+    {
+      ticker: "XYLD",
+      exDate: "2026-11-23",
+      payDate: null,
+      amount: 0.376,
+      announcedDate: null
+    }
+  ]
+};
+
+// shared/constants/dividendSchedule/index.ts
+var DIVIDEND_SCHEDULE = dividendSchedule_generated_default;
+
+// shared/lib/tickerPayDates/tickerDividendEvents.ts
+var WEEKDAY_KO = ["\uC77C", "\uC6D4", "\uD654", "\uC218", "\uBAA9", "\uAE08", "\uD1A0"];
+var formatDividendDate = (date) => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  if (!match) return date;
+  const [, year, month, day] = match;
+  const weekday = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))).getUTCDay();
+  return `${Number(year)}\uB144 ${Number(month)}\uC6D4 ${Number(day)}\uC77C (${WEEKDAY_KO[weekday]})`;
+};
+var formatDividendAmount = (amount) => {
+  const fixed = amount.toFixed(4).replace(/0{1,2}$/, "");
+  return `$${fixed}`;
+};
+var estimatePayDate = (exDate, lagDays) => {
+  const [year, month, day] = exDate.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day + lagDays));
+  const weekday = date.getUTCDay();
+  if (weekday === 6) date.setUTCDate(date.getUTCDate() + 2);
+  if (weekday === 0) date.setUTCDate(date.getUTCDate() + 1);
+  return date.toISOString().slice(0, 10);
+};
+var toView = (event, todayKey, lagDays) => {
+  const estimatedPay = event.payDate === null && lagDays !== null ? estimatePayDate(event.exDate, lagDays) : null;
+  const payDate = event.payDate ?? estimatedPay;
+  const status = event.exDate >= todayKey ? "beforeEx" : payDate === null ? "exPassed" : payDate >= todayKey ? "beforePay" : "paid";
+  return {
+    exDate: event.exDate,
+    exLabel: formatDividendDate(event.exDate),
+    payLabel: event.payDate ? formatDividendDate(event.payDate) : estimatedPay ? `${formatDividendDate(estimatedPay)}\uCBE4 (\uC608\uC0C1)` : "\u2014",
+    amountLabel: formatDividendAmount(event.amount),
+    status,
+    upcoming: status === "beforeEx" || status === "beforePay"
+  };
+};
+var RECENT_ROWS = 3;
+var toKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+var measuredLagDays = (ticker) => {
+  const lag = MARKET_DATA.entries[ticker]?.exToPayLagDays;
+  return typeof lag === "number" && Number.isFinite(lag) && lag > 0 ? Math.round(lag) : null;
+};
+var buildTickerDividendEvents = (ticker, today = /* @__PURE__ */ new Date(), snapshot = DIVIDEND_SCHEDULE, lagDays = measuredLagDays(ticker)) => {
+  const todayKey = toKey(today);
+  const views = snapshot.dividends.filter((event) => event.ticker === ticker).sort((a, b) => a.exDate.localeCompare(b.exDate)).map((event) => toView(event, todayKey, lagDays));
+  if (views.length === 0) return null;
+  const upcoming = views.filter((view) => view.upcoming);
+  const recent = views.filter((view) => !view.upcoming).reverse().slice(0, RECENT_ROWS);
+  return {
+    ticker,
+    upcoming,
+    recent,
+    tableRows: [...upcoming, ...recent],
+    next: upcoming[0] ?? null,
+    generatedAt: snapshot.generatedAt
+  };
+};
+var TICKER_DIVIDEND_EVENTS_COPY = {
+  nextLabel: (view) => view.status === "beforeEx" ? "\uB2E4\uC74C \uBC30\uB2F9\uB77D\uC77C" : "\uC9C0\uAE09\uC744 \uAE30\uB2E4\uB9AC\uB294 \uBC30\uB2F9",
+  nextValue: (view) => `\uBC30\uB2F9\uB77D ${view.exLabel}${view.payLabel === "\u2014" ? "" : ` \xB7 \uC9C0\uAE09 ${view.payLabel}`} \xB7 \uC8FC\uB2F9 ${view.amountLabel}`,
+  tableCaption: (ticker) => `${ticker} \uCD5C\uADFC \uBC30\uB2F9 \uB0B4\uC5ED (\uBC30\uB2F9\uB77D\uC77C \xB7 \uC9C0\uAE09\uC77C \xB7 \uC8FC\uB2F9 \uBC30\uB2F9\uAE08)`,
+  tableHead: ["\uBC30\uB2F9\uB77D\uC77C", "\uC9C0\uAE09\uC77C", "\uC8FC\uB2F9 \uBC30\uB2F9\uAE08", "\uAD6C\uBD84"],
+  statusLabel: (view) => ({
+    beforeEx: "\uBC30\uB2F9\uB77D \uC804",
+    beforePay: "\uC9C0\uAE09 \uB300\uAE30",
+    paid: "\uC9C0\uAE09 \uC644\uB8CC",
+    exPassed: "\uBC30\uB2F9\uB77D \uC9C0\uB0A8"
+  })[view.status],
+  note: (generatedAt) => `\uBC30\uB2F9\uB77D\uC77C\xB7\uC8FC\uB2F9 \uBC30\uB2F9\uAE08\uC740 \uAC70\uB798\uC18C \uACF5\uC2DC \uC790\uB8CC(\uB098\uC2A4\uB2E5 \uBC30\uB2F9 \uCE98\uB9B0\uB354 \xB7 Yahoo Finance)\uB97C \uC62E\uAE34 \uBBF8\uAD6D \uB0A0\uC9DC\uC785\uB2C8\uB2E4. "\uC608\uC0C1" \uC9C0\uAE09\uC77C\uC740 \uACFC\uAC70 \uBC30\uB2F9\uB77D\u2192\uC9C0\uAE09 \uAC04\uACA9\uC73C\uB85C \uACC4\uC0B0\uD588\uC2B5\uB2C8\uB2E4.${generatedAt ? ` ${generatedAt} \uC218\uC9D1 \u2014` : ""} \uADF8 \uB4A4 \uBC1C\uD45C\uB41C \uBC30\uB2F9\uC740 \uB9E4\uC8FC \uAC31\uC2E0 \uB54C \uB354\uD574\uC9D1\uB2C8\uB2E4.`
+};
+var withDividendDescription = (description, events) => {
+  if (!events) return description;
+  const latest = events.next ?? events.recent[0];
+  if (!latest) return description;
+  const when = latest.status === "beforeEx" ? "\uB2E4\uC74C \uBC30\uB2F9\uB77D\uC77C" : "\uCD5C\uADFC \uBC30\uB2F9\uB77D\uC77C";
+  const pay = latest.payLabel === "\u2014" || latest.status === "paid" || latest.status === "exPassed" ? "" : `, \uC9C0\uAE09\uC77C ${latest.payLabel}`;
+  return `${events.ticker} ${when} ${latest.exLabel}${pay}, \uC8FC\uB2F9 ${latest.amountLabel}. ${description}`;
+};
+
 // shared/constants/tickers/TickerCategory.ts
 var TICKER_CATEGORY_LABEL = {
   "dividend-growth": "\uBC30\uB2F9\uC131\uC7A5 ETF",
@@ -37633,7 +38954,8 @@ var tickerCanonical = (siteUrl, content) => `${siteUrl}/ticker/${content.slug}`;
 var applyTickerMeta = (shell, content, siteUrl) => applyDocumentMeta(shell, {
   // 검색어 "{티커} 배당일" — 화면(TickerDetailPage.utils)과 같은 함수.
   title: withSiteTitleSuffix(withPayDateTitle(content.metaTitle, content.ticker, buildTickerPaySchedule(content.ticker) !== null)),
-  description: content.metaDescription,
+  // 발표된 배당일을 설명 첫 문장으로 — 화면(TickerDetailPage.utils)과 같은 함수.
+  description: withDividendDescription(content.metaDescription, buildTickerDividendEvents(content.ticker)),
   canonical: tickerCanonical(siteUrl, content)
 });
 var renderText = (text, facts) => escapeHtmlText(renderTickerContentTemplate(text, facts));
@@ -37673,10 +38995,17 @@ var renderPaySchedule = (ticker) => {
   const schedule = buildTickerPaySchedule(ticker);
   if (!schedule) return "";
   const copy2 = TICKER_PAY_COPY;
+  const eventsCopy = TICKER_DIVIDEND_EVENTS_COPY;
+  const events = buildTickerDividendEvents(ticker);
+  const announced = events?.next ?? null;
+  const eventRows = events?.tableRows ?? [];
+  const eventsTable = eventRows.length > 0 ? `<table><caption>${escapeHtmlText(eventsCopy.tableCaption(schedule.ticker))}</caption><thead><tr>${eventsCopy.tableHead.map((head) => `<th scope="col">${escapeHtmlText(head)}</th>`).join("")}</tr></thead><tbody>${eventRows.map(
+    (row) => `<tr><th scope="row">${escapeHtmlText(row.exLabel)}</th><td>${escapeHtmlText(row.payLabel)}</td><td>${escapeHtmlText(row.amountLabel)}</td><td>${escapeHtmlText(eventsCopy.statusLabel(row))}</td></tr>`
+  ).join("")}</tbody></table><p>${escapeHtmlText(eventsCopy.note(events?.generatedAt ?? null))}</p>` : "";
   const table = schedule.source === "pay" ? `<table><thead><tr>${copy2.tableHead.map((head) => `<th>${escapeHtmlText(head)}</th>`).join("")}</tr></thead><tbody>${schedule.rows.map(
     (row) => `<tr><th scope="row">${row.month}\uC6D4</th><td>${escapeHtmlText(row.payLabel)}</td><td>${escapeHtmlText(row.exLabel ?? "\u2014")}</td></tr>`
   ).join("")}</tbody></table>` : "";
-  return `<section id="pay-schedule"><h2>${escapeHtmlText(copy2.heading(schedule.ticker))}</h2>` + (schedule.next ? `<p>${escapeHtmlText(copy2.nextLabel)}: <strong>${escapeHtmlText(`${schedule.next.year}\uB144 ${schedule.next.label}`)}</strong></p>` : "") + `<p>${escapeHtmlText(copy2.cadenceLabel)}: ${escapeHtmlText(schedule.cadenceLabel)}</p>` + table + `<p>${escapeHtmlText(copy2.sourceNote(schedule))}</p><p>${escapeHtmlText(copy2.exNote)}</p></section>`;
+  return `<section id="pay-schedule"><h2>${escapeHtmlText(copy2.heading(schedule.ticker))}</h2>` + (announced ? `<p>${escapeHtmlText(eventsCopy.nextLabel(announced))}: <strong>${escapeHtmlText(eventsCopy.nextValue(announced))}</strong></p>` : "") + (schedule.next ? `<p>${escapeHtmlText(copy2.nextLabel)}: <strong>${escapeHtmlText(`${schedule.next.year}\uB144 ${schedule.next.label}`)}</strong></p>` : "") + `<p>${escapeHtmlText(copy2.cadenceLabel)}: ${escapeHtmlText(schedule.cadenceLabel)}</p>` + eventsTable + table + `<p>${escapeHtmlText(copy2.sourceNote(schedule))}</p><p>${escapeHtmlText(copy2.exNote)}</p></section>`;
 };
 var renderFaqs2 = (faqs, facts) => {
   if (faqs.length === 0) return "";

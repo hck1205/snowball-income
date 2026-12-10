@@ -4,7 +4,13 @@
  * ```
  *   https://api.nasdaq.com/api/calendar/earnings?date=YYYY-MM-DD
  *   https://api.nasdaq.com/api/calendar/economicevents?date=YYYY-MM-DD
+ *   https://api.nasdaq.com/api/calendar/dividends?date=YYYY-MM-DD   ← 그날이 배당락일인 공시(2026-12-11~)
  * ```
+ *
+ * 배당 캘린더는 다른 둘과 응답 모양이 다르다 — 행이 `data.calendar.rows` 에 있고 날짜가 `M/DD/YYYY` 다
+ * (2026-12-10 GitHub Actions 실측). 과거 날짜도 열린다(지난 배당 내역에 쓴다).
+ * 🔴 **나스닥 상장 종목만 나온다**(2026-12-11 실측) — NYSE·NYSE Arca 의 SCHD·JEPI·KO 는 어느 날에도 없다.
+ *   그래서 배당은 Yahoo 이벤트와 합쳐 쓴다(`cli.ts`).
  *
  * ## 🔴 실측으로 확인한 것 (2026-08-04)
  * 1. **키가 필요 없다.** 다만 브라우저 UA 가 없으면 막힌다.
@@ -31,6 +37,15 @@ export type NasdaqEconomicRow = {
   gmt?: string;
   country?: string;
   eventName?: string;
+};
+
+export type NasdaqDividendRow = {
+  symbol?: string;
+  dividend_Ex_Date?: string;
+  payment_Date?: string;
+  record_Date?: string;
+  dividend_Rate?: number | string;
+  announcement_Date?: string;
 };
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
@@ -84,7 +99,14 @@ export class NasdaqCalendarClient {
       return Array.isArray(rows) ? rows : [];
     });
   }
+
+  async dividends(date: string): Promise<NasdaqDividendRow[] | null> {
+    return this.fetchDay(path('dividends'), date, (payload) => {
+      const rows = (payload as { data?: { calendar?: { rows?: NasdaqDividendRow[] | null } } })?.data?.calendar?.rows;
+      return Array.isArray(rows) ? rows : [];
+    });
+  }
 }
 
-/** 경로 오타를 한 곳에서 막는다(두 엔드포인트가 같은 형태라 문자열을 흩뿌리기 쉽다). */
-const path = (name: 'earnings' | 'economicevents'): string => name;
+/** 경로 오타를 한 곳에서 막는다(엔드포인트가 같은 형태라 문자열을 흩뿌리기 쉽다). */
+const path = (name: 'earnings' | 'economicevents' | 'dividends'): string => name;

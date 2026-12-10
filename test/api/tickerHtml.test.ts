@@ -79,7 +79,8 @@ describe('api/ticker-html — 개별 티커(SCHD)', () => {
 
     expect(res.status).toBe(200);
     expect(html).toContain('SCHD 배당일·배당률·배당성장·구성 총정리 — 슈왑 미국 배당주 ETF - Hungry Hippo');
-    expect(html).toMatch(/name="description"\s+content="SCHD\(슈왑 미국 배당주 ETF\)/);
+    // 2026-12-11: 설명 첫 문장은 발표된 배당(배당락일·주당 금액) — 그 뒤에 콘텐츠의 설명이 그대로 이어진다.
+    expect(html).toMatch(/name="description"\s+content="SCHD (다음|최근) 배당락일 \d{4}년 [^"]*주당 \$[\d.]+\. SCHD\(슈왑 미국 배당주 ETF\)/);
     expect(html).toContain('href="https://snowball.test/ticker/schd"');
     expect(html).toMatch(/property="og:title"\s+content="SCHD 배당일·배당률·배당성장·구성 총정리 — 슈왑 미국 배당주 ETF - Hungry Hippo"/);
     expect(html).toContain('property="og:url" content="https://snowball.test/ticker/schd"');
