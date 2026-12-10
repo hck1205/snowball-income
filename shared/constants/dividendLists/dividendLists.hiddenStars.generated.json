@@ -1,17 +1,28 @@
 {
-  "asOf": "2026-11-03",
+  "asOf": "2026-12-03",
   "note": "수집기(npm run dividend:hidden-stars)가 유니버스에 선정 규칙을 돌려 만든다. 손으로 고치지 마라. 규칙은 shared/constants/dividendLists/dividendLists.hiddenStars.ts 가 정본이다.",
   "members": [
+    {
+      "ticker": "MCHP",
+      "name": "Microchip Technology",
+      "sector": "informationTechnology",
+      "sourceSectorLabel": "Information Technology",
+      "minimumStreakYears": 20,
+      "forwardYieldPercent": 2.7231241116181644,
+      "fiveYearGrowthPercent": 19.850186651669844,
+      "score": 12.648217437453086,
+      "isHighYieldOutlier": false
+    },
     {
       "ticker": "RHI",
       "name": "Robert Half",
       "sector": "industrials",
       "sourceSectorLabel": "Industrials",
       "minimumStreakYears": 20,
-      "forwardYieldPercent": 5.271387089568908,
+      "forwardYieldPercent": 6.305102858669516,
       "fiveYearGrowthPercent": 11.654085522403058,
-      "score": 11.098429850770437,
-      "isHighYieldOutlier": false
+      "score": 12.132145619871045,
+      "isHighYieldOutlier": true
     },
     {
       "ticker": "WLK",
@@ -19,9 +30,9 @@
       "sector": "materials",
       "sourceSectorLabel": "Materials",
       "minimumStreakYears": 20,
-      "forwardYieldPercent": 2.9956442321202754,
+      "forwardYieldPercent": 3.4910758146389393,
       "fiveYearGrowthPercent": 14.826125503976373,
-      "score": 10.408706984108463,
+      "score": 10.904138566627125,
       "isHighYieldOutlier": false
     },
     {
@@ -30,31 +41,9 @@
       "sector": "realEstate",
       "sourceSectorLabel": "Real Estate",
       "minimumStreakYears": 15,
-      "forwardYieldPercent": 3.485187951207369,
+      "forwardYieldPercent": 3.574711469717087,
       "fiveYearGrowthPercent": 13.29568106011707,
-      "score": 10.133028481265905,
-      "isHighYieldOutlier": false
-    },
-    {
-      "ticker": "AFG",
-      "name": "American Financial Group",
-      "sector": "financials",
-      "sourceSectorLabel": "Financials",
-      "minimumStreakYears": 20,
-      "forwardYieldPercent": 3.7507250112779533,
-      "fiveYearGrowthPercent": 12.195514544619957,
-      "score": 9.848482283587932,
-      "isHighYieldOutlier": false
-    },
-    {
-      "ticker": "BBY",
-      "name": "Best Buy",
-      "sector": "consumerDiscretionary",
-      "sourceSectorLabel": "Consumer Discretionary",
-      "minimumStreakYears": 20,
-      "forwardYieldPercent": 3.994175161223216,
-      "fiveYearGrowthPercent": 11.550670014054099,
-      "score": 9.769510168250266,
+      "score": 10.222551999775622,
       "isHighYieldOutlier": false
     },
     {
@@ -63,20 +52,9 @@
       "sector": "realEstate",
       "sourceSectorLabel": "Real Estate",
       "minimumStreakYears": 10,
-      "forwardYieldPercent": 3.4152186938286393,
+      "forwardYieldPercent": 3.498005523166615,
       "fiveYearGrowthPercent": 12.659148174514279,
-      "score": 9.744792781085778,
-      "isHighYieldOutlier": false
-    },
-    {
-      "ticker": "CUBE",
-      "name": "CubeSmart",
-      "sector": "realEstate",
-      "sourceSectorLabel": "Real Estate",
-      "minimumStreakYears": 15,
-      "forwardYieldPercent": 4.7887960243957535,
-      "fiveYearGrowthPercent": 9.521121099648798,
-      "score": 9.549356574220152,
+      "score": 9.827579610423754,
       "isHighYieldOutlier": false
     },
     {
@@ -85,9 +63,31 @@
       "sector": "consumerDiscretionary",
       "sourceSectorLabel": "Consumer Discretionary",
       "minimumStreakYears": 20,
-      "forwardYieldPercent": 4.192229038854806,
+      "forwardYieldPercent": 4.546714721375103,
       "fiveYearGrowthPercent": 10.300830235778413,
-      "score": 9.342644156744011,
+      "score": 9.69712983926431,
+      "isHighYieldOutlier": false
+    },
+    {
+      "ticker": "CUBE",
+      "name": "CubeSmart",
+      "sector": "realEstate",
+      "sourceSectorLabel": "Real Estate",
+      "minimumStreakYears": 15,
+      "forwardYieldPercent": 4.7163515016685205,
+      "fiveYearGrowthPercent": 9.521121099648798,
+      "score": 9.47691205149292,
+      "isHighYieldOutlier": false
+    },
+    {
+      "ticker": "BBY",
+      "name": "Best Buy",
+      "sector": "consumerDiscretionary",
+      "sourceSectorLabel": "Consumer Discretionary",
+      "minimumStreakYears": 20,
+      "forwardYieldPercent": 3.6771042803792007,
+      "fiveYearGrowthPercent": 11.550670014054099,
+      "score": 9.45243928740625,
       "isHighYieldOutlier": false
     },
     {
@@ -96,31 +96,9 @@
       "sector": "informationTechnology",
       "sourceSectorLabel": "Information Technology",
       "minimumStreakYears": 20,
-      "forwardYieldPercent": 2.621292251092205,
+      "forwardYieldPercent": 2.7392871445734883,
       "fiveYearGrowthPercent": 13.09264089979596,
-      "score": 9.167612700990185,
-      "isHighYieldOutlier": false
-    },
-    {
-      "ticker": "TRN",
-      "name": "Trinity Industries, Inc.",
-      "sector": "industrials",
-      "sourceSectorLabel": "Industrials",
-      "minimumStreakYears": 10,
-      "forwardYieldPercent": 4.065573770491803,
-      "fiveYearGrowthPercent": 9.565425774785385,
-      "score": 8.848286657884497,
-      "isHighYieldOutlier": false
-    },
-    {
-      "ticker": "LKFN",
-      "name": "Lakeland Financial",
-      "sector": "financials",
-      "sourceSectorLabel": "Financials",
-      "minimumStreakYears": 10,
-      "forwardYieldPercent": 3.363518758085381,
-      "fiveYearGrowthPercent": 10.756634324829006,
-      "score": 8.741835920499884,
+      "score": 9.285607594471468,
       "isHighYieldOutlier": false
     },
     {
@@ -129,9 +107,20 @@
       "sector": "industrials",
       "sourceSectorLabel": "Industrials",
       "minimumStreakYears": 10,
-      "forwardYieldPercent": 4.512974802557352,
+      "forwardYieldPercent": 4.8475055544334475,
       "fiveYearGrowthPercent": 8.447177119769854,
-      "score": 8.73656336244228,
+      "score": 9.071094114318374,
+      "isHighYieldOutlier": false
+    },
+    {
+      "ticker": "LKFN",
+      "name": "Lakeland Financial",
+      "sector": "financials",
+      "sourceSectorLabel": "Financials",
+      "minimumStreakYears": 10,
+      "forwardYieldPercent": 3.5788024776324847,
+      "fiveYearGrowthPercent": 10.756634324829006,
+      "score": 8.957119640046988,
       "isHighYieldOutlier": false
     },
     {
@@ -140,31 +129,20 @@
       "sector": "financials",
       "sourceSectorLabel": "Financials",
       "minimumStreakYears": 10,
-      "forwardYieldPercent": 3.603119118042485,
+      "forwardYieldPercent": 3.9609813774756133,
       "fiveYearGrowthPercent": 9.714850709074053,
-      "score": 8.460544472579512,
+      "score": 8.81840673201264,
       "isHighYieldOutlier": false
     },
     {
-      "ticker": "POR",
-      "name": "Portland General Electric",
-      "sector": "utilities",
-      "sourceSectorLabel": "Utilities",
-      "minimumStreakYears": 15,
-      "forwardYieldPercent": 4.84182776801406,
-      "fiveYearGrowthPercent": 6.399531281508364,
-      "score": 8.041593408768241,
-      "isHighYieldOutlier": false
-    },
-    {
-      "ticker": "ELS",
-      "name": "Equity Lifestyle Properties",
-      "sector": "realEstate",
-      "sourceSectorLabel": "Real Estate",
-      "minimumStreakYears": 20,
-      "forwardYieldPercent": 3.593052109181141,
-      "fiveYearGrowthPercent": 8.468247099429128,
-      "score": 7.827175658895705,
+      "ticker": "TRN",
+      "name": "Trinity Industries, Inc.",
+      "sector": "industrials",
+      "sourceSectorLabel": "Industrials",
+      "minimumStreakYears": 10,
+      "forwardYieldPercent": 4.019448946515397,
+      "fiveYearGrowthPercent": 9.565425774785385,
+      "score": 8.802161833908091,
       "isHighYieldOutlier": false
     },
     {
@@ -173,9 +151,20 @@
       "sector": "financials",
       "sourceSectorLabel": "Financials",
       "minimumStreakYears": 10,
-      "forwardYieldPercent": 3.3631108775617444,
+      "forwardYieldPercent": 3.9735099337748347,
       "fiveYearGrowthPercent": 8.447177119769854,
-      "score": 7.586699437446672,
+      "score": 8.197098493659762,
+      "isHighYieldOutlier": false
+    },
+    {
+      "ticker": "POR",
+      "name": "Portland General Electric",
+      "sector": "utilities",
+      "sourceSectorLabel": "Utilities",
+      "minimumStreakYears": 15,
+      "forwardYieldPercent": 4.705380017079419,
+      "fiveYearGrowthPercent": 6.399531281508364,
+      "score": 7.9051456578336,
       "isHighYieldOutlier": false
     },
     {
@@ -184,20 +173,20 @@
       "sector": "financials",
       "sourceSectorLabel": "Financials",
       "minimumStreakYears": 15,
-      "forwardYieldPercent": 3.0243261012491782,
+      "forwardYieldPercent": 3.3069734004313442,
       "fiveYearGrowthPercent": 8.997698704834534,
-      "score": 7.523175453666445,
+      "score": 7.805822752848611,
       "isHighYieldOutlier": false
     },
     {
-      "ticker": "EMN",
-      "name": "Eastman Chemical Company",
-      "sector": "materials",
-      "sourceSectorLabel": "Materials",
-      "minimumStreakYears": 10,
-      "forwardYieldPercent": 5.031446540880503,
-      "fiveYearGrowthPercent": 4.690393301267948,
-      "score": 7.376643191514477,
+      "ticker": "ELS",
+      "name": "Equity Lifestyle Properties",
+      "sector": "realEstate",
+      "sourceSectorLabel": "Real Estate",
+      "minimumStreakYears": 20,
+      "forwardYieldPercent": 3.427489348272053,
+      "fiveYearGrowthPercent": 8.468247099429128,
+      "score": 7.6616128979866165,
       "isHighYieldOutlier": false
     },
     {
@@ -206,20 +195,9 @@
       "sector": "financials",
       "sourceSectorLabel": "Financials",
       "minimumStreakYears": 10,
-      "forwardYieldPercent": 3.663366336633663,
+      "forwardYieldPercent": 4.478029666946544,
       "fiveYearGrowthPercent": 6.342724238285391,
-      "score": 6.834728455776359,
-      "isHighYieldOutlier": false
-    },
-    {
-      "ticker": "WEC",
-      "name": "WEC Energy Group",
-      "sector": "utilities",
-      "sourceSectorLabel": "Utilities",
-      "minimumStreakYears": 20,
-      "forwardYieldPercent": 3.260906757912746,
-      "fiveYearGrowthPercent": 7.124682997948595,
-      "score": 6.823248256887044,
+      "score": 7.6493917860892395,
       "isHighYieldOutlier": false
     },
     {
@@ -228,20 +206,20 @@
       "sector": "financials",
       "sourceSectorLabel": "Financials",
       "minimumStreakYears": 15,
-      "forwardYieldPercent": 2.7989821882951653,
+      "forwardYieldPercent": 3.1117397454031117,
       "fiveYearGrowthPercent": 7.8852443962371455,
-      "score": 6.741604386413738,
+      "score": 7.054361943521684,
       "isHighYieldOutlier": false
     },
     {
-      "ticker": "JJSF",
-      "name": "J&J Snack Foods Corp.",
-      "sector": "consumerStaples",
-      "sourceSectorLabel": "Consumer Staples",
-      "minimumStreakYears": 10,
-      "forwardYieldPercent": 3.5882484862076702,
-      "fiveYearGrowthPercent": 6.288273250054988,
-      "score": 6.732385111235164,
+      "ticker": "WEC",
+      "name": "WEC Energy Group",
+      "sector": "utilities",
+      "sourceSectorLabel": "Utilities",
+      "minimumStreakYears": 20,
+      "forwardYieldPercent": 3.1945026397385403,
+      "fiveYearGrowthPercent": 7.124682997948595,
+      "score": 6.756844138712838,
       "isHighYieldOutlier": false
     },
     {
@@ -250,42 +228,20 @@
       "sector": "utilities",
       "sourceSectorLabel": "Utilities",
       "minimumStreakYears": 10,
-      "forwardYieldPercent": 2.526499836083488,
+      "forwardYieldPercent": 2.9660038486209106,
       "fiveYearGrowthPercent": 7.2485713934655305,
-      "score": 6.150785532816253,
+      "score": 6.590289545353675,
       "isHighYieldOutlier": false
     },
     {
-      "ticker": "CHCO",
-      "name": "City Holding Company",
-      "sector": "financials",
-      "sourceSectorLabel": "Financials",
+      "ticker": "JJSF",
+      "name": "J&J Snack Foods Corp.",
+      "sector": "consumerStaples",
+      "sourceSectorLabel": "Consumer Staples",
       "minimumStreakYears": 10,
-      "forwardYieldPercent": 2.749707843541624,
-      "fiveYearGrowthPercent": 6.745714159561755,
-      "score": 6.122564923322502,
-      "isHighYieldOutlier": false
-    },
-    {
-      "ticker": "EVRG",
-      "name": "Evergy",
-      "sector": "utilities",
-      "sourceSectorLabel": "Utilities",
-      "minimumStreakYears": 20,
-      "forwardYieldPercent": 3.212016175621028,
-      "fiveYearGrowthPercent": 5.754052091282724,
-      "score": 6.089042221262391,
-      "isHighYieldOutlier": false
-    },
-    {
-      "ticker": "SR",
-      "name": "Spire",
-      "sector": "utilities",
-      "sourceSectorLabel": "Utilities",
-      "minimumStreakYears": 20,
-      "forwardYieldPercent": 3.7132890739282094,
-      "fiveYearGrowthPercent": 4.7312584434531235,
-      "score": 6.078918295654772,
+      "forwardYieldPercent": 3.436426116838488,
+      "fiveYearGrowthPercent": 6.288273250054988,
+      "score": 6.5805627418659824,
       "isHighYieldOutlier": false
     },
     {
@@ -294,64 +250,20 @@
       "sector": "financials",
       "sourceSectorLabel": "Financials",
       "minimumStreakYears": 10,
-      "forwardYieldPercent": 3.6104114189756507,
+      "forwardYieldPercent": 4.158607350096712,
       "fiveYearGrowthPercent": 4.613115579519111,
-      "score": 5.916969208735207,
+      "score": 6.465165139856268,
       "isHighYieldOutlier": false
     },
     {
-      "ticker": "LNT",
-      "name": "Alliant Energy",
-      "sector": "utilities",
-      "sourceSectorLabel": "Utilities",
-      "minimumStreakYears": 20,
-      "forwardYieldPercent": 2.9307039167351414,
-      "fiveYearGrowthPercent": 5.9363175944590285,
-      "score": 5.898862713964656,
-      "isHighYieldOutlier": false
-    },
-    {
-      "ticker": "XEL",
-      "name": "Xcel Energy",
-      "sector": "utilities",
-      "sourceSectorLabel": "Utilities",
-      "minimumStreakYears": 20,
-      "forwardYieldPercent": 2.9900415983864868,
-      "fiveYearGrowthPercent": 5.79893110716263,
-      "score": 5.889507151967802,
-      "isHighYieldOutlier": false
-    },
-    {
-      "ticker": "INGR",
-      "name": "Ingredion",
-      "sector": "consumerStaples",
-      "sourceSectorLabel": "Consumer Staples",
-      "minimumStreakYears": 15,
-      "forwardYieldPercent": 3.355908217931871,
-      "fiveYearGrowthPercent": 4.893816562469966,
-      "score": 5.802816499166854,
-      "isHighYieldOutlier": false
-    },
-    {
-      "ticker": "FAF",
-      "name": "First American Financial Corporation",
-      "sector": "financials",
-      "sourceSectorLabel": "Financials",
-      "minimumStreakYears": 15,
-      "forwardYieldPercent": 3.688029020556227,
-      "fiveYearGrowthPercent": 4.180926810264429,
-      "score": 5.778492425688442,
-      "isHighYieldOutlier": false
-    },
-    {
-      "ticker": "UCB",
-      "name": "United Community Banks, Inc.",
+      "ticker": "CHCO",
+      "name": "City Holding Company",
       "sector": "financials",
       "sourceSectorLabel": "Financials",
       "minimumStreakYears": 10,
-      "forwardYieldPercent": 2.763018065887354,
-      "fiveYearGrowthPercent": 5.922384104881218,
-      "score": 5.724210118327963,
+      "forwardYieldPercent": 2.9634019854793308,
+      "fiveYearGrowthPercent": 6.745714159561755,
+      "score": 6.336259065260208,
       "isHighYieldOutlier": false
     },
     {
@@ -360,20 +272,75 @@
       "sector": "financials",
       "sourceSectorLabel": "Financials",
       "minimumStreakYears": 10,
-      "forwardYieldPercent": 3.558484349258649,
+      "forwardYieldPercent": 4.236955668889761,
       "fiveYearGrowthPercent": 4.180926810264429,
-      "score": 5.648947754390864,
+      "score": 6.327419074021976,
       "isHighYieldOutlier": false
     },
     {
-      "ticker": "OGS",
-      "name": "One Gas",
+      "ticker": "SR",
+      "name": "Spire",
       "sector": "utilities",
       "sourceSectorLabel": "Utilities",
       "minimumStreakYears": 20,
-      "forwardYieldPercent": 3.4025519139354516,
-      "fiveYearGrowthPercent": 4.408584653882852,
-      "score": 5.606844240876878,
+      "forwardYieldPercent": 3.858746492048644,
+      "fiveYearGrowthPercent": 4.7312584434531235,
+      "score": 6.224375713775206,
+      "isHighYieldOutlier": false
+    },
+    {
+      "ticker": "INGR",
+      "name": "Ingredion",
+      "sector": "consumerStaples",
+      "sourceSectorLabel": "Consumer Staples",
+      "minimumStreakYears": 15,
+      "forwardYieldPercent": 3.774013868364215,
+      "fiveYearGrowthPercent": 4.893816562469966,
+      "score": 6.220922149599198,
+      "isHighYieldOutlier": false
+    },
+    {
+      "ticker": "EVRG",
+      "name": "Evergy",
+      "sector": "utilities",
+      "sourceSectorLabel": "Utilities",
+      "minimumStreakYears": 20,
+      "forwardYieldPercent": 3.2766825288919095,
+      "fiveYearGrowthPercent": 5.754052091282724,
+      "score": 6.153708574533272,
+      "isHighYieldOutlier": false
+    },
+    {
+      "ticker": "FAF",
+      "name": "First American Financial Corporation",
+      "sector": "financials",
+      "sourceSectorLabel": "Financials",
+      "minimumStreakYears": 15,
+      "forwardYieldPercent": 3.952057013281503,
+      "fiveYearGrowthPercent": 4.180926810264429,
+      "score": 6.042520418413718,
+      "isHighYieldOutlier": false
+    },
+    {
+      "ticker": "UCB",
+      "name": "United Community Banks, Inc.",
+      "sector": "financials",
+      "sourceSectorLabel": "Financials",
+      "minimumStreakYears": 10,
+      "forwardYieldPercent": 3.034724248613948,
+      "fiveYearGrowthPercent": 5.922384104881218,
+      "score": 5.995916301054557,
+      "isHighYieldOutlier": false
+    },
+    {
+      "ticker": "LNT",
+      "name": "Alliant Energy",
+      "sector": "utilities",
+      "sourceSectorLabel": "Utilities",
+      "minimumStreakYears": 20,
+      "forwardYieldPercent": 2.8973734091524506,
+      "fiveYearGrowthPercent": 5.9363175944590285,
+      "score": 5.865532206381965,
       "isHighYieldOutlier": false
     },
     {
@@ -382,20 +349,31 @@
       "sector": "financials",
       "sourceSectorLabel": "Financials",
       "minimumStreakYears": 10,
-      "forwardYieldPercent": 3.0149570133082086,
+      "forwardYieldPercent": 3.29854400206159,
       "fiveYearGrowthPercent": 5.103901130952315,
-      "score": 5.566907578784367,
+      "score": 5.850494567537748,
       "isHighYieldOutlier": false
     },
     {
-      "ticker": "AVNT",
-      "name": "Avient",
-      "sector": "materials",
-      "sourceSectorLabel": "Materials",
-      "minimumStreakYears": 15,
-      "forwardYieldPercent": 2.5316455696202533,
-      "fiveYearGrowthPercent": 5.870154107037795,
-      "score": 5.466722623139151,
+      "ticker": "HZN",
+      "name": "Bright Horizon Energy Corporation",
+      "sector": "utilities",
+      "sourceSectorLabel": "Utilities",
+      "minimumStreakYears": 20,
+      "forwardYieldPercent": 3.4528487229862472,
+      "fiveYearGrowthPercent": 4.789696563246326,
+      "score": 5.84769700460941,
+      "isHighYieldOutlier": false
+    },
+    {
+      "ticker": "XEL",
+      "name": "Xcel Energy",
+      "sector": "utilities",
+      "sourceSectorLabel": "Utilities",
+      "minimumStreakYears": 20,
+      "forwardYieldPercent": 2.878291469481859,
+      "fiveYearGrowthPercent": 5.79893110716263,
+      "score": 5.777757023063174,
       "isHighYieldOutlier": false
     },
     {
@@ -404,9 +382,31 @@
       "sector": "financials",
       "sourceSectorLabel": "Financials",
       "minimumStreakYears": 10,
-      "forwardYieldPercent": 2.992891881780771,
+      "forwardYieldPercent": 3.2666394446712945,
       "fiveYearGrowthPercent": 4.718407860618323,
-      "score": 5.3520958120899325,
+      "score": 5.625843374980456,
+      "isHighYieldOutlier": false
+    },
+    {
+      "ticker": "MSEX",
+      "name": "Middlesex Water Company",
+      "sector": "utilities",
+      "sourceSectorLabel": "Utilities",
+      "minimumStreakYears": 10,
+      "forwardYieldPercent": 2.5894378194207834,
+      "fiveYearGrowthPercent": 5.839502638636529,
+      "score": 5.509189138739048,
+      "isHighYieldOutlier": false
+    },
+    {
+      "ticker": "OGS",
+      "name": "One Gas",
+      "sector": "utilities",
+      "sourceSectorLabel": "Utilities",
+      "minimumStreakYears": 20,
+      "forwardYieldPercent": 3.1794272355347757,
+      "fiveYearGrowthPercent": 4.408584653882852,
+      "score": 5.383719562476202,
       "isHighYieldOutlier": false
     },
     {
@@ -415,9 +415,20 @@
       "sector": "consumerDiscretionary",
       "sourceSectorLabel": "Consumer Discretionary",
       "minimumStreakYears": 15,
-      "forwardYieldPercent": 2.7173229337023526,
+      "forwardYieldPercent": 2.9686641011544803,
       "fiveYearGrowthPercent": 4.563955259127317,
-      "score": 4.9993005632660115,
+      "score": 5.250641730718138,
+      "isHighYieldOutlier": false
+    },
+    {
+      "ticker": "CBT",
+      "name": "Cabot Corp",
+      "sector": "materials",
+      "sourceSectorLabel": "Materials",
+      "minimumStreakYears": 15,
+      "forwardYieldPercent": 2.5358531028012328,
+      "fiveYearGrowthPercent": 5.154749679728043,
+      "score": 5.1132279426652545,
       "isHighYieldOutlier": false
     }
   ],
@@ -449,6 +460,21 @@
         "forwardYieldPercent": 5.271387089568908,
         "fiveYearGrowthPercent": 11.654085522403058,
         "score": 11.098429850770437,
+        "isHighYieldOutlier": false
+      }
+    },
+    {
+      "month": "2026-12",
+      "asOf": "2026-12-03",
+      "star": {
+        "ticker": "MCHP",
+        "name": "Microchip Technology",
+        "sector": "informationTechnology",
+        "sourceSectorLabel": "Information Technology",
+        "minimumStreakYears": 20,
+        "forwardYieldPercent": 2.7231241116181644,
+        "fiveYearGrowthPercent": 19.850186651669844,
+        "score": 12.648217437453086,
         "isHighYieldOutlier": false
       }
     }
