@@ -23,6 +23,7 @@ import {
   POST_ID_PATTERN
 } from '@/shared/lib/og';
 import { toNodeHandler } from '@/shared/lib/server';
+import { disableGsub } from './Og.utils';
 
 /**
  * 동적 OG 이미지 — `/api/og?share=<공유 코드>` → 1200×630 PNG.
@@ -99,7 +100,8 @@ const fetchFont = async (origin: string, file: string, weight: 400 | 700): Promi
   const response = await fetch(new URL(`/fonts/${file}`, origin));
   if (!response.ok) throw new Error(`font fetch failed: ${file} (${response.status})`);
 
-  return { name: 'Wanted Sans', data: await response.arrayBuffer(), weight, style: 'normal' };
+  // ⚠ GSUB 를 끄지 않으면 라틴 글자가 든 모든 카드가 500 이다(근거: Og.utils.ts).
+  return { name: 'Wanted Sans', data: disableGsub(await response.arrayBuffer()), weight, style: 'normal' };
 };
 
 const loadFonts = (origin: string): Promise<LoadedFont[]> => {
@@ -320,8 +322,12 @@ export async function handler(request: Request): Promise<Response> {
       ImageResponse 의 `headers` 옵션에 Cache-Control 을 주면 자기 기본값 뒤에 **덧붙는다**
       (`public, immutable, max-age=31536000, public, max-age=86400` 처럼 값이 두 번 들어간다).
       그러면 기본 카드까지 1년 immutable 로 굳어버리므로, 바디만 가져와 헤더를 새로 쓴다.
+
+      🔴 바디는 **여기서 끝까지 읽는다.** Satori 는 스트림을 읽을 때 렌더하므로 `image.body` 를 그대로 넘기면
+      렌더 오류가 이 try 밖(어댑터)에서 터져 302 폴백 대신 500 이 나간다(2026-12-10 실측 — 몇 달간 전부 500).
     */
-    return new Response(image.body, {
+    const png = await image.arrayBuffer();
+    return new Response(png, {
       status: 200,
       headers: {
         'content-type': 'image/png',

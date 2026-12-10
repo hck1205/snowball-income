@@ -21485,6 +21485,21 @@ var toNodeHandler = (webHandler) => {
   };
 };
 
+// server/handlers/Og/Og.utils.ts
+var disableGsub = (font2) => {
+  const copy2 = font2.slice(0);
+  const view = new DataView(copy2);
+  if (view.byteLength < 12) return copy2;
+  const tableCount = view.getUint16(4);
+  for (let index = 0; index < tableCount; index += 1) {
+    const offset = 12 + index * 16;
+    if (offset + 4 > view.byteLength) break;
+    const tag = String.fromCharCode(view.getUint8(offset), view.getUint8(offset + 1), view.getUint8(offset + 2), view.getUint8(offset + 3));
+    if (tag === "GSUB") view.setUint8(offset, "X".charCodeAt(0));
+  }
+  return copy2;
+};
+
 // server/handlers/Og/Og.tsx
 var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
 var WIDTH = 1200;
@@ -21503,7 +21518,7 @@ var fontsPromise = null;
 var fetchFont = async (origin, file, weight) => {
   const response = await fetch(new URL(`/fonts/${file}`, origin));
   if (!response.ok) throw new Error(`font fetch failed: ${file} (${response.status})`);
-  return { name: "Wanted Sans", data: await response.arrayBuffer(), weight, style: "normal" };
+  return { name: "Wanted Sans", data: disableGsub(await response.arrayBuffer()), weight, style: "normal" };
 };
 var loadFonts = (origin) => {
   if (!fontsPromise) {
@@ -21642,7 +21657,8 @@ async function handler(request) {
       height: HEIGHT,
       fonts
     });
-    return new Response(image.body, {
+    const png = await image.arrayBuffer();
+    return new Response(png, {
       status: 200,
       headers: {
         "content-type": "image/png",
