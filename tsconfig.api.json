@@ -22,7 +22,6 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "skipLibCheck": true,
-    "baseUrl": ".",
     /*
       `vite/client` 가 필요한 이유: `/api/og.tsx` 는 앱 코드(공유 코드 디코더 + 시뮬레이션 엔진)를 그대로
       재사용한다. 그 코드 경로에 `import.meta.env` 를 읽는 파일이 섞여 있어서, node 타입만으로는 타입체크가 깨진다.
