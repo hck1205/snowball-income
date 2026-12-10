@@ -1,4 +1,6 @@
-import type { NasdaqEarningsRow, NasdaqEconomicRow } from './sources/nasdaqCalendar';
+import type { DividendScheduleEvent } from '../../shared/constants/dividendSchedule';
+import type { DividendPayment } from '../tickerRefresh';
+import type { NasdaqDividendRow, NasdaqEarningsRow, NasdaqEconomicRow } from './sources/nasdaqCalendar';
 
 /**
  * Nasdaq 응답 → 우리 형태. **순수 함수만** 있다(네트워크·시간 없음).
@@ -167,6 +169,70 @@ export const normalizeEarnings = (
 };
 
 /** 수집할 날짜 목록. 주말은 건너뛴다 — 미국 시장도 경제지표도 주말에는 없다. */
+// ── 배당 공시 ─────────────────────────────────────────────────────────────────
+
+/** `12/10/2026` · `1/07/2027` → `2026-12-10`. 존재하지 않는 날짜·다른 모양은 null. */
+export const parseUsDate = (raw: string | undefined): string | null => {
+  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec((raw ?? '').trim());
+  if (!match) return null;
+  const [, month, day, year] = match;
+  const parsed = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+  if (parsed.getUTCMonth() !== Number(month) - 1 || parsed.getUTCDate() !== Number(day)) return null;
+  return parsed.toISOString().slice(0, 10);
+};
+
+/**
+ * 나스닥 배당 공시 행 → 우리 형태. **소개 페이지가 있는 종목만** 남긴다(`tickers`) — 하루 수십 건 중 대부분은
+ * 우선주·소형 은행이라 화면에 쓸 곳이 없다.
+ *
+ * 🔴 배당락일과 금액이 없거나 이상한 행은 버린다 — 날짜를 지어 채우지 않는다. 지급일·공시일은 없을 수 있다.
+ */
+export const normalizeDividends = (rows: readonly NasdaqDividendRow[], tickers: ReadonlySet<string>): DividendScheduleEvent[] =>
+  rows.flatMap((row): DividendScheduleEvent[] => {
+    const ticker = (row.symbol ?? '').trim().toUpperCase();
+    if (!tickers.has(ticker)) return [];
+    const exDate = parseUsDate(row.dividend_Ex_Date);
+    const amount = typeof row.dividend_Rate === 'number' ? row.dividend_Rate : Number(row.dividend_Rate);
+    if (!exDate || !Number.isFinite(amount) || amount <= 0) return [];
+    return [{ ticker, exDate, payDate: parseUsDate(row.payment_Date), amount, announcedDate: parseUsDate(row.announcement_Date) }];
+  });
+
+/** Yahoo 배당 이벤트(`date` = 배당락일) → 공시 형태. `from` 이전은 버린다. 지급일 · 공시일은 Yahoo 에 없다. */
+export const yahooDividendEvents = (ticker: string, payments: readonly DividendPayment[], from: string): DividendScheduleEvent[] =>
+  payments
+    .filter(
+      (payment) =>
+        /^\d{4}-\d{2}-\d{2}$/.test(payment.date) && payment.date >= from && Number.isFinite(payment.amount) && payment.amount > 0
+    )
+    .map((payment) => ({ ticker, exDate: payment.date, payDate: null, amount: payment.amount, announcedDate: null }));
+
+/** 두 소스 합치기 — 같은 (종목 · 배당락일)은 `preferred`(나스닥: 지급일이 있다)가 이긴다. */
+export const mergeDividendSources = (
+  preferred: readonly DividendScheduleEvent[],
+  fallback: readonly DividendScheduleEvent[]
+): DividendScheduleEvent[] => {
+  const seen = new Set(preferred.map((event) => `${event.ticker}|${event.exDate}`));
+  return [...preferred, ...fallback.filter((event) => !seen.has(`${event.ticker}|${event.exDate}`))];
+};
+
+/**
+ * 종목별로 **다가오는 것 전부 + 지난 것 최근 `keepPast` 건**만 남긴다(종목 · 배당락일 순, 같은 배당락일은 한 줄).
+ * 지난 창은 100일이라 매월 지급 종목은 다섯 줄쯤 모인다 — 화면은 최근 몇 건만 쓰므로 파일을 그만큼만 키운다.
+ */
+export const compactDividendEvents = (events: readonly DividendScheduleEvent[], todayKey: string, keepPast = 3): DividendScheduleEvent[] => {
+  const byTicker = new Map<string, Map<string, DividendScheduleEvent>>();
+  for (const event of events) {
+    const rows = byTicker.get(event.ticker) ?? new Map<string, DividendScheduleEvent>();
+    rows.set(event.exDate, event);
+    byTicker.set(event.ticker, rows);
+  }
+  return [...byTicker.keys()].sort().flatMap((ticker) => {
+    const rows = [...byTicker.get(ticker)!.values()].sort((a, b) => a.exDate.localeCompare(b.exDate));
+    const settled = (row: DividendScheduleEvent) => (row.payDate ?? row.exDate) < todayKey;
+    return [...rows.filter(settled).slice(-keepPast), ...rows.filter((row) => !settled(row))];
+  });
+};
+
 export const businessDaysBetween = (start: Date, days: number): string[] => {
   const out: string[] = [];
   for (let step = 0; step < days; step += 1) {

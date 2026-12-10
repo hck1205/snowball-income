@@ -1,4 +1,11 @@
-import { TICKER_PAY_COPY, buildTickerPaySchedule, withPayDateTitle } from '@/shared/lib/tickerPayDates';
+import {
+  TICKER_DIVIDEND_EVENTS_COPY,
+  TICKER_PAY_COPY,
+  buildTickerDividendEvents,
+  buildTickerPaySchedule,
+  withDividendDescription,
+  withPayDateTitle
+} from '@/shared/lib/tickerPayDates';
 /*
   ⚠ post-html.js / og.js / sitemap.js 와 동일 규약: 모듈 스코프에서 `import.meta.env` 를 읽는 코드를
   끌고 오면 Vercel Node 런타임에서 함수가 즉사한다(try/catch 로도 못 잡는 모듈 평가 단계). `@/shared/lib/og`
@@ -131,7 +138,8 @@ const applyTickerMeta = (shell: string, content: TickerContent, siteUrl: string)
   applyDocumentMeta(shell, {
     // 검색어 "{티커} 배당일" — 화면(TickerDetailPage.utils)과 같은 함수.
     title: withSiteTitleSuffix(withPayDateTitle(content.metaTitle, content.ticker, buildTickerPaySchedule(content.ticker) !== null)),
-    description: content.metaDescription,
+    // 발표된 배당일을 설명 첫 문장으로 — 화면(TickerDetailPage.utils)과 같은 함수.
+    description: withDividendDescription(content.metaDescription, buildTickerDividendEvents(content.ticker)),
     canonical: tickerCanonical(siteUrl, content)
   });
 
@@ -247,6 +255,24 @@ export const renderPaySchedule = (ticker: string): string => {
   const schedule = buildTickerPaySchedule(ticker);
   if (!schedule) return '';
   const copy = TICKER_PAY_COPY;
+  const eventsCopy = TICKER_DIVIDEND_EVENTS_COPY;
+  const events = buildTickerDividendEvents(ticker);
+  const announced = events?.next ?? null;
+  const eventRows = events?.tableRows ?? [];
+  const eventsTable =
+    eventRows.length > 0
+      ? '<table>' +
+        `<caption>${escapeHtmlText(eventsCopy.tableCaption(schedule.ticker))}</caption>` +
+        `<thead><tr>${eventsCopy.tableHead.map((head) => `<th scope="col">${escapeHtmlText(head)}</th>`).join('')}</tr></thead>` +
+        `<tbody>${eventRows
+          .map(
+            (row) =>
+              `<tr><th scope="row">${escapeHtmlText(row.exLabel)}</th><td>${escapeHtmlText(row.payLabel)}</td>` +
+              `<td>${escapeHtmlText(row.amountLabel)}</td><td>${escapeHtmlText(eventsCopy.statusLabel(row))}</td></tr>`
+          )
+          .join('')}</tbody></table>` +
+        `<p>${escapeHtmlText(eventsCopy.note(events?.generatedAt ?? null))}</p>`
+      : '';
   const table =
     schedule.source === 'pay'
       ? '<table>' +
@@ -261,8 +287,10 @@ export const renderPaySchedule = (ticker: string): string => {
   return (
     '<section id="pay-schedule">' +
     `<h2>${escapeHtmlText(copy.heading(schedule.ticker))}</h2>` +
+    (announced ? `<p>${escapeHtmlText(eventsCopy.nextLabel(announced))}: <strong>${escapeHtmlText(eventsCopy.nextValue(announced))}</strong></p>` : '') +
     (schedule.next ? `<p>${escapeHtmlText(copy.nextLabel)}: <strong>${escapeHtmlText(`${schedule.next.year}년 ${schedule.next.label}`)}</strong></p>` : '') +
     `<p>${escapeHtmlText(copy.cadenceLabel)}: ${escapeHtmlText(schedule.cadenceLabel)}</p>` +
+    eventsTable +
     table +
     `<p>${escapeHtmlText(copy.sourceNote(schedule))}</p>` +
     `<p>${escapeHtmlText(copy.exNote)}</p>` +

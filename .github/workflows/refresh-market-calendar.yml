@@ -46,6 +46,8 @@ env:
   TZ: Asia/Seoul
   REFRESH_BRANCH: chore/refresh-market-calendar
   CALENDAR_JSON: shared/constants/marketCalendar/marketCalendar.generated.json
+  # 종목별 발표된 배당(나스닥 배당 캘린더, 2026-12-11~) — 같은 수집 실행이 만든다.
+  DIVIDEND_JSON: shared/constants/dividendSchedule/dividendSchedule.generated.json
 
 jobs:
   market-calendar:
@@ -93,7 +95,7 @@ jobs:
       - name: Commit the refreshed window
         id: commit
         run: |
-          git add "$CALENDAR_JSON" api
+          git add "$CALENDAR_JSON" "$DIVIDEND_JSON" api
           if git diff --cached --quiet; then
             echo "창이 그대로다 — 새 일정도, 지나간 일정도 없다(드물지만 가능하다)."
             echo "committed=false" >> "$GITHUB_OUTPUT"
@@ -120,7 +122,7 @@ jobs:
         run: |
           if ! gh pr view "$REFRESH_BRANCH" --json state --jq .state 2>/dev/null | grep -q OPEN; then
             {
-              echo '미국 증시 캘린더의 **가까운 일정**(경제지표 · 실적 발표) 창을 다시 그렸습니다.'
+              echo '미국 증시 캘린더의 **가까운 일정**(경제지표 · 실적 발표)과 종목별 **발표된 배당**(배당락일 · 지급일 · 주당 금액) 창을 다시 그렸습니다.'
               echo
               echo '### 무엇이 바뀌나'
               echo '오늘부터 90일 롤링 윈도우라, 내용이 그대로여도 **지난 일정이 빠지고 뒤쪽이 채워집니다.** 주간 갱신의 목적이 그것입니다.'

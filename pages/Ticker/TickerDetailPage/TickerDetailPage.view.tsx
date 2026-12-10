@@ -365,7 +365,7 @@ export default function TickerDetailView({ viewModel }: TickerDetailViewProps) {
           ) : null}
 
           {/* "{티커} 배당일" 답(2026-11-12) — 지급 월 근거가 없는 종목이면 그리지 않는다. */}
-          {viewModel.paySchedule ? <TickerPaySchedule schedule={viewModel.paySchedule} /> : null}
+          {viewModel.paySchedule ? <TickerPaySchedule schedule={viewModel.paySchedule} events={viewModel.dividendEvents} /> : null}
 
           {viewModel.sections.map((section, order) => (
             <DetailSection key={section.id} section={section} index={String(order + 1).padStart(2, '0')} />
