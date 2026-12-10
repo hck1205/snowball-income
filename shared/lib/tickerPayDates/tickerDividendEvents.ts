@@ -71,7 +71,8 @@ const estimatePayDate = (exDate: string, lagDays: number): string => {
   return date.toISOString().slice(0, 10);
 };
 
-const toView = (event: DividendScheduleEvent, todayKey: string, lagDays: number | null): TickerDividendEventView => {
+/** 공시 한 줄 → 화면 한 줄. 종목 화면과 월별 배당락일 지면(`shared/lib/dividendExDates`)이 같이 쓴다. */
+export const toDividendEventView = (event: DividendScheduleEvent, todayKey: string, lagDays: number | null): TickerDividendEventView => {
   const estimatedPay = event.payDate === null && lagDays !== null ? estimatePayDate(event.exDate, lagDays) : null;
   const payDate = event.payDate ?? estimatedPay;
   const status: TickerDividendStatus =
@@ -88,11 +89,11 @@ const toView = (event: DividendScheduleEvent, todayKey: string, lagDays: number 
 
 const RECENT_ROWS = 3;
 
-const toKey = (date: Date): string =>
+export const toDividendDateKey = (date: Date): string =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 
 /** 시장 데이터의 측정된 배당락→지급 간격(일). 없으면 null. */
-const measuredLagDays = (ticker: string): number | null => {
+export const measuredLagDays = (ticker: string): number | null => {
   const lag = MARKET_DATA.entries[ticker]?.exToPayLagDays;
   return typeof lag === 'number' && Number.isFinite(lag) && lag > 0 ? Math.round(lag) : null;
 };
@@ -104,11 +105,11 @@ export const buildTickerDividendEvents = (
   snapshot: DividendScheduleSnapshot = DIVIDEND_SCHEDULE,
   lagDays: number | null = measuredLagDays(ticker)
 ): TickerDividendEvents | null => {
-  const todayKey = toKey(today);
+  const todayKey = toDividendDateKey(today);
   const views = snapshot.dividends
     .filter((event) => event.ticker === ticker)
     .sort((a, b) => a.exDate.localeCompare(b.exDate))
-    .map((event) => toView(event, todayKey, lagDays));
+    .map((event) => toDividendEventView(event, todayKey, lagDays));
   if (views.length === 0) return null;
   const upcoming = views.filter((view) => view.upcoming);
   const recent = views
@@ -127,6 +128,8 @@ export const buildTickerDividendEvents = (
 
 /** 화면·서버 공용 문구. */
 export const TICKER_DIVIDEND_EVENTS_COPY = {
+  /** 종목 페이지 → 이번 달 배당락일 지면(`/dividend/ex-dates`) 내부 링크 문구. */
+  allExDatesLink: '이번 달 미국 배당주 배당락일 전체 보기',
   nextLabel: (view: TickerDividendEventView) => (view.status === 'beforeEx' ? '다음 배당락일' : '지급을 기다리는 배당'),
   nextValue: (view: TickerDividendEventView) =>
     `배당락 ${view.exLabel}${view.payLabel === '—' ? '' : ` · 지급 ${view.payLabel}`} · 주당 ${view.amountLabel}`,

@@ -52,7 +52,7 @@ import {
   type TickerRelatedLink,
   type TickerTopHoldings
 } from '@/shared/constants/tickers';
-import { DIVIDEND_TARGET_PATH, SIMULATOR_PATH } from '@/shared/constants/routes';
+import { DIVIDEND_EX_DATES_PATH, DIVIDEND_TARGET_PATH, SIMULATOR_PATH } from '@/shared/constants/routes';
 import {
   TICKER_INCOME_COPY,
   buildTickerIncomeAnswer,
@@ -271,7 +271,8 @@ export const renderPaySchedule = (ticker: string): string => {
               `<td>${escapeHtmlText(row.amountLabel)}</td><td>${escapeHtmlText(eventsCopy.statusLabel(row))}</td></tr>`
           )
           .join('')}</tbody></table>` +
-        `<p>${escapeHtmlText(eventsCopy.note(events?.generatedAt ?? null))}</p>`
+        `<p>${escapeHtmlText(eventsCopy.note(events?.generatedAt ?? null))}</p>` +
+        `<p><a href="${DIVIDEND_EX_DATES_PATH}">${escapeHtmlText(eventsCopy.allExDatesLink)}</a></p>`
       : '';
   const table =
     schedule.source === 'pay'

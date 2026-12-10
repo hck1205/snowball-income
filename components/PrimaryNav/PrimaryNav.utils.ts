@@ -3,6 +3,7 @@ import {
   Activity,
   BookOpen,
   Calculator,
+  CalendarCheck,
   CalendarClock,
   CalendarDays,
   CalendarRange,
@@ -39,6 +40,7 @@ import {
   RETIREMENT_INCOME_PATH,
   MARKET_FOMC_GUIDE_PATH,
   featuredHolidayGuideYear,
+  DIVIDEND_EX_DATES_PATH,
   MARKET_WEEK_GUIDE_PATH,
   SIMULATOR_PATH,
   dividendListPath,
@@ -192,6 +194,7 @@ const HOLIDAY_GUIDE_YEAR = featuredHolidayGuideYear();
  */
 export const CALENDAR_GROUP_ITEMS = [
   { to: '/dividend/calendar', label: n.dividendCalendar, Icon: CalendarDays },
+  { to: DIVIDEND_EX_DATES_PATH, label: n.dividendExDates, Icon: CalendarCheck },
   { to: '/market/us-calendar', label: n.marketCalendar, Icon: CalendarRange },
   { to: MARKET_WEEK_GUIDE_PATH, label: n.marketWeek, Icon: CalendarClock },
   { to: MARKET_FOMC_GUIDE_PATH, label: n.marketFomc, Icon: Landmark },
