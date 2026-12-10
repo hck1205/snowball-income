@@ -55,6 +55,10 @@ import { RETIREMENT_INCOME_COPY } from '../../pages/RetirementIncome/copy';
 import { renderFomcGuideShellBody, renderHolidayGuideShellBody, renderWeekGuideShellBody } from './marketGuideShell';
 import { MARKET_GUIDE_COPY } from '../../pages/MarketGuide/copy';
 import { LANDING_COPY } from '../../pages/Landing/copy';
+import { buildFomcGuidePage } from '../../shared/lib/marketGuide';
+
+/** FOMC 지면 제목의 해 — **빌드 시각** 기준(남은 회의가 있는 해). 시장 데이터 갱신 PR 마다 재배포된다. */
+const FOMC_GUIDE_YEARS = buildFomcGuidePage(new Date()).years;
 
 export type RouteShell = {
   /** 라우트 경로. `dist/<path>.html` 과 `vercel.json` rewrite 의 키가 된다. */
@@ -180,8 +184,8 @@ export const ROUTE_SHELLS: readonly RouteShell[] = [
   })),
   {
     path: MARKET_FOMC_GUIDE_PATH,
-    title: MARKET_GUIDE_COPY.fomc.title,
-    description: MARKET_GUIDE_COPY.fomc.description,
+    title: MARKET_GUIDE_COPY.fomc.title(FOMC_GUIDE_YEARS),
+    description: MARKET_GUIDE_COPY.fomc.description(FOMC_GUIDE_YEARS),
     bodyHtml: renderFomcGuideShellBody()
   },
   {

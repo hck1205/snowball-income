@@ -111,10 +111,13 @@ export const MARKET_EARLY_CLOSES: readonly MarketEarlyClose[] = [
 ];
 
 /**
- * FOMC 정례회의 — **2026년 8회분만** 있다.
+ * FOMC 정례회의 — **연준이 공시한 회차만** 있다(2026 · 2027 각 8회).
  *
- * 🔴 연준이 2027 일정을 아직 공시하지 않았다(2026-08-04 확인). 회의는 대체로 6~7주 간격이지만
- * 그 규칙으로 2027 을 채우면 **지어낸 날짜**다. 없는 채로 둔다 — 화면은 "공시된 일정까지"라고 말한다.
+ * 2027 은 연준 FOMC 일정 페이지(federalreserve.gov/monetarypolicy/fomccalendars.htm, 2026-12-09 갱신)에서
+ * 옮겼다(2026-12-11). 경제전망(SEP)은 3·6·9·11월 회차 — 연준 각주 그대로("unless otherwise decided").
+ * 🔴 2028 은 1월 25~26일만 "예정"으로 적혀 있다 — 한 회차로 해를 채운 것처럼 보이지 않게 아직 넣지 않는다.
+ * 회의는 대체로 6~7주 간격이지만 그 규칙으로 다음 해를 채우면 **지어낸 날짜**다. 공시를 기다린다.
+ * ⚠ 예전 이 주석은 "2027 미공시(2026-08-04 확인)"였고, 그 상태로 넉 달을 남아 화면이 12월에 빈 일정을 보였다.
  */
 export const FOMC_MEETINGS: readonly FomcMeeting[] = [
   { startDate: '2026-01-27', decisionDate: '2026-01-28', withProjections: false },
@@ -124,7 +127,15 @@ export const FOMC_MEETINGS: readonly FomcMeeting[] = [
   { startDate: '2026-07-28', decisionDate: '2026-07-29', withProjections: false },
   { startDate: '2026-09-15', decisionDate: '2026-09-16', withProjections: true },
   { startDate: '2026-10-27', decisionDate: '2026-10-28', withProjections: false },
-  { startDate: '2026-12-08', decisionDate: '2026-12-09', withProjections: true }
+  { startDate: '2026-12-08', decisionDate: '2026-12-09', withProjections: true },
+  { startDate: '2027-01-26', decisionDate: '2027-01-27', withProjections: false },
+  { startDate: '2027-03-16', decisionDate: '2027-03-17', withProjections: true },
+  { startDate: '2027-04-27', decisionDate: '2027-04-28', withProjections: false },
+  { startDate: '2027-06-08', decisionDate: '2027-06-09', withProjections: true },
+  { startDate: '2027-07-27', decisionDate: '2027-07-28', withProjections: false },
+  { startDate: '2027-09-14', decisionDate: '2027-09-15', withProjections: true },
+  { startDate: '2027-10-26', decisionDate: '2027-10-27', withProjections: false },
+  { startDate: '2027-11-16', decisionDate: '2027-11-17', withProjections: true }
 ];
 
 /** FOMC 성명 발표 시각(미 동부). 기자회견은 30분 뒤다. */

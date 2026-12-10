@@ -21227,9 +21227,15 @@ var MARKET_HOLIDAY_GUIDE_YEARS = [2026, 2027, 2028];
 var marketHolidayGuidePath = (year) => `/market/us-holidays/${year}`;
 var MARKET_FOMC_GUIDE_PATH = "/market/fomc";
 var MARKET_WEEK_GUIDE_PATH = "/market/this-week";
+var featuredHolidayGuideYear = (today = /* @__PURE__ */ new Date()) => {
+  const years = MARKET_HOLIDAY_GUIDE_YEARS;
+  const current = today.getFullYear();
+  const preferred = today.getMonth() === 11 ? current + 1 : current;
+  return years.includes(preferred) ? preferred : years.includes(current) ? current : years[0];
+};
 
 // shared/lib/og/crawlerSiteNav.ts
-var HOLIDAY_GUIDE_YEAR = MARKET_HOLIDAY_GUIDE_YEARS.find((year) => year === (/* @__PURE__ */ new Date()).getFullYear()) ?? MARKET_HOLIDAY_GUIDE_YEARS[0];
+var HOLIDAY_GUIDE_YEAR = featuredHolidayGuideYear();
 var CRAWLER_SITE_NAV = [
   {
     label: "\uB0B4 \uC790\uC0B0\uACC4\uD68D",

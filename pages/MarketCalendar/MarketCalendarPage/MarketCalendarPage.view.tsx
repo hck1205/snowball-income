@@ -16,7 +16,7 @@ import type { MarketEarlyClose, MarketHoliday } from '@/shared/constants/marketC
 import { COMMUNITY_COPY } from '@/shared/constants/community';
 import {
   MARKET_FOMC_GUIDE_PATH,
-  MARKET_HOLIDAY_GUIDE_YEARS,
+  featuredHolidayGuideYear,
   MARKET_WEEK_GUIDE_PATH,
   SIMULATOR_PATH,
   dividendListPath,
@@ -54,9 +54,8 @@ const UPCOMING_ROWS = 18;
  * 순서와 근거는 copy 의 `related` 주석.
  */
 const RELATED_GLYPH = { size: ICON.lg, strokeWidth: 1.8, 'aria-hidden': true, focusable: false } as const;
-/** 올해(목록 안이면) 휴장일 지면. 목록 밖 해에는 첫 해로. */
-const HOLIDAY_GUIDE_YEAR =
-  (MARKET_HOLIDAY_GUIDE_YEARS as readonly number[]).find((year) => year === new Date().getFullYear()) ?? MARKET_HOLIDAY_GUIDE_YEARS[0];
+/** 휴장일 지면 연도 — 12월엔 다음 해(`featuredHolidayGuideYear`). */
+const HOLIDAY_GUIDE_YEAR = featuredHolidayGuideYear();
 
 /**
  * 🔴 안내 지면 셋이 **앞**이다(2026-11-11) — 이 화면은 검색 유입 1위라, 여기서 건너가는 링크가 새 지면을

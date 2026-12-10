@@ -1,6 +1,6 @@
 import {
   MARKET_FOMC_GUIDE_PATH,
-  MARKET_HOLIDAY_GUIDE_YEARS,
+  featuredHolidayGuideYear,
   MARKET_WEEK_GUIDE_PATH,
   marketHolidayGuidePath
 } from '../../constants/routes';
@@ -35,9 +35,8 @@ import { escapeHtmlAttribute, escapeHtmlText } from './metaHtml';
 export type CrawlerNavItem = { readonly to: string; readonly label: string };
 export type CrawlerNavGroup = { readonly label: string; readonly items: readonly CrawlerNavItem[] };
 
-/** 올해(목록 안이면) 휴장일 지면 — 헤더 내비와 같은 규칙. */
-const HOLIDAY_GUIDE_YEAR =
-  (MARKET_HOLIDAY_GUIDE_YEARS as readonly number[]).find((year) => year === new Date().getFullYear()) ?? MARKET_HOLIDAY_GUIDE_YEARS[0];
+/** 휴장일 지면 연도 — 헤더 내비와 같은 함수(12월엔 다음 해). */
+const HOLIDAY_GUIDE_YEAR = featuredHolidayGuideYear();
 
 export const CRAWLER_SITE_NAV: readonly CrawlerNavGroup[] = [
   {

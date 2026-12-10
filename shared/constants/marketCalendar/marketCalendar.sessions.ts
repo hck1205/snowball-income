@@ -64,11 +64,15 @@ const nthWeekdayOfMonth = (year: number, month: number, weekday: number, nth: nu
  * 날짜 단위로는 **포함**으로 둔다. 종료일(11월 첫째 일요일)도 일요일이라 같은 이유로 **제외**한다.
  */
 export const isDaylightSaving = (date: Date): boolean => {
-  const year = date.getFullYear();
-  const start = nthWeekdayOfMonth(year, 3, 0, 2);
-  const end = nthWeekdayOfMonth(year, 11, 0, 1);
+  const { start, end } = daylightSavingRange(date.getFullYear());
   return date >= start && date < end;
 };
+
+/** 그 해 미국 서머타임의 시작일(3월 둘째 일요일) · 종료일(11월 첫째 일요일). 둘 다 일요일이다. */
+export const daylightSavingRange = (year: number): { readonly start: Date; readonly end: Date } => ({
+  start: nthWeekdayOfMonth(year, 3, 0, 2),
+  end: nthWeekdayOfMonth(year, 11, 0, 1)
+});
 
 /**
  * 미 동부 시각(`HH:MM`)을 한국시각으로 옮긴다. 날짜를 넘기면 `dayOffset: 1`.
