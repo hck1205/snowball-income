@@ -90,7 +90,7 @@ describe('buildExDateGuide', () => {
     const ld = JSON.parse(doc.bodyHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? '{}');
     expect(ld['@type']).toBe('FAQPage');
     expect(ld.mainEntity).toHaveLength(EX_DATE_GUIDE_COPY.faq.length);
-    expect(doc.bodyHtml).toContain(`<h3>${EX_DATE_GUIDE_COPY.faq[0].q}</h3>`);
+    expect(doc.bodyHtml).toContain(`<h3>${EX_DATE_GUIDE_COPY.faq[0].question}</h3>`);
   });
 });
 
@@ -132,7 +132,7 @@ describe('buildMonthlyPayGuide', () => {
     expect(doc.path).toBe('/dividend/monthly');
     expect(doc.title).toMatch(/^월배당 ETF 지급일 2026/);
     expect(doc.description).toContain('3종목');
-    expect(doc.bodyHtml).toContain(MONTHLY_PAY_GUIDE_COPY.faq[0].q);
+    expect(doc.bodyHtml).toContain(MONTHLY_PAY_GUIDE_COPY.faq[0].question);
     expect(doc.bodyHtml).not.toContain('SCHD');
   });
 });

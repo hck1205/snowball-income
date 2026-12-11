@@ -36,7 +36,7 @@ export type DatedDocument = {
   readonly bodyHtml: string;
 };
 
-type Faq = readonly { readonly q: string; readonly a: string }[];
+type Faq = readonly { readonly question: string; readonly answer: string }[];
 
 const RELATED = [
   { href: DIVIDEND_EX_DATES_PATH, label: '이번 달 배당락일' },
@@ -70,7 +70,7 @@ const rowsTable = (caption: string, head: readonly string[], rows: readonly ExDa
 
 const faqHtml = (title: string, faq: Faq): string =>
   `<section id="faq"><h2>${escapeHtmlText(title)}</h2>` +
-  faq.map((item) => `<h3>${escapeHtmlText(item.q)}</h3><p>${escapeHtmlText(item.a)}</p>`).join('') +
+  faq.map((item) => `<h3>${escapeHtmlText(item.question)}</h3><p>${escapeHtmlText(item.answer)}</p>`).join('') +
   '</section>';
 
 /** FAQPage 구조화 데이터 — 화면에 보이는 질문·답과 같은 문장이어야 한다(구조화 데이터 지침). */
@@ -78,7 +78,7 @@ const faqJsonLd = (faq: Faq): string =>
   jsonLdScript({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faq.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } }))
+    mainEntity: faq.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } }))
   });
 
 export const renderExDatesDocument = (guide: ExDateGuide): DatedDocument => {
