@@ -11,9 +11,11 @@ import {
   type LucideIcon
 } from 'lucide-react';
 import { Fragment, useCallback, useMemo, type CSSProperties } from 'react';
+import { Link } from 'react-router-dom';
 import { PageFooter, PickCardGrid } from '@/components/common';
 import { SIMULATOR_PATH } from '@/shared/constants/routes';
 import { ANALYTICS_EVENT, trackEvent } from '@/shared/lib/analytics';
+import { listingVersusLinksFor } from '@/shared/lib/listingVersus';
 import { useScrollSpy } from '@/shared/hooks';
 import { ICON } from '@/shared/styles';
 import type { ResolvedRelatedTicker, ResolvedSection, TickerDetailViewProps } from './TickerDetailPage.types';
@@ -492,6 +494,12 @@ export default function TickerDetailView({ viewModel }: TickerDetailViewProps) {
               <AppendixHeading id="related-heading">다음에 볼 티커</AppendixHeading>
               <AppendixNote>같은 조건을 다른 방식으로 푸는 티커들입니다. 비교하면 선택 기준이 또렷해집니다.</AppendixNote>
             </AppendixHead>
+            {/* 미국 상장 vs 국내 상장 비교 지면(크롤러 HTML 의 `renderVersusLinks` 와 같은 링크). */}
+            {listingVersusLinksFor(viewModel.ticker).map((link) => (
+              <AppendixNote key={link.href}>
+                <Link to={link.href}>{link.label}</Link> — 직접 투자와 국내 상장의 세금·계좌 차이
+              </AppendixNote>
+            ))}
 
             {viewModel.relatedTickers.length > 0 ? (
               <PickCardGrid as="ul" minColumnWidth={RELATED_MIN_WIDTH}>

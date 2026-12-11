@@ -31,6 +31,7 @@
     { "source": "/dividend/how-much/300", "destination": "/dividend/how-much/300.html" },
     { "source": "/dividend/how-much/500", "destination": "/dividend/how-much/500.html" },
     { "source": "/ticker/compare", "destination": "/ticker/compare.html" },
+    { "source": "/ticker/compare/:pair", "destination": "/api/seo-html?surface=versus&pair=:pair" },
     { "source": "/ticker/overlap", "destination": "/ticker/overlap.html" },
     {
       "source": "/ticker/category/:id",

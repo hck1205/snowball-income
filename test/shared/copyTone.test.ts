@@ -80,7 +80,7 @@ const stripFaqQuestions = (source: string): string =>
  *   사람이 검색창에 치는 말("배당금은 언제 들어오나요?")이고, 답변은 그대로 격식체 검사를 받는다.
  * ⚠ 2026-12-11 에 배당 날짜 지면(`shared/lib/dividendDates/` — 배당락일·월배당 FAQ)이 합류했다. 같은 이유다.
  */
-const FAQ_QUESTION_DIRS = ['shared/constants/tickers/', 'pages/Landing/copy/', 'shared/constants/guides/', 'shared/lib/dividendDates/'];
+const FAQ_QUESTION_DIRS = ['shared/constants/tickers/', 'pages/Landing/copy/', 'shared/constants/guides/', 'shared/lib/dividendDates/', 'shared/lib/listingVersus/'];
 
 /**
  * 해요체 종결어미 후보. 어미 목록을 열거하지 않고 **"문장 끝에 오는 `요`/`죠`"** 를 통째로 잡는다 —

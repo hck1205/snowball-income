@@ -2,6 +2,7 @@ import { redirectToRoot, toNodeHandler } from '@/shared/lib/server';
 import { handler as dividendDatesHandler } from '../DividendDatesHtml/DividendDatesHtml';
 import { handler as dividendListHandler } from '../DividendListHtml/DividendListHtml';
 import { handler as guideHandler } from '../GuideHtml/GuideHtml';
+import { handler as listingVersusHandler } from '../ListingVersusHtml/ListingVersusHtml';
 import { handler as rssHandler } from '../RssFeed/RssFeed';
 import { categoryHandler as tickerCategoryHandler, handler as tickerHandler } from '../TickerHtml/TickerHtml';
 
@@ -34,7 +35,7 @@ import { categoryHandler as tickerCategoryHandler, handler as tickerHandler } fr
  * ⚠ `vercel.json` 의 rewrite 와 **한 벌**이다. 한쪽만 바꾸면 크롤러가 셸만 받는다.
  * ⚠ 각 핸들러는 자기 파일에 그대로 남는다(테스트도 그 모듈을 직접 부른다). 이 파일은 **배선만** 한다.
  */
-type Surface = 'ticker' | 'ticker-category' | 'dividend-list' | 'dividend-dates' | 'guide' | 'rss';
+type Surface = 'ticker' | 'ticker-category' | 'dividend-list' | 'dividend-dates' | 'guide' | 'rss' | 'versus';
 
 const ROUTES: Record<Surface, (request: Request) => Promise<Response>> = {
   ticker: tickerHandler,
@@ -48,7 +49,9 @@ const ROUTES: Record<Surface, (request: Request) => Promise<Response>> = {
    * RSS 피드(`/rss.xml`, 2026-12-11) — 지면 제목·설명이 이 번들에 이미 있어 여기 붙였다(사이트맵 함수에 두면 그 작은
    * 번들이 지면 데이터 수 MB 를 끌어온다). ⚠ 이 분기만 공개 글 목록을 DB 에서 읽는다 — 실패하면 지면 항목만 낸다.
    */
-  rss: (request) => rssHandler(request)
+  rss: (request) => rssHandler(request),
+  // 미국 상장 vs 국내 상장 비교(`/ticker/compare/:pair`, 2026-12-11) — 티커 콘텐츠를 읽어 이 번들에 둔다. 새 함수가 아니다.
+  versus: (request) => listingVersusHandler(request)
 };
 
 const isSurface = (value: string | null): value is Surface => value !== null && value in ROUTES;

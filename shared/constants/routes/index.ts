@@ -188,3 +188,11 @@ export const DIVIDEND_TAX_PATH = '/dividend/tax';
  * 40~50대의 질문 "은퇴하면 매달 얼마가 들어오나". 세율·건보 기준은 `shared/lib/dividendTax/RULES.md`.
  */
 export const RETIREMENT_INCOME_PATH = '/retirement/income';
+
+/**
+ * 미국 상장 vs 국내 상장 비교(2026-12-11) — `/ticker/compare/schd-vs-458730` 처럼 **쌍마다 고정 주소**.
+ * 네이버 검색어("SCHD vs TIGER 미국배당다우존스")에 1:1 로 답하는 지면이라 쿼리 문자열 비교(`/ticker/compare?t=`)와
+ * 따로 둔다. 쌍 목록 정본은 `shared/lib/listingVersus`. 두 겹 경로라 `/ticker/:name` 과 겹치지 않는다.
+ */
+export const TICKER_VERSUS_PATH_PREFIX = '/ticker/compare';
+export const tickerVersusPath = (slug: string): string => `${TICKER_VERSUS_PATH_PREFIX}/${slug}`;

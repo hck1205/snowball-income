@@ -7,6 +7,7 @@ import {
   withDividendDescription,
   withPayDateTitle
 } from '@/shared/lib/tickerPayDates';
+import { listingVersusLinksFor } from '@/shared/lib/listingVersus';
 /*
   ⚠ post-html.js / og.js / sitemap.js 와 동일 규약: 모듈 스코프에서 `import.meta.env` 를 읽는 코드를
   끌고 오면 Vercel Node 런타임에서 함수가 즉사한다(try/catch 로도 못 잡는 모듈 평가 단계). `@/shared/lib/og`
@@ -319,6 +320,17 @@ const renderFaqs = (faqs: TickerContentFaq[], facts: TickerEngineFacts): string 
  * 관련 티커"가 데이터에 있어야 하는데, 티커가 59종이 되면서 그런 앵커가 사라졌다. 렌더러에 직접
  * 물어보는 편이 데이터가 차오르는 것과 무관하게 규칙을 잠근다(test/api/tickerHtml.test.ts).
  */
+/** 미국 상장 vs 국내 상장 비교 지면 링크 — 그 쌍에 든 종목에만 선다(앱 화면의 관련 티커 블록과 같은 링크). */
+export const renderVersusLinks = (ticker: string): string => {
+  const links = listingVersusLinksFor(ticker);
+  if (links.length === 0) return '';
+  return (
+    '<nav aria-label="직접 투자 vs 국내 상장 비교"><ul>' +
+    links.map((link) => `<li><a href="${escapeHtmlAttribute(link.href)}">${escapeHtmlText(link.label)}</a></li>`).join('') +
+    '</ul></nav>'
+  );
+};
+
 export const renderRelatedTickers = (related: TickerRelatedLink[]): string => {
   if (related.length === 0) return '';
   const items = related
@@ -447,6 +459,7 @@ const injectTickerBody = (shell: string, content: TickerContent, siteUrl: string
     renderTopHoldings(content.reference.topHoldings) +
     renderFaqs(content.faqs, facts) +
     renderRelatedTickers(content.relatedTickers) +
+    renderVersusLinks(content.ticker) +
     renderCategoryBacklinks(content) +
     `<p class="disclaimer">${escapeHtmlText(content.disclaimer)}</p>` +
     '</article>' +

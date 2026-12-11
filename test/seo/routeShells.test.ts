@@ -33,9 +33,10 @@ const vercelJson = JSON.parse(readRepoFile('../../vercel.json')) as {
 const sitemapRoutes = [...viteConfig.matchAll(/\{ path: '([^']+)', priority/g)].map((match) => match[1]);
 
 /** 서버 렌더 핸들러가 이미 라우트별 HTML 을 만드는 경로(정적 셸이 필요 없다). */
-const SERVER_RENDERED = new Set(
-  vercelJson.rewrites.filter((rule) => rule.destination.startsWith('/api/')).map((rule) => rule.source)
-);
+const SERVER_RENDERED_SOURCES = vercelJson.rewrites.filter((rule) => rule.destination.startsWith('/api/')).map((rule) => rule.source);
+/** `:param` 한 겹은 경로 한 마디로 맞춘다(`/ticker/compare/:pair` → `/ticker/compare/schd-vs-458730`). */
+const SERVER_RENDERED_PATTERNS = SERVER_RENDERED_SOURCES.map((source) => new RegExp(`^${source.replace(/:[a-zA-Z]+/g, '[^/]+')}$`));
+const SERVER_RENDERED = { has: (path: string): boolean => SERVER_RENDERED_PATTERNS.some((pattern) => pattern.test(path)) };
 
 describe('사이트맵 ↔ 셸 목록 양방향 일치', () => {
   it('사이트맵의 정적 라우트는 셸이 있거나, 서버 렌더이거나, 제외 사유가 적혀 있다', () => {

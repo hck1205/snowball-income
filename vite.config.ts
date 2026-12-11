@@ -118,6 +118,12 @@ const ROUTES = [
   { path: '/dividend/ex-dates', priority: '0.7', changefreq: 'weekly' },
   /* 월배당 ETF 지급일(2026-12-11). 같은 배당 공시 → weekly. */
   { path: '/dividend/monthly', priority: '0.7', changefreq: 'weekly' },
+  /*
+   * 미국 상장 vs 국내 상장 비교(2026-12-11). 🔴 정본은 `LISTING_VERSUS_SLUGS`(shared/lib/listingVersus) — 이 설정 파일은
+   * `@/` 별칭을 못 읽어 옮겨 적었다. 어긋나면 test/listingVersus 가 잡는다. 값은 시장 데이터 갱신을 따라 weekly.
+   */
+  { path: '/ticker/compare/schd-vs-458730', priority: '0.7', changefreq: 'weekly' },
+  { path: '/ticker/compare/jepi-vs-441640', priority: '0.7', changefreq: 'weekly' },
   /* 은퇴 후 월 소득 계산기(2026-11-13). 세율·보험료율 연 단위 → monthly. */
   { path: '/retirement/income', priority: '0.7', changefreq: 'monthly' },
   /*
