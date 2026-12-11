@@ -3,11 +3,11 @@
   "note": "등락률은 Yahoo 일봉 종가로 계산한 값 — 기사에 쓸 때 priceMoves 에 그대로 옮긴다(직접 계산하지 않는다).",
   "candidates": [
     {
-      "ticker": "TSLA",
-      "date": "2026-12-07",
-      "changePercent": -10.36,
-      "close": 368.12,
-      "name": "테슬라"
+      "ticker": "CAT",
+      "date": "2026-12-10",
+      "changePercent": -7.77,
+      "close": 530.2,
+      "name": "Caterpillar(CAT) 배당률·32년 연속 증배·건설장비 사이클 대응력 총정리"
     },
     {
       "ticker": "IBM",
@@ -24,19 +24,42 @@
       "name": "시스코 시스템즈"
     },
     {
+      "ticker": "QCOM",
+      "date": "2026-12-10",
+      "changePercent": -5.6,
+      "close": 151.96,
+      "name": "퀄컴"
+    },
+    {
+      "ticker": "TXN",
+      "date": "2026-12-10",
+      "changePercent": -5.18,
+      "close": 269.79,
+      "name": "텍사스 인스트루먼트"
+    },
+    {
+      "ticker": "SMH",
+      "date": "2026-12-10",
+      "changePercent": -5.11,
+      "close": 413.49,
+      "name": "반에크 반도체 ETF"
+    },
+    {
       "ticker": "TSM",
-      "date": "2026-12-07",
-      "changePercent": -4.91,
-      "close": 340.8,
+      "date": "2026-12-10",
+      "changePercent": -5.03,
+      "close": 324.26,
       "name": "TSMC(대만 반도체)"
+    },
+    {
+      "ticker": "ASML",
+      "date": "2026-12-10",
+      "changePercent": -4.75,
+      "close": 1247.01,
+      "name": "EUV 노광장비 독점 기업"
     }
   ],
   "indexMoves": [
-    {
-      "ticker": "SPY",
-      "date": "2026-12-07",
-      "changePercent": -0.95
-    },
     {
       "ticker": "SPY",
       "date": "2026-12-08",
@@ -48,9 +71,9 @@
       "changePercent": 0.05
     },
     {
-      "ticker": "QQQ",
-      "date": "2026-12-07",
-      "changePercent": -1.57
+      "ticker": "SPY",
+      "date": "2026-12-10",
+      "changePercent": -2.93
     },
     {
       "ticker": "QQQ",
@@ -63,9 +86,9 @@
       "changePercent": 0.61
     },
     {
-      "ticker": "DIA",
-      "date": "2026-12-07",
-      "changePercent": -0.62
+      "ticker": "QQQ",
+      "date": "2026-12-10",
+      "changePercent": -3.23
     },
     {
       "ticker": "DIA",
@@ -76,6 +99,11 @@
       "ticker": "DIA",
       "date": "2026-12-09",
       "changePercent": 0.02
+    },
+    {
+      "ticker": "DIA",
+      "date": "2026-12-10",
+      "changePercent": -3.16
     }
   ]
 }
