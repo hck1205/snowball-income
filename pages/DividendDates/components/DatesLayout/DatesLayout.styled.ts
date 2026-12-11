@@ -1,7 +1,9 @@
 import styled from '@emotion/styled';
 import { color, font, space } from '@/shared/styles';
 
-/** 배당락일 지면의 바깥 틀 — 미국 증시 안내 지면(`GuideStack`)과 같은 읽는 폭 880px. */
+/**
+ * 배당 날짜 지면(배당락일 · 월배당)의 바깥 틀 — 미국 증시 안내 지면(`GuideStack`)과 같은 읽는 폭 880px.
+ */
 export const Stack = styled.div`
   display: flex;
   flex-direction: column;
@@ -35,10 +37,4 @@ export const Note = styled.p`
   margin: 0;
   font-size: ${font.size.md};
   color: ${color.textSecondary};
-`;
-
-export const Related = styled.nav`
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${space[3]};
 `;

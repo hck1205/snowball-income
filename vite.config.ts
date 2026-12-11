@@ -116,6 +116,8 @@ const ROUTES = [
   { path: '/dividend/tax', priority: '0.7', changefreq: 'monthly' },
   /* 이번 달 배당락일(2026-12-11). 배당 공시를 매주 갱신하므로 weekly. */
   { path: '/dividend/ex-dates', priority: '0.7', changefreq: 'weekly' },
+  /* 월배당 ETF 지급일(2026-12-11). 같은 배당 공시 → weekly. */
+  { path: '/dividend/monthly', priority: '0.7', changefreq: 'weekly' },
   /* 은퇴 후 월 소득 계산기(2026-11-13). 세율·보험료율 연 단위 → monthly. */
   { path: '/retirement/income', priority: '0.7', changefreq: 'monthly' },
   /*

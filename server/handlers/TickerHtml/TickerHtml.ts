@@ -3,6 +3,7 @@ import {
   TICKER_PAY_COPY,
   buildTickerDividendEvents,
   buildTickerPaySchedule,
+  isMonthlyPayer,
   withDividendDescription,
   withPayDateTitle
 } from '@/shared/lib/tickerPayDates';
@@ -52,7 +53,7 @@ import {
   type TickerRelatedLink,
   type TickerTopHoldings
 } from '@/shared/constants/tickers';
-import { DIVIDEND_EX_DATES_PATH, DIVIDEND_TARGET_PATH, SIMULATOR_PATH } from '@/shared/constants/routes';
+import { DIVIDEND_EX_DATES_PATH, DIVIDEND_MONTHLY_PAY_PATH, DIVIDEND_TARGET_PATH, SIMULATOR_PATH } from '@/shared/constants/routes';
 import {
   TICKER_INCOME_COPY,
   buildTickerIncomeAnswer,
@@ -272,7 +273,9 @@ export const renderPaySchedule = (ticker: string): string => {
           )
           .join('')}</tbody></table>` +
         `<p>${escapeHtmlText(eventsCopy.note(events?.generatedAt ?? null))}</p>` +
-        `<p><a href="${DIVIDEND_EX_DATES_PATH}">${escapeHtmlText(eventsCopy.allExDatesLink)}</a></p>`
+        `<p><a href="${DIVIDEND_EX_DATES_PATH}">${escapeHtmlText(eventsCopy.allExDatesLink)}</a>` +
+        (isMonthlyPayer(ticker) ? ` · <a href="${DIVIDEND_MONTHLY_PAY_PATH}">${escapeHtmlText(eventsCopy.monthlyPayLink)}</a>` : '') +
+        '</p>'
       : '';
   const table =
     schedule.source === 'pay'

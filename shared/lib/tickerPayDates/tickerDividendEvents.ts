@@ -71,7 +71,7 @@ const estimatePayDate = (exDate: string, lagDays: number): string => {
   return date.toISOString().slice(0, 10);
 };
 
-/** 공시 한 줄 → 화면 한 줄. 종목 화면과 월별 배당락일 지면(`shared/lib/dividendExDates`)이 같이 쓴다. */
+/** 공시 한 줄 → 화면 한 줄. 종목 화면과 월별 배당락일 지면(`shared/lib/dividendDates`)이 같이 쓴다. */
 export const toDividendEventView = (event: DividendScheduleEvent, todayKey: string, lagDays: number | null): TickerDividendEventView => {
   const estimatedPay = event.payDate === null && lagDays !== null ? estimatePayDate(event.exDate, lagDays) : null;
   const payDate = event.payDate ?? estimatedPay;
@@ -91,6 +91,9 @@ const RECENT_ROWS = 3;
 
 export const toDividendDateKey = (date: Date): string =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+
+/** 시장 데이터상 매달 배당하는 종목인가 — 종목 페이지가 월배당 지면으로 링크할지 정한다. */
+export const isMonthlyPayer = (ticker: string): boolean => MARKET_DATA.entries[ticker]?.frequency === 'monthly';
 
 /** 시장 데이터의 측정된 배당락→지급 간격(일). 없으면 null. */
 export const measuredLagDays = (ticker: string): number | null => {
@@ -130,6 +133,8 @@ export const buildTickerDividendEvents = (
 export const TICKER_DIVIDEND_EVENTS_COPY = {
   /** 종목 페이지 → 이번 달 배당락일 지면(`/dividend/ex-dates`) 내부 링크 문구. */
   allExDatesLink: '이번 달 미국 배당주 배당락일 전체 보기',
+  /** 월배당 종목일 때만 — `/dividend/monthly`. */
+  monthlyPayLink: '미국 월배당 ETF 지급일 모아 보기',
   nextLabel: (view: TickerDividendEventView) => (view.status === 'beforeEx' ? '다음 배당락일' : '지급을 기다리는 배당'),
   nextValue: (view: TickerDividendEventView) =>
     `배당락 ${view.exLabel}${view.payLabel === '—' ? '' : ` · 지급 ${view.payLabel}`} · 주당 ${view.amountLabel}`,

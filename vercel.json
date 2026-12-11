@@ -23,7 +23,6 @@
     { "source": "/dividend/portfolio", "destination": "/dividend/portfolio.html" },
     { "source": "/dividend/how-much", "destination": "/dividend/how-much.html" },
     { "source": "/dividend/tax", "destination": "/dividend/tax.html" },
-    { "source": "/dividend/ex-dates", "destination": "/dividend/ex-dates.html" },
     { "source": "/retirement/income", "destination": "/retirement/income.html" },
     { "source": "/dividend/how-much/50", "destination": "/dividend/how-much/50.html" },
     { "source": "/dividend/how-much/100", "destination": "/dividend/how-much/100.html" },
@@ -73,6 +72,8 @@
     { "source": "/ticker/:name", "destination": "/api/seo-html?surface=ticker&name=:name" },
     { "source": "/guide/:slug", "destination": "/api/seo-html?surface=guide&slug=:slug" },
     { "source": "/dividend/lists", "destination": "/api/seo-html?surface=dividend-list&list=hub" },
+    { "source": "/dividend/ex-dates", "destination": "/api/seo-html?surface=dividend-dates&page=ex-dates" },
+    { "source": "/dividend/monthly", "destination": "/api/seo-html?surface=dividend-dates&page=monthly" },
     { "source": "/dividend/kings", "destination": "/api/seo-html?surface=dividend-list&list=kings" },
     {
       "source": "/dividend/aristocrats",
