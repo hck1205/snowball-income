@@ -54,6 +54,7 @@
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/terms", "destination": "/terms.html" },
     { "source": "/sitemap-posts.xml", "destination": "/api/sitemap" },
+    { "source": "/rss.xml", "destination": "/api/seo-html?surface=rss" },
 
     { "source": "/api/fx", "destination": "/api/proxy?surface=fx" },
     { "source": "/api/market-indices", "destination": "/api/proxy?surface=market-indices" },

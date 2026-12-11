@@ -74,6 +74,13 @@ export type PublicPostListItem = {
   title: string;
 };
 
+/** RSS 한 항목(2026-12-11) — 사이트맵 ref 에 제목·발췌를 더한 것. */
+export type PublicPostFeedItem = PublicPostRef & {
+  title: string;
+  /** 본문 자동 발췌. 없으면 null — 피드는 제목으로 대신한다. */
+  description: string | null;
+};
+
 /** 상세 메타 치환에 필요한 필드. description 은 본문 자동 발췌(글쓰기 트랙 결정)라 없을 수 있다. */
 export type PublicPostMeta = Omit<PublicPostRef, 'kind'> & {
   /** 상세는 `fire` 까지 받는다(`PostDetailKind` 주석). */
@@ -143,6 +150,13 @@ const toListItem = (row: PostRestRow): PublicPostListItem | null => {
   if (typeof kind !== 'string' || !isPublicPostKind(kind)) return null;
   if (typeof title !== 'string' || title.length === 0) return null;
   return { id, kind, title };
+};
+
+/** RSS 한 항목: 사이트맵 ref 검증 + 비어 있지 않은 제목. */
+const toFeedItem = (row: PostRestRow): PublicPostFeedItem | null => {
+  const ref = toRef(row);
+  if (!ref || typeof row.title !== 'string' || row.title.length === 0) return null;
+  return { ...ref, title: row.title, description: typeof row.description === 'string' && row.description.length > 0 ? row.description : null };
 };
 
 /**
@@ -320,6 +334,40 @@ export const fetchPublicPostList = async (
     if (!Array.isArray(rows)) return null;
 
     return rows.map(toListItem).filter((item): item is PublicPostListItem => item !== null);
+  } catch {
+    return null;
+  }
+};
+
+/** RSS 에 싣는 최근 공개 글 수 — 피드는 "새로 생긴 것"을 알리는 용도라 최근 것만 있으면 된다. */
+export const RSS_POST_LIMIT = 30;
+
+/**
+ * RSS 용 최근 공개 글(2026-12-11) — 사이트맵 조회와 같은 두 겹 방어(RLS + `is_public=eq.true`), 제목·발췌를 더 받는다.
+ * 실패는 null — 호출부(RSS)는 글 없이 지면 항목만으로 피드를 낸다.
+ */
+export const fetchPublicPostFeed = async (limit: number = RSS_POST_LIMIT): Promise<PublicPostFeedItem[] | null> => {
+  const config = readSupabaseRestConfig();
+  if (!config) return null;
+
+  const query = new URLSearchParams({
+    select: 'id,kind,title,description,updated_at,user_id',
+    is_public: 'eq.true',
+    kind: `in.(${PUBLIC_POST_KINDS.join(',')})`,
+    order: 'updated_at.desc',
+    limit: String(limit)
+  });
+
+  try {
+    const response = await fetch(`${config.url}/rest/v1/posts?${query.toString()}`, {
+      headers: restHeaders(config.anonKey)
+    });
+    if (!response.ok) return null;
+
+    const rows = (await response.json().catch(() => null)) as PostRestRow[] | null;
+    if (!Array.isArray(rows)) return null;
+
+    return rows.map(toFeedItem).filter((item): item is PublicPostFeedItem => item !== null);
   } catch {
     return null;
   }
