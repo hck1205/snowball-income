@@ -1,5 +1,6 @@
 import { DIVIDEND_UNIVERSE, PRESET_TICKER_KOREAN_NAME_BY_TICKER } from '@/shared/constants/presets';
 import { MARKET_DATA, MARKET_DATA_AS_OF } from '@/shared/constants/marketData';
+import { formatListingPrice } from '@/shared/lib/tickerPrice';
 import type { Frequency } from '@/shared/types';
 
 /**
@@ -127,7 +128,6 @@ const numberCell = (value: number | undefined, format: (value: number) => string
     : unknownCell();
 
 const percent = (value: number): string => `${value.toFixed(2)}%`;
-const usd = (value: number): string => `$${value.toFixed(2)}`;
 
 /* ── 지급월 ────────────────────────────────────────────────────────────────── */
 
@@ -319,7 +319,8 @@ export const buildTickerCompareModel = (tickers: readonly string[]): TickerCompa
       'price',
       '현재가',
       'observed',
-      presets.map((preset) => numberCell(preset.initialPrice, usd))
+      // 상장지 통화 그대로(국내 상장은 원) — 프리셋 `initialPrice` 가 통화를 섞어 담는다(`shared/lib/tickerPrice`).
+      presets.map((preset, index) => numberCell(preset.initialPrice, (value) => formatListingPrice(selected[index] ?? '', value)))
     ),
     toRow(
       'dividendYield',

@@ -12,6 +12,12 @@ export const TICKER_CATEGORY_LABEL = {
   'covered-call': '커버드콜·옵션인컴 ETF',
   reit: '리츠(REITs)',
   international: '해외 배당 ETF',
+  /**
+   * 국내 상장 배당 ETF(2026-12-11). 가르는 기준은 **상장지**다 — 같은 미국 배당 지수를 따라도 원화로 사고,
+   * 분배금 세금(15.4%)과 담을 수 있는 계좌(연금저축·ISA)가 미국 상장과 다르다. 그 차이를 caution 한 줄로 먼저 말하려고
+   * 묶음을 갈랐다. 종목은 성격별 카테고리(배당성장·커버드콜·고배당)에도 **함께** 속한다(`categoryIds` 는 배열).
+   */
+  'korea-listed': '국내 상장 배당 ETF',
   'core-index': '코어 지수 ETF',
   /**
    * 섹터 ETF(2026-08-26). 코어 지수와 가르는 기준은 **분산의 범위**다 — 코어는 시장 전체를 사는
@@ -111,6 +117,13 @@ export const TICKER_CATEGORY_META: Record<TickerCategoryId, TickerCategoryMeta> 
       '미국 외 지역의 배당주에 투자하는 ETF를 모았습니다. 어느 지역을 담는지와 통화·과세가 어떻게 달라지는지 정리했습니다.',
     caution:
       '지역을 넓히면 분산은 늘지만 환율과 현지 원천징수라는 변수가 함께 늘어납니다.'
+  },
+  'korea-listed': {
+    metaTitle: '국내 상장 배당 ETF 모음 — 원화로 사는 월배당·미국배당 ETF',
+    description:
+      '한국거래소에 상장된 배당 ETF를 모았습니다. 미국 배당 지수를 따르는 상품과 커버드콜, 국내 고배당주 ETF까지 무엇을 담는지와 분배 방식, 세금이 미국 상장 ETF와 어떻게 다른지 정리했습니다.',
+    caution:
+      '원화로 사더라도 기초자산이 미국 주식이면 환율 변동이 그대로 수익률에 들어옵니다. 분배금에는 배당소득세 15.4%가 붙고, 연금저축·ISA 계좌에 담으면 과세 방식이 달라집니다.'
   },
   'core-index': {
     metaTitle: '코어 지수 ETF 모음 — 배당 포트폴리오의 기준선',

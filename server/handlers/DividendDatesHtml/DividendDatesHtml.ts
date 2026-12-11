@@ -119,9 +119,16 @@ export const renderMonthlyPayDocument = (guide: MonthlyPayGuide): DatedDocument 
       '<article>' +
       `<h1>${escapeHtmlText(copy.heroTitle)}</h1>` +
       `<p>${escapeHtmlText(copy.lede(guide))}</p>` +
-      (guide.rows.length > 0
-        ? rowsTable(copy.tableCaption(guide), copy.tableHead, guide.rows, EX_DATE_GUIDE_COPY.tickerLabel)
-        : `<p>${escapeHtmlText(copy.empty)}</p>`) +
+      guide.sections
+        .map(
+          (section) =>
+            `<h2>${escapeHtmlText(copy.sectionTitle(section.key))}</h2>` +
+            `<p>${escapeHtmlText(copy.sectionNote(section.key))}</p>` +
+            (section.rows.length > 0
+              ? rowsTable(copy.tableCaption(section.key, guide), copy.tableHead, section.rows, EX_DATE_GUIDE_COPY.tickerLabel)
+              : `<p>${escapeHtmlText(copy.empty(section.key))}</p>`)
+        )
+        .join('') +
       faqHtml(copy.faqTitle, copy.faq) +
       `<p>${escapeHtmlText(copy.note(guide.generatedAt))}</p>` +
       relatedNav(DIVIDEND_MONTHLY_PAY_PATH) +

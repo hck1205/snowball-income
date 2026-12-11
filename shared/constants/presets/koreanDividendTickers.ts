@@ -189,9 +189,13 @@ export const KOREAN_DIVIDEND_TICKERS = {
     expectedTotalReturn: 7.0,
     frequency: 'monthly' as const
   },
+  /*
+   * 458760·441640 은 2024년 9월 커버드콜 ETF 일괄 개명으로 이름이 바뀌었다(옛 이름: TIGER 미국배당+7%프리미엄다우존스 ·
+   * KODEX 미국배당프리미엄액티브). 2026-12-11 네이버 금융 ETF 정보의 현재 종목명으로 고쳤다 — 이름은 표시용이라 저장 데이터와 무관하다.
+   */
   '458760.KS': {
     ticker: '458760.KS',
-    name: 'TIGER 미국배당+7%프리미엄다우존스',
+    name: 'TIGER 미국배당다우존스타겟커버드콜2호',
     initialPrice: 11340,
     dividendYield: 9.56,
     dividendGrowth: -1.06,
@@ -200,7 +204,7 @@ export const KOREAN_DIVIDEND_TICKERS = {
   },
   '441640.KS': {
     ticker: '441640.KS',
-    name: 'KODEX 미국배당프리미엄액티브',
+    name: 'KODEX 미국배당커버드콜액티브',
     initialPrice: 13055,
     dividendYield: 9.04,
     dividendGrowth: -0.54,

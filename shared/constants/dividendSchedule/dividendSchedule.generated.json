@@ -1,8 +1,113 @@
 {
-  "generatedAt": "2026-12-10",
+  "generatedAt": "2026-12-11",
   "rangeStart": "2026-09-02",
   "rangeEnd": "2027-01-22",
   "dividends": [
+    {
+      "ticker": "161510.KS",
+      "exDate": "2026-09-29",
+      "payDate": null,
+      "amount": 103,
+      "announcedDate": null
+    },
+    {
+      "ticker": "161510.KS",
+      "exDate": "2026-10-29",
+      "payDate": null,
+      "amount": 103,
+      "announcedDate": null
+    },
+    {
+      "ticker": "161510.KS",
+      "exDate": "2026-11-27",
+      "payDate": null,
+      "amount": 103,
+      "announcedDate": null
+    },
+    {
+      "ticker": "441640.KS",
+      "exDate": "2026-09-14",
+      "payDate": null,
+      "amount": 96,
+      "announcedDate": null
+    },
+    {
+      "ticker": "441640.KS",
+      "exDate": "2026-10-14",
+      "payDate": null,
+      "amount": 94,
+      "announcedDate": null
+    },
+    {
+      "ticker": "441640.KS",
+      "exDate": "2026-11-12",
+      "payDate": null,
+      "amount": 92,
+      "announcedDate": null
+    },
+    {
+      "ticker": "458730.KS",
+      "exDate": "2026-09-29",
+      "payDate": null,
+      "amount": 39,
+      "announcedDate": null
+    },
+    {
+      "ticker": "458730.KS",
+      "exDate": "2026-10-29",
+      "payDate": null,
+      "amount": 35,
+      "announcedDate": null
+    },
+    {
+      "ticker": "458730.KS",
+      "exDate": "2026-11-27",
+      "payDate": null,
+      "amount": 30,
+      "announcedDate": null
+    },
+    {
+      "ticker": "458760.KS",
+      "exDate": "2026-09-29",
+      "payDate": null,
+      "amount": 91,
+      "announcedDate": null
+    },
+    {
+      "ticker": "458760.KS",
+      "exDate": "2026-10-29",
+      "payDate": null,
+      "amount": 86,
+      "announcedDate": null
+    },
+    {
+      "ticker": "458760.KS",
+      "exDate": "2026-11-27",
+      "payDate": null,
+      "amount": 85,
+      "announcedDate": null
+    },
+    {
+      "ticker": "483290.KS",
+      "exDate": "2026-09-29",
+      "payDate": null,
+      "amount": 99,
+      "announcedDate": null
+    },
+    {
+      "ticker": "483290.KS",
+      "exDate": "2026-10-29",
+      "payDate": null,
+      "amount": 96,
+      "announcedDate": null
+    },
+    {
+      "ticker": "483290.KS",
+      "exDate": "2026-11-27",
+      "payDate": null,
+      "amount": 102,
+      "announcedDate": null
+    },
     {
       "ticker": "AAPL",
       "exDate": "2026-11-12",

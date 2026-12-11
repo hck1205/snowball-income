@@ -118,7 +118,9 @@ describe('buildMonthlyPayGuide', () => {
   );
 
   it('월배당 종목만, 종목마다 한 줄 — 다가오는 배당 우선, 없으면 최근 배당', () => {
-    expect(guide.rows.map((row) => row.key)).toEqual(['O-2026-11-28', 'JEPI-2026-12-01', 'JEPQ-2027-01-02']);
+    expect(guide.sections.map((section) => section.key)).toEqual(['us', 'kr']);
+    expect(guide.sections[0].rows.map((row) => row.key)).toEqual(['O-2026-11-28', 'JEPI-2026-12-01', 'JEPQ-2027-01-02']);
+    expect(guide.tickerCount).toBe(3);
   });
 
   it('실제 데이터의 월배당 종목은 소개 페이지가 있는 것뿐이다', () => {
@@ -134,5 +136,34 @@ describe('buildMonthlyPayGuide', () => {
     expect(doc.description).toContain('3종목');
     expect(doc.bodyHtml).toContain(MONTHLY_PAY_GUIDE_COPY.faq[0].question);
     expect(doc.bodyHtml).not.toContain('SCHD');
+  });
+});
+
+describe('국내 상장 월배당 ETF (2026-12-11)', () => {
+  const guide = buildMonthlyPayGuide(
+    new Date(2026, 11, 11),
+    snapshot([event('JEPI', '2026-12-01', '2026-12-03', 0.4), event('458730.KS', '2026-11-27', null, 30)]),
+    noLag,
+    ['JEPI', '458730.KS']
+  );
+
+  it('상장지별 구획 — 국내 상장은 kr 구획, 금액은 원', () => {
+    expect(guide.sections[0].rows.map((row) => row.ticker)).toEqual(['JEPI']);
+    const kr = guide.sections[1].rows;
+    expect(kr.map((row) => row.ticker)).toEqual(['458730.KS']);
+    expect(kr[0]?.view.amountLabel).toBe('30원');
+    expect(kr[0]?.path).toBe('/ticker/458730');
+    expect(kr[0]?.view.payLabel).toBe('—');
+  });
+
+  it('크롤러 본문에 두 구획 제목이 모두 있다', () => {
+    const html = renderMonthlyPayDocument(guide).bodyHtml;
+    expect(html).toContain('<h2>미국 상장 월배당 종목</h2>');
+    expect(html).toContain('<h2>국내 상장 월배당 ETF</h2>');
+    expect(html).toContain('30원');
+  });
+
+  it('실제 데이터의 월배당 종목에 국내 상장 소개 페이지 종목이 들어 있다', () => {
+    expect(monthlyPayerTickers()).toEqual(expect.arrayContaining(['458730.KS', '483290.KS', '161510.KS']));
   });
 });

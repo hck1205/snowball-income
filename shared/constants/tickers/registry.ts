@@ -129,6 +129,11 @@ import { VGT_TICKER_CONTENT } from './vgt';
 import { SBUX_TICKER_CONTENT } from './sbux';
 import { DIS_TICKER_CONTENT } from './dis';
 import { INTC_TICKER_CONTENT } from './intc';
+import { KR458730_TICKER_CONTENT } from './458730';
+import { KR483290_TICKER_CONTENT } from './483290';
+import { KR458760_TICKER_CONTENT } from './458760';
+import { KR441640_TICKER_CONTENT } from './441640';
+import { KR161510_TICKER_CONTENT } from './161510';
 
 /**
  * 콘텐츠 엔트리가 준비된 티커만 이 레지스트리에 있다 — `PresetTickerKey`(계산 유니버스 전체)의
@@ -205,6 +210,14 @@ import { INTC_TICKER_CONTENT } from './intc';
  * 대체했고, **원문으로 확인해야 할 것은 비웠다**: DIS 의 배당 중단 사유와 INTC 의 삭감·중단 사유를
  * 본문에 쓰지 않았다. 일어난 일과 날짜만 적혀 있다. SBUX 의 2010년 첫 배당 금액도 2015년
  * 액면분할 소급 조정으로 소스마다 갈려 **금액 없이 시점만** 적었다.
+ *
+ * **국내 상장 1차(2026-12-11, 5종)** — 처음으로 한국거래소 종목이 들어왔다. "TIGER 미국배당다우존스"처럼 네이버에서
+ * 검색량이 큰 국내 상장 월배당 ETF를 받으려는 배치다. 시장 데이터에 월배당 국내 종목이 12개 있지만 **성격이 서로 다른 5종만**
+ * 골랐다(SCHD형 458730 · 커버드콜 10% 483290 · 7% 458760 · 액티브 커버드콜 441640 · 국내 고배당 161510) — 같은 지수를
+ * 따르는 402970·489250 까지 같은 뼈대로 찍으면 얇은 페이지가 된다(스킬 규율 ②). 키는 `'458730.KS'`, slug 는 종목코드
+ * (`458730`). 통화는 `shared/lib/tickerPrice` 의 상장지 판정으로 원화 표시한다. 🔴 운용사 페이지는 하나도 읽지 못했다
+ * (스크립트 렌더·PDF 이미지) — 네이버 금융 ETF 정보(와이즈리포트)와 FunETF 교차로 대신했고, 출처끼리 갈린 것(441640 분배
+ * 기준일 · 161510 선정 규칙)과 TER 은 비웠다. 458760·441640 은 2024년 9월 개명이라 프리셋 이름도 현재 이름으로 고쳤다.
  *
  * ⚠ 티커 하나를 추가하면 손댈 곳은 **셋**이다: 이 레지스트리, `index.ts` 배럴, 그리고
  * `shared/constants/tickerPages/index.ts` 의 `TICKER_PAGE_INDEX`(랜딩 검색용 경량 인덱스).
@@ -338,7 +351,12 @@ export const TICKER_CONTENT_REGISTRY = {
   VGT: VGT_TICKER_CONTENT,
   SBUX: SBUX_TICKER_CONTENT,
   DIS: DIS_TICKER_CONTENT,
-  INTC: INTC_TICKER_CONTENT
+  INTC: INTC_TICKER_CONTENT,
+  '458730.KS': KR458730_TICKER_CONTENT,
+  '483290.KS': KR483290_TICKER_CONTENT,
+  '458760.KS': KR458760_TICKER_CONTENT,
+  '441640.KS': KR441640_TICKER_CONTENT,
+  '161510.KS': KR161510_TICKER_CONTENT
 } as const satisfies Partial<Record<PresetTickerKey, TickerContent>>;
 
 /** SEO 콘텐츠가 준비된 티커 심볼만의 유니언 — `PresetTickerKey`의 부분집합. */
