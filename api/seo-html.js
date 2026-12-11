@@ -174,6 +174,8 @@ var featuredHolidayGuideYear = (today = /* @__PURE__ */ new Date()) => {
   const preferred = today.getMonth() === 11 ? current + 1 : current;
   return years.includes(preferred) ? preferred : years.includes(current) ? current : years[0];
 };
+var TICKER_VERSUS_PATH_PREFIX = "/ticker/compare";
+var tickerVersusPath = (slug) => `${TICKER_VERSUS_PATH_PREFIX}/${slug}`;
 
 // shared/lib/og/crawlerSiteNav.ts
 var HOLIDAY_GUIDE_YEAR = featuredHolidayGuideYear();
@@ -386,7 +388,7 @@ var fetchShellHtml = async (origin) => {
   }
 };
 var jsonLdScript = (graph) => `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, "\\u003c")}</script>`;
-var renderSection = (id, heading, paragraphs) => `<section id="${escapeHtmlAttribute(id)}"><h2>${escapeHtmlText(heading)}</h2>` + paragraphs.map((paragraph) => `<p>${escapeHtmlText(paragraph)}</p>`).join("") + "</section>";
+var renderSection = (id, heading, paragraphs2) => `<section id="${escapeHtmlAttribute(id)}"><h2>${escapeHtmlText(heading)}</h2>` + paragraphs2.map((paragraph) => `<p>${escapeHtmlText(paragraph)}</p>`).join("") + "</section>";
 
 // shared/constants/site/index.ts
 var SITE_NAME = "Hungry Hippo";
@@ -20685,7 +20687,7 @@ var findGuide = (slug) => GUIDES.find((guide) => guide.slug === slug.toLowerCase
 var renderTable = (section) => {
   const table = section.table;
   if (!table) return "";
-  const head = table.columns.map((column) => `<th scope="col">${escapeHtmlText(column)}</th>`).join("");
+  const head = table.columns.map((column2) => `<th scope="col">${escapeHtmlText(column2)}</th>`).join("");
   const body = table.rows.map((row) => `<tr>${row.map((cell) => `<td>${escapeHtmlText(cell)}</td>`).join("")}</tr>`).join("");
   return `<table><caption>${escapeHtmlText(table.caption)}</caption><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>` + (table.note ? `<p class="table-note">${escapeHtmlText(table.note)}</p>` : "");
 };
@@ -20737,1587 +20739,6 @@ async function handler3(request) {
   return htmlResponse(injectGuideBody(html, guide, canonical), 200, CACHE_STATIC_CONTENT);
 }
 var GuideHtml_default = toNodeHandler(handler3);
-
-// shared/constants/community/config.ts
-var POST_CATEGORY_IDS = [
-  "free",
-  "question",
-  "insight",
-  "suggestion",
-  "notice"
-];
-var BOARD_FILTER_CATEGORY_IDS = [...POST_CATEGORY_IDS, "news"];
-
-// shared/constants/community/aiReporter.ts
-var AI_REPORTER = {
-  displayName: "AI \uB9AC\uD3EC\uD130",
-  badgeLabel: "AI \uB9AC\uD3EC\uD130",
-  badgeTitle: "AI\uAC00 \uC0AC\uC774\uD2B8 \uB370\uC774\uD130\uB85C \uC790\uB3D9 \uC791\uC131\uD55C \uAE00\uC785\uB2C8\uB2E4",
-  /** 글 상세 본문 아래 고지 상자(`AiReporterNote`) 문구. AI 가 썼다는 사실과 권유가 아니라는 사실을 함께 말한다. */
-  disclaimer: "AI \uB9AC\uD3EC\uD130\uAC00 Hungry Hippo\uC758 \uB370\uC774\uD130\uC640 \uACC4\uC0B0\uC73C\uB85C \uC791\uC131\uD55C \uAE00\uC785\uB2C8\uB2E4. \uD22C\uC790 \uAD8C\uC720\uAC00 \uC544\uB2CC \uACC4\uC0B0 \uC608\uC2DC\uC774\uBA70, \uBC30\uB2F9\xB7\uC8FC\uAC00\uB294 \uBC14\uB01D\uB2C8\uB2E4.",
-  /** 2026-11-10 생성(ai-reporter@hungry-hippo.xyz). profiles.is_bot=true 는 운영자가 SQL 로 켠다. */
-  userIds: ["44792963-f012-4df0-881c-769b971605cc"],
-  indexable: true
-};
-var isAiReporterUserId = (userId, config = AI_REPORTER) => typeof userId === "string" && config.userIds.includes(userId);
-var isPostIndexable = (authorUserId, config = AI_REPORTER) => config.indexable || !isAiReporterUserId(authorUserId, config);
-
-// shared/constants/marketCalendar/marketCalendar.generated.json
-var marketCalendar_generated_default = {
-  generatedAt: "2026-12-11",
-  rangeStart: "2026-12-11",
-  rangeEnd: "2027-03-10",
-  economic: [
-    {
-      date: "2026-12-11",
-      timeEt: "08:30",
-      nameKo: "\uC5F0\uC18D \uC2E4\uC5C5\uC218\uB2F9 \uCCAD\uAD6C",
-      nameEn: "Continuing Jobless Claims",
-      major: false
-    },
-    {
-      date: "2026-12-11",
-      timeEt: "08:30",
-      nameKo: "\uADFC\uC6D0 \uC18C\uBE44\uC790\uBB3C\uAC00\uC9C0\uC218",
-      nameEn: "Core CPI",
-      major: true
-    },
-    {
-      date: "2026-12-11",
-      timeEt: "08:30",
-      nameKo: "\uC18C\uBE44\uC790\uBB3C\uAC00\uC9C0\uC218(CPI)",
-      nameEn: "CPI",
-      major: true
-    },
-    {
-      date: "2026-12-11",
-      timeEt: "08:30",
-      nameKo: "\uC2E0\uADDC \uC2E4\uC5C5\uC218\uB2F9 \uCCAD\uAD6C",
-      nameEn: "Initial Jobless Claims",
-      major: false
-    },
-    {
-      date: "2026-12-11",
-      timeEt: "14:00",
-      nameKo: "\uC5F0\uBC29 \uC7AC\uC815\uC218\uC9C0",
-      nameEn: "Federal Budget Balance",
-      major: false
-    },
-    {
-      date: "2026-12-16",
-      timeEt: "08:30",
-      nameKo: "\uADFC\uC6D0 \uC0DD\uC0B0\uC790\uBB3C\uAC00\uC9C0\uC218",
-      nameEn: "Core PPI",
-      major: false
-    },
-    {
-      date: "2026-12-16",
-      timeEt: "08:30",
-      nameKo: "\uC0DD\uC0B0\uC790\uBB3C\uAC00\uC9C0\uC218(PPI)",
-      nameEn: "PPI",
-      major: true
-    },
-    {
-      date: "2026-12-17",
-      timeEt: "08:30",
-      nameKo: "\uADFC\uC6D0 \uC18C\uB9E4\uD310\uB9E4",
-      nameEn: "Core Retail Sales",
-      major: false
-    },
-    {
-      date: "2026-12-17",
-      timeEt: "08:30",
-      nameKo: "\uC18C\uB9E4\uD310\uB9E4",
-      nameEn: "Retail Sales",
-      major: true
-    },
-    {
-      date: "2026-12-17",
-      timeEt: "09:15",
-      nameKo: "\uC0B0\uC5C5\uC0DD\uC0B0",
-      nameEn: "Industrial Production",
-      major: false
-    },
-    {
-      date: "2026-12-18",
-      timeEt: "08:30",
-      nameKo: "\uC5F0\uC18D \uC2E4\uC5C5\uC218\uB2F9 \uCCAD\uAD6C",
-      nameEn: "Continuing Jobless Claims",
-      major: false
-    },
-    {
-      date: "2026-12-18",
-      timeEt: "08:30",
-      nameKo: "\uC8FC\uD0DD\uCC29\uACF5",
-      nameEn: "Housing Starts",
-      major: false
-    },
-    {
-      date: "2026-12-18",
-      timeEt: "08:30",
-      nameKo: "\uC2E0\uADDC \uC2E4\uC5C5\uC218\uB2F9 \uCCAD\uAD6C",
-      nameEn: "Initial Jobless Claims",
-      major: false
-    },
-    {
-      date: "2026-12-23",
-      timeEt: "10:00",
-      nameKo: "\uC18C\uBE44\uC790\uC2E0\uB8B0\uC9C0\uC218",
-      nameEn: "CB Consumer Confidence",
-      major: false
-    },
-    {
-      date: "2026-12-24",
-      timeEt: "08:30",
-      nameKo: "\uADFC\uC6D0 PCE \uBB3C\uAC00",
-      nameEn: "Core PCE Price Index",
-      major: true
-    },
-    {
-      date: "2026-12-24",
-      timeEt: "08:30",
-      nameKo: "\uB0B4\uAD6C\uC7AC \uC8FC\uBB38",
-      nameEn: "Durable Goods Orders",
-      major: false
-    },
-    {
-      date: "2026-12-24",
-      timeEt: "08:30",
-      nameKo: "\uAD6D\uB0B4\uCD1D\uC0DD\uC0B0(GDP)",
-      nameEn: "GDP",
-      major: true
-    },
-    {
-      date: "2026-12-24",
-      timeEt: "08:30",
-      nameKo: "GDP \uBB3C\uAC00\uC9C0\uC218",
-      nameEn: "GDP Price Index",
-      major: false
-    },
-    {
-      date: "2026-12-24",
-      timeEt: "08:30",
-      nameKo: "\uAC1C\uC778\uC18C\uB4DD",
-      nameEn: "Personal Income",
-      major: false
-    },
-    {
-      date: "2026-12-24",
-      timeEt: "08:30",
-      nameKo: "\uAC1C\uC778\uC18C\uBE44",
-      nameEn: "Personal Spending",
-      major: false
-    },
-    {
-      date: "2026-12-24",
-      timeEt: "10:00",
-      nameKo: "\uC2E0\uADDC\uC8FC\uD0DD \uD310\uB9E4",
-      nameEn: "New Home Sales",
-      major: false
-    }
-  ],
-  earnings: [
-    {
-      date: "2026-12-14",
-      ticker: "ORCL",
-      nameEn: "Oracle Corporation",
-      session: "afterClose",
-      hasTickerPage: true
-    },
-    {
-      date: "2026-12-15",
-      ticker: "NDSN",
-      nameEn: "Nordson Corporation",
-      session: "afterClose",
-      hasTickerPage: false
-    },
-    {
-      date: "2026-12-15",
-      ticker: "BHP",
-      nameEn: "BHP Group Limited",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2026-12-16",
-      ticker: "LEN",
-      nameEn: "Lennar Corporation",
-      session: "afterClose",
-      hasTickerPage: false
-    },
-    {
-      date: "2026-12-17",
-      ticker: "ACN",
-      nameEn: "Accenture plc",
-      session: "beforeOpen",
-      hasTickerPage: false
-    },
-    {
-      date: "2026-12-17",
-      ticker: "CTAS",
-      nameEn: "Cintas Corporation",
-      session: "beforeOpen",
-      hasTickerPage: false
-    },
-    {
-      date: "2026-12-17",
-      ticker: "GIS",
-      nameEn: "General Mills, Inc.",
-      session: "beforeOpen",
-      hasTickerPage: false
-    },
-    {
-      date: "2026-12-17",
-      ticker: "MU",
-      nameEn: "Micron Technology, Inc.",
-      session: "afterClose",
-      hasTickerPage: false
-    },
-    {
-      date: "2026-12-17",
-      ticker: "NKE",
-      nameEn: "Nike, Inc.",
-      session: "afterClose",
-      hasTickerPage: false
-    },
-    {
-      date: "2026-12-22",
-      ticker: "PAYX",
-      nameEn: "Paychex, Inc.",
-      session: "beforeOpen",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-06",
-      ticker: "CAG",
-      nameEn: "ConAgra Brands, Inc.",
-      session: "beforeOpen",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-06",
-      ticker: "JEF",
-      nameEn: "Jefferies Financial Group Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-06",
-      ticker: "STZ",
-      nameEn: "Constellation Brands Inc",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-12",
-      ticker: "BNY",
-      nameEn: "The Bank Of New York Mellon Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-12",
-      ticker: "DAL",
-      nameEn: "Delta Air Lines, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-13",
-      ticker: "WFC",
-      nameEn: "Wells Fargo & Company",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-14",
-      ticker: "C",
-      nameEn: "Citigroup Inc.",
-      session: "beforeOpen",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-14",
-      ticker: "JPM",
-      nameEn: "J P Morgan Chase & Co",
-      session: "beforeOpen",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-15",
-      ticker: "BAC",
-      nameEn: "Bank of America Corporation",
-      session: "beforeOpen",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-15",
-      ticker: "PNC",
-      nameEn: "PNC Financial Services Group, Inc. (The)",
-      session: "beforeOpen",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-15",
-      ticker: "STT",
-      nameEn: "State Street Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-15",
-      ticker: "USB",
-      nameEn: "U.S. Bancorp",
-      session: "beforeOpen",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-15",
-      ticker: "HDB",
-      nameEn: "HDFC Bank Limited",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-15",
-      ticker: "IBN",
-      nameEn: "ICICI Bank Limited",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-19",
-      ticker: "FAST",
-      nameEn: "Fastenal Company",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-19",
-      ticker: "MMM",
-      nameEn: "3M Company",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-19",
-      ticker: "NFLX",
-      nameEn: "Netflix, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-19",
-      ticker: "SPCX",
-      nameEn: "Space Exploration Technologies Corp.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-20",
-      ticker: "ALLY",
-      nameEn: "Ally Financial Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-20",
-      ticker: "JNJ",
-      nameEn: "Johnson & Johnson",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-20",
-      ticker: "KMI",
-      nameEn: "Kinder Morgan, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-20",
-      ticker: "SCHW",
-      nameEn: "The Charles Schwab Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-20",
-      ticker: "TFC",
-      nameEn: "Truist Financial Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-20",
-      ticker: "TRV",
-      nameEn: "The Travelers Companies, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-21",
-      ticker: "BLK",
-      nameEn: "BlackRock, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-21",
-      ticker: "GS",
-      nameEn: "The Goldman Sachs Group, Inc.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-21",
-      ticker: "MS",
-      nameEn: "Morgan Stanley",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-21",
-      ticker: "PLD",
-      nameEn: "Prologis, Inc.",
-      session: "beforeOpen",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-21",
-      ticker: "TSM",
-      nameEn: "Taiwan Semiconductor Manufacturing Company Ltd.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-22",
-      ticker: "SLB",
-      nameEn: "SLB Limited",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-25",
-      ticker: "BRO",
-      nameEn: "Brown & Brown, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-25",
-      ticker: "NUE",
-      nameEn: "Nucor Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-26",
-      ticker: "GM",
-      nameEn: "General Motors Company",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-26",
-      ticker: "KMB",
-      nameEn: "Kimberly-Clark Corporation",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-26",
-      ticker: "NEE",
-      nameEn: "NextEra Energy, Inc.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-26",
-      ticker: "NOC",
-      nameEn: "Northrop Grumman Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-26",
-      ticker: "PCAR",
-      nameEn: "PACCAR Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-26",
-      ticker: "PPG",
-      nameEn: "PPG Industries, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-26",
-      ticker: "ROP",
-      nameEn: "Roper Technologies, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-26",
-      ticker: "RTX",
-      nameEn: "RTX Corporation",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-26",
-      ticker: "SYY",
-      nameEn: "Sysco Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-26",
-      ticker: "TXN",
-      nameEn: "Texas Instruments Incorporated",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-26",
-      ticker: "UNH",
-      nameEn: "UnitedHealth Group Incorporated",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-26",
-      ticker: "UNP",
-      nameEn: "Union Pacific Corporation",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-26",
-      ticker: "UPS",
-      nameEn: "United Parcel Service, Inc.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-26",
-      ticker: "BA",
-      nameEn: "Boeing Company (The)",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-26",
-      ticker: "STX",
-      nameEn: "Seagate Technology Holdings PLC",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-27",
-      ticker: "ADP",
-      nameEn: "Automatic Data Processing, Inc.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-27",
-      ticker: "APH",
-      nameEn: "Amphenol Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-27",
-      ticker: "ASML",
-      nameEn: "ASML Holding N.V.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-27",
-      ticker: "CHRW",
-      nameEn: "C.H. Robinson Worldwide, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-27",
-      ticker: "DHR",
-      nameEn: "Danaher Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-27",
-      ticker: "ELV",
-      nameEn: "Elevance Health, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-27",
-      ticker: "GD",
-      nameEn: "General Dynamics Corporation",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-27",
-      ticker: "GLW",
-      nameEn: "Corning Incorporated",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-27",
-      ticker: "IBM",
-      nameEn: "International Business Machines Corporation",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-27",
-      ticker: "LRCX",
-      nameEn: "Lam Research Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-27",
-      ticker: "LUV",
-      nameEn: "Southwest Airlines Company",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-27",
-      ticker: "META",
-      nameEn: "Meta Platforms, Inc.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-27",
-      ticker: "MSCI",
-      nameEn: "MSCI Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-27",
-      ticker: "MSFT",
-      nameEn: "Microsoft Corporation",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-27",
-      ticker: "PGR",
-      nameEn: "Progressive Corporation (The)",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-27",
-      ticker: "SBUX",
-      nameEn: "Starbucks Corporation",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-27",
-      ticker: "T",
-      nameEn: "AT&T Inc.",
-      session: "beforeOpen",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-27",
-      ticker: "TSLA",
-      nameEn: "Tesla, Inc.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-27",
-      ticker: "WHR",
-      nameEn: "Whirlpool Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-27",
-      ticker: "WM",
-      nameEn: "Waste Management, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-27",
-      ticker: "GEV",
-      nameEn: "GE Vernova Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-27",
-      ticker: "SCCO",
-      nameEn: "Southern Copper Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-28",
-      ticker: "ABT",
-      nameEn: "Abbott Laboratories",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-28",
-      ticker: "COF",
-      nameEn: "Capital One Financial Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-28",
-      ticker: "CSX",
-      nameEn: "CSX Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-28",
-      ticker: "DOV",
-      nameEn: "Dover Corporation",
-      session: "beforeOpen",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-28",
-      ticker: "EWBC",
-      nameEn: "East West Bancorp, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-28",
-      ticker: "FCX",
-      nameEn: "Freeport-McMoran, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-28",
-      ticker: "GE",
-      nameEn: "GE Aerospace",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-28",
-      ticker: "INTC",
-      nameEn: "Intel Corporation",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-28",
-      ticker: "MKC",
-      nameEn: "McCormick & Company, Incorporated",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-28",
-      ticker: "PG",
-      nameEn: "Procter & Gamble Company (The)",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-28",
-      ticker: "VLO",
-      nameEn: "Valero Energy Corporation",
-      session: "beforeOpen",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-28",
-      ticker: "ISRG",
-      nameEn: "Intuitive Surgical, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-29",
-      ticker: "APD",
-      nameEn: "Air Products and Chemicals, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-29",
-      ticker: "AXP",
-      nameEn: "American Express Company",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-29",
-      ticker: "BEN",
-      nameEn: "Franklin Templeton, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-29",
-      ticker: "CHD",
-      nameEn: "Church & Dwight Company, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-29",
-      ticker: "CL",
-      nameEn: "Colgate-Palmolive Company",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-29",
-      ticker: "CNI",
-      nameEn: "Canadian National Railway Company",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-29",
-      ticker: "CVX",
-      nameEn: "Chevron Corporation",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-29",
-      ticker: "VZ",
-      nameEn: "Verizon Communications Inc.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-29",
-      ticker: "XOM",
-      nameEn: "ExxonMobil Holdings Corporation",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-29",
-      ticker: "REGN",
-      nameEn: "Regeneron Pharmaceuticals, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-29",
-      ticker: "SMFG",
-      nameEn: "Sumitomo Mitsui Financial Group Inc",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-01",
-      ticker: "DIS",
-      nameEn: "Walt Disney Company (The)",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-02-01",
-      ticker: "SPG",
-      nameEn: "Simon Property Group, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-01",
-      ticker: "TSN",
-      nameEn: "Tyson Foods, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-01",
-      ticker: "MFG",
-      nameEn: "Mizuho Financial Group, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-01",
-      ticker: "PLTR",
-      nameEn: "Palantir Technologies Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "ADM",
-      nameEn: "Archer-Daniels-Midland Company",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "AMGN",
-      nameEn: "Amgen Inc.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-02-02",
-      ticker: "ATO",
-      nameEn: "Atmos Energy Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "BALL",
-      nameEn: "Ball Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "CB",
-      nameEn: "Chubb Limited",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "CLX",
-      nameEn: "Clorox Company (The)",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "EMR",
-      nameEn: "Emerson Electric Company",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "EPD",
-      nameEn: "Enterprise Products Partners L.P.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "ETN",
-      nameEn: "Eaton Corporation, PLC",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "GWW",
-      nameEn: "W.W. Grainger, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "HRB",
-      nameEn: "H&R Block, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "ITW",
-      nameEn: "Illinois Tool Works Inc.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-02-02",
-      ticker: "MDLZ",
-      nameEn: "Mondelez International, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "MPC",
-      nameEn: "Marathon Petroleum Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "MPLX",
-      nameEn: "MPLX LP",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "MRK",
-      nameEn: "Merck & Company, Inc.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-02-02",
-      ticker: "PEP",
-      nameEn: "Pepsico, Inc.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-02-02",
-      ticker: "PFE",
-      nameEn: "Pfizer, Inc.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-02-02",
-      ticker: "PNR",
-      nameEn: "Pentair plc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "PRU",
-      nameEn: "Prudential Financial, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "WTW",
-      nameEn: "Willis Towers Watson Public Limited Company",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "AMD",
-      nameEn: "Advanced Micro Devices, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-02",
-      ticker: "SAN",
-      nameEn: "Banco Santander, S.A.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "ABBV",
-      nameEn: "AbbVie Inc.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-02-03",
-      ticker: "AFL",
-      nameEn: "Aflac Incorporated",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "ALL",
-      nameEn: "Allstate Corporation (The)",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "CDW",
-      nameEn: "CDW Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "ESS",
-      nameEn: "Essex Property Trust, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "GOOGL",
-      nameEn: "Alphabet Inc.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-02-03",
-      ticker: "JCI",
-      nameEn: "Johnson Controls International plc",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "LLY",
-      nameEn: "Eli Lilly and Company",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-02-03",
-      ticker: "MAA",
-      nameEn: "Mid-America Apartment Communities, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "MCK",
-      nameEn: "McKesson Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "MET",
-      nameEn: "MetLife, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "NVS",
-      nameEn: "Novartis AG",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "NYT",
-      nameEn: "New York Times Company (The)",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "ODFL",
-      nameEn: "Old Dominion Freight Line, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "PSX",
-      nameEn: "Phillips 66",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "QCOM",
-      nameEn: "QUALCOMM Incorporated",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-02-03",
-      ticker: "SWK",
-      nameEn: "Stanley Black & Decker, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "TROW",
-      nameEn: "T. Rowe Price Group, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "YUM",
-      nameEn: "Yum! Brands, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "ARM",
-      nameEn: "Arm Holdings plc",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "CME",
-      nameEn: "CME Group Inc.",
-      session: "beforeOpen",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "GOOG",
-      nameEn: "Alphabet Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "GSK",
-      nameEn: "GSK plc",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "MUFG",
-      nameEn: "Mitsubishi UFJ Financial Group Inc",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "NVO",
-      nameEn: "Novo Nordisk A/S",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "UBER",
-      nameEn: "Uber Technologies, Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-02-03",
-      ticker: "UBS",
-      nameEn: "UBS AG",
-      session: "unknown",
-      hasTickerPage: false
-    }
-  ]
-};
-
-// shared/constants/marketCalendar/marketCalendar.curated.ts
-var EARLY_CLOSE_ET = "13:00";
-var MARKET_HOLIDAYS = [
-  /* ── 2026 ─────────────────────────────────────────────────────────────── */
-  { date: "2026-01-01", nameKo: "\uC2E0\uC815", nameEn: "New Year's Day" },
-  { date: "2026-01-19", nameKo: "\uB9C8\uD2F4 \uB8E8\uC11C \uD0B9 \uB370\uC774", nameEn: "Martin Luther King, Jr. Day" },
-  { date: "2026-02-16", nameKo: "\uB300\uD1B5\uB839\uC758 \uB0A0", nameEn: "Washington's Birthday" },
-  { date: "2026-04-03", nameKo: "\uC131\uAE08\uC694\uC77C", nameEn: "Good Friday" },
-  { date: "2026-05-25", nameKo: "\uBA54\uBAA8\uB9AC\uC5BC \uB370\uC774", nameEn: "Memorial Day" },
-  { date: "2026-06-19", nameKo: "\uC900\uD2F4\uC2A4", nameEn: "Juneteenth National Independence Day" },
-  /* 7월 4일이 토요일이라 하루 앞으로 옮겨 쉰다. */
-  { date: "2026-07-03", nameKo: "\uB3C5\uB9BD\uAE30\uB150\uC77C(\uB300\uCCB4)", nameEn: "Independence Day observed", observed: true },
-  { date: "2026-09-07", nameKo: "\uB178\uB3D9\uC808", nameEn: "Labor Day" },
-  { date: "2026-11-26", nameKo: "\uCD94\uC218\uAC10\uC0AC\uC808", nameEn: "Thanksgiving Day" },
-  { date: "2026-12-25", nameKo: "\uC131\uD0C4\uC808", nameEn: "Christmas Day" },
-  /* ── 2027 ─────────────────────────────────────────────────────────────── */
-  { date: "2027-01-01", nameKo: "\uC2E0\uC815", nameEn: "New Year's Day" },
-  { date: "2027-01-18", nameKo: "\uB9C8\uD2F4 \uB8E8\uC11C \uD0B9 \uB370\uC774", nameEn: "Martin Luther King, Jr. Day" },
-  { date: "2027-02-15", nameKo: "\uB300\uD1B5\uB839\uC758 \uB0A0", nameEn: "Washington's Birthday" },
-  { date: "2027-03-26", nameKo: "\uC131\uAE08\uC694\uC77C", nameEn: "Good Friday" },
-  { date: "2027-05-31", nameKo: "\uBA54\uBAA8\uB9AC\uC5BC \uB370\uC774", nameEn: "Memorial Day" },
-  { date: "2027-06-18", nameKo: "\uC900\uD2F4\uC2A4(\uB300\uCCB4)", nameEn: "Juneteenth observed", observed: true },
-  { date: "2027-07-05", nameKo: "\uB3C5\uB9BD\uAE30\uB150\uC77C(\uB300\uCCB4)", nameEn: "Independence Day observed", observed: true },
-  { date: "2027-09-06", nameKo: "\uB178\uB3D9\uC808", nameEn: "Labor Day" },
-  { date: "2027-11-25", nameKo: "\uCD94\uC218\uAC10\uC0AC\uC808", nameEn: "Thanksgiving Day" },
-  { date: "2027-12-24", nameKo: "\uC131\uD0C4\uC808(\uB300\uCCB4)", nameEn: "Christmas Day observed", observed: true },
-  /* ── 2028 ─────────────────────────────────────────────────────────────── */
-  /* ⚠ 2028 신정은 **없다**. 1월 1일이 토요일이라 NYSE 가 대체 휴장을 두지 않는다(각주 * 참고). */
-  { date: "2028-01-17", nameKo: "\uB9C8\uD2F4 \uB8E8\uC11C \uD0B9 \uB370\uC774", nameEn: "Martin Luther King, Jr. Day" },
-  { date: "2028-02-21", nameKo: "\uB300\uD1B5\uB839\uC758 \uB0A0", nameEn: "Washington's Birthday" },
-  { date: "2028-04-14", nameKo: "\uC131\uAE08\uC694\uC77C", nameEn: "Good Friday" },
-  { date: "2028-05-29", nameKo: "\uBA54\uBAA8\uB9AC\uC5BC \uB370\uC774", nameEn: "Memorial Day" },
-  { date: "2028-06-19", nameKo: "\uC900\uD2F4\uC2A4", nameEn: "Juneteenth National Independence Day" },
-  { date: "2028-07-04", nameKo: "\uB3C5\uB9BD\uAE30\uB150\uC77C", nameEn: "Independence Day" },
-  { date: "2028-09-04", nameKo: "\uB178\uB3D9\uC808", nameEn: "Labor Day" },
-  { date: "2028-11-23", nameKo: "\uCD94\uC218\uAC10\uC0AC\uC808", nameEn: "Thanksgiving Day" },
-  { date: "2028-12-25", nameKo: "\uC131\uD0C4\uC808", nameEn: "Christmas Day" }
-];
-var MARKET_EARLY_CLOSES = [
-  {
-    date: "2026-11-27",
-    nameKo: "\uCD94\uC218\uAC10\uC0AC\uC808 \uB2E4\uC74C\uB0A0",
-    closeEt: EARLY_CLOSE_ET,
-    reasonKo: "\uCD94\uC218\uAC10\uC0AC\uC808 \uC5F0\uD734\uB77C \uC815\uADDC\uC7A5\uC774 \uC624\uD6C4 1\uC2DC(\uBBF8 \uB3D9\uBD80)\uC5D0 \uB05D\uB0A9\uB2C8\uB2E4."
-  },
-  {
-    date: "2026-12-24",
-    nameKo: "\uC131\uD0C4 \uC804\uC57C",
-    closeEt: EARLY_CLOSE_ET,
-    reasonKo: "\uC131\uD0C4\uC808 \uC804\uB0A0\uC774\uB77C \uC815\uADDC\uC7A5\uC774 \uC624\uD6C4 1\uC2DC(\uBBF8 \uB3D9\uBD80)\uC5D0 \uB05D\uB0A9\uB2C8\uB2E4."
-  },
-  {
-    date: "2027-11-26",
-    nameKo: "\uCD94\uC218\uAC10\uC0AC\uC808 \uB2E4\uC74C\uB0A0",
-    closeEt: EARLY_CLOSE_ET,
-    reasonKo: "\uCD94\uC218\uAC10\uC0AC\uC808 \uC5F0\uD734\uB77C \uC815\uADDC\uC7A5\uC774 \uC624\uD6C4 1\uC2DC(\uBBF8 \uB3D9\uBD80)\uC5D0 \uB05D\uB0A9\uB2C8\uB2E4."
-  },
-  {
-    date: "2028-07-03",
-    nameKo: "\uB3C5\uB9BD\uAE30\uB150\uC77C \uC804\uB0A0",
-    closeEt: EARLY_CLOSE_ET,
-    reasonKo: "\uB3C5\uB9BD\uAE30\uB150\uC77C \uC804\uB0A0\uC774\uB77C \uC815\uADDC\uC7A5\uC774 \uC624\uD6C4 1\uC2DC(\uBBF8 \uB3D9\uBD80)\uC5D0 \uB05D\uB0A9\uB2C8\uB2E4."
-  },
-  {
-    date: "2028-11-24",
-    nameKo: "\uCD94\uC218\uAC10\uC0AC\uC808 \uB2E4\uC74C\uB0A0",
-    closeEt: EARLY_CLOSE_ET,
-    reasonKo: "\uCD94\uC218\uAC10\uC0AC\uC808 \uC5F0\uD734\uB77C \uC815\uADDC\uC7A5\uC774 \uC624\uD6C4 1\uC2DC(\uBBF8 \uB3D9\uBD80)\uC5D0 \uB05D\uB0A9\uB2C8\uB2E4."
-  }
-];
-var FOMC_MEETINGS = [
-  { startDate: "2026-01-27", decisionDate: "2026-01-28", withProjections: false },
-  { startDate: "2026-03-17", decisionDate: "2026-03-18", withProjections: true },
-  { startDate: "2026-04-28", decisionDate: "2026-04-29", withProjections: false },
-  { startDate: "2026-06-16", decisionDate: "2026-06-17", withProjections: true },
-  { startDate: "2026-07-28", decisionDate: "2026-07-29", withProjections: false },
-  { startDate: "2026-09-15", decisionDate: "2026-09-16", withProjections: true },
-  { startDate: "2026-10-27", decisionDate: "2026-10-28", withProjections: false },
-  { startDate: "2026-12-08", decisionDate: "2026-12-09", withProjections: true },
-  { startDate: "2027-01-26", decisionDate: "2027-01-27", withProjections: false },
-  { startDate: "2027-03-16", decisionDate: "2027-03-17", withProjections: true },
-  { startDate: "2027-04-27", decisionDate: "2027-04-28", withProjections: false },
-  { startDate: "2027-06-08", decisionDate: "2027-06-09", withProjections: true },
-  { startDate: "2027-07-27", decisionDate: "2027-07-28", withProjections: false },
-  { startDate: "2027-09-14", decisionDate: "2027-09-15", withProjections: true },
-  { startDate: "2027-10-26", decisionDate: "2027-10-27", withProjections: false },
-  { startDate: "2027-11-16", decisionDate: "2027-11-17", withProjections: true }
-];
-var FOMC_STATEMENT_ET = "14:00";
-
-// shared/constants/marketCalendar/marketCalendar.sessions.ts
-var KST_OFFSET_FROM_ET_DST = 13;
-var KST_OFFSET_FROM_ET_STANDARD = 14;
-var pad2 = (value) => String(value).padStart(2, "0");
-var parseCalendarDate = (date) => {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
-  if (!match) return null;
-  const [, year, month, day] = match;
-  const parsed = new Date(Number(year), Number(month) - 1, Number(day));
-  if (parsed.getMonth() !== Number(month) - 1 || parsed.getDate() !== Number(day)) return null;
-  return parsed;
-};
-var toCalendarDate = (date) => `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
-var nthWeekdayOfMonth = (year, month, weekday, nth) => {
-  const first = new Date(year, month - 1, 1);
-  const offset = (weekday - first.getDay() + 7) % 7;
-  return new Date(year, month - 1, 1 + offset + (nth - 1) * 7);
-};
-var isDaylightSaving = (date) => {
-  const { start, end } = daylightSavingRange(date.getFullYear());
-  return date >= start && date < end;
-};
-var daylightSavingRange = (year) => ({
-  start: nthWeekdayOfMonth(year, 3, 0, 2),
-  end: nthWeekdayOfMonth(year, 11, 0, 1)
-});
-var etToKst = (timeEt, daylightSaving) => {
-  const match = /^(\d{2}):(\d{2})$/.exec(timeEt);
-  if (!match) return null;
-  const shifted = Number(match[1]) + (daylightSaving ? KST_OFFSET_FROM_ET_DST : KST_OFFSET_FROM_ET_STANDARD);
-  return {
-    time: `${pad2(shifted % 24)}:${match[2]}`,
-    dayOffset: shifted >= 24 ? 1 : 0
-  };
-};
-var HOLIDAY_BY_DATE = new Map(MARKET_HOLIDAYS.map((holiday) => [holiday.date, holiday]));
-var EARLY_CLOSE_BY_DATE = new Map(MARKET_EARLY_CLOSES.map((early) => [early.date, early]));
-
-// shared/constants/marketCalendar/index.ts
-var MARKET_CALENDAR = marketCalendar_generated_default;
-
-// shared/lib/marketGuide/marketGuide.ts
-var WEEKDAY_KO2 = ["\uC77C", "\uC6D4", "\uD654", "\uC218", "\uBAA9", "\uAE08", "\uD1A0"];
-var formatGuideDate = (date) => {
-  const parsed = parseCalendarDate(date);
-  if (!parsed) return date;
-  return `${parsed.getMonth() + 1}\uC6D4 ${parsed.getDate()}\uC77C (${WEEKDAY_KO2[parsed.getDay()]})`;
-};
-var formatGuideKst = (moment) => {
-  if (!moment) return "\u2014";
-  return moment.dayOffset === 1 ? `\uB2E4\uC74C \uB0A0 ${moment.time}` : moment.time;
-};
-var kstOf = (date, timeEt) => {
-  const parsed = parseCalendarDate(date);
-  return parsed ? etToKst(timeEt, isDaylightSaving(parsed)) : null;
-};
-var buildFomcGuide = (today) => {
-  const todayKey = toCalendarDate(today);
-  return FOMC_MEETINGS.map((meeting) => ({
-    decisionDate: meeting.decisionDate,
-    meetingLabel: `${formatGuideDate(meeting.startDate)} ~ ${formatGuideDate(meeting.decisionDate)}`,
-    kstLabel: formatGuideKst(kstOf(meeting.decisionDate, FOMC_STATEMENT_ET)),
-    withProjections: meeting.withProjections,
-    past: meeting.decisionDate < todayKey
-  }));
-};
-var yearOf = (date) => Number(date.slice(0, 4));
-var buildFomcGuidePage = (today) => {
-  const all = buildFomcGuide(today);
-  const last = all[all.length - 1];
-  const lastYear = last ? yearOf(last.decisionDate) : today.getFullYear();
-  const upcoming = [...new Set(all.filter((row) => !row.past).map((row) => yearOf(row.decisionDate)))];
-  const years = upcoming.length > 0 ? upcoming : [lastYear];
-  return { years, rows: all.filter((row) => years.includes(yearOf(row.decisionDate))), unannouncedYear: lastYear + 1 };
-};
-
-// pages/MarketGuide/copy/marketGuideCopy.ts
-var MARKET_GUIDE_COPY = {
-  holidays: {
-    title: (year) => `\uBBF8\uAD6D \uC99D\uC2DC \uD734\uC7A5\uC77C ${year} \u2014 \uB274\uC695\uC99D\uAD8C\uAC70\uB798\uC18C\xB7\uB098\uC2A4\uB2E5 \uD734\uC7A5\uC77C\uACFC \uC870\uAE30 \uD3D0\uC7A5 (\uD55C\uAD6D\uC2DC\uAC04)`,
-    heroTitle: (year) => `${year}\uB144 \uBBF8\uAD6D \uC99D\uC2DC \uD734\uC7A5\uC77C`,
-    description: (year) => `${year}\uB144 \uBBF8\uAD6D \uC99D\uC2DC(\uB274\uC695\uC99D\uAD8C\uAC70\uB798\uC18C\xB7\uB098\uC2A4\uB2E5) \uD734\uC7A5\uC77C\uACFC \uC870\uAE30 \uD3D0\uC7A5\uC77C\uC744 \uD55C\uAD6D\uC2DC\uAC04 \uAE30\uC900\uC73C\uB85C \uC815\uB9AC\uD588\uC2B5\uB2C8\uB2E4. \uAC70\uB798\uC18C \uACF5\uC2DD \uC77C\uC815\uC744 \uC62E\uAE34 \uAC83\uC73C\uB85C, \uC5F0\uD734 \uC804 \uC870\uAE30 \uB9C8\uAC10 \uC2DC\uAC01\uB3C4 \uD568\uAED8 \uBCF4\uC5EC \uB4DC\uB9BD\uB2C8\uB2E4.`,
-    /** 일수는 `buildHolidaySummary` 가 큐레이션에서 센다. */
-    lede: (year, holidayCount, earlyCloseCount) => earlyCloseCount > 0 ? `${year}\uB144 \uBBF8\uAD6D \uC99D\uC2DC\uB294 \uD3C9\uC77C ${holidayCount}\uC77C \uC26C\uACE0, ${earlyCloseCount}\uC77C\uC740 \uC77C\uCC0D \uB2EB\uC2B5\uB2C8\uB2E4. \uC870\uAE30 \uD3D0\uC7A5\uC740 \uBBF8\uAD6D \uB3D9\uBD80 13\uC2DC\uC5D0 \uB9C8\uAC10\uD569\uB2C8\uB2E4.` : `${year}\uB144 \uBBF8\uAD6D \uC99D\uC2DC\uB294 \uD3C9\uC77C ${holidayCount}\uC77C \uC27D\uB2C8\uB2E4.`,
-    tableCaption: (year) => `${year}\uB144 \uBBF8\uAD6D \uC99D\uC2DC \uD734\uC7A5\uC77C\xB7\uC870\uAE30 \uD3D0\uC7A5\uC77C`,
-    source: "\uCD9C\uCC98: \uB274\uC695\uC99D\uAD8C\uAC70\uB798\uC18C(NYSE) \uACF5\uC2DD \uD734\uC7A5 \uC77C\uC815. \uB098\uC2A4\uB2E5\uB3C4 \uAC19\uC740 \uB0A0 \uC27D\uB2C8\uB2E4.",
-    longWeekends: {
-      title: (year) => `${year}\uB144 \uC8FC\uB9D0\uACFC \uC774\uC5B4\uC9C0\uB294 \uC5F0\uD734`,
-      lede: (count) => `\uC6D4\uC694\uC77C\uC774\uB098 \uAE08\uC694\uC77C\uC5D0 \uC26C\uC5B4 \uC8FC\uB9D0\uAE4C\uC9C0 \uC0AC\uD758\uC744 \uC5F0\uB2EC\uC544 \uC26C\uB294 \uB54C\uAC00 ${count}\uBC88 \uC788\uC2B5\uB2C8\uB2E4.`,
-      badge: "3\uC77C \uC5F0\uD734"
-    },
-    session: {
-      title: (year) => `${year}\uB144 \uD55C\uAD6D\uC2DC\uAC04 \uC815\uADDC\uC7A5 \uC2DC\uAC04`,
-      kind: { dstStart: "\uC11C\uBA38\uD0C0\uC784 \uC2DC\uC791", dstEnd: "\uC11C\uBA38\uD0C0\uC784 \uC885\uB8CC" },
-      sub: (dateLabel) => `${dateLabel}\uBD80\uD130 \xB7 \uC815\uADDC\uC7A5 \uD55C\uAD6D\uC2DC\uAC04`,
-      note: (standardSession) => `\uBBF8\uAD6D \uC815\uADDC\uC7A5\uC740 \uD604\uC9C0 \uC2DC\uAC01 09:30~16:00\uB85C 1\uB144 \uB0B4\uB0B4 \uAC19\uC2B5\uB2C8\uB2E4. \uC11C\uBA38\uD0C0\uC784\uC5D0 \uB530\uB77C \uD55C\uAD6D\uC2DC\uAC04\uB9CC \uD55C \uC2DC\uAC04 \uB2EC\uB77C\uC9C0\uBA70, \uC5F0\uCD08\uBD80\uD130 \uC11C\uBA38\uD0C0\uC784 \uC2DC\uC791 \uC804\uAE4C\uC9C0\uB3C4 ${standardSession}\uC785\uB2C8\uB2E4.`
-    }
-  },
-  fomc: {
-    /**
-     * 해는 `buildFomcGuidePage(today).years` — 남은 회의가 있는 해(2026-12-11). 예전엔 "2026" 고정이라
-     * 12월에 지난 일정만 남은 지면이 "FOMC 일정 2026"으로 검색됐다.
-     */
-    title: (years) => `FOMC \uC77C\uC815 ${years.join("\xB7")} \u2014 \uBBF8\uAD6D \uC5F0\uC900 \uAE08\uB9AC \uACB0\uC815 \uBC1C\uD45C \uB0A0\uC9DC\uC640 \uD55C\uAD6D\uC2DC\uAC04`,
-    heroTitle: (years) => `${years.join("\xB7")}\uB144 FOMC \uD68C\uC758 \uC77C\uC815`,
-    description: (years) => `${years.join("\xB7")}\uB144 \uBBF8\uAD6D \uC5F0\uC900(FOMC) \uD68C\uC758 \uC77C\uC815\uACFC \uAE08\uB9AC \uACB0\uC815 \uC131\uBA85\uC774 \uB098\uC624\uB294 \uD55C\uAD6D\uC2DC\uAC04\uC744 \uC815\uB9AC\uD588\uC2B5\uB2C8\uB2E4. \uACBD\uC81C\uC804\uB9DD(\uC810\uB3C4\uD45C)\uC774 \uD568\uAED8 \uB098\uC624\uB294 \uD68C\uCC28\uB3C4 \uD45C\uC2DC\uD588\uC2B5\uB2C8\uB2E4.`,
-    lede: "\uC5F0\uC900\uC758 \uAE08\uB9AC \uACB0\uC815\uC740 \uD68C\uC758 \uB9C8\uC9C0\uB9C9 \uB0A0 \uBBF8\uAD6D \uB3D9\uBD80 14\uC2DC\uC5D0 \uB098\uC635\uB2C8\uB2E4. \uD55C\uAD6D\uC5D0\uC11C\uB294 \uB2E4\uC74C \uB0A0 \uC0C8\uBCBD\uC785\uB2C8\uB2E4.",
-    tableCaption: (years) => `${years.join("\xB7")}\uB144 FOMC \uD68C\uC758 \uC77C\uC815`,
-    projectionsNote: "\uC810\uB3C4\uD45C: \uACBD\uC81C\uC804\uB9DD\uC694\uC57D(SEP)\uC774 \uD568\uAED8 \uB098\uC624\uB294 \uD68C\uCC28\uB85C, \uC2DC\uC7A5 \uBC18\uC751\uC774 \uB354 \uD070 \uD3B8\uC785\uB2C8\uB2E4.",
-    nextYearNote: (year) => `${year}\uB144 \uC77C\uC815\uC740 \uC5F0\uC900\uC774 \uC544\uC9C1 \uACF5\uC2DC\uD558\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4. \uACF5\uC2DC\uB418\uBA74 \uC774 \uD45C\uC5D0 \uB354\uD569\uB2C8\uB2E4.`,
-    source: "\uCD9C\uCC98: \uBBF8\uAD6D \uC5F0\uBC29\uC900\uBE44\uC81C\uB3C4(Federal Reserve) \uACF5\uC2DD FOMC \uC77C\uC815."
-  },
-  week: {
-    title: "\uC774\uBC88 \uC8FC \uBBF8\uAD6D \uC99D\uC2DC \uC77C\uC815 \u2014 \uACBD\uC81C\uC9C0\uD45C\xB7\uC2E4\uC801 \uBC1C\uD45C\xB7\uD734\uC7A5 (\uD55C\uAD6D\uC2DC\uAC04)",
-    heroTitle: "\uC774\uBC88 \uC8FC \uBBF8\uAD6D \uC99D\uC2DC \uC77C\uC815",
-    description: "\uC774\uBC88 \uC8FC \uBBF8\uAD6D \uC99D\uC2DC\uC758 \uC8FC\uC694 \uACBD\uC81C\uC9C0\uD45C \uBC1C\uD45C, \uC2E4\uC801 \uBC1C\uD45C, \uD734\uC7A5\xB7FOMC \uC77C\uC815\uC744 \uD55C\uAD6D\uC2DC\uAC04\uC73C\uB85C \uC815\uB9AC\uD588\uC2B5\uB2C8\uB2E4. \uB9E4\uC8FC \uC790\uB3D9\uC73C\uB85C \uAC31\uC2E0\uB429\uB2C8\uB2E4.",
-    lede: "\uC624\uB298\uBD80\uD130 7\uC77C \uB3D9\uC548\uC758 \uC77C\uC815\uC785\uB2C8\uB2E4. \uC2DC\uAC01\uC740 \uBAA8\uB450 \uD55C\uAD6D\uC2DC\uAC04\uC774\uACE0, \uC2E4\uC801\uC740 \uC7A5 \uC804\xB7\uC7A5 \uD6C4\uB85C \uD45C\uC2DC\uD569\uB2C8\uB2E4.",
-    tableCaption: "\uC774\uBC88 \uC8FC \uBBF8\uAD6D \uC99D\uC2DC \uC77C\uC815 (\uD55C\uAD6D\uC2DC\uAC04)",
-    stale: (generatedAt) => `\uC2E4\uC801\xB7\uC9C0\uD45C \uC790\uB8CC\uB294 ${generatedAt} \uC218\uC9D1\uBD84\uC785\uB2C8\uB2E4. \uB2E4\uC74C \uAC31\uC2E0 \uC804\uC774\uB77C \uC77C\uBD80 \uC77C\uC815\uC774 \uBE60\uC84C\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4.`,
-    empty: "\uC774\uBC88 \uC8FC\uC5D0\uB294 \uD45C\uC2DC\uD560 \uC8FC\uC694 \uC77C\uC815\uC774 \uC5C6\uC2B5\uB2C8\uB2E4.",
-    source: "\uCD9C\uCC98: \uD734\uC7A5\xB7FOMC\uB294 \uAC70\uB798\uC18C\xB7\uC5F0\uC900 \uACF5\uC2DC, \uC9C0\uD45C\xB7\uC2E4\uC801\uC740 \uC8FC\uAC04 \uC218\uC9D1 \uC790\uB8CC."
-  },
-  related: "\uD568\uAED8 \uBCF4\uBA74 \uC88B\uC740 \uC77C\uC815",
-  relatedLinks: {
-    calendar: { title: "\uBBF8\uAD6D \uC99D\uC2DC \uCE98\uB9B0\uB354", description: "\uB2EC\uB825\uC73C\uB85C \uD55C \uB2EC \uC77C\uC815\uC744 \uD55C\uB208\uC5D0" },
-    week: { title: "\uC774\uBC88 \uC8FC \uBBF8\uAD6D \uC99D\uC2DC \uC77C\uC815", description: "\uC9C0\uD45C\xB7\uC2E4\uC801\xB7\uD734\uC7A5\uC744 \uD55C\uAD6D\uC2DC\uAC04\uC73C\uB85C" },
-    fomc: { title: "FOMC \uD68C\uC758 \uC77C\uC815", description: "\uAE08\uB9AC \uACB0\uC815 \uBC1C\uD45C \uD55C\uAD6D\uC2DC\uAC04" },
-    holidays: (year) => ({ title: `${year}\uB144 \uBBF8\uAD6D \uC99D\uC2DC \uD734\uC7A5\uC77C`, description: "\uD734\uC7A5\xB7\uC870\uAE30 \uD3D0\uC7A5 \uD55C\uAD6D\uC2DC\uAC04" })
-  }
-};
-
-// server/handlers/RssFeed/RssFeed.ts
-var CACHE_FEED = "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400";
-var CACHE_FEED_DEGRADED = "public, max-age=0, s-maxage=300";
-var escapeXml = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
-var kstDayStart = (day) => {
-  if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
-  const date = /* @__PURE__ */ new Date(`${day}T00:00:00+09:00`);
-  return Number.isNaN(date.getTime()) ? null : date;
-};
-var parseDate = (value) => {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? null : date;
-};
-var pageItems = (now) => {
-  const today = kstCalendarDate(now);
-  const dividendDay = kstDayStart(DIVIDEND_SCHEDULE.generatedAt);
-  const calendarDay = kstDayStart(MARKET_CALENDAR.generatedAt);
-  const exDates = buildExDateGuide(today);
-  const monthly = buildMonthlyPayGuide(today);
-  const fomcYears = buildFomcGuidePage(today).years;
-  const holidayYear = featuredHolidayGuideYear(today);
-  const guide = MARKET_GUIDE_COPY;
-  return [
-    { title: EX_DATE_GUIDE_COPY.title(exDates), path: DIVIDEND_EX_DATES_PATH, description: EX_DATE_GUIDE_COPY.description(exDates), pubDate: dividendDay },
-    { title: MONTHLY_PAY_GUIDE_COPY.title(monthly), path: DIVIDEND_MONTHLY_PAY_PATH, description: MONTHLY_PAY_GUIDE_COPY.description(monthly), pubDate: dividendDay },
-    { title: guide.week.title, path: MARKET_WEEK_GUIDE_PATH, description: guide.week.description, pubDate: calendarDay },
-    { title: guide.fomc.title(fomcYears), path: MARKET_FOMC_GUIDE_PATH, description: guide.fomc.description(fomcYears), pubDate: calendarDay },
-    { title: guide.holidays.title(holidayYear), path: marketHolidayGuidePath(holidayYear), description: guide.holidays.description(holidayYear), pubDate: calendarDay }
-  ];
-};
-var postItems = (posts) => posts.filter((post) => isPostIndexable(post.userId)).map((post) => ({
-  title: post.title,
-  path: `/community/${post.kind}/${post.id}`,
-  description: post.description ?? post.title,
-  pubDate: parseDate(post.updatedAt)
-}));
-var itemXml = (siteUrl, item) => {
-  const link = escapeXml(`${siteUrl}${item.path}`);
-  return [
-    "    <item>",
-    `      <title>${escapeXml(item.title)}</title>`,
-    `      <link>${link}</link>`,
-    `      <guid isPermaLink="true">${link}</guid>`,
-    `      <description>${escapeXml(item.description)}</description>`,
-    ...item.pubDate ? [`      <pubDate>${item.pubDate.toUTCString()}</pubDate>`] : [],
-    "    </item>"
-  ].join("\n");
-};
-var buildRssFeed = (siteUrl, items) => {
-  const sorted = [...items].sort((a, b) => (b.pubDate?.getTime() ?? 0) - (a.pubDate?.getTime() ?? 0));
-  const latest = sorted.find((item) => item.pubDate)?.pubDate ?? null;
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>${escapeXml(SITE_NAME)}</title>
-    <link>${escapeXml(`${siteUrl}/`)}</link>
-    <description>${escapeXml("\uBBF8\uAD6D \uBC30\uB2F9\uC8FC\xB7ETF \uBC30\uB2F9\uB77D\uC77C\uACFC \uC9C0\uAE09\uC77C, \uBBF8\uAD6D \uC99D\uC2DC \uC77C\uC815, \uBC30\uB2F9 \uC7AC\uD22C\uC790 \uACC4\uC0B0\uAE30")}</description>
-    <language>ko</language>
-${latest ? `    <lastBuildDate>${latest.toUTCString()}</lastBuildDate>
-` : ""}    <atom:link href="${escapeXml(`${siteUrl}/rss.xml`)}" rel="self" type="application/rss+xml" />
-${sorted.map((item) => itemXml(siteUrl, item)).join("\n")}
-  </channel>
-</rss>
-`;
-};
-async function handler4(request, now = /* @__PURE__ */ new Date()) {
-  const siteUrl = resolveSiteUrl(request.url);
-  const posts = await fetchPublicPostFeed();
-  const items = [...pageItems(now), ...postItems(posts ?? [])];
-  return new Response(buildRssFeed(siteUrl, items), {
-    status: 200,
-    headers: {
-      "content-type": "application/rss+xml; charset=utf-8",
-      "cache-control": posts === null ? CACHE_FEED_DEGRADED : CACHE_FEED
-    }
-  });
-}
-var RssFeed_default = toNodeHandler((request) => handler4(request));
 
 // shared/constants/tickers/TickerCategory.ts
 var TICKER_CATEGORY_LABEL = {
@@ -41545,6 +39966,1770 @@ var findTickerContentBySlug = (slug) => {
 };
 var listTickerContentByCategory = (categoryId) => TICKER_CONTENT_LIST.filter((entry) => entry.categoryIds.includes(categoryId));
 
+// shared/lib/listingVersus/listingVersus.ts
+var VERSUS_UNKNOWN_TEXT = "\uC790\uB8CC \uC5C6\uC74C";
+var won = (value) => `${(value / 1e4).toLocaleString("ko-KR")}\uB9CC \uC6D0`;
+var TAX_PARAGRAPHS = [
+  `\uBC30\uB2F9\uB9CC \uBCF4\uBA74 \uCC28\uC774\uAC00 \uC791\uC2B5\uB2C8\uB2E4. \uBBF8\uAD6D \uC0C1\uC7A5 ETF\uC758 \uBC30\uB2F9\uC5D0\uB294 \uBBF8\uAD6D \uC138\uAE08 ${US_LISTED_DIVIDEND_TAX_RATE}%\uAC00 \uC6D0\uCC9C\uC9D5\uC218\uB418\uACE0, \uAD6D\uB0B4 \uC0C1\uC7A5 ETF\uC758 \uBD84\uBC30\uAE08\uC5D0\uB294 \uBC30\uB2F9\uC18C\uB4DD\uC138 ${KOREAN_DIVIDEND_TAX_RATE}%\uAC00 \uBD99\uC2B5\uB2C8\uB2E4.`,
+  `\uCC28\uC774\uB294 \uD314 \uB54C \uB0A9\uB2C8\uB2E4. \uBBF8\uAD6D \uC0C1\uC7A5 ETF\uC758 \uB9E4\uB9E4\uCC28\uC775\uC740 \uD574\uC678\uC8FC\uC2DD \uC591\uB3C4\uC18C\uB4DD\uC138 \uB300\uC0C1\uC774\uB77C \uC5F0 ${won(CAPITAL_GAINS_ANNUAL_DEDUCTION)}\uC744 \uACF5\uC81C\uD55C \uB4A4 ${OVERSEAS_CAPITAL_GAINS_TAX_RATE}%\uB97C \uB0B4\uACE0, \uAE08\uC735\uC18C\uB4DD\uC5D0\uB294 \uD569\uC0B0\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uAD6D\uB0B4 \uC0C1\uC7A5 \uD574\uC678 ETF\uC758 \uB9E4\uB9E4\uCC28\uC775\uC740 \uBC30\uB2F9\uC18C\uB4DD\uC73C\uB85C \uBCF4\uC544 ${KOREAN_DIVIDEND_TAX_RATE}%\uAC00 \uBD99\uACE0(\uACFC\uD45C\uAE30\uC900\uAC00 \uAE30\uC900), \uBD84\uBC30\uAE08\uACFC \uD568\uAED8 \uAE08\uC735\uC18C\uB4DD(\uC5F0 ${won(FINANCIAL_INCOME_TAX_THRESHOLD)} \uC885\uD569\uACFC\uC138 \uAE30\uC900)\uC5D0 \uD569\uC0B0\uB429\uB2C8\uB2E4.`,
+  "\uACC4\uC88C\uAC00 \uC774 \uACC4\uC0B0\uC744 \uBC14\uAFC9\uB2C8\uB2E4. \uC5F0\uAE08\uC800\uCD95\xB7IRP\xB7ISA\uC5D0\uB294 \uAD6D\uB0B4 \uC0C1\uC7A5 \uC0C1\uD488\uB9CC \uB2F4\uC744 \uC218 \uC788\uACE0, \uC774 \uACC4\uC88C\uB4E4\uC740 \uC138\uAE08\uC744 \uB2A6\uCD94\uAC70\uB098 \uC904\uC5EC \uC8FC\uB294 \uB300\uC2E0 \uC778\uCD9C \uC870\uAC74\uC774 \uC788\uC2B5\uB2C8\uB2E4. \uACC4\uC88C\uBCC4 \uC138\uC81C\uB294 \uC790\uC8FC \uBC14\uB00C\uBBC0\uB85C \uAC00\uC785\uD55C \uC99D\uAD8C\uC0AC \uC548\uB0B4\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694."
+];
+var PAIRS = [
+  {
+    slug: "schd-vs-458730",
+    us: "SCHD",
+    kr: "458730.KS",
+    metaTitle: "SCHD vs TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4(458730) \u2014 \uC9C1\uC811 \uD22C\uC790\uC640 \uAD6D\uB0B4 \uC0C1\uC7A5, \uBB34\uC5C7\uC774 \uB2E4\uB978\uAC00",
+    metaDescription: "SCHD\uC640 TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4(458730)\uB97C \uAE30\uCD08\uC9C0\uC218\xB7\uCD1D\uBCF4\uC218\xB7\uBD84\uBC30 \uC8FC\uAE30\xB7\uC138\uAE08\xB7\uC5F0\uAE08\uC800\uCD95/ISA \uACC4\uC88C\uB85C \uB098\uB780\uD788 \uBE44\uAD50\uD588\uC2B5\uB2C8\uB2E4. \uAC19\uC740 \uC9C0\uC218\uB97C \uB2EC\uB7EC\uB85C \uC0B4\uC9C0 \uC6D0\uD654\uB85C \uC0B4\uC9C0 \uC815\uD558\uAE30 \uC804\uC5D0 \uD655\uC778\uD574 \uBCF4\uC138\uC694.",
+    heroTitle: "SCHD vs TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4",
+    lede: "\uB450 \uC0C1\uD488\uC740 \uAC19\uC740 \uACC4\uC5F4\uC758 \uBBF8\uAD6D \uBC30\uB2F9 100 \uC9C0\uC218\uB97C \uB530\uB985\uB2C8\uB2E4. \uACE0\uB974\uB294 \uAE30\uC900\uC740 \uB2F4\uAE34 \uAE30\uC5C5\uC774 \uC544\uB2C8\uB77C \uC0AC\uB294 \uBC29\uC2DD, \uACE7 \uD1B5\uD654\xB7\uBD84\uBC30 \uC8FC\uAE30\xB7\uC138\uAE08\xB7\uACC4\uC88C\uC785\uB2C8\uB2E4.",
+    sameHeading: "\uAC19\uC740 \uC9C0\uC218, \uB2E4\uB978 \uD3EC\uC7A5",
+    same: [
+      "\uB450 \uC0C1\uD488\uC774 \uB2F4\uB294 \uAE30\uC5C5\uC740 \uAC70\uC758 \uAC19\uC2B5\uB2C8\uB2E4. 10\uB144 \uC774\uC0C1 \uBC30\uB2F9\uC744 \uC774\uC5B4 \uC628 \uBBF8\uAD6D \uAE30\uC5C5 \uAC00\uC6B4\uB370 \uC7AC\uBB34 \uAC74\uC804\uC131\uACFC \uBC30\uB2F9 \uC9C0\uD45C\uAC00 \uC88B\uC740 100\uAC1C \uC548\uD30E\uC744 \uACE0\uB974\uB294 Dow Jones U.S. Dividend 100 \uACC4\uC5F4 \uC9C0\uC218\uB97C \uB530\uB974\uAE30 \uB54C\uBB38\uC785\uB2C8\uB2E4.",
+      "\uCC28\uC774\uB294 \uD3EC\uC7A5\uC5D0\uC11C \uB0A9\uB2C8\uB2E4. SCHD\uB294 \uBBF8\uAD6D\uC5D0 \uC0C1\uC7A5\uB3FC \uB2EC\uB7EC\uB85C \uC0AC\uACE0\uD314\uBA70 \uBD84\uAE30\uB9C8\uB2E4 \uBC30\uB2F9\uD569\uB2C8\uB2E4. TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uB294 \uD55C\uAD6D\uAC70\uB798\uC18C\uC5D0 \uC0C1\uC7A5\uB3FC \uC6D0\uD654\uB85C \uC0AC\uACE0\uD314\uBA70 \uB9E4\uB2EC \uBD84\uBC30\uD569\uB2C8\uB2E4. \uBBF8\uAD6D \uAE30\uC5C5\uC758 \uBC30\uB2F9\uC740 \uBD84\uAE30\uC5D0 \uBAB0\uB824 \uB4E4\uC5B4\uC624\uBBC0\uB85C, \uB9E4\uB2EC \uB098\uB220 \uC8FC\uB294 \uCABD\uC740 \uB2EC\uB9C8\uB2E4 \uAE08\uC561\uC774 \uACE0\uB974\uC9C0 \uC54A\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4.",
+      "\uC6D0\uD654\uB85C \uC0AC\uB354\uB77C\uB3C4 \uAE30\uCD08\uC790\uC0B0\uC740 \uBBF8\uAD6D \uC8FC\uC2DD\uC785\uB2C8\uB2E4. \uC6D0\xB7\uB2EC\uB7EC \uD658\uC728\uC774 \uC218\uC775\uB960\uC5D0 \uB4E4\uC5B4\uC624\uB294 \uAC83\uC740 \uB450 \uC0C1\uD488\uC774 \uAC19\uC2B5\uB2C8\uB2E4."
+    ],
+    chooseHeading: "\uB204\uAD6C\uC5D0\uAC8C \uC5B4\uB290 \uCABD\uC774 \uB9DE\uB098",
+    choose: [
+      "SCHD\uAC00 \uB9DE\uB294 \uC0AC\uB78C: \uC774\uBBF8 \uD574\uC678\uC8FC\uC2DD \uACC4\uC88C\uB85C \uB2EC\uB7EC \uC790\uC0B0\uC744 \uBAA8\uC73C\uACE0 \uC788\uACE0, \uB098\uC911\uC5D0 \uD314 \uB54C \uC0DD\uAE30\uB294 \uCC28\uC775\uC744 \uC5F0\uAC04 \uACF5\uC81C\uAC00 \uC788\uB294 \uC591\uB3C4\uC18C\uB4DD\uC138\uB85C \uCC98\uB9AC\uD558\uACE0 \uC2F6\uC740 \uC0AC\uB78C\uC785\uB2C8\uB2E4. \uAE08\uC735\uC18C\uB4DD\uC774 \uC885\uD569\uACFC\uC138 \uAE30\uC900\uC5D0 \uAC00\uAE4C\uC6B4 \uC0AC\uB78C\uC5D0\uAC8C\uB3C4 \uB9E4\uB9E4\uCC28\uC775\uC774 \uAE08\uC735\uC18C\uB4DD\uC5D0 \uB4E4\uC5B4\uAC00\uC9C0 \uC54A\uB294 \uC810\uC774 \uC911\uC694\uD569\uB2C8\uB2E4.",
+      "TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uAC00 \uB9DE\uB294 \uC0AC\uB78C: \uC5F0\uAE08\uC800\uCD95\xB7IRP\xB7ISA \uACC4\uC88C\uC5D0\uC11C \uBC30\uB2F9\uC131\uC7A5 \uD22C\uC790\uB97C \uD558\uACE0 \uC2F6\uC740 \uC0AC\uB78C, \uD658\uC804 \uC5C6\uC774 \uC6D0\uD654\uB85C \uC0AC\uACE0\uD314\uACE0 \uC2F6\uC740 \uC0AC\uB78C, \uBD84\uBC30\uAE08\uC744 \uBD84\uAE30\uBCF4\uB2E4 \uC790\uC8FC \uBC1B\uACE0 \uC2F6\uC740 \uC0AC\uB78C\uC785\uB2C8\uB2E4.",
+      "\uAC19\uC740 \uC9C0\uC218\uB97C \uB354 \uD070 \uC6D4 \uBD84\uBC30\uAE08\uC73C\uB85C \uBC1B\uACE0 \uC2F6\uB2E4\uBA74 \uCF5C\uC635\uC158 \uB9E4\uB3C4\uB97C \uB354\uD55C KODEX \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C(483290)\uB3C4 \uC788\uC2B5\uB2C8\uB2E4. \uADF8 \uB300\uC2E0 \uC8FC\uAC00\uAC00 \uD06C\uAC8C \uC624\uB974\uB294 \uAD6C\uAC04\uC758 \uC0C1\uC2B9\uBD84 \uC77C\uBD80\uB97C \uB0B4\uC90D\uB2C8\uB2E4."
+    ],
+    faq: [
+      {
+        question: "SCHD\uC640 TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uB294 \uAC19\uC740 \uC0C1\uD488\uC778\uAC00\uC694?",
+        answer: "\uAC19\uC740 \uACC4\uC5F4\uC758 \uC9C0\uC218\uB97C \uB530\uB974\uC9C0\uB9CC \uB2E4\uB978 \uC0C1\uD488\uC785\uB2C8\uB2E4. \uC0C1\uC7A5 \uC2DC\uC7A5\uACFC \uAC70\uB798 \uD1B5\uD654, \uBD84\uBC30 \uC8FC\uAE30, \uC138\uAE08, \uB2F4\uC744 \uC218 \uC788\uB294 \uACC4\uC88C\uAC00 \uB2E4\uB985\uB2C8\uB2E4. \uB2F4\uAE34 \uAE30\uC5C5\uC774 \uAC70\uC758 \uAC19\uC544 \uC7A5\uAE30 \uC131\uACFC\uC758 \uD070 \uC904\uAE30\uB294 \uBE44\uC2B7\uD558\uAC8C \uC6C0\uC9C1\uC785\uB2C8\uB2E4."
+      },
+      {
+        question: "SCHD\uC640 TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4, \uC138\uAE08\uC740 \uC5B4\uB290 \uCABD\uC774 \uC720\uB9AC\uD55C\uAC00\uC694?",
+        answer: `\uAE08\uC561\uACFC \uACC4\uC88C, \uD30C\uB294 \uC2DC\uC810\uC5D0 \uB530\uB77C \uAC08\uB9BD\uB2C8\uB2E4. \uBC30\uB2F9\uB9CC \uBCF4\uBA74 \uBBF8\uAD6D \uC6D0\uCC9C\uC9D5\uC218 ${US_LISTED_DIVIDEND_TAX_RATE}%\uC640 \uBC30\uB2F9\uC18C\uB4DD\uC138 ${KOREAN_DIVIDEND_TAX_RATE}%\uB85C \uBE44\uC2B7\uD569\uB2C8\uB2E4. \uD314 \uB54C\uB294 SCHD\uAC00 \uC5F0 ${won(CAPITAL_GAINS_ANNUAL_DEDUCTION)} \uACF5\uC81C \uB4A4 \uC591\uB3C4\uC18C\uB4DD\uC138 ${OVERSEAS_CAPITAL_GAINS_TAX_RATE}%, TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uAC00 \uB9E4\uB9E4\uCC28\uC775\uC5D0 ${KOREAN_DIVIDEND_TAX_RATE}%\uC785\uB2C8\uB2E4. \uC5F0\uAE08\uC800\uCD95\xB7IRP\xB7ISA\uC5D0 \uB2F4\uC73C\uBA74 \uAD6D\uB0B4 \uC0C1\uC7A5 \uCABD\uC758 \uACFC\uC138\uAC00 \uB2A6\uCDB0\uC9C0\uAC70\uB098 \uC904\uC5B4\uB4ED\uB2C8\uB2E4.`
+      },
+      {
+        question: "\uC5F0\uAE08\uC800\uCD95\uC774\uB098 ISA \uACC4\uC88C\uC5D0\uC11C SCHD\uB97C \uC0B4 \uC218 \uC788\uB098\uC694?",
+        answer: "\uC0B4 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uC5F0\uAE08\uC800\uCD95\xB7IRP\xB7ISA\uC5D0\uB294 \uAD6D\uB0B4 \uC0C1\uC7A5 \uC0C1\uD488\uB9CC \uB2F4\uC744 \uC218 \uC788\uC5B4\uC11C, \uAC19\uC740 \uC9C0\uC218\uC5D0 \uD22C\uC790\uD558\uB824\uBA74 TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4 \uAC19\uC740 \uAD6D\uB0B4 \uC0C1\uC7A5 ETF\uB97C \uC501\uB2C8\uB2E4."
+      },
+      {
+        question: "\uB9E4\uB2EC \uBC1B\uB294 TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uAC00 1\uB144\uC5D0 \uB354 \uB9CE\uC774 \uBC1B\uB098\uC694?",
+        answer: "\uBD84\uBC30 \uC8FC\uAE30\uAC00 1\uB144 \uCD1D\uC561\uC744 \uC815\uD558\uC9C0\uB294 \uC54A\uC2B5\uB2C8\uB2E4. 1\uB144\uC5D0 \uBC1B\uB294 \uAE08\uC561\uC740 \uBD84\uBC30\uC728\uACFC \uD22C\uC790 \uAE08\uC561\uC774 \uC815\uD558\uACE0, \uB9E4\uB2EC \uBC1B\uC73C\uBA74 \uD604\uAE08\uC774 \uACE0\uB974\uAC8C \uB098\uB258\uC5B4 \uB4E4\uC5B4\uC62C \uBFD0\uC785\uB2C8\uB2E4. \uB450 \uC0C1\uD488\uC758 \uC2E4\uC81C \uBD84\uBC30\uC728\uC740 \uC704 \uD45C\uC5D0\uC11C \uD655\uC778\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+      },
+      {
+        question: "\uD658\uC728 \uC601\uD5A5\uC740 \uC5B4\uB290 \uCABD\uC774 \uC801\uB098\uC694?",
+        answer: "\uB450 \uC0C1\uD488 \uBAA8\uB450 \uAE30\uCD08\uC790\uC0B0\uC774 \uBBF8\uAD6D \uC8FC\uC2DD\uC774\uB77C \uC6D0\xB7\uB2EC\uB7EC \uD658\uC728\uC758 \uC601\uD5A5\uC744 \uBC1B\uC2B5\uB2C8\uB2E4. \uC6D0\uD654\uB85C \uC0AC\uACE0\uD310\uB2E4\uACE0 \uD574\uC11C \uD658\uC728 \uBCC0\uB3D9\uC774 \uC0AC\uB77C\uC9C0\uC9C0\uB294 \uC54A\uC2B5\uB2C8\uB2E4."
+      }
+    ]
+  },
+  {
+    slug: "jepi-vs-441640",
+    us: "JEPI",
+    kr: "441640.KS",
+    metaTitle: "JEPI vs KODEX \uBBF8\uAD6D\uBC30\uB2F9\uCEE4\uBC84\uB4DC\uCF5C\uC561\uD2F0\uBE0C(441640) \u2014 \uBBF8\uAD6D \uC0C1\uC7A5\uACFC \uAD6D\uB0B4 \uC0C1\uC7A5 \uC6D4\uBC30\uB2F9 \uCEE4\uBC84\uB4DC\uCF5C \uBE44\uAD50",
+    metaDescription: "JEPI\uC640 KODEX \uBBF8\uAD6D\uBC30\uB2F9\uCEE4\uBC84\uB4DC\uCF5C\uC561\uD2F0\uBE0C(441640)\uB97C \uC6B4\uC6A9 \uBC29\uC2DD\xB7\uCD1D\uBCF4\uC218\xB7\uBD84\uBC30\uC728\xB7\uC138\uAE08\xB7\uC5F0\uAE08\uC800\uCD95/ISA \uACC4\uC88C\uB85C \uB098\uB780\uD788 \uBE44\uAD50\uD588\uC2B5\uB2C8\uB2E4. \uC6D4\uBC30\uB2F9 \uCEE4\uBC84\uB4DC\uCF5C\uC744 \uB2EC\uB7EC\uB85C \uC0B4\uC9C0 \uC6D0\uD654\uB85C \uC0B4\uC9C0 \uC815\uD558\uAE30 \uC804\uC5D0 \uD655\uC778\uD574 \uBCF4\uC138\uC694.",
+    heroTitle: "JEPI vs KODEX \uBBF8\uAD6D\uBC30\uB2F9\uCEE4\uBC84\uB4DC\uCF5C\uC561\uD2F0\uBE0C",
+    lede: "\uB450 \uC0C1\uD488\uC740 \uBAA8\uB450 \uBBF8\uAD6D \uC8FC\uC2DD\uC744 \uB2F4\uACE0 \uC635\uC158\uC744 \uD314\uC544 \uB9E4\uB2EC \uBD84\uBC30\uD558\uB294 \uC561\uD2F0\uBE0C ETF\uC785\uB2C8\uB2E4. \uB2E4\uB9CC \uAC19\uC740 \uC9C0\uC218\uB97C \uB530\uB974\uB294 SCHD\uC640 TIGER \uC30D\uACFC \uB2EC\uB9AC, \uB2F4\uB294 \uC885\uBAA9\uACFC \uC635\uC158\uC744 \uD30C\uB294 \uBC29\uC2DD\uC774 \uC11C\uB85C \uB2E4\uB985\uB2C8\uB2E4.",
+    sameHeading: "\uAC19\uC740 \uBAA9\uD45C, \uB2E4\uB978 \uAD6C\uC870",
+    same: [
+      "\uB450 \uC0C1\uD488 \uBAA8\uB450 \uC131\uACFC\uB97C S&P 500\uACFC \uACAC\uC8FC\uB294 \uC561\uD2F0\uBE0C ETF\uC774\uACE0, \uCF5C\uC635\uC158\uC744 \uD314\uC544 \uBC1B\uC740 \uD504\uB9AC\uBBF8\uC5C4\uC744 \uBC30\uB2F9\uACFC \uD569\uCCD0 \uB9E4\uB2EC \uBD84\uBC30\uD569\uB2C8\uB2E4. \uADF8 \uB300\uAC00\uB85C \uC8FC\uAC00\uAC00 \uD06C\uAC8C \uC624\uB974\uB294 \uAD6C\uAC04\uC5D0\uC11C\uB294 \uC0C1\uC2B9\uBD84\uC758 \uC77C\uBD80\uB97C \uB0B4\uC8FC\uB294 \uAD6C\uC870\uB3C4 \uAC19\uC2B5\uB2C8\uB2E4.",
+      "\uAD6C\uC870\uB294 \uB2E4\uB985\uB2C8\uB2E4. JEPI\uB294 S&P 500 \uAC00\uC6B4\uB370 \uBCC0\uB3D9\uC131\uC774 \uB0AE\uC740 \uC885\uBAA9\uC73C\uB85C \uD3EC\uD2B8\uD3F4\uB9AC\uC624\uB97C \uC9DC\uACE0, \uC8FC\uAC00\uC9C0\uC218\uC5F0\uACC4\uC99D\uAD8C(ELN)\uC744 \uD1B5\uD574 \uC9C0\uC218 \uCF5C\uC635\uC158\uC744 \uD31D\uB2C8\uB2E4. KODEX \uBBF8\uAD6D\uBC30\uB2F9\uCEE4\uBC84\uB4DC\uCF5C\uC561\uD2F0\uBE0C\uB294 \uBBF8\uAD6D \uBC30\uB2F9\uC8FC 30\uC5EC \uC885\uBAA9\uC744 \uB2F4\uACE0, \uADF8 \uAC00\uC6B4\uB370 \uC77C\uBD80 \uAC1C\uBCC4 \uC885\uBAA9\uC5D0 \uB300\uD574 \uCF5C\uC635\uC158\uC744 \uD31D\uB2C8\uB2E4. \uB2F4\uB294 \uC885\uBAA9\uC774 \uB2EC\uB77C\uC11C \uB450 \uC0C1\uD488\uC758 \uC131\uACFC\uB294 SCHD\xB7TIGER \uC30D\uBCF4\uB2E4 \uD06C\uAC8C \uBC8C\uC5B4\uC9C8 \uC218 \uC788\uC2B5\uB2C8\uB2E4.",
+      "\uC6D0\uD654\uB85C \uC0AC\uB354\uB77C\uB3C4 \uAE30\uCD08\uC790\uC0B0\uC740 \uBBF8\uAD6D \uC8FC\uC2DD\uC785\uB2C8\uB2E4. \uC6D0\xB7\uB2EC\uB7EC \uD658\uC728\uC774 \uC218\uC775\uB960\uC5D0 \uB4E4\uC5B4\uC624\uB294 \uAC83\uC740 \uB450 \uC0C1\uD488\uC774 \uAC19\uC2B5\uB2C8\uB2E4."
+    ],
+    chooseHeading: "\uB204\uAD6C\uC5D0\uAC8C \uC5B4\uB290 \uCABD\uC774 \uB9DE\uB098",
+    choose: [
+      "JEPI\uAC00 \uB9DE\uB294 \uC0AC\uB78C: \uC774\uBBF8 \uD574\uC678\uC8FC\uC2DD \uACC4\uC88C\uB85C \uB2EC\uB7EC \uC790\uC0B0\uC744 \uBAA8\uC73C\uACE0 \uC788\uACE0, \uC6B4\uC6A9 \uAE30\uAC04\uC774 \uB354 \uAE34 \uC6D4\uBC30\uB2F9 \uCEE4\uBC84\uB4DC\uCF5C\uC744 \uC6D0\uD558\uB294 \uC0AC\uB78C\uC785\uB2C8\uB2E4. \uB9E4\uB9E4\uCC28\uC775\uC774 \uAE08\uC735\uC18C\uB4DD\uC5D0 \uD569\uC0B0\uB418\uC9C0 \uC54A\uB294 \uC810\uB3C4 \uAE08\uC735\uC18C\uB4DD\uC774 \uB9CE\uC740 \uC0AC\uB78C\uC5D0\uAC8C\uB294 \uC911\uC694\uD569\uB2C8\uB2E4.",
+      "KODEX \uBBF8\uAD6D\uBC30\uB2F9\uCEE4\uBC84\uB4DC\uCF5C\uC561\uD2F0\uBE0C\uAC00 \uB9DE\uB294 \uC0AC\uB78C: \uC5F0\uAE08\uC800\uCD95\xB7IRP\xB7ISA \uACC4\uC88C\uC5D0\uC11C \uC6D4\uBC30\uB2F9 \uCEE4\uBC84\uB4DC\uCF5C\uC744 \uB2F4\uACE0 \uC2F6\uC740 \uC0AC\uB78C, \uD658\uC804 \uC5C6\uC774 \uC6D0\uD654\uB85C \uC0AC\uACE0\uD314\uACE0 \uC2F6\uC740 \uC0AC\uB78C\uC785\uB2C8\uB2E4. \uC561\uD2F0\uBE0C \uC0C1\uD488\uC774\uB77C \uC6B4\uC6A9\uC5ED\uC758 \uD310\uB2E8\uC5D0 \uB530\uB77C \uACB0\uACFC\uAC00 \uB2EC\uB77C\uC9C4\uB2E4\uB294 \uC810\uC740 \uBC1B\uC544\uB4E4\uC5EC\uC57C \uD569\uB2C8\uB2E4.",
+      "\uADDC\uCE59\uB300\uB85C \uC6C0\uC9C1\uC774\uB294 \uC9C0\uC218\uD615 \uCEE4\uBC84\uB4DC\uCF5C\uC744 \uC6D0\uD558\uBA74 KODEX \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C(483290), \uBBF8\uAD6D \uC0C1\uC7A5 \uB098\uC2A4\uB2E5 \uCEE4\uBC84\uB4DC\uCF5C\uC740 JEPQ\uC640 \uACAC\uC8FC\uC5B4 \uBCF4\uC138\uC694."
+    ],
+    faq: [
+      {
+        question: "KODEX \uBBF8\uAD6D\uBC30\uB2F9\uCEE4\uBC84\uB4DC\uCF5C\uC561\uD2F0\uBE0C\uB294 \uAD6D\uB0B4\uD310 JEPI\uC778\uAC00\uC694?",
+        answer: "\uBAA9\uD45C\uB294 \uBE44\uC2B7\uD558\uC9C0\uB9CC \uAC19\uC740 \uC0C1\uD488\uC774 \uC544\uB2D9\uB2C8\uB2E4. \uB458 \uB2E4 \uBBF8\uAD6D \uC8FC\uC2DD\uC5D0 \uCF5C\uC635\uC158 \uB9E4\uB3C4\uB97C \uB354\uD574 \uB9E4\uB2EC \uBD84\uBC30\uD558\uB294 \uC561\uD2F0\uBE0C ETF\uC774\uC9C0\uB9CC, JEPI\uB294 \uC800\uBCC0\uB3D9\uC131 S&P 500 \uC885\uBAA9\uC5D0 ELN\uC73C\uB85C \uC9C0\uC218 \uC635\uC158\uC744 \uD314\uACE0, KODEX \uBBF8\uAD6D\uBC30\uB2F9\uCEE4\uBC84\uB4DC\uCF5C\uC561\uD2F0\uBE0C\uB294 \uBBF8\uAD6D \uBC30\uB2F9\uC8FC 30\uC5EC \uC885\uBAA9\uC5D0 \uAC1C\uBCC4 \uC885\uBAA9 \uC635\uC158\uC744 \uD31D\uB2C8\uB2E4."
+      },
+      {
+        question: "JEPI\uC640 KODEX \uBBF8\uAD6D\uBC30\uB2F9\uCEE4\uBC84\uB4DC\uCF5C\uC561\uD2F0\uBE0C, \uC138\uAE08\uC740 \uC5B4\uB5BB\uAC8C \uB2E4\uB978\uAC00\uC694?",
+        answer: `\uBD84\uBC30\uAE08\uC5D0\uB294 JEPI\uAC00 \uBBF8\uAD6D \uC6D0\uCC9C\uC9D5\uC218 ${US_LISTED_DIVIDEND_TAX_RATE}%, KODEX \uBBF8\uAD6D\uBC30\uB2F9\uCEE4\uBC84\uB4DC\uCF5C\uC561\uD2F0\uBE0C\uAC00 \uBC30\uB2F9\uC18C\uB4DD\uC138 ${KOREAN_DIVIDEND_TAX_RATE}%\uC785\uB2C8\uB2E4. \uD314 \uB54C\uB294 JEPI\uAC00 \uC5F0 ${won(CAPITAL_GAINS_ANNUAL_DEDUCTION)} \uACF5\uC81C \uB4A4 \uC591\uB3C4\uC18C\uB4DD\uC138 ${OVERSEAS_CAPITAL_GAINS_TAX_RATE}%, \uAD6D\uB0B4 \uC0C1\uC7A5 \uCABD\uC774 \uB9E4\uB9E4\uCC28\uC775\uC5D0 ${KOREAN_DIVIDEND_TAX_RATE}%\uC785\uB2C8\uB2E4. \uC5F0\uAE08\uC800\uCD95\xB7IRP\xB7ISA\uC5D0 \uB2F4\uC73C\uBA74 \uAD6D\uB0B4 \uC0C1\uC7A5 \uCABD\uC758 \uACFC\uC138\uAC00 \uB2A6\uCDB0\uC9C0\uAC70\uB098 \uC904\uC5B4\uB4ED\uB2C8\uB2E4.`
+      },
+      {
+        question: "\uC5F0\uAE08\uC800\uCD95 \uACC4\uC88C\uC5D0\uC11C JEPI\uB97C \uC0B4 \uC218 \uC788\uB098\uC694?",
+        answer: "\uC0B4 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uC5F0\uAE08\uC800\uCD95\xB7IRP\xB7ISA\uC5D0\uB294 \uAD6D\uB0B4 \uC0C1\uC7A5 \uC0C1\uD488\uB9CC \uB2F4\uC744 \uC218 \uC788\uC5B4\uC11C, \uC6D4\uBC30\uB2F9 \uCEE4\uBC84\uB4DC\uCF5C\uC744 \uC5F0\uAE08 \uACC4\uC88C\uC5D0 \uB2F4\uC73C\uB824\uBA74 KODEX \uBBF8\uAD6D\uBC30\uB2F9\uCEE4\uBC84\uB4DC\uCF5C\uC561\uD2F0\uBE0C \uAC19\uC740 \uAD6D\uB0B4 \uC0C1\uC7A5 ETF\uB97C \uC501\uB2C8\uB2E4."
+      },
+      {
+        question: "\uBD84\uBC30\uC728\uC774 \uB192\uC740 \uCABD\uC744 \uACE0\uB974\uBA74 \uB418\uB098\uC694?",
+        answer: "\uBD84\uBC30\uC728\uB9CC\uC73C\uB85C\uB294 \uACE0\uB974\uAE30 \uC5B4\uB835\uC2B5\uB2C8\uB2E4. \uCEE4\uBC84\uB4DC\uCF5C\uC740 \uC635\uC158 \uD504\uB9AC\uBBF8\uC5C4\uC73C\uB85C \uBD84\uBC30\uC728\uC744 \uB192\uC774\uB294 \uB300\uC2E0 \uC8FC\uAC00 \uC0C1\uC2B9\uBD84 \uC77C\uBD80\uB97C \uB0B4\uC8FC\uBBC0\uB85C, \uBD84\uBC30\uC728\uC774 \uB192\uC544\uB3C4 \uC6D0\uAE08\uC774 \uB35C \uC790\uB77C\uAC70\uB098 \uC904\uC5B4\uB4E4 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uBD84\uBC30\uAE08\uACFC \uC8FC\uAC00\uB97C \uD569\uCE5C \uCD1D\uC218\uC775\uC73C\uB85C \uBCF4\uB294 \uD3B8\uC774 \uC815\uD655\uD569\uB2C8\uB2E4."
+      },
+      {
+        question: "\uB450 \uC0C1\uD488 \uBAA8\uB450 \uB9E4\uB2EC \uBD84\uBC30\uD558\uB098\uC694?",
+        answer: "\uB124, \uB450 \uC0C1\uD488 \uBAA8\uB450 \uB9E4\uC6D4 \uBD84\uBC30\uD569\uB2C8\uB2E4. \uB2EC\uB9C8\uB2E4 \uC635\uC158 \uD504\uB9AC\uBBF8\uC5C4\uACFC \uC6B4\uC6A9 \uACB0\uACFC\uC5D0 \uB530\uB77C \uBD84\uBC30\uAE08 \uD06C\uAE30\uAC00 \uB2EC\uB77C\uC9D1\uB2C8\uB2E4."
+      }
+    ]
+  }
+];
+var contentOf = (ticker) => TICKER_CONTENT_REGISTRY[ticker];
+var column = (ticker) => {
+  const content = contentOf(ticker);
+  return { ticker, name: resolveTickerEngineFacts(ticker).koreanName, href: content ? `/ticker/${content.slug}` : null };
+};
+var listingOf = (side) => side === "us" ? "\uBBF8\uAD6D \xB7 \uB2EC\uB7EC\uB85C \uAC70\uB798" : "\uD55C\uAD6D\uAC70\uB798\uC18C \xB7 \uC6D0\uD654\uB85C \uAC70\uB798";
+var buildRows = (us, kr) => {
+  const [usRef, krRef] = [contentOf(us)?.reference, contentOf(kr)?.reference];
+  const [usFacts, krFacts] = [resolveTickerEngineFacts(us), resolveTickerEngineFacts(kr)];
+  const or = (value) => value ?? VERSUS_UNKNOWN_TEXT;
+  const year = (value) => value === void 0 ? void 0 : `${value}\uB144`;
+  const fee = (value) => value === void 0 ? void 0 : `\uC5F0 ${value}%`;
+  return [
+    { label: "\uC0C1\uC7A5 \uC2DC\uC7A5\xB7\uD1B5\uD654", us: listingOf("us"), kr: listingOf("kr") },
+    { label: "\uAE30\uCD08\uC9C0\uC218", us: or(usRef?.trackedIndex), kr: or(krRef?.trackedIndex) },
+    { label: "\uC0C1\uC7A5 \uC5F0\uB3C4", us: or(year(usRef?.inceptionYear)), kr: or(year(krRef?.inceptionYear)) },
+    { label: "\uCD1D\uBCF4\uC218", us: or(fee(usRef?.expenseRatioPercent)), kr: or(fee(krRef?.expenseRatioPercent)) },
+    { label: "\uBD84\uBC30 \uC8FC\uAE30", us: usFacts.frequencyLabel, kr: krFacts.frequencyLabel },
+    { label: "\uBD84\uBC30\uC728(\uC138\uC804)", us: usFacts.dividendYieldDisplay, kr: krFacts.dividendYieldDisplay },
+    { label: "\uD604\uC7AC\uAC00", us: usFacts.initialPriceDisplay, kr: krFacts.initialPriceDisplay },
+    { label: "\uBC30\uB2F9\xB7\uBD84\uBC30\uAE08 \uC138\uAE08", us: `\uBBF8\uAD6D \uC6D0\uCC9C\uC9D5\uC218 ${US_LISTED_DIVIDEND_TAX_RATE}%`, kr: `\uBC30\uB2F9\uC18C\uB4DD\uC138 ${KOREAN_DIVIDEND_TAX_RATE}%` },
+    {
+      label: "\uD314 \uB54C \uCC28\uC775 \uC138\uAE08",
+      us: `\uC591\uB3C4\uC18C\uB4DD\uC138 ${OVERSEAS_CAPITAL_GAINS_TAX_RATE}% (\uC5F0 ${won(CAPITAL_GAINS_ANNUAL_DEDUCTION)} \uACF5\uC81C)`,
+      kr: `\uBC30\uB2F9\uC18C\uB4DD\uC138 ${KOREAN_DIVIDEND_TAX_RATE}% (\uACFC\uD45C\uAE30\uC900\uAC00 \uAE30\uC900)`
+    },
+    { label: "\uAE08\uC735\uC18C\uB4DD \uD569\uC0B0", us: "\uBC30\uB2F9\uB9CC \uD569\uC0B0", kr: "\uBD84\uBC30\uAE08\xB7\uB9E4\uB9E4\uCC28\uC775 \uD569\uC0B0" },
+    { label: "\uC5F0\uAE08\uC800\uCD95\xB7IRP\xB7ISA", us: "\uB2F4\uC744 \uC218 \uC5C6\uC74C", kr: "\uB2F4\uC744 \uC218 \uC788\uC74C" }
+  ];
+};
+var versusLabel = (pair) => `${pair.heroTitle} \uBE44\uAD50`;
+var toPage = (pair) => ({
+  slug: pair.slug,
+  path: tickerVersusPath(pair.slug),
+  metaTitle: pair.metaTitle,
+  metaDescription: pair.metaDescription,
+  heroTitle: pair.heroTitle,
+  lede: pair.lede,
+  columns: [column(pair.us), column(pair.kr)],
+  tableCaption: `${pair.heroTitle} \uD55C\uB208\uC5D0 \uBE44\uAD50`,
+  rows: buildRows(pair.us, pair.kr),
+  sameHeading: pair.sameHeading,
+  same: pair.same,
+  taxHeading: "\uC138\uAE08\uACFC \uACC4\uC88C, \uAC00\uC7A5 \uD06C\uAC8C \uAC08\uB9AC\uB294 \uACF3",
+  tax: TAX_PARAGRAPHS,
+  chooseHeading: pair.chooseHeading,
+  choose: pair.choose,
+  faqTitle: "\uC790\uC8FC \uBB3B\uB294 \uC9C8\uBB38",
+  faq: pair.faq,
+  note: `\uBD84\uBC30\uC728\xB7\uD604\uC7AC\uAC00\uB294 \uC2DC\uBBAC\uB808\uC774\uD130 \uACC4\uC0B0 \uD504\uB9AC\uC14B \uAE30\uC900${MARKET_DATA_AS_OF ? `(${MARKET_DATA_AS_OF} \uC2DC\uC7A5 \uB370\uC774\uD130)` : ""}\uC774\uACE0, \uCD1D\uBCF4\uC218\xB7\uC0C1\uC7A5 \uC5F0\uB3C4\xB7\uAE30\uCD08\uC9C0\uC218\uB294 \uAC01 \uC885\uBAA9 \uC18C\uAC1C \uD398\uC774\uC9C0\uC5D0 \uC801\uC740 \uD655\uC778\uC77C \uAE30\uC900\uC785\uB2C8\uB2E4. \uC138\uC728\uC740 \uD55C\uAD6D \uAC70\uC8FC\uC790 \uC77C\uBC18 \uACC4\uC88C \uAE30\uC900\uC774\uBA70 \uC138\uBC95\uC740 \uBC14\uB014 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uC774 \uD398\uC774\uC9C0\uB294 \uC815\uBCF4 \uC81C\uACF5\uC6A9\uC774\uBA70 \uD22C\uC790 \uC790\uBB38\uC774 \uC544\uB2D9\uB2C8\uB2E4.`,
+  others: PAIRS.filter((other) => other.slug !== pair.slug).map((other) => ({ href: tickerVersusPath(other.slug), label: versusLabel(other) }))
+});
+var LISTING_VERSUS_SLUGS = PAIRS.map((pair) => pair.slug);
+var findListingVersusPage = (slug) => {
+  const pair = PAIRS.find((candidate) => candidate.slug === slug.trim().toLowerCase());
+  return pair ? toPage(pair) : null;
+};
+var listingVersusLinksFor = (ticker) => PAIRS.filter((pair) => pair.us === ticker || pair.kr === ticker).map((pair) => ({ href: tickerVersusPath(pair.slug), label: versusLabel(pair) }));
+
+// server/handlers/ListingVersusHtml/ListingVersusHtml.ts
+var columnHead = (column2) => column2.href === null ? escapeHtmlText(column2.name) : `<a href="${escapeHtmlAttribute(column2.href)}">${escapeHtmlText(column2.name)}</a>`;
+var paragraphs = (items) => items.map((text) => `<p>${escapeHtmlText(text)}</p>`).join("");
+var renderVersusBody = (page) => {
+  const [us, kr] = page.columns;
+  return `<article><h1>${escapeHtmlText(page.heroTitle)}</h1><p>${escapeHtmlText(page.lede)}</p><table><caption>${escapeHtmlText(page.tableCaption)}</caption><thead><tr><th scope="col">\uD56D\uBAA9</th><th scope="col">${columnHead(us)}</th><th scope="col">${columnHead(kr)}</th></tr></thead><tbody>` + page.rows.map((row) => `<tr><th scope="row">${escapeHtmlText(row.label)}</th><td>${escapeHtmlText(row.us)}</td><td>${escapeHtmlText(row.kr)}</td></tr>`).join("") + `</tbody></table><h2>${escapeHtmlText(page.sameHeading)}</h2>${paragraphs(page.same)}<h2>${escapeHtmlText(page.taxHeading)}</h2>${paragraphs(page.tax)}<h2>${escapeHtmlText(page.chooseHeading)}</h2>${paragraphs(page.choose)}<section id="faq"><h2>${escapeHtmlText(page.faqTitle)}</h2>` + page.faq.map((item) => `<h3>${escapeHtmlText(item.question)}</h3><p>${escapeHtmlText(item.answer)}</p>`).join("") + `</section><p>${escapeHtmlText(page.note)}</p><nav aria-label="\uAD00\uB828 \uD398\uC774\uC9C0"><h2>\uAD00\uB828 \uD398\uC774\uC9C0</h2><ul>` + page.columns.filter((column2) => column2.href !== null).map((column2) => `<li><a href="${escapeHtmlAttribute(column2.href ?? "")}">${escapeHtmlText(column2.name)} \uC18C\uAC1C</a></li>`).join("") + page.others.map((other) => `<li><a href="${escapeHtmlAttribute(other.href)}">${escapeHtmlText(other.label)}</a></li>`).join("") + '<li><a href="/ticker/category/korea-listed">\uAD6D\uB0B4 \uC0C1\uC7A5 \uBC30\uB2F9 ETF \uBAA8\uC74C</a></li></ul></nav></article>' + // 화면에 보이는 질문·답과 같은 문장이어야 한다(구조화 데이터 지침).
+  jsonLdScript({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: page.faq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } }))
+  });
+};
+async function handler4(request) {
+  const { origin, searchParams } = new URL(request.url);
+  const shell = await fetchShellHtml(origin);
+  if (shell === null) return redirectToRoot(origin);
+  const page = findListingVersusPage(searchParams.get("pair") ?? "");
+  if (page === null) return htmlResponse(shell, 200, CACHE_NO_STORE);
+  const siteUrl = resolveSiteUrl(request.url);
+  const html = applyDocumentMeta(shell, {
+    title: withSiteTitleSuffix(page.metaTitle),
+    description: page.metaDescription,
+    canonical: `${siteUrl}${page.path}`
+  });
+  return htmlResponse(injectIntoRoot(html, renderVersusBody(page)), 200, CACHE_STATIC_CONTENT);
+}
+var ListingVersusHtml_default = toNodeHandler((request) => handler4(request));
+
+// shared/constants/community/config.ts
+var POST_CATEGORY_IDS = [
+  "free",
+  "question",
+  "insight",
+  "suggestion",
+  "notice"
+];
+var BOARD_FILTER_CATEGORY_IDS = [...POST_CATEGORY_IDS, "news"];
+
+// shared/constants/community/aiReporter.ts
+var AI_REPORTER = {
+  displayName: "AI \uB9AC\uD3EC\uD130",
+  badgeLabel: "AI \uB9AC\uD3EC\uD130",
+  badgeTitle: "AI\uAC00 \uC0AC\uC774\uD2B8 \uB370\uC774\uD130\uB85C \uC790\uB3D9 \uC791\uC131\uD55C \uAE00\uC785\uB2C8\uB2E4",
+  /** 글 상세 본문 아래 고지 상자(`AiReporterNote`) 문구. AI 가 썼다는 사실과 권유가 아니라는 사실을 함께 말한다. */
+  disclaimer: "AI \uB9AC\uD3EC\uD130\uAC00 Hungry Hippo\uC758 \uB370\uC774\uD130\uC640 \uACC4\uC0B0\uC73C\uB85C \uC791\uC131\uD55C \uAE00\uC785\uB2C8\uB2E4. \uD22C\uC790 \uAD8C\uC720\uAC00 \uC544\uB2CC \uACC4\uC0B0 \uC608\uC2DC\uC774\uBA70, \uBC30\uB2F9\xB7\uC8FC\uAC00\uB294 \uBC14\uB01D\uB2C8\uB2E4.",
+  /** 2026-11-10 생성(ai-reporter@hungry-hippo.xyz). profiles.is_bot=true 는 운영자가 SQL 로 켠다. */
+  userIds: ["44792963-f012-4df0-881c-769b971605cc"],
+  indexable: true
+};
+var isAiReporterUserId = (userId, config = AI_REPORTER) => typeof userId === "string" && config.userIds.includes(userId);
+var isPostIndexable = (authorUserId, config = AI_REPORTER) => config.indexable || !isAiReporterUserId(authorUserId, config);
+
+// shared/constants/marketCalendar/marketCalendar.generated.json
+var marketCalendar_generated_default = {
+  generatedAt: "2026-12-11",
+  rangeStart: "2026-12-11",
+  rangeEnd: "2027-03-10",
+  economic: [
+    {
+      date: "2026-12-11",
+      timeEt: "08:30",
+      nameKo: "\uC5F0\uC18D \uC2E4\uC5C5\uC218\uB2F9 \uCCAD\uAD6C",
+      nameEn: "Continuing Jobless Claims",
+      major: false
+    },
+    {
+      date: "2026-12-11",
+      timeEt: "08:30",
+      nameKo: "\uADFC\uC6D0 \uC18C\uBE44\uC790\uBB3C\uAC00\uC9C0\uC218",
+      nameEn: "Core CPI",
+      major: true
+    },
+    {
+      date: "2026-12-11",
+      timeEt: "08:30",
+      nameKo: "\uC18C\uBE44\uC790\uBB3C\uAC00\uC9C0\uC218(CPI)",
+      nameEn: "CPI",
+      major: true
+    },
+    {
+      date: "2026-12-11",
+      timeEt: "08:30",
+      nameKo: "\uC2E0\uADDC \uC2E4\uC5C5\uC218\uB2F9 \uCCAD\uAD6C",
+      nameEn: "Initial Jobless Claims",
+      major: false
+    },
+    {
+      date: "2026-12-11",
+      timeEt: "14:00",
+      nameKo: "\uC5F0\uBC29 \uC7AC\uC815\uC218\uC9C0",
+      nameEn: "Federal Budget Balance",
+      major: false
+    },
+    {
+      date: "2026-12-16",
+      timeEt: "08:30",
+      nameKo: "\uADFC\uC6D0 \uC0DD\uC0B0\uC790\uBB3C\uAC00\uC9C0\uC218",
+      nameEn: "Core PPI",
+      major: false
+    },
+    {
+      date: "2026-12-16",
+      timeEt: "08:30",
+      nameKo: "\uC0DD\uC0B0\uC790\uBB3C\uAC00\uC9C0\uC218(PPI)",
+      nameEn: "PPI",
+      major: true
+    },
+    {
+      date: "2026-12-17",
+      timeEt: "08:30",
+      nameKo: "\uADFC\uC6D0 \uC18C\uB9E4\uD310\uB9E4",
+      nameEn: "Core Retail Sales",
+      major: false
+    },
+    {
+      date: "2026-12-17",
+      timeEt: "08:30",
+      nameKo: "\uC18C\uB9E4\uD310\uB9E4",
+      nameEn: "Retail Sales",
+      major: true
+    },
+    {
+      date: "2026-12-17",
+      timeEt: "09:15",
+      nameKo: "\uC0B0\uC5C5\uC0DD\uC0B0",
+      nameEn: "Industrial Production",
+      major: false
+    },
+    {
+      date: "2026-12-18",
+      timeEt: "08:30",
+      nameKo: "\uC5F0\uC18D \uC2E4\uC5C5\uC218\uB2F9 \uCCAD\uAD6C",
+      nameEn: "Continuing Jobless Claims",
+      major: false
+    },
+    {
+      date: "2026-12-18",
+      timeEt: "08:30",
+      nameKo: "\uC8FC\uD0DD\uCC29\uACF5",
+      nameEn: "Housing Starts",
+      major: false
+    },
+    {
+      date: "2026-12-18",
+      timeEt: "08:30",
+      nameKo: "\uC2E0\uADDC \uC2E4\uC5C5\uC218\uB2F9 \uCCAD\uAD6C",
+      nameEn: "Initial Jobless Claims",
+      major: false
+    },
+    {
+      date: "2026-12-23",
+      timeEt: "10:00",
+      nameKo: "\uC18C\uBE44\uC790\uC2E0\uB8B0\uC9C0\uC218",
+      nameEn: "CB Consumer Confidence",
+      major: false
+    },
+    {
+      date: "2026-12-24",
+      timeEt: "08:30",
+      nameKo: "\uADFC\uC6D0 PCE \uBB3C\uAC00",
+      nameEn: "Core PCE Price Index",
+      major: true
+    },
+    {
+      date: "2026-12-24",
+      timeEt: "08:30",
+      nameKo: "\uB0B4\uAD6C\uC7AC \uC8FC\uBB38",
+      nameEn: "Durable Goods Orders",
+      major: false
+    },
+    {
+      date: "2026-12-24",
+      timeEt: "08:30",
+      nameKo: "\uAD6D\uB0B4\uCD1D\uC0DD\uC0B0(GDP)",
+      nameEn: "GDP",
+      major: true
+    },
+    {
+      date: "2026-12-24",
+      timeEt: "08:30",
+      nameKo: "GDP \uBB3C\uAC00\uC9C0\uC218",
+      nameEn: "GDP Price Index",
+      major: false
+    },
+    {
+      date: "2026-12-24",
+      timeEt: "08:30",
+      nameKo: "\uAC1C\uC778\uC18C\uB4DD",
+      nameEn: "Personal Income",
+      major: false
+    },
+    {
+      date: "2026-12-24",
+      timeEt: "08:30",
+      nameKo: "\uAC1C\uC778\uC18C\uBE44",
+      nameEn: "Personal Spending",
+      major: false
+    },
+    {
+      date: "2026-12-24",
+      timeEt: "10:00",
+      nameKo: "\uC2E0\uADDC\uC8FC\uD0DD \uD310\uB9E4",
+      nameEn: "New Home Sales",
+      major: false
+    }
+  ],
+  earnings: [
+    {
+      date: "2026-12-14",
+      ticker: "ORCL",
+      nameEn: "Oracle Corporation",
+      session: "afterClose",
+      hasTickerPage: true
+    },
+    {
+      date: "2026-12-15",
+      ticker: "NDSN",
+      nameEn: "Nordson Corporation",
+      session: "afterClose",
+      hasTickerPage: false
+    },
+    {
+      date: "2026-12-15",
+      ticker: "BHP",
+      nameEn: "BHP Group Limited",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2026-12-16",
+      ticker: "LEN",
+      nameEn: "Lennar Corporation",
+      session: "afterClose",
+      hasTickerPage: false
+    },
+    {
+      date: "2026-12-17",
+      ticker: "ACN",
+      nameEn: "Accenture plc",
+      session: "beforeOpen",
+      hasTickerPage: false
+    },
+    {
+      date: "2026-12-17",
+      ticker: "CTAS",
+      nameEn: "Cintas Corporation",
+      session: "beforeOpen",
+      hasTickerPage: false
+    },
+    {
+      date: "2026-12-17",
+      ticker: "GIS",
+      nameEn: "General Mills, Inc.",
+      session: "beforeOpen",
+      hasTickerPage: false
+    },
+    {
+      date: "2026-12-17",
+      ticker: "MU",
+      nameEn: "Micron Technology, Inc.",
+      session: "afterClose",
+      hasTickerPage: false
+    },
+    {
+      date: "2026-12-17",
+      ticker: "NKE",
+      nameEn: "Nike, Inc.",
+      session: "afterClose",
+      hasTickerPage: false
+    },
+    {
+      date: "2026-12-22",
+      ticker: "PAYX",
+      nameEn: "Paychex, Inc.",
+      session: "beforeOpen",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-06",
+      ticker: "CAG",
+      nameEn: "ConAgra Brands, Inc.",
+      session: "beforeOpen",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-06",
+      ticker: "JEF",
+      nameEn: "Jefferies Financial Group Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-06",
+      ticker: "STZ",
+      nameEn: "Constellation Brands Inc",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-12",
+      ticker: "BNY",
+      nameEn: "The Bank Of New York Mellon Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-12",
+      ticker: "DAL",
+      nameEn: "Delta Air Lines, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-13",
+      ticker: "WFC",
+      nameEn: "Wells Fargo & Company",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-14",
+      ticker: "C",
+      nameEn: "Citigroup Inc.",
+      session: "beforeOpen",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-14",
+      ticker: "JPM",
+      nameEn: "J P Morgan Chase & Co",
+      session: "beforeOpen",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-15",
+      ticker: "BAC",
+      nameEn: "Bank of America Corporation",
+      session: "beforeOpen",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-15",
+      ticker: "PNC",
+      nameEn: "PNC Financial Services Group, Inc. (The)",
+      session: "beforeOpen",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-15",
+      ticker: "STT",
+      nameEn: "State Street Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-15",
+      ticker: "USB",
+      nameEn: "U.S. Bancorp",
+      session: "beforeOpen",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-15",
+      ticker: "HDB",
+      nameEn: "HDFC Bank Limited",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-15",
+      ticker: "IBN",
+      nameEn: "ICICI Bank Limited",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-19",
+      ticker: "FAST",
+      nameEn: "Fastenal Company",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-19",
+      ticker: "MMM",
+      nameEn: "3M Company",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-19",
+      ticker: "NFLX",
+      nameEn: "Netflix, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-19",
+      ticker: "SPCX",
+      nameEn: "Space Exploration Technologies Corp.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-20",
+      ticker: "ALLY",
+      nameEn: "Ally Financial Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-20",
+      ticker: "JNJ",
+      nameEn: "Johnson & Johnson",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-20",
+      ticker: "KMI",
+      nameEn: "Kinder Morgan, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-20",
+      ticker: "SCHW",
+      nameEn: "The Charles Schwab Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-20",
+      ticker: "TFC",
+      nameEn: "Truist Financial Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-20",
+      ticker: "TRV",
+      nameEn: "The Travelers Companies, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-21",
+      ticker: "BLK",
+      nameEn: "BlackRock, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-21",
+      ticker: "GS",
+      nameEn: "The Goldman Sachs Group, Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-21",
+      ticker: "MS",
+      nameEn: "Morgan Stanley",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-21",
+      ticker: "PLD",
+      nameEn: "Prologis, Inc.",
+      session: "beforeOpen",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-21",
+      ticker: "TSM",
+      nameEn: "Taiwan Semiconductor Manufacturing Company Ltd.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-22",
+      ticker: "SLB",
+      nameEn: "SLB Limited",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-25",
+      ticker: "BRO",
+      nameEn: "Brown & Brown, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-25",
+      ticker: "NUE",
+      nameEn: "Nucor Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-26",
+      ticker: "GM",
+      nameEn: "General Motors Company",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-26",
+      ticker: "KMB",
+      nameEn: "Kimberly-Clark Corporation",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-26",
+      ticker: "NEE",
+      nameEn: "NextEra Energy, Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-26",
+      ticker: "NOC",
+      nameEn: "Northrop Grumman Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-26",
+      ticker: "PCAR",
+      nameEn: "PACCAR Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-26",
+      ticker: "PPG",
+      nameEn: "PPG Industries, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-26",
+      ticker: "ROP",
+      nameEn: "Roper Technologies, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-26",
+      ticker: "RTX",
+      nameEn: "RTX Corporation",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-26",
+      ticker: "SYY",
+      nameEn: "Sysco Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-26",
+      ticker: "TXN",
+      nameEn: "Texas Instruments Incorporated",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-26",
+      ticker: "UNH",
+      nameEn: "UnitedHealth Group Incorporated",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-26",
+      ticker: "UNP",
+      nameEn: "Union Pacific Corporation",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-26",
+      ticker: "UPS",
+      nameEn: "United Parcel Service, Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-26",
+      ticker: "BA",
+      nameEn: "Boeing Company (The)",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-26",
+      ticker: "STX",
+      nameEn: "Seagate Technology Holdings PLC",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-27",
+      ticker: "ADP",
+      nameEn: "Automatic Data Processing, Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-27",
+      ticker: "APH",
+      nameEn: "Amphenol Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-27",
+      ticker: "ASML",
+      nameEn: "ASML Holding N.V.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-27",
+      ticker: "CHRW",
+      nameEn: "C.H. Robinson Worldwide, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-27",
+      ticker: "DHR",
+      nameEn: "Danaher Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-27",
+      ticker: "ELV",
+      nameEn: "Elevance Health, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-27",
+      ticker: "GD",
+      nameEn: "General Dynamics Corporation",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-27",
+      ticker: "GLW",
+      nameEn: "Corning Incorporated",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-27",
+      ticker: "IBM",
+      nameEn: "International Business Machines Corporation",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-27",
+      ticker: "LRCX",
+      nameEn: "Lam Research Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-27",
+      ticker: "LUV",
+      nameEn: "Southwest Airlines Company",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-27",
+      ticker: "META",
+      nameEn: "Meta Platforms, Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-27",
+      ticker: "MSCI",
+      nameEn: "MSCI Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-27",
+      ticker: "MSFT",
+      nameEn: "Microsoft Corporation",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-27",
+      ticker: "PGR",
+      nameEn: "Progressive Corporation (The)",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-27",
+      ticker: "SBUX",
+      nameEn: "Starbucks Corporation",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-27",
+      ticker: "T",
+      nameEn: "AT&T Inc.",
+      session: "beforeOpen",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-27",
+      ticker: "TSLA",
+      nameEn: "Tesla, Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-27",
+      ticker: "WHR",
+      nameEn: "Whirlpool Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-27",
+      ticker: "WM",
+      nameEn: "Waste Management, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-27",
+      ticker: "GEV",
+      nameEn: "GE Vernova Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-27",
+      ticker: "SCCO",
+      nameEn: "Southern Copper Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-28",
+      ticker: "ABT",
+      nameEn: "Abbott Laboratories",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-28",
+      ticker: "COF",
+      nameEn: "Capital One Financial Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-28",
+      ticker: "CSX",
+      nameEn: "CSX Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-28",
+      ticker: "DOV",
+      nameEn: "Dover Corporation",
+      session: "beforeOpen",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-28",
+      ticker: "EWBC",
+      nameEn: "East West Bancorp, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-28",
+      ticker: "FCX",
+      nameEn: "Freeport-McMoran, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-28",
+      ticker: "GE",
+      nameEn: "GE Aerospace",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-28",
+      ticker: "INTC",
+      nameEn: "Intel Corporation",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-28",
+      ticker: "MKC",
+      nameEn: "McCormick & Company, Incorporated",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-28",
+      ticker: "PG",
+      nameEn: "Procter & Gamble Company (The)",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-28",
+      ticker: "VLO",
+      nameEn: "Valero Energy Corporation",
+      session: "beforeOpen",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-28",
+      ticker: "ISRG",
+      nameEn: "Intuitive Surgical, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-29",
+      ticker: "APD",
+      nameEn: "Air Products and Chemicals, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-29",
+      ticker: "AXP",
+      nameEn: "American Express Company",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-29",
+      ticker: "BEN",
+      nameEn: "Franklin Templeton, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-29",
+      ticker: "CHD",
+      nameEn: "Church & Dwight Company, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-29",
+      ticker: "CL",
+      nameEn: "Colgate-Palmolive Company",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-29",
+      ticker: "CNI",
+      nameEn: "Canadian National Railway Company",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-29",
+      ticker: "CVX",
+      nameEn: "Chevron Corporation",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-29",
+      ticker: "VZ",
+      nameEn: "Verizon Communications Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-29",
+      ticker: "XOM",
+      nameEn: "ExxonMobil Holdings Corporation",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-29",
+      ticker: "REGN",
+      nameEn: "Regeneron Pharmaceuticals, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-29",
+      ticker: "SMFG",
+      nameEn: "Sumitomo Mitsui Financial Group Inc",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-01",
+      ticker: "DIS",
+      nameEn: "Walt Disney Company (The)",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-01",
+      ticker: "SPG",
+      nameEn: "Simon Property Group, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-01",
+      ticker: "TSN",
+      nameEn: "Tyson Foods, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-01",
+      ticker: "MFG",
+      nameEn: "Mizuho Financial Group, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-01",
+      ticker: "PLTR",
+      nameEn: "Palantir Technologies Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "ADM",
+      nameEn: "Archer-Daniels-Midland Company",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "AMGN",
+      nameEn: "Amgen Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-02",
+      ticker: "ATO",
+      nameEn: "Atmos Energy Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "BALL",
+      nameEn: "Ball Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "CB",
+      nameEn: "Chubb Limited",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "CLX",
+      nameEn: "Clorox Company (The)",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "EMR",
+      nameEn: "Emerson Electric Company",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "EPD",
+      nameEn: "Enterprise Products Partners L.P.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "ETN",
+      nameEn: "Eaton Corporation, PLC",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "GWW",
+      nameEn: "W.W. Grainger, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "HRB",
+      nameEn: "H&R Block, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "ITW",
+      nameEn: "Illinois Tool Works Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-02",
+      ticker: "MDLZ",
+      nameEn: "Mondelez International, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "MPC",
+      nameEn: "Marathon Petroleum Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "MPLX",
+      nameEn: "MPLX LP",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "MRK",
+      nameEn: "Merck & Company, Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-02",
+      ticker: "PEP",
+      nameEn: "Pepsico, Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-02",
+      ticker: "PFE",
+      nameEn: "Pfizer, Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-02",
+      ticker: "PNR",
+      nameEn: "Pentair plc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "PRU",
+      nameEn: "Prudential Financial, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "WTW",
+      nameEn: "Willis Towers Watson Public Limited Company",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "AMD",
+      nameEn: "Advanced Micro Devices, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "SAN",
+      nameEn: "Banco Santander, S.A.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "ABBV",
+      nameEn: "AbbVie Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-03",
+      ticker: "AFL",
+      nameEn: "Aflac Incorporated",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "ALL",
+      nameEn: "Allstate Corporation (The)",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "CDW",
+      nameEn: "CDW Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "ESS",
+      nameEn: "Essex Property Trust, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "GOOGL",
+      nameEn: "Alphabet Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-03",
+      ticker: "JCI",
+      nameEn: "Johnson Controls International plc",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "LLY",
+      nameEn: "Eli Lilly and Company",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-03",
+      ticker: "MAA",
+      nameEn: "Mid-America Apartment Communities, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "MCK",
+      nameEn: "McKesson Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "MET",
+      nameEn: "MetLife, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "NVS",
+      nameEn: "Novartis AG",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "NYT",
+      nameEn: "New York Times Company (The)",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "ODFL",
+      nameEn: "Old Dominion Freight Line, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "PSX",
+      nameEn: "Phillips 66",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "QCOM",
+      nameEn: "QUALCOMM Incorporated",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-03",
+      ticker: "SWK",
+      nameEn: "Stanley Black & Decker, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "TROW",
+      nameEn: "T. Rowe Price Group, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "YUM",
+      nameEn: "Yum! Brands, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "ARM",
+      nameEn: "Arm Holdings plc",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "CME",
+      nameEn: "CME Group Inc.",
+      session: "beforeOpen",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "GOOG",
+      nameEn: "Alphabet Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "GSK",
+      nameEn: "GSK plc",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "MUFG",
+      nameEn: "Mitsubishi UFJ Financial Group Inc",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "NVO",
+      nameEn: "Novo Nordisk A/S",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "UBER",
+      nameEn: "Uber Technologies, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "UBS",
+      nameEn: "UBS AG",
+      session: "unknown",
+      hasTickerPage: false
+    }
+  ]
+};
+
+// shared/constants/marketCalendar/marketCalendar.curated.ts
+var EARLY_CLOSE_ET = "13:00";
+var MARKET_HOLIDAYS = [
+  /* ── 2026 ─────────────────────────────────────────────────────────────── */
+  { date: "2026-01-01", nameKo: "\uC2E0\uC815", nameEn: "New Year's Day" },
+  { date: "2026-01-19", nameKo: "\uB9C8\uD2F4 \uB8E8\uC11C \uD0B9 \uB370\uC774", nameEn: "Martin Luther King, Jr. Day" },
+  { date: "2026-02-16", nameKo: "\uB300\uD1B5\uB839\uC758 \uB0A0", nameEn: "Washington's Birthday" },
+  { date: "2026-04-03", nameKo: "\uC131\uAE08\uC694\uC77C", nameEn: "Good Friday" },
+  { date: "2026-05-25", nameKo: "\uBA54\uBAA8\uB9AC\uC5BC \uB370\uC774", nameEn: "Memorial Day" },
+  { date: "2026-06-19", nameKo: "\uC900\uD2F4\uC2A4", nameEn: "Juneteenth National Independence Day" },
+  /* 7월 4일이 토요일이라 하루 앞으로 옮겨 쉰다. */
+  { date: "2026-07-03", nameKo: "\uB3C5\uB9BD\uAE30\uB150\uC77C(\uB300\uCCB4)", nameEn: "Independence Day observed", observed: true },
+  { date: "2026-09-07", nameKo: "\uB178\uB3D9\uC808", nameEn: "Labor Day" },
+  { date: "2026-11-26", nameKo: "\uCD94\uC218\uAC10\uC0AC\uC808", nameEn: "Thanksgiving Day" },
+  { date: "2026-12-25", nameKo: "\uC131\uD0C4\uC808", nameEn: "Christmas Day" },
+  /* ── 2027 ─────────────────────────────────────────────────────────────── */
+  { date: "2027-01-01", nameKo: "\uC2E0\uC815", nameEn: "New Year's Day" },
+  { date: "2027-01-18", nameKo: "\uB9C8\uD2F4 \uB8E8\uC11C \uD0B9 \uB370\uC774", nameEn: "Martin Luther King, Jr. Day" },
+  { date: "2027-02-15", nameKo: "\uB300\uD1B5\uB839\uC758 \uB0A0", nameEn: "Washington's Birthday" },
+  { date: "2027-03-26", nameKo: "\uC131\uAE08\uC694\uC77C", nameEn: "Good Friday" },
+  { date: "2027-05-31", nameKo: "\uBA54\uBAA8\uB9AC\uC5BC \uB370\uC774", nameEn: "Memorial Day" },
+  { date: "2027-06-18", nameKo: "\uC900\uD2F4\uC2A4(\uB300\uCCB4)", nameEn: "Juneteenth observed", observed: true },
+  { date: "2027-07-05", nameKo: "\uB3C5\uB9BD\uAE30\uB150\uC77C(\uB300\uCCB4)", nameEn: "Independence Day observed", observed: true },
+  { date: "2027-09-06", nameKo: "\uB178\uB3D9\uC808", nameEn: "Labor Day" },
+  { date: "2027-11-25", nameKo: "\uCD94\uC218\uAC10\uC0AC\uC808", nameEn: "Thanksgiving Day" },
+  { date: "2027-12-24", nameKo: "\uC131\uD0C4\uC808(\uB300\uCCB4)", nameEn: "Christmas Day observed", observed: true },
+  /* ── 2028 ─────────────────────────────────────────────────────────────── */
+  /* ⚠ 2028 신정은 **없다**. 1월 1일이 토요일이라 NYSE 가 대체 휴장을 두지 않는다(각주 * 참고). */
+  { date: "2028-01-17", nameKo: "\uB9C8\uD2F4 \uB8E8\uC11C \uD0B9 \uB370\uC774", nameEn: "Martin Luther King, Jr. Day" },
+  { date: "2028-02-21", nameKo: "\uB300\uD1B5\uB839\uC758 \uB0A0", nameEn: "Washington's Birthday" },
+  { date: "2028-04-14", nameKo: "\uC131\uAE08\uC694\uC77C", nameEn: "Good Friday" },
+  { date: "2028-05-29", nameKo: "\uBA54\uBAA8\uB9AC\uC5BC \uB370\uC774", nameEn: "Memorial Day" },
+  { date: "2028-06-19", nameKo: "\uC900\uD2F4\uC2A4", nameEn: "Juneteenth National Independence Day" },
+  { date: "2028-07-04", nameKo: "\uB3C5\uB9BD\uAE30\uB150\uC77C", nameEn: "Independence Day" },
+  { date: "2028-09-04", nameKo: "\uB178\uB3D9\uC808", nameEn: "Labor Day" },
+  { date: "2028-11-23", nameKo: "\uCD94\uC218\uAC10\uC0AC\uC808", nameEn: "Thanksgiving Day" },
+  { date: "2028-12-25", nameKo: "\uC131\uD0C4\uC808", nameEn: "Christmas Day" }
+];
+var MARKET_EARLY_CLOSES = [
+  {
+    date: "2026-11-27",
+    nameKo: "\uCD94\uC218\uAC10\uC0AC\uC808 \uB2E4\uC74C\uB0A0",
+    closeEt: EARLY_CLOSE_ET,
+    reasonKo: "\uCD94\uC218\uAC10\uC0AC\uC808 \uC5F0\uD734\uB77C \uC815\uADDC\uC7A5\uC774 \uC624\uD6C4 1\uC2DC(\uBBF8 \uB3D9\uBD80)\uC5D0 \uB05D\uB0A9\uB2C8\uB2E4."
+  },
+  {
+    date: "2026-12-24",
+    nameKo: "\uC131\uD0C4 \uC804\uC57C",
+    closeEt: EARLY_CLOSE_ET,
+    reasonKo: "\uC131\uD0C4\uC808 \uC804\uB0A0\uC774\uB77C \uC815\uADDC\uC7A5\uC774 \uC624\uD6C4 1\uC2DC(\uBBF8 \uB3D9\uBD80)\uC5D0 \uB05D\uB0A9\uB2C8\uB2E4."
+  },
+  {
+    date: "2027-11-26",
+    nameKo: "\uCD94\uC218\uAC10\uC0AC\uC808 \uB2E4\uC74C\uB0A0",
+    closeEt: EARLY_CLOSE_ET,
+    reasonKo: "\uCD94\uC218\uAC10\uC0AC\uC808 \uC5F0\uD734\uB77C \uC815\uADDC\uC7A5\uC774 \uC624\uD6C4 1\uC2DC(\uBBF8 \uB3D9\uBD80)\uC5D0 \uB05D\uB0A9\uB2C8\uB2E4."
+  },
+  {
+    date: "2028-07-03",
+    nameKo: "\uB3C5\uB9BD\uAE30\uB150\uC77C \uC804\uB0A0",
+    closeEt: EARLY_CLOSE_ET,
+    reasonKo: "\uB3C5\uB9BD\uAE30\uB150\uC77C \uC804\uB0A0\uC774\uB77C \uC815\uADDC\uC7A5\uC774 \uC624\uD6C4 1\uC2DC(\uBBF8 \uB3D9\uBD80)\uC5D0 \uB05D\uB0A9\uB2C8\uB2E4."
+  },
+  {
+    date: "2028-11-24",
+    nameKo: "\uCD94\uC218\uAC10\uC0AC\uC808 \uB2E4\uC74C\uB0A0",
+    closeEt: EARLY_CLOSE_ET,
+    reasonKo: "\uCD94\uC218\uAC10\uC0AC\uC808 \uC5F0\uD734\uB77C \uC815\uADDC\uC7A5\uC774 \uC624\uD6C4 1\uC2DC(\uBBF8 \uB3D9\uBD80)\uC5D0 \uB05D\uB0A9\uB2C8\uB2E4."
+  }
+];
+var FOMC_MEETINGS = [
+  { startDate: "2026-01-27", decisionDate: "2026-01-28", withProjections: false },
+  { startDate: "2026-03-17", decisionDate: "2026-03-18", withProjections: true },
+  { startDate: "2026-04-28", decisionDate: "2026-04-29", withProjections: false },
+  { startDate: "2026-06-16", decisionDate: "2026-06-17", withProjections: true },
+  { startDate: "2026-07-28", decisionDate: "2026-07-29", withProjections: false },
+  { startDate: "2026-09-15", decisionDate: "2026-09-16", withProjections: true },
+  { startDate: "2026-10-27", decisionDate: "2026-10-28", withProjections: false },
+  { startDate: "2026-12-08", decisionDate: "2026-12-09", withProjections: true },
+  { startDate: "2027-01-26", decisionDate: "2027-01-27", withProjections: false },
+  { startDate: "2027-03-16", decisionDate: "2027-03-17", withProjections: true },
+  { startDate: "2027-04-27", decisionDate: "2027-04-28", withProjections: false },
+  { startDate: "2027-06-08", decisionDate: "2027-06-09", withProjections: true },
+  { startDate: "2027-07-27", decisionDate: "2027-07-28", withProjections: false },
+  { startDate: "2027-09-14", decisionDate: "2027-09-15", withProjections: true },
+  { startDate: "2027-10-26", decisionDate: "2027-10-27", withProjections: false },
+  { startDate: "2027-11-16", decisionDate: "2027-11-17", withProjections: true }
+];
+var FOMC_STATEMENT_ET = "14:00";
+
+// shared/constants/marketCalendar/marketCalendar.sessions.ts
+var KST_OFFSET_FROM_ET_DST = 13;
+var KST_OFFSET_FROM_ET_STANDARD = 14;
+var pad2 = (value) => String(value).padStart(2, "0");
+var parseCalendarDate = (date) => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+  if (!match) return null;
+  const [, year, month, day] = match;
+  const parsed = new Date(Number(year), Number(month) - 1, Number(day));
+  if (parsed.getMonth() !== Number(month) - 1 || parsed.getDate() !== Number(day)) return null;
+  return parsed;
+};
+var toCalendarDate = (date) => `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+var nthWeekdayOfMonth = (year, month, weekday, nth) => {
+  const first = new Date(year, month - 1, 1);
+  const offset = (weekday - first.getDay() + 7) % 7;
+  return new Date(year, month - 1, 1 + offset + (nth - 1) * 7);
+};
+var isDaylightSaving = (date) => {
+  const { start, end } = daylightSavingRange(date.getFullYear());
+  return date >= start && date < end;
+};
+var daylightSavingRange = (year) => ({
+  start: nthWeekdayOfMonth(year, 3, 0, 2),
+  end: nthWeekdayOfMonth(year, 11, 0, 1)
+});
+var etToKst = (timeEt, daylightSaving) => {
+  const match = /^(\d{2}):(\d{2})$/.exec(timeEt);
+  if (!match) return null;
+  const shifted = Number(match[1]) + (daylightSaving ? KST_OFFSET_FROM_ET_DST : KST_OFFSET_FROM_ET_STANDARD);
+  return {
+    time: `${pad2(shifted % 24)}:${match[2]}`,
+    dayOffset: shifted >= 24 ? 1 : 0
+  };
+};
+var HOLIDAY_BY_DATE = new Map(MARKET_HOLIDAYS.map((holiday) => [holiday.date, holiday]));
+var EARLY_CLOSE_BY_DATE = new Map(MARKET_EARLY_CLOSES.map((early) => [early.date, early]));
+
+// shared/constants/marketCalendar/index.ts
+var MARKET_CALENDAR = marketCalendar_generated_default;
+
+// shared/lib/marketGuide/marketGuide.ts
+var WEEKDAY_KO2 = ["\uC77C", "\uC6D4", "\uD654", "\uC218", "\uBAA9", "\uAE08", "\uD1A0"];
+var formatGuideDate = (date) => {
+  const parsed = parseCalendarDate(date);
+  if (!parsed) return date;
+  return `${parsed.getMonth() + 1}\uC6D4 ${parsed.getDate()}\uC77C (${WEEKDAY_KO2[parsed.getDay()]})`;
+};
+var formatGuideKst = (moment) => {
+  if (!moment) return "\u2014";
+  return moment.dayOffset === 1 ? `\uB2E4\uC74C \uB0A0 ${moment.time}` : moment.time;
+};
+var kstOf = (date, timeEt) => {
+  const parsed = parseCalendarDate(date);
+  return parsed ? etToKst(timeEt, isDaylightSaving(parsed)) : null;
+};
+var buildFomcGuide = (today) => {
+  const todayKey = toCalendarDate(today);
+  return FOMC_MEETINGS.map((meeting) => ({
+    decisionDate: meeting.decisionDate,
+    meetingLabel: `${formatGuideDate(meeting.startDate)} ~ ${formatGuideDate(meeting.decisionDate)}`,
+    kstLabel: formatGuideKst(kstOf(meeting.decisionDate, FOMC_STATEMENT_ET)),
+    withProjections: meeting.withProjections,
+    past: meeting.decisionDate < todayKey
+  }));
+};
+var yearOf = (date) => Number(date.slice(0, 4));
+var buildFomcGuidePage = (today) => {
+  const all = buildFomcGuide(today);
+  const last = all[all.length - 1];
+  const lastYear = last ? yearOf(last.decisionDate) : today.getFullYear();
+  const upcoming = [...new Set(all.filter((row) => !row.past).map((row) => yearOf(row.decisionDate)))];
+  const years = upcoming.length > 0 ? upcoming : [lastYear];
+  return { years, rows: all.filter((row) => years.includes(yearOf(row.decisionDate))), unannouncedYear: lastYear + 1 };
+};
+
+// pages/MarketGuide/copy/marketGuideCopy.ts
+var MARKET_GUIDE_COPY = {
+  holidays: {
+    title: (year) => `\uBBF8\uAD6D \uC99D\uC2DC \uD734\uC7A5\uC77C ${year} \u2014 \uB274\uC695\uC99D\uAD8C\uAC70\uB798\uC18C\xB7\uB098\uC2A4\uB2E5 \uD734\uC7A5\uC77C\uACFC \uC870\uAE30 \uD3D0\uC7A5 (\uD55C\uAD6D\uC2DC\uAC04)`,
+    heroTitle: (year) => `${year}\uB144 \uBBF8\uAD6D \uC99D\uC2DC \uD734\uC7A5\uC77C`,
+    description: (year) => `${year}\uB144 \uBBF8\uAD6D \uC99D\uC2DC(\uB274\uC695\uC99D\uAD8C\uAC70\uB798\uC18C\xB7\uB098\uC2A4\uB2E5) \uD734\uC7A5\uC77C\uACFC \uC870\uAE30 \uD3D0\uC7A5\uC77C\uC744 \uD55C\uAD6D\uC2DC\uAC04 \uAE30\uC900\uC73C\uB85C \uC815\uB9AC\uD588\uC2B5\uB2C8\uB2E4. \uAC70\uB798\uC18C \uACF5\uC2DD \uC77C\uC815\uC744 \uC62E\uAE34 \uAC83\uC73C\uB85C, \uC5F0\uD734 \uC804 \uC870\uAE30 \uB9C8\uAC10 \uC2DC\uAC01\uB3C4 \uD568\uAED8 \uBCF4\uC5EC \uB4DC\uB9BD\uB2C8\uB2E4.`,
+    /** 일수는 `buildHolidaySummary` 가 큐레이션에서 센다. */
+    lede: (year, holidayCount, earlyCloseCount) => earlyCloseCount > 0 ? `${year}\uB144 \uBBF8\uAD6D \uC99D\uC2DC\uB294 \uD3C9\uC77C ${holidayCount}\uC77C \uC26C\uACE0, ${earlyCloseCount}\uC77C\uC740 \uC77C\uCC0D \uB2EB\uC2B5\uB2C8\uB2E4. \uC870\uAE30 \uD3D0\uC7A5\uC740 \uBBF8\uAD6D \uB3D9\uBD80 13\uC2DC\uC5D0 \uB9C8\uAC10\uD569\uB2C8\uB2E4.` : `${year}\uB144 \uBBF8\uAD6D \uC99D\uC2DC\uB294 \uD3C9\uC77C ${holidayCount}\uC77C \uC27D\uB2C8\uB2E4.`,
+    tableCaption: (year) => `${year}\uB144 \uBBF8\uAD6D \uC99D\uC2DC \uD734\uC7A5\uC77C\xB7\uC870\uAE30 \uD3D0\uC7A5\uC77C`,
+    source: "\uCD9C\uCC98: \uB274\uC695\uC99D\uAD8C\uAC70\uB798\uC18C(NYSE) \uACF5\uC2DD \uD734\uC7A5 \uC77C\uC815. \uB098\uC2A4\uB2E5\uB3C4 \uAC19\uC740 \uB0A0 \uC27D\uB2C8\uB2E4.",
+    longWeekends: {
+      title: (year) => `${year}\uB144 \uC8FC\uB9D0\uACFC \uC774\uC5B4\uC9C0\uB294 \uC5F0\uD734`,
+      lede: (count) => `\uC6D4\uC694\uC77C\uC774\uB098 \uAE08\uC694\uC77C\uC5D0 \uC26C\uC5B4 \uC8FC\uB9D0\uAE4C\uC9C0 \uC0AC\uD758\uC744 \uC5F0\uB2EC\uC544 \uC26C\uB294 \uB54C\uAC00 ${count}\uBC88 \uC788\uC2B5\uB2C8\uB2E4.`,
+      badge: "3\uC77C \uC5F0\uD734"
+    },
+    session: {
+      title: (year) => `${year}\uB144 \uD55C\uAD6D\uC2DC\uAC04 \uC815\uADDC\uC7A5 \uC2DC\uAC04`,
+      kind: { dstStart: "\uC11C\uBA38\uD0C0\uC784 \uC2DC\uC791", dstEnd: "\uC11C\uBA38\uD0C0\uC784 \uC885\uB8CC" },
+      sub: (dateLabel) => `${dateLabel}\uBD80\uD130 \xB7 \uC815\uADDC\uC7A5 \uD55C\uAD6D\uC2DC\uAC04`,
+      note: (standardSession) => `\uBBF8\uAD6D \uC815\uADDC\uC7A5\uC740 \uD604\uC9C0 \uC2DC\uAC01 09:30~16:00\uB85C 1\uB144 \uB0B4\uB0B4 \uAC19\uC2B5\uB2C8\uB2E4. \uC11C\uBA38\uD0C0\uC784\uC5D0 \uB530\uB77C \uD55C\uAD6D\uC2DC\uAC04\uB9CC \uD55C \uC2DC\uAC04 \uB2EC\uB77C\uC9C0\uBA70, \uC5F0\uCD08\uBD80\uD130 \uC11C\uBA38\uD0C0\uC784 \uC2DC\uC791 \uC804\uAE4C\uC9C0\uB3C4 ${standardSession}\uC785\uB2C8\uB2E4.`
+    }
+  },
+  fomc: {
+    /**
+     * 해는 `buildFomcGuidePage(today).years` — 남은 회의가 있는 해(2026-12-11). 예전엔 "2026" 고정이라
+     * 12월에 지난 일정만 남은 지면이 "FOMC 일정 2026"으로 검색됐다.
+     */
+    title: (years) => `FOMC \uC77C\uC815 ${years.join("\xB7")} \u2014 \uBBF8\uAD6D \uC5F0\uC900 \uAE08\uB9AC \uACB0\uC815 \uBC1C\uD45C \uB0A0\uC9DC\uC640 \uD55C\uAD6D\uC2DC\uAC04`,
+    heroTitle: (years) => `${years.join("\xB7")}\uB144 FOMC \uD68C\uC758 \uC77C\uC815`,
+    description: (years) => `${years.join("\xB7")}\uB144 \uBBF8\uAD6D \uC5F0\uC900(FOMC) \uD68C\uC758 \uC77C\uC815\uACFC \uAE08\uB9AC \uACB0\uC815 \uC131\uBA85\uC774 \uB098\uC624\uB294 \uD55C\uAD6D\uC2DC\uAC04\uC744 \uC815\uB9AC\uD588\uC2B5\uB2C8\uB2E4. \uACBD\uC81C\uC804\uB9DD(\uC810\uB3C4\uD45C)\uC774 \uD568\uAED8 \uB098\uC624\uB294 \uD68C\uCC28\uB3C4 \uD45C\uC2DC\uD588\uC2B5\uB2C8\uB2E4.`,
+    lede: "\uC5F0\uC900\uC758 \uAE08\uB9AC \uACB0\uC815\uC740 \uD68C\uC758 \uB9C8\uC9C0\uB9C9 \uB0A0 \uBBF8\uAD6D \uB3D9\uBD80 14\uC2DC\uC5D0 \uB098\uC635\uB2C8\uB2E4. \uD55C\uAD6D\uC5D0\uC11C\uB294 \uB2E4\uC74C \uB0A0 \uC0C8\uBCBD\uC785\uB2C8\uB2E4.",
+    tableCaption: (years) => `${years.join("\xB7")}\uB144 FOMC \uD68C\uC758 \uC77C\uC815`,
+    projectionsNote: "\uC810\uB3C4\uD45C: \uACBD\uC81C\uC804\uB9DD\uC694\uC57D(SEP)\uC774 \uD568\uAED8 \uB098\uC624\uB294 \uD68C\uCC28\uB85C, \uC2DC\uC7A5 \uBC18\uC751\uC774 \uB354 \uD070 \uD3B8\uC785\uB2C8\uB2E4.",
+    nextYearNote: (year) => `${year}\uB144 \uC77C\uC815\uC740 \uC5F0\uC900\uC774 \uC544\uC9C1 \uACF5\uC2DC\uD558\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4. \uACF5\uC2DC\uB418\uBA74 \uC774 \uD45C\uC5D0 \uB354\uD569\uB2C8\uB2E4.`,
+    source: "\uCD9C\uCC98: \uBBF8\uAD6D \uC5F0\uBC29\uC900\uBE44\uC81C\uB3C4(Federal Reserve) \uACF5\uC2DD FOMC \uC77C\uC815."
+  },
+  week: {
+    title: "\uC774\uBC88 \uC8FC \uBBF8\uAD6D \uC99D\uC2DC \uC77C\uC815 \u2014 \uACBD\uC81C\uC9C0\uD45C\xB7\uC2E4\uC801 \uBC1C\uD45C\xB7\uD734\uC7A5 (\uD55C\uAD6D\uC2DC\uAC04)",
+    heroTitle: "\uC774\uBC88 \uC8FC \uBBF8\uAD6D \uC99D\uC2DC \uC77C\uC815",
+    description: "\uC774\uBC88 \uC8FC \uBBF8\uAD6D \uC99D\uC2DC\uC758 \uC8FC\uC694 \uACBD\uC81C\uC9C0\uD45C \uBC1C\uD45C, \uC2E4\uC801 \uBC1C\uD45C, \uD734\uC7A5\xB7FOMC \uC77C\uC815\uC744 \uD55C\uAD6D\uC2DC\uAC04\uC73C\uB85C \uC815\uB9AC\uD588\uC2B5\uB2C8\uB2E4. \uB9E4\uC8FC \uC790\uB3D9\uC73C\uB85C \uAC31\uC2E0\uB429\uB2C8\uB2E4.",
+    lede: "\uC624\uB298\uBD80\uD130 7\uC77C \uB3D9\uC548\uC758 \uC77C\uC815\uC785\uB2C8\uB2E4. \uC2DC\uAC01\uC740 \uBAA8\uB450 \uD55C\uAD6D\uC2DC\uAC04\uC774\uACE0, \uC2E4\uC801\uC740 \uC7A5 \uC804\xB7\uC7A5 \uD6C4\uB85C \uD45C\uC2DC\uD569\uB2C8\uB2E4.",
+    tableCaption: "\uC774\uBC88 \uC8FC \uBBF8\uAD6D \uC99D\uC2DC \uC77C\uC815 (\uD55C\uAD6D\uC2DC\uAC04)",
+    stale: (generatedAt) => `\uC2E4\uC801\xB7\uC9C0\uD45C \uC790\uB8CC\uB294 ${generatedAt} \uC218\uC9D1\uBD84\uC785\uB2C8\uB2E4. \uB2E4\uC74C \uAC31\uC2E0 \uC804\uC774\uB77C \uC77C\uBD80 \uC77C\uC815\uC774 \uBE60\uC84C\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4.`,
+    empty: "\uC774\uBC88 \uC8FC\uC5D0\uB294 \uD45C\uC2DC\uD560 \uC8FC\uC694 \uC77C\uC815\uC774 \uC5C6\uC2B5\uB2C8\uB2E4.",
+    source: "\uCD9C\uCC98: \uD734\uC7A5\xB7FOMC\uB294 \uAC70\uB798\uC18C\xB7\uC5F0\uC900 \uACF5\uC2DC, \uC9C0\uD45C\xB7\uC2E4\uC801\uC740 \uC8FC\uAC04 \uC218\uC9D1 \uC790\uB8CC."
+  },
+  related: "\uD568\uAED8 \uBCF4\uBA74 \uC88B\uC740 \uC77C\uC815",
+  relatedLinks: {
+    calendar: { title: "\uBBF8\uAD6D \uC99D\uC2DC \uCE98\uB9B0\uB354", description: "\uB2EC\uB825\uC73C\uB85C \uD55C \uB2EC \uC77C\uC815\uC744 \uD55C\uB208\uC5D0" },
+    week: { title: "\uC774\uBC88 \uC8FC \uBBF8\uAD6D \uC99D\uC2DC \uC77C\uC815", description: "\uC9C0\uD45C\xB7\uC2E4\uC801\xB7\uD734\uC7A5\uC744 \uD55C\uAD6D\uC2DC\uAC04\uC73C\uB85C" },
+    fomc: { title: "FOMC \uD68C\uC758 \uC77C\uC815", description: "\uAE08\uB9AC \uACB0\uC815 \uBC1C\uD45C \uD55C\uAD6D\uC2DC\uAC04" },
+    holidays: (year) => ({ title: `${year}\uB144 \uBBF8\uAD6D \uC99D\uC2DC \uD734\uC7A5\uC77C`, description: "\uD734\uC7A5\xB7\uC870\uAE30 \uD3D0\uC7A5 \uD55C\uAD6D\uC2DC\uAC04" })
+  }
+};
+
+// server/handlers/RssFeed/RssFeed.ts
+var CACHE_FEED = "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400";
+var CACHE_FEED_DEGRADED = "public, max-age=0, s-maxage=300";
+var escapeXml = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+var kstDayStart = (day) => {
+  if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return null;
+  const date = /* @__PURE__ */ new Date(`${day}T00:00:00+09:00`);
+  return Number.isNaN(date.getTime()) ? null : date;
+};
+var parseDate = (value) => {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : date;
+};
+var pageItems = (now) => {
+  const today = kstCalendarDate(now);
+  const dividendDay = kstDayStart(DIVIDEND_SCHEDULE.generatedAt);
+  const calendarDay = kstDayStart(MARKET_CALENDAR.generatedAt);
+  const exDates = buildExDateGuide(today);
+  const monthly = buildMonthlyPayGuide(today);
+  const fomcYears = buildFomcGuidePage(today).years;
+  const holidayYear = featuredHolidayGuideYear(today);
+  const guide = MARKET_GUIDE_COPY;
+  return [
+    { title: EX_DATE_GUIDE_COPY.title(exDates), path: DIVIDEND_EX_DATES_PATH, description: EX_DATE_GUIDE_COPY.description(exDates), pubDate: dividendDay },
+    { title: MONTHLY_PAY_GUIDE_COPY.title(monthly), path: DIVIDEND_MONTHLY_PAY_PATH, description: MONTHLY_PAY_GUIDE_COPY.description(monthly), pubDate: dividendDay },
+    { title: guide.week.title, path: MARKET_WEEK_GUIDE_PATH, description: guide.week.description, pubDate: calendarDay },
+    { title: guide.fomc.title(fomcYears), path: MARKET_FOMC_GUIDE_PATH, description: guide.fomc.description(fomcYears), pubDate: calendarDay },
+    { title: guide.holidays.title(holidayYear), path: marketHolidayGuidePath(holidayYear), description: guide.holidays.description(holidayYear), pubDate: calendarDay }
+  ];
+};
+var postItems = (posts) => posts.filter((post) => isPostIndexable(post.userId)).map((post) => ({
+  title: post.title,
+  path: `/community/${post.kind}/${post.id}`,
+  description: post.description ?? post.title,
+  pubDate: parseDate(post.updatedAt)
+}));
+var itemXml = (siteUrl, item) => {
+  const link = escapeXml(`${siteUrl}${item.path}`);
+  return [
+    "    <item>",
+    `      <title>${escapeXml(item.title)}</title>`,
+    `      <link>${link}</link>`,
+    `      <guid isPermaLink="true">${link}</guid>`,
+    `      <description>${escapeXml(item.description)}</description>`,
+    ...item.pubDate ? [`      <pubDate>${item.pubDate.toUTCString()}</pubDate>`] : [],
+    "    </item>"
+  ].join("\n");
+};
+var buildRssFeed = (siteUrl, items) => {
+  const sorted = [...items].sort((a, b) => (b.pubDate?.getTime() ?? 0) - (a.pubDate?.getTime() ?? 0));
+  const latest = sorted.find((item) => item.pubDate)?.pubDate ?? null;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${escapeXml(SITE_NAME)}</title>
+    <link>${escapeXml(`${siteUrl}/`)}</link>
+    <description>${escapeXml("\uBBF8\uAD6D \uBC30\uB2F9\uC8FC\xB7ETF \uBC30\uB2F9\uB77D\uC77C\uACFC \uC9C0\uAE09\uC77C, \uBBF8\uAD6D \uC99D\uC2DC \uC77C\uC815, \uBC30\uB2F9 \uC7AC\uD22C\uC790 \uACC4\uC0B0\uAE30")}</description>
+    <language>ko</language>
+${latest ? `    <lastBuildDate>${latest.toUTCString()}</lastBuildDate>
+` : ""}    <atom:link href="${escapeXml(`${siteUrl}/rss.xml`)}" rel="self" type="application/rss+xml" />
+${sorted.map((item) => itemXml(siteUrl, item)).join("\n")}
+  </channel>
+</rss>
+`;
+};
+async function handler5(request, now = /* @__PURE__ */ new Date()) {
+  const siteUrl = resolveSiteUrl(request.url);
+  const posts = await fetchPublicPostFeed();
+  const items = [...pageItems(now), ...postItems(posts ?? [])];
+  return new Response(buildRssFeed(siteUrl, items), {
+    status: 200,
+    headers: {
+      "content-type": "application/rss+xml; charset=utf-8",
+      "cache-control": posts === null ? CACHE_FEED_DEGRADED : CACHE_FEED
+    }
+  });
+}
+var RssFeed_default = toNodeHandler((request) => handler5(request));
+
 // shared/lib/goalPlan/goalPlan.ts
 var monthlyDividendForPrincipal = (input) => {
   const { principal, dividendYield, taxRate } = input;
@@ -41671,10 +41856,10 @@ var renderStat = (stat, facts) => {
   return `<p class="stat"><strong>${renderText(stat.label, facts)}: ${renderText(stat.value, facts)}</strong></p>${caption}`;
 };
 var renderSection3 = (section, facts) => {
-  const paragraphs = section.paragraphs.map((paragraph) => `<p>${renderText(paragraph, facts)}</p>`).join("");
+  const paragraphs2 = section.paragraphs.map((paragraph) => `<p>${renderText(paragraph, facts)}</p>`).join("");
   const bullets = section.bullets && section.bullets.length > 0 ? `<ul>${section.bullets.map((bullet) => `<li>${renderText(bullet, facts)}</li>`).join("")}</ul>` : "";
   const id = escapeHtmlAttribute(section.id);
-  return `<section id="${id}"><h2>${renderText(section.heading, facts)}</h2>${paragraphs}${bullets}${renderStat(section.stat, facts)}</section>`;
+  return `<section id="${id}"><h2>${renderText(section.heading, facts)}</h2>${paragraphs2}${bullets}${renderStat(section.stat, facts)}</section>`;
 };
 var formatWeight = (weightPercent) => `${weightPercent.toFixed(2)}%`;
 var renderTopHoldings = (topHoldings) => {
@@ -41717,6 +41902,11 @@ var renderFaqs2 = (faqs, facts) => {
   if (faqs.length === 0) return "";
   const items = faqs.map((faq) => `<div><h3>${renderText(faq.question, facts)}</h3><p>${renderText(faq.answer, facts)}</p></div>`).join("");
   return `<section id="faq"><h2>\uC790\uC8FC \uBB3B\uB294 \uC9C8\uBB38</h2>${items}</section>`;
+};
+var renderVersusLinks = (ticker) => {
+  const links = listingVersusLinksFor(ticker);
+  if (links.length === 0) return "";
+  return '<nav aria-label="\uC9C1\uC811 \uD22C\uC790 vs \uAD6D\uB0B4 \uC0C1\uC7A5 \uBE44\uAD50"><ul>' + links.map((link) => `<li><a href="${escapeHtmlAttribute(link.href)}">${escapeHtmlText(link.label)}</a></li>`).join("") + "</ul></nav>";
 };
 var renderRelatedTickers = (related) => {
   if (related.length === 0) return "";
@@ -41788,7 +41978,7 @@ var renderCategoryBacklinks = (content) => {
 var injectTickerBody = (shell, content, siteUrl) => {
   const facts = resolveTickerEngineFacts(content.ticker);
   const canonical = tickerCanonical(siteUrl, content);
-  const article = "<article>" + renderHero2(content, facts) + renderIncomeAnswer(content.ticker) + renderPaySchedule(content.ticker) + content.sections.map((section) => renderSection3(section, facts)).join("") + renderTopHoldings(content.reference.topHoldings) + renderFaqs2(content.faqs, facts) + renderRelatedTickers(content.relatedTickers) + renderCategoryBacklinks(content) + `<p class="disclaimer">${escapeHtmlText(content.disclaimer)}</p></article>` + buildTickerJsonLd(content, facts, canonical);
+  const article = "<article>" + renderHero2(content, facts) + renderIncomeAnswer(content.ticker) + renderPaySchedule(content.ticker) + content.sections.map((section) => renderSection3(section, facts)).join("") + renderTopHoldings(content.reference.topHoldings) + renderFaqs2(content.faqs, facts) + renderRelatedTickers(content.relatedTickers) + renderVersusLinks(content.ticker) + renderCategoryBacklinks(content) + `<p class="disclaimer">${escapeHtmlText(content.disclaimer)}</p></article>` + buildTickerJsonLd(content, facts, canonical);
   return injectIntoRoot(shell, article);
 };
 var buildHubDescription = () => `${TICKER_CONTENT_LIST.length}\uAC1C \uBC30\uB2F9 ETF\xB7\uC885\uBAA9\uC758 \uBC30\uB2F9\uB960\xB7\uBC30\uB2F9\uC131\uC7A5\uB960\xB7\uC6B4\uC6A9\uBCF4\uC218\xB7\uAD6C\uC131 \uAE30\uC900\uC744 \uC815\uB9AC\uD588\uC2B5\uB2C8\uB2E4. \uAD00\uC2EC \uC788\uB294 \uD2F0\uCEE4\uB97C \uC120\uD0DD\uD574 \uC790\uC138\uD788 \uD655\uC778\uD574 \uBCF4\uC138\uC694.`;
@@ -41886,7 +42076,7 @@ async function categoryHandler(request) {
   });
   return htmlResponse(injectCategoryBody(withMeta, idParam, siteUrl), 200, CACHE_STATIC_CONTENT);
 }
-async function handler5(request) {
+async function handler6(request) {
   const { origin, searchParams } = new URL(request.url);
   const nameParam = (searchParams.get("name") ?? "").trim().toLowerCase();
   const shell = await fetchShellHtml(origin);
@@ -41900,11 +42090,11 @@ async function handler5(request) {
   if (!content) return htmlResponse(shell, 200, CACHE_NO_STORE);
   return htmlResponse(injectTickerBody(applyTickerMeta(shell, content, siteUrl), content, siteUrl), 200, CACHE_STATIC_CONTENT);
 }
-var TickerHtml_default = toNodeHandler(handler5);
+var TickerHtml_default = toNodeHandler(handler6);
 
 // server/handlers/SeoHtml/SeoHtml.ts
 var ROUTES = {
-  ticker: handler5,
+  ticker: handler6,
   // 카테고리 허브(`/ticker/category/:id`) — 같은 파일의 다른 export 다. **새 함수가 아니다**(칸 12/12).
   "ticker-category": categoryHandler,
   "dividend-list": handler2,
@@ -41915,16 +42105,18 @@ var ROUTES = {
    * RSS 피드(`/rss.xml`, 2026-12-11) — 지면 제목·설명이 이 번들에 이미 있어 여기 붙였다(사이트맵 함수에 두면 그 작은
    * 번들이 지면 데이터 수 MB 를 끌어온다). ⚠ 이 분기만 공개 글 목록을 DB 에서 읽는다 — 실패하면 지면 항목만 낸다.
    */
-  rss: (request) => handler4(request)
+  rss: (request) => handler5(request),
+  // 미국 상장 vs 국내 상장 비교(`/ticker/compare/:pair`, 2026-12-11) — 티커 콘텐츠를 읽어 이 번들에 둔다. 새 함수가 아니다.
+  versus: (request) => handler4(request)
 };
 var isSurface = (value) => value !== null && value in ROUTES;
-async function handler6(request) {
+async function handler7(request) {
   const surface = new URL(request.url).searchParams.get("surface");
   if (isSurface(surface)) return ROUTES[surface](request);
   return redirectToRoot(new URL(request.url).origin);
 }
-var SeoHtml_default = toNodeHandler(handler6);
+var SeoHtml_default = toNodeHandler(handler7);
 export {
   SeoHtml_default as default,
-  handler6 as handler
+  handler7 as handler
 };
