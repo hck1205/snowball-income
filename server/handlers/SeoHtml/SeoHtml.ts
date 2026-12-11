@@ -1,4 +1,5 @@
 import { redirectToRoot, toNodeHandler } from '@/shared/lib/server';
+import { handler as dividendDatesHandler } from '../DividendDatesHtml/DividendDatesHtml';
 import { handler as dividendListHandler } from '../DividendListHtml/DividendListHtml';
 import { handler as guideHandler } from '../GuideHtml/GuideHtml';
 import { categoryHandler as tickerCategoryHandler, handler as tickerHandler } from '../TickerHtml/TickerHtml';
@@ -32,13 +33,15 @@ import { categoryHandler as tickerCategoryHandler, handler as tickerHandler } fr
  * ⚠ `vercel.json` 의 rewrite 와 **한 벌**이다. 한쪽만 바꾸면 크롤러가 셸만 받는다.
  * ⚠ 각 핸들러는 자기 파일에 그대로 남는다(테스트도 그 모듈을 직접 부른다). 이 파일은 **배선만** 한다.
  */
-type Surface = 'ticker' | 'ticker-category' | 'dividend-list' | 'guide';
+type Surface = 'ticker' | 'ticker-category' | 'dividend-list' | 'dividend-dates' | 'guide';
 
 const ROUTES: Record<Surface, (request: Request) => Promise<Response>> = {
   ticker: tickerHandler,
   // 카테고리 허브(`/ticker/category/:id`) — 같은 파일의 다른 export 다. **새 함수가 아니다**(칸 12/12).
   'ticker-category': tickerCategoryHandler,
   'dividend-list': dividendListHandler,
+  // 배당 날짜 지면(배당락일·월배당, 2026-12-11) — 오늘에 매여 요청 시점에 그린다. 역시 새 함수가 아니다.
+  'dividend-dates': (request) => dividendDatesHandler(request),
   guide: guideHandler
 };
 

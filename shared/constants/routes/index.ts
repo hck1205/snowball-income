@@ -153,6 +153,8 @@ export const MARKET_FOMC_GUIDE_PATH = '/market/fomc';
 export const MARKET_WEEK_GUIDE_PATH = '/market/this-week';
 /** 월별 배당락일 모음(2026-12-11) — "12월 배당락일" 검색어. 해·달은 주소가 아니라 오늘이 정한다(지난달·이번 달·발표된 다음 배당). */
 export const DIVIDEND_EX_DATES_PATH = '/dividend/ex-dates';
+/** 월배당 ETF 지급일(2026-12-11). */
+export const DIVIDEND_MONTHLY_PAY_PATH = '/dividend/monthly';
 
 /**
  * 메뉴·캘린더가 "미국 증시 휴장일"로 가리킬 한 해(2026-12-11).

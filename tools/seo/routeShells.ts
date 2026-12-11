@@ -56,8 +56,6 @@ import { renderFomcGuideShellBody, renderHolidayGuideShellBody, renderWeekGuideS
 import { MARKET_GUIDE_COPY } from '../../pages/MarketGuide/copy';
 import { LANDING_COPY } from '../../pages/Landing/copy';
 import { buildFomcGuidePage } from '../../shared/lib/marketGuide';
-import { renderDividendExDatesShellBody } from './dividendExDatesShell';
-import { EX_DATE_GUIDE_COPY, buildExDateGuide } from '../../shared/lib/dividendExDates';
 
 /** FOMC 지면 제목의 해 — **빌드 시각** 기준(남은 회의가 있는 해). 시장 데이터 갱신 PR 마다 재배포된다. */
 const FOMC_GUIDE_YEARS = buildFomcGuidePage(new Date()).years;
@@ -92,9 +90,6 @@ export type RouteShell = {
    */
   bodyHtml?: string;
 };
-
-/** 이번 달 배당락일 지면 — 빌드 시각의 달. */
-const EX_DATE_GUIDE = buildExDateGuide();
 
 export const ROUTE_SHELLS: readonly RouteShell[] = [
   { path: SIMULATOR_PATH, title: SIMULATOR_COPY.meta.title, description: SIMULATOR_COPY.meta.description },
@@ -192,13 +187,6 @@ export const ROUTE_SHELLS: readonly RouteShell[] = [
     title: MARKET_GUIDE_COPY.fomc.title(FOMC_GUIDE_YEARS),
     description: MARKET_GUIDE_COPY.fomc.description(FOMC_GUIDE_YEARS),
     bodyHtml: renderFomcGuideShellBody()
-  },
-  {
-    /* 이번 달 배당락일(2026-12-11) — 제목의 "N월"은 빌드 시각 기준(배당 공시 주간 갱신으로 재배포된다). */
-    path: '/dividend/ex-dates',
-    title: EX_DATE_GUIDE_COPY.title(EX_DATE_GUIDE),
-    description: EX_DATE_GUIDE_COPY.description(EX_DATE_GUIDE),
-    bodyHtml: renderDividendExDatesShellBody(EX_DATE_GUIDE)
   },
   {
     path: MARKET_WEEK_GUIDE_PATH,

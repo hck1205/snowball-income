@@ -21,6 +21,7 @@ import {
   MessagesSquare,
   Newspaper,
   Percent,
+  Repeat,
   Sunset,
   PiggyBank,
   ReceiptText,
@@ -41,6 +42,7 @@ import {
   MARKET_FOMC_GUIDE_PATH,
   featuredHolidayGuideYear,
   DIVIDEND_EX_DATES_PATH,
+  DIVIDEND_MONTHLY_PAY_PATH,
   MARKET_WEEK_GUIDE_PATH,
   SIMULATOR_PATH,
   dividendListPath,
@@ -195,6 +197,7 @@ const HOLIDAY_GUIDE_YEAR = featuredHolidayGuideYear();
 export const CALENDAR_GROUP_ITEMS = [
   { to: '/dividend/calendar', label: n.dividendCalendar, Icon: CalendarDays },
   { to: DIVIDEND_EX_DATES_PATH, label: n.dividendExDates, Icon: CalendarCheck },
+  { to: DIVIDEND_MONTHLY_PAY_PATH, label: n.dividendMonthlyPay, Icon: Repeat },
   { to: '/market/us-calendar', label: n.marketCalendar, Icon: CalendarRange },
   { to: MARKET_WEEK_GUIDE_PATH, label: n.marketWeek, Icon: CalendarClock },
   { to: MARKET_FOMC_GUIDE_PATH, label: n.marketFomc, Icon: Landmark },

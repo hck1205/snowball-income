@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { DataTable } from '@/components/common';
-import { DIVIDEND_EX_DATES_PATH } from '@/shared/constants/routes';
-import { TICKER_DIVIDEND_EVENTS_COPY, TICKER_PAY_COPY, type TickerDividendEventView, type TickerPayRow } from '@/shared/lib/tickerPayDates';
+import { DIVIDEND_EX_DATES_PATH, DIVIDEND_MONTHLY_PAY_PATH } from '@/shared/constants/routes';
+import { TICKER_DIVIDEND_EVENTS_COPY, TICKER_PAY_COPY, isMonthlyPayer, type TickerDividendEventView, type TickerPayRow } from '@/shared/lib/tickerPayDates';
 import {
   AnswerHeading,
   AnswerLead,
@@ -83,6 +83,12 @@ const TickerPaySchedule = ({ schedule, events }: TickerPayScheduleProps) => {
       {eventRows.length > 0 ? (
         <AnswerNote>
           {eventsCopy.note(events?.generatedAt ?? null)} <Link to={DIVIDEND_EX_DATES_PATH}>{eventsCopy.allExDatesLink}</Link>
+          {isMonthlyPayer(schedule.ticker) ? (
+            <>
+              {' · '}
+              <Link to={DIVIDEND_MONTHLY_PAY_PATH}>{eventsCopy.monthlyPayLink}</Link>
+            </>
+          ) : null}
         </AnswerNote>
       ) : null}
       {schedule.source === 'pay' ? (

@@ -135,6 +135,7 @@ var marketHolidayGuidePath = (year) => `/market/us-holidays/${year}`;
 var MARKET_FOMC_GUIDE_PATH = "/market/fomc";
 var MARKET_WEEK_GUIDE_PATH = "/market/this-week";
 var DIVIDEND_EX_DATES_PATH = "/dividend/ex-dates";
+var DIVIDEND_MONTHLY_PAY_PATH = "/dividend/monthly";
 var featuredHolidayGuideYear = (today = /* @__PURE__ */ new Date()) => {
   const years = MARKET_HOLIDAY_GUIDE_YEARS;
   const current = today.getFullYear();
@@ -195,6 +196,7 @@ var CRAWLER_SITE_NAV = [
     items: [
       { to: "/dividend/calendar", label: "\uBC30\uB2F9 \uCE98\uB9B0\uB354" },
       { to: DIVIDEND_EX_DATES_PATH, label: "\uC774\uBC88 \uB2EC \uBC30\uB2F9\uB77D\uC77C" },
+      { to: DIVIDEND_MONTHLY_PAY_PATH, label: "\uC6D4\uBC30\uB2F9 ETF \uC9C0\uAE09\uC77C" },
       { to: "/market/us-calendar", label: "\uBBF8\uAD6D \uC99D\uC2DC \uCE98\uB9B0\uB354" },
       // 미국 증시 안내 지면(2026-11-11) — 헤더 내비(CALENDAR_GROUP_ITEMS)와 같은 순서·이름·경로.
       { to: MARKET_WEEK_GUIDE_PATH, label: "\uC774\uBC88 \uC8FC \uBBF8\uAD6D \uC99D\uC2DC \uC77C\uC815" },

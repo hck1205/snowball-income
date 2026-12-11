@@ -2,6 +2,7 @@ import {
   MARKET_FOMC_GUIDE_PATH,
   featuredHolidayGuideYear,
   DIVIDEND_EX_DATES_PATH,
+  DIVIDEND_MONTHLY_PAY_PATH,
   MARKET_WEEK_GUIDE_PATH,
   marketHolidayGuidePath
 } from '../../constants/routes';
@@ -90,6 +91,7 @@ export const CRAWLER_SITE_NAV: readonly CrawlerNavGroup[] = [
     items: [
       { to: '/dividend/calendar', label: '배당 캘린더' },
       { to: DIVIDEND_EX_DATES_PATH, label: '이번 달 배당락일' },
+      { to: DIVIDEND_MONTHLY_PAY_PATH, label: '월배당 ETF 지급일' },
       { to: '/market/us-calendar', label: '미국 증시 캘린더' },
       // 미국 증시 안내 지면(2026-11-11) — 헤더 내비(CALENDAR_GROUP_ITEMS)와 같은 순서·이름·경로.
       { to: MARKET_WEEK_GUIDE_PATH, label: '이번 주 미국 증시 일정' },
