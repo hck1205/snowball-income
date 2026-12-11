@@ -1,4 +1,5 @@
 import { DIVIDEND_UNIVERSE, PRESET_TICKER_KOREAN_NAME_BY_TICKER, type PresetTickerKey } from '@/shared/constants/presets';
+import { formatListingPrice } from '@/shared/lib/tickerPrice';
 import type { Frequency } from '@/shared/types';
 
 /* 허브의 '시뮬레이터 전용' 표도 같은 문구를 쓴다 — 같은 개념을 두 벌로 적지 않는다. */
@@ -26,7 +27,7 @@ export type TickerEngineFacts = {
   expectedTotalReturnPercent: number;
   frequency: Frequency;
   frequencyLabel: string;
-  /** 문자열 치환용 표시 포맷(소수 둘째 자리, % 또는 $ 포함). */
+  /** 문자열 치환용 표시 포맷(소수 둘째 자리, % 또는 상장지 통화 — 국내 상장은 `원`). */
   dividendYieldDisplay: string;
   dividendGrowthDisplay: string;
   expectedTotalReturnDisplay: string;
@@ -34,7 +35,6 @@ export type TickerEngineFacts = {
 };
 
 const formatPercent = (value: number): string => `${value.toFixed(2)}%`;
-const formatUsd = (value: number): string => `$${value.toFixed(2)}`;
 
 /**
  * `ticker`를 계산 유니버스(`DIVIDEND_UNIVERSE`)와 한글명 매핑에 조인해 콘텐츠 템플릿이 쓸
@@ -59,6 +59,6 @@ export const resolveTickerEngineFacts = (ticker: PresetTickerKey): TickerEngineF
     dividendYieldDisplay: formatPercent(preset.dividendYield),
     dividendGrowthDisplay: formatPercent(preset.dividendGrowth),
     expectedTotalReturnDisplay: formatPercent(preset.expectedTotalReturn),
-    initialPriceDisplay: formatUsd(preset.initialPrice)
+    initialPriceDisplay: formatListingPrice(ticker, preset.initialPrice)
   };
 };

@@ -394,10 +394,115 @@ var withSiteTitleSuffix = (title) => `${title} - ${SITE_NAME}`;
 
 // shared/constants/dividendSchedule/dividendSchedule.generated.json
 var dividendSchedule_generated_default = {
-  generatedAt: "2026-12-10",
+  generatedAt: "2026-12-11",
   rangeStart: "2026-09-02",
   rangeEnd: "2027-01-22",
   dividends: [
+    {
+      ticker: "161510.KS",
+      exDate: "2026-09-29",
+      payDate: null,
+      amount: 103,
+      announcedDate: null
+    },
+    {
+      ticker: "161510.KS",
+      exDate: "2026-10-29",
+      payDate: null,
+      amount: 103,
+      announcedDate: null
+    },
+    {
+      ticker: "161510.KS",
+      exDate: "2026-11-27",
+      payDate: null,
+      amount: 103,
+      announcedDate: null
+    },
+    {
+      ticker: "441640.KS",
+      exDate: "2026-09-14",
+      payDate: null,
+      amount: 96,
+      announcedDate: null
+    },
+    {
+      ticker: "441640.KS",
+      exDate: "2026-10-14",
+      payDate: null,
+      amount: 94,
+      announcedDate: null
+    },
+    {
+      ticker: "441640.KS",
+      exDate: "2026-11-12",
+      payDate: null,
+      amount: 92,
+      announcedDate: null
+    },
+    {
+      ticker: "458730.KS",
+      exDate: "2026-09-29",
+      payDate: null,
+      amount: 39,
+      announcedDate: null
+    },
+    {
+      ticker: "458730.KS",
+      exDate: "2026-10-29",
+      payDate: null,
+      amount: 35,
+      announcedDate: null
+    },
+    {
+      ticker: "458730.KS",
+      exDate: "2026-11-27",
+      payDate: null,
+      amount: 30,
+      announcedDate: null
+    },
+    {
+      ticker: "458760.KS",
+      exDate: "2026-09-29",
+      payDate: null,
+      amount: 91,
+      announcedDate: null
+    },
+    {
+      ticker: "458760.KS",
+      exDate: "2026-10-29",
+      payDate: null,
+      amount: 86,
+      announcedDate: null
+    },
+    {
+      ticker: "458760.KS",
+      exDate: "2026-11-27",
+      payDate: null,
+      amount: 85,
+      announcedDate: null
+    },
+    {
+      ticker: "483290.KS",
+      exDate: "2026-09-29",
+      payDate: null,
+      amount: 99,
+      announcedDate: null
+    },
+    {
+      ticker: "483290.KS",
+      exDate: "2026-10-29",
+      payDate: null,
+      amount: 96,
+      announcedDate: null
+    },
+    {
+      ticker: "483290.KS",
+      exDate: "2026-11-27",
+      payDate: null,
+      amount: 102,
+      announcedDate: null
+    },
     {
       ticker: "AAPL",
       exDate: "2026-11-12",
@@ -15454,9 +15559,13 @@ var KOREAN_DIVIDEND_TICKERS = {
     expectedTotalReturn: 7,
     frequency: "monthly"
   },
+  /*
+   * 458760·441640 은 2024년 9월 커버드콜 ETF 일괄 개명으로 이름이 바뀌었다(옛 이름: TIGER 미국배당+7%프리미엄다우존스 ·
+   * KODEX 미국배당프리미엄액티브). 2026-12-11 네이버 금융 ETF 정보의 현재 종목명으로 고쳤다 — 이름은 표시용이라 저장 데이터와 무관하다.
+   */
   "458760.KS": {
     ticker: "458760.KS",
-    name: "TIGER \uBBF8\uAD6D\uBC30\uB2F9+7%\uD504\uB9AC\uBBF8\uC5C4\uB2E4\uC6B0\uC874\uC2A4",
+    name: "TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C2\uD638",
     initialPrice: 11340,
     dividendYield: 9.56,
     dividendGrowth: -1.06,
@@ -15465,7 +15574,7 @@ var KOREAN_DIVIDEND_TICKERS = {
   },
   "441640.KS": {
     ticker: "441640.KS",
-    name: "KODEX \uBBF8\uAD6D\uBC30\uB2F9\uD504\uB9AC\uBBF8\uC5C4\uC561\uD2F0\uBE0C",
+    name: "KODEX \uBBF8\uAD6D\uBC30\uB2F9\uCEE4\uBC84\uB4DC\uCF5C\uC561\uD2F0\uBE0C",
     initialPrice: 13055,
     dividendYield: 9.04,
     dividendGrowth: -0.54,
@@ -16575,8 +16684,8 @@ var PRESET_TICKER_KOREAN_NAME_BY_TICKER = {
   "322410.KS": "HANARO \uACE0\uBC30\uB2F9",
   "266160.KS": "KBSTAR \uACE0\uBC30\uB2F9",
   "446720.KS": "SOL \uBBF8\uAD6D\uBC30\uB2F9\uBBF8\uAD6D\uCC44\uD63C\uD56950",
-  "458760.KS": "TIGER \uBBF8\uAD6D\uBC30\uB2F9+7%\uD504\uB9AC\uBBF8\uC5C4\uB2E4\uC6B0\uC874\uC2A4",
-  "441640.KS": "KODEX \uBBF8\uAD6D\uBC30\uB2F9\uD504\uB9AC\uBBF8\uC5C4\uC561\uD2F0\uBE0C",
+  "458760.KS": "TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C2\uD638",
+  "441640.KS": "KODEX \uBBF8\uAD6D\uBC30\uB2F9\uCEE4\uBC84\uB4DC\uCF5C\uC561\uD2F0\uBE0C",
   BNY: "BNY \uBA5C\uB860",
   PG: "\uD504\uB85D\uD130 \uC564 \uAC2C\uBE14",
   KO: "\uCF54\uCE74\uCF5C\uB77C",
@@ -16892,7 +17001,12 @@ var TICKER_PAGE_INDEX = [
   { symbol: "VGT", slug: "vgt" },
   { symbol: "SBUX", slug: "sbux" },
   { symbol: "DIS", slug: "dis" },
-  { symbol: "INTC", slug: "intc" }
+  { symbol: "INTC", slug: "intc" },
+  { symbol: "458730.KS", slug: "458730" },
+  { symbol: "483290.KS", slug: "483290" },
+  { symbol: "458760.KS", slug: "458760" },
+  { symbol: "441640.KS", slug: "441640" },
+  { symbol: "161510.KS", slug: "161510" }
 ];
 var tickerPagePath = (slug) => `/ticker/${slug}`;
 
@@ -16962,6 +17076,11 @@ var withPayDateTitle = (metaTitle, ticker, hasSchedule) => {
   return metaTitle.startsWith(`${ticker} `) ? `${ticker} \uBC30\uB2F9\uC77C\xB7${metaTitle.slice(ticker.length + 1)}` : metaTitle;
 };
 
+// shared/lib/tickerPrice/tickerPriceCurrency.ts
+var resolveTickerPriceCurrency = (ticker) => isKoreanListedTicker(ticker) ? "KRW" : "USD";
+var formatListingPrice = (ticker, value) => resolveTickerPriceCurrency(ticker) === "KRW" ? `${Math.round(value).toLocaleString("ko-KR")}\uC6D0` : `$${value.toFixed(2)}`;
+var formatListingDividendAmount = (ticker, amount) => resolveTickerPriceCurrency(ticker) === "KRW" ? `${Math.round(amount).toLocaleString("ko-KR")}\uC6D0` : `$${amount.toFixed(4).replace(/0{1,2}$/, "")}`;
+
 // shared/lib/tickerPayDates/tickerDividendEvents.ts
 var WEEKDAY_KO = ["\uC77C", "\uC6D4", "\uD654", "\uC218", "\uBAA9", "\uAE08", "\uD1A0"];
 var formatDividendDate = (date) => {
@@ -16971,10 +17090,7 @@ var formatDividendDate = (date) => {
   const weekday = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day))).getUTCDay();
   return `${Number(year)}\uB144 ${Number(month)}\uC6D4 ${Number(day)}\uC77C (${WEEKDAY_KO[weekday]})`;
 };
-var formatDividendAmount = (amount) => {
-  const fixed = amount.toFixed(4).replace(/0{1,2}$/, "");
-  return `$${fixed}`;
-};
+var formatDividendAmount = (amount, ticker = "") => formatListingDividendAmount(ticker, amount);
 var estimatePayDate = (exDate, lagDays) => {
   const [year, month, day] = exDate.split("-").map(Number);
   const date = new Date(Date.UTC(year, month - 1, day + lagDays));
@@ -16991,7 +17107,7 @@ var toDividendEventView = (event, todayKey, lagDays) => {
     exDate: event.exDate,
     exLabel: formatDividendDate(event.exDate),
     payLabel: event.payDate ? formatDividendDate(event.payDate) : estimatedPay ? `${formatDividendDate(estimatedPay)}\uCBE4 (\uC608\uC0C1)` : "\u2014",
-    amountLabel: formatDividendAmount(event.amount),
+    amountLabel: formatDividendAmount(event.amount, event.ticker),
     status,
     upcoming: status === "beforeEx" || status === "beforePay"
   };
@@ -17022,7 +17138,7 @@ var TICKER_DIVIDEND_EVENTS_COPY = {
   /** 종목 페이지 → 이번 달 배당락일 지면(`/dividend/ex-dates`) 내부 링크 문구. */
   allExDatesLink: "\uC774\uBC88 \uB2EC \uBBF8\uAD6D \uBC30\uB2F9\uC8FC \uBC30\uB2F9\uB77D\uC77C \uC804\uCCB4 \uBCF4\uAE30",
   /** 월배당 종목일 때만 — `/dividend/monthly`. */
-  monthlyPayLink: "\uBBF8\uAD6D \uC6D4\uBC30\uB2F9 ETF \uC9C0\uAE09\uC77C \uBAA8\uC544 \uBCF4\uAE30",
+  monthlyPayLink: "\uC6D4\uBC30\uB2F9 ETF \uC9C0\uAE09\uC77C \uBAA8\uC544 \uBCF4\uAE30",
   nextLabel: (view) => view.status === "beforeEx" ? "\uB2E4\uC74C \uBC30\uB2F9\uB77D\uC77C" : "\uC9C0\uAE09\uC744 \uAE30\uB2E4\uB9AC\uB294 \uBC30\uB2F9",
   nextValue: (view) => `\uBC30\uB2F9\uB77D ${view.exLabel}${view.payLabel === "\u2014" ? "" : ` \xB7 \uC9C0\uAE09 ${view.payLabel}`} \xB7 \uC8FC\uB2F9 ${view.amountLabel}`,
   tableCaption: (ticker) => `${ticker} \uCD5C\uADFC \uBC30\uB2F9 \uB0B4\uC5ED (\uBC30\uB2F9\uB77D\uC77C \xB7 \uC9C0\uAE09\uC77C \xB7 \uC8FC\uB2F9 \uBC30\uB2F9\uAE08)`,
@@ -17033,7 +17149,11 @@ var TICKER_DIVIDEND_EVENTS_COPY = {
     paid: "\uC9C0\uAE09 \uC644\uB8CC",
     exPassed: "\uBC30\uB2F9\uB77D \uC9C0\uB0A8"
   })[view.status],
-  note: (generatedAt) => `\uBC30\uB2F9\uB77D\uC77C\xB7\uC8FC\uB2F9 \uBC30\uB2F9\uAE08\uC740 \uAC70\uB798\uC18C \uACF5\uC2DC \uC790\uB8CC(\uB098\uC2A4\uB2E5 \uBC30\uB2F9 \uCE98\uB9B0\uB354 \xB7 Yahoo Finance)\uB97C \uC62E\uAE34 \uBBF8\uAD6D \uB0A0\uC9DC\uC785\uB2C8\uB2E4. "\uC608\uC0C1" \uC9C0\uAE09\uC77C\uC740 \uACFC\uAC70 \uBC30\uB2F9\uB77D\u2192\uC9C0\uAE09 \uAC04\uACA9\uC73C\uB85C \uACC4\uC0B0\uD588\uC2B5\uB2C8\uB2E4.${generatedAt ? ` ${generatedAt} \uC218\uC9D1 \u2014` : ""} \uADF8 \uB4A4 \uBC1C\uD45C\uB41C \uBC30\uB2F9\uC740 \uB9E4\uC8FC \uAC31\uC2E0 \uB54C \uB354\uD574\uC9D1\uB2C8\uB2E4.`
+  /**
+   * 출처 고지. 🔴 국내 상장 종목(2026-12-11~)은 나스닥 캘린더에 없고 Yahoo 의 한국거래소 기록만 있다 — 날짜도 한국 날짜다.
+   * 지급일 공시를 받지 못하므로 지급일 칸은 비어 있다(지어 채우지 않는다).
+   */
+  note: (generatedAt, ticker = "") => (isKoreanListedTicker(ticker) ? "\uBC30\uB2F9\uB77D\uC77C\xB7\uC8FC\uB2F9 \uBD84\uBC30\uAE08\uC740 Yahoo Finance\uC5D0 \uBC18\uC601\uB41C \uD55C\uAD6D\uAC70\uB798\uC18C \uBD84\uBC30 \uAE30\uB85D\uC744 \uC62E\uAE34 \uD55C\uAD6D \uB0A0\uC9DC\uC785\uB2C8\uB2E4. \uC9C0\uAE09\uC77C\uC740 \uACF5\uC2DC\uB97C \uBC1B\uC9C0 \uBABB\uD574 \uBE44\uC6CC \uB450\uC5C8\uC2B5\uB2C8\uB2E4. \uC815\uD655\uD55C \uC9C0\uAE09\uC77C\uC740 \uC6B4\uC6A9\uC0AC \uBD84\uBC30 \uACF5\uC9C0\uC5D0\uC11C \uD655\uC778\uD574 \uC8FC\uC138\uC694." : '\uBC30\uB2F9\uB77D\uC77C\xB7\uC8FC\uB2F9 \uBC30\uB2F9\uAE08\uC740 \uAC70\uB798\uC18C \uACF5\uC2DC \uC790\uB8CC(\uB098\uC2A4\uB2E5 \uBC30\uB2F9 \uCE98\uB9B0\uB354 \xB7 Yahoo Finance)\uB97C \uC62E\uAE34 \uBBF8\uAD6D \uB0A0\uC9DC\uC785\uB2C8\uB2E4. "\uC608\uC0C1" \uC9C0\uAE09\uC77C\uC740 \uACFC\uAC70 \uBC30\uB2F9\uB77D\u2192\uC9C0\uAE09 \uAC04\uACA9\uC73C\uB85C \uACC4\uC0B0\uD588\uC2B5\uB2C8\uB2E4.') + `${generatedAt ? ` ${generatedAt} \uC218\uC9D1 \u2014` : ""} \uADF8 \uB4A4 \uBC1C\uD45C\uB41C \uBC30\uB2F9\uC740 \uB9E4\uC8FC \uAC31\uC2E0 \uB54C \uB354\uD574\uC9D1\uB2C8\uB2E4.`
 };
 var withDividendDescription = (description, events) => {
   if (!events) return description;
@@ -17138,42 +17258,53 @@ var buildMonthlyPayGuide = (today = /* @__PURE__ */ new Date(), snapshot = DIVID
   ).sort(byExDate);
   const nearest = /* @__PURE__ */ new Map();
   for (const row of rows) {
-    const chosen = nearest.get(row.ticker);
-    if (!chosen || !chosen.view.upcoming && (row.view.upcoming || row.view.exDate > chosen.view.exDate)) {
+    const chosen2 = nearest.get(row.ticker);
+    if (!chosen2 || !chosen2.view.upcoming && (row.view.upcoming || row.view.exDate > chosen2.view.exDate)) {
       nearest.set(row.ticker, row);
     }
   }
+  const chosen = [...nearest.values()].sort(byExDate);
   return {
     year: today.getFullYear(),
     month: today.getMonth() + 1,
-    rows: [...nearest.values()].sort(byExDate),
+    sections: [
+      { key: "us", rows: chosen.filter((row) => !isKoreanListedTicker(row.ticker)) },
+      { key: "kr", rows: chosen.filter((row) => isKoreanListedTicker(row.ticker)) }
+    ],
+    tickerCount: chosen.length,
     generatedAt: snapshot.generatedAt
   };
 };
 var MONTHLY_PAY_GUIDE_COPY = {
-  title: (guide) => `\uC6D4\uBC30\uB2F9 ETF \uC9C0\uAE09\uC77C ${guide.year} \u2014 \uBBF8\uAD6D \uC6D4\uBC30\uB2F9\uC8FC\xB7ETF \uBC30\uB2F9\uB77D\uC77C\uACFC \uC8FC\uB2F9 \uBC30\uB2F9\uAE08 (JEPI\xB7JEPQ\xB7O)`,
-  heroTitle: "\uBBF8\uAD6D \uC6D4\uBC30\uB2F9 ETF\xB7\uBC30\uB2F9\uC8FC \uC9C0\uAE09\uC77C",
-  description: (guide) => `JEPI\xB7JEPQ\xB7O\uCC98\uB7FC \uB9E4\uB2EC \uBC30\uB2F9\uC744 \uC8FC\uB294 \uBBF8\uAD6D ETF\xB7\uBC30\uB2F9\uC8FC ${guide.rows.length}\uC885\uBAA9\uC758 \uB2E4\uC74C \uBC30\uB2F9\uB77D\uC77C, \uC9C0\uAE09\uC77C, \uC8FC\uB2F9 \uBC30\uB2F9\uAE08\uC744 \uD55C \uD45C\uB85C \uBAA8\uC558\uC2B5\uB2C8\uB2E4. \uACF5\uC2DC\uB97C \uB9E4\uC8FC \uAC31\uC2E0\uD569\uB2C8\uB2E4.`,
-  lede: (guide) => `\uB9E4\uB2EC \uBC30\uB2F9\uC744 \uC8FC\uB294 ${guide.rows.length}\uC885\uBAA9\uC758 \uAC00\uC7A5 \uAC00\uAE4C\uC6B4 \uBC30\uB2F9\uC785\uB2C8\uB2E4. \uB2E4\uC74C \uBC30\uB2F9\uC774 \uBC1C\uD45C\uB41C \uC885\uBAA9\uC740 \uADF8 \uBC30\uB2F9\uC744, \uC544\uC9C1\uC774\uBA74 \uAC00\uC7A5 \uCD5C\uADFC \uBC30\uB2F9\uC744 \uBCF4\uC5EC \uB4DC\uB9BD\uB2C8\uB2E4.`,
-  tableCaption: (guide) => `${guide.year}\uB144 ${guide.month}\uC6D4 \uAE30\uC900 \uBBF8\uAD6D \uC6D4\uBC30\uB2F9 \uC885\uBAA9\uC758 \uB2E4\uC74C(\uB610\uB294 \uCD5C\uADFC) \uBC30\uB2F9`,
+  title: (guide) => `\uC6D4\uBC30\uB2F9 ETF \uC9C0\uAE09\uC77C ${guide.year} \u2014 \uBBF8\uAD6D\xB7\uAD6D\uB0B4 \uC0C1\uC7A5 \uC6D4\uBC30\uB2F9 ETF \uBC30\uB2F9\uB77D\uC77C\uACFC \uBD84\uBC30\uAE08 (JEPI\xB7TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4)`,
+  heroTitle: "\uC6D4\uBC30\uB2F9 ETF\xB7\uBC30\uB2F9\uC8FC \uC9C0\uAE09\uC77C",
+  description: (guide) => `JEPI\xB7JEPQ\xB7O \uAC19\uC740 \uBBF8\uAD6D \uC0C1\uC7A5 \uC6D4\uBC30\uB2F9 \uC885\uBAA9\uACFC TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4 \uAC19\uC740 \uAD6D\uB0B4 \uC0C1\uC7A5 \uC6D4\uBC30\uB2F9 ETF ${guide.tickerCount}\uC885\uBAA9\uC758 \uB2E4\uC74C \uBC30\uB2F9\uB77D\uC77C, \uC9C0\uAE09\uC77C, \uC8FC\uB2F9 \uBD84\uBC30\uAE08\uC744 \uC0C1\uC7A5\uC9C0\uBCC4 \uD45C\uB85C \uBAA8\uC558\uC2B5\uB2C8\uB2E4. \uACF5\uC2DC\uB97C \uB9E4\uC8FC \uAC31\uC2E0\uD569\uB2C8\uB2E4.`,
+  lede: (guide) => `\uB9E4\uB2EC \uBC30\uB2F9\uC744 \uC8FC\uB294 ${guide.tickerCount}\uC885\uBAA9\uC758 \uAC00\uC7A5 \uAC00\uAE4C\uC6B4 \uBC30\uB2F9\uC785\uB2C8\uB2E4. \uB2E4\uC74C \uBC30\uB2F9\uC774 \uBC1C\uD45C\uB41C \uC885\uBAA9\uC740 \uADF8 \uBC30\uB2F9\uC744, \uC544\uC9C1\uC774\uBA74 \uAC00\uC7A5 \uCD5C\uADFC \uBC30\uB2F9\uC744 \uBCF4\uC5EC \uB4DC\uB9BD\uB2C8\uB2E4.`,
+  sectionTitle: (key) => key === "us" ? "\uBBF8\uAD6D \uC0C1\uC7A5 \uC6D4\uBC30\uB2F9 \uC885\uBAA9" : "\uAD6D\uB0B4 \uC0C1\uC7A5 \uC6D4\uBC30\uB2F9 ETF",
+  sectionNote: (key) => key === "us" ? "\uBBF8\uAD6D \uB0A0\uC9DC \xB7 \uB2EC\uB7EC \uAE30\uC900\uC785\uB2C8\uB2E4. \uBC30\uB2F9\uC18C\uB4DD\uC138 15%\uAC00 \uC6D0\uCC9C\uC9D5\uC218\uB41C \uB4A4 \uB4E4\uC5B4\uC635\uB2C8\uB2E4." : "\uD55C\uAD6D \uB0A0\uC9DC \xB7 \uC6D0 \uAE30\uC900\uC785\uB2C8\uB2E4. \uBD84\uBC30\uAE08\uC5D0\uB294 \uBC30\uB2F9\uC18C\uB4DD\uC138 15.4%\uAC00 \uBD99\uC2B5\uB2C8\uB2E4(\uC5F0\uAE08\uC800\uCD95\xB7ISA \uB4F1 \uACC4\uC88C\uC5D0 \uB530\uB77C \uB2E4\uB985\uB2C8\uB2E4). \uC9C0\uAE09\uC77C\uC740 \uACF5\uC2DC\uB97C \uBC1B\uC9C0 \uBABB\uD574 \uBE44\uC6CC \uB450\uC5C8\uC2B5\uB2C8\uB2E4.",
+  tableCaption: (key, guide) => `${guide.year}\uB144 ${guide.month}\uC6D4 \uAE30\uC900 ${key === "us" ? "\uBBF8\uAD6D \uC0C1\uC7A5" : "\uAD6D\uB0B4 \uC0C1\uC7A5"} \uC6D4\uBC30\uB2F9 \uC885\uBAA9\uC758 \uB2E4\uC74C(\uB610\uB294 \uCD5C\uADFC) \uBC30\uB2F9`,
   tableHead: ["\uBC30\uB2F9\uB77D\uC77C", "\uC885\uBAA9", "\uC8FC\uB2F9 \uBC30\uB2F9\uAE08", "\uC9C0\uAE09\uC77C", "\uAD6C\uBD84"],
-  empty: "\uC544\uC9C1 \uD655\uC778\uB41C \uC6D4\uBC30\uB2F9 \uACF5\uC2DC\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4.",
+  empty: (key) => key === "us" ? "\uC544\uC9C1 \uD655\uC778\uB41C \uC6D4\uBC30\uB2F9 \uACF5\uC2DC\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4." : "\uC544\uC9C1 \uD655\uC778\uB41C \uAD6D\uB0B4 \uC0C1\uC7A5 \uC6D4\uBC30\uB2F9 \uBD84\uBC30 \uAE30\uB85D\uC774 \uC5C6\uC2B5\uB2C8\uB2E4.",
   faqTitle: "\uC6D4\uBC30\uB2F9 \uC790\uC8FC \uBB3B\uB294 \uC9C8\uBB38",
   faq: [
     {
       question: "\uC6D4\uBC30\uB2F9 ETF\uB294 \uC5B8\uC81C \uC0AC\uC57C \uC774\uBC88 \uB2EC \uBC30\uB2F9\uC744 \uBC1B\uB098\uC694?",
-      answer: "\uD45C\uC758 \uBC30\uB2F9\uB77D\uC77C \uC804 \uAC70\uB798\uC77C \uBBF8\uAD6D \uC815\uADDC\uC7A5 \uB9C8\uAC10 \uC804\uAE4C\uC9C0 \uC0AC\uC57C \uD569\uB2C8\uB2E4. \uBC30\uB2F9\uB77D\uC77C \uB2F9\uC77C\uC774\uB098 \uADF8 \uB4A4\uC5D0 \uC0AC\uBA74 \uADF8\uB2EC \uBC30\uB2F9\uC740 \uBC1B\uC9C0 \uBABB\uD558\uACE0 \uB2E4\uC74C \uB2EC\uBD80\uD130 \uBC1B\uC2B5\uB2C8\uB2E4."
+      answer: "\uD45C\uC758 \uBC30\uB2F9\uB77D\uC77C \uC804 \uAC70\uB798\uC77C \uC7A5 \uB9C8\uAC10 \uC804\uAE4C\uC9C0 \uC0AC\uC57C \uD569\uB2C8\uB2E4. \uBBF8\uAD6D \uC0C1\uC7A5 \uC885\uBAA9\uC740 \uBBF8\uAD6D \uC815\uADDC\uC7A5, \uAD6D\uB0B4 \uC0C1\uC7A5 ETF\uB294 \uD55C\uAD6D\uAC70\uB798\uC18C \uC815\uADDC\uC7A5 \uAE30\uC900\uC785\uB2C8\uB2E4. \uBC30\uB2F9\uB77D\uC77C \uB2F9\uC77C\uC774\uB098 \uADF8 \uB4A4\uC5D0 \uC0AC\uBA74 \uADF8\uB2EC \uBC30\uB2F9\uC740 \uBC1B\uC9C0 \uBABB\uD558\uACE0 \uB2E4\uC74C \uB2EC\uBD80\uD130 \uBC1B\uC2B5\uB2C8\uB2E4."
     },
     {
       question: "\uC6D4\uBC30\uB2F9 \uC885\uBAA9\uC740 \uB9E4\uB2EC \uAC19\uC740 \uB0A0 \uBC30\uB2F9\uD558\uB098\uC694?",
-      answer: "\uB300\uCCB4\uB85C \uBE44\uC2B7\uD55C \uC2DC\uAE30\uC5D0 \uBC30\uB2F9\uD558\uC9C0\uB9CC \uB0A0\uC9DC\uB294 \uB2EC\uB9C8\uB2E4 \uC870\uAE08\uC529 \uB2E4\uB974\uACE0, \uC8FC\uB2F9 \uBC30\uB2F9\uAE08\uB3C4 \uB2EC\uB9C8\uB2E4 \uBC14\uB01D\uB2C8\uB2E4. \uD2B9\uD788 \uCEE4\uBC84\uB4DC\uCF5C ETF(JEPI\xB7JEPQ \uB4F1)\uB294 \uC635\uC158 \uC218\uC775\uC5D0 \uB530\uB77C \uAE08\uC561 \uCC28\uC774\uAC00 \uD07D\uB2C8\uB2E4."
+      answer: "\uB300\uCCB4\uB85C \uBE44\uC2B7\uD55C \uC2DC\uAE30\uC5D0 \uBC30\uB2F9\uD558\uC9C0\uB9CC \uB0A0\uC9DC\uB294 \uB2EC\uB9C8\uB2E4 \uC870\uAE08\uC529 \uB2E4\uB974\uACE0, \uC8FC\uB2F9 \uBC30\uB2F9\uAE08\uB3C4 \uB2EC\uB9C8\uB2E4 \uBC14\uB01D\uB2C8\uB2E4. \uD2B9\uD788 \uCEE4\uBC84\uB4DC\uCF5C ETF(JEPI\xB7JEPQ, \uAD6D\uB0B4\uC758 \uCEE4\uBC84\uB4DC\uCF5C ETF \uB4F1)\uB294 \uC635\uC158 \uC218\uC775\uC5D0 \uB530\uB77C \uAE08\uC561 \uCC28\uC774\uAC00 \uD07D\uB2C8\uB2E4."
+    },
+    {
+      question: "\uBBF8\uAD6D \uC0C1\uC7A5 ETF\uC640 \uAD6D\uB0B4 \uC0C1\uC7A5 ETF \uC911 \uBB34\uC5C7\uC744 \uC0AC\uC57C \uD558\uB098\uC694?",
+      answer: "\uAC19\uC740 \uC9C0\uC218\uB97C \uB530\uB974\uB354\uB77C\uB3C4 \uC138\uAE08\uACFC \uACC4\uC88C\uAC00 \uB2E4\uB985\uB2C8\uB2E4. \uAD6D\uB0B4 \uC0C1\uC7A5 ETF\uB294 \uC6D0\uD654\uB85C \uC0AC\uACE0 \uC5F0\uAE08\uC800\uCD95\xB7IRP\xB7ISA \uACC4\uC88C\uC5D0 \uB2F4\uC744 \uC218 \uC788\uC73C\uBA70, \uBD84\uBC30\uAE08\uC5D0 \uBC30\uB2F9\uC18C\uB4DD\uC138 15.4%\uAC00 \uBD99\uC2B5\uB2C8\uB2E4. \uBBF8\uAD6D \uC0C1\uC7A5 ETF\uB294 \uB2EC\uB7EC\uB85C \uC0AC\uACE0 \uBC30\uB2F9\uC5D0 15%\uAC00 \uC6D0\uCC9C\uC9D5\uC218\uB418\uBA70, \uB9E4\uB9E4\uCC28\uC775\uC740 \uD574\uC678\uC8FC\uC2DD \uC591\uB3C4\uC18C\uB4DD\uC138 \uB300\uC0C1\uC785\uB2C8\uB2E4. \uC5B4\uB290 \uCABD\uC774 \uB098\uC740\uC9C0\uB294 \uACC4\uC88C\uC640 \uC18C\uB4DD \uC0C1\uD669\uC5D0 \uB530\uB77C \uB2EC\uB77C\uC9D1\uB2C8\uB2E4."
     },
     {
       question: "\uC6D4\uBC30\uB2F9\uC774\uBA74 \uC218\uC775\uB960\uC774 \uB354 \uB192\uC740\uAC00\uC694?",
       answer: "\uC544\uB2D9\uB2C8\uB2E4. \uC9C0\uAE09 \uC8FC\uAE30\uB294 \uBC1B\uB294 \uD69F\uC218\uC77C \uBFD0 1\uB144 \uB3D9\uC548 \uBC1B\uB294 \uBC30\uB2F9 \uCD1D\uC561\uACFC\uB294 \uBCC4\uAC1C\uC785\uB2C8\uB2E4. \uBC30\uB2F9\uC744 \uC790\uC8FC \uBC1B\uC73C\uBA74 \uC0DD\uD65C\uBE44\uB85C \uC4F0\uAC70\uB098 \uC7AC\uD22C\uC790\uD558\uAE30\uAC00 \uD3B8\uD574\uC9C0\uB294 \uC815\uB3C4\uC758 \uCC28\uC774\uC785\uB2C8\uB2E4."
     }
   ],
-  note: (generatedAt) => `\uC6D4\uBC30\uB2F9 \uC5EC\uBD80\uB294 \uCD5C\uADFC \uBC30\uB2F9 \uC774\uB825\uC5D0\uC11C \uD310\uC815\uD588\uC2B5\uB2C8\uB2E4. \uBC30\uB2F9\uB77D\uC77C\xB7\uC8FC\uB2F9 \uBC30\uB2F9\uAE08\uC740 \uB098\uC2A4\uB2E5 \uBC30\uB2F9 \uCE98\uB9B0\uB354\uC640 Yahoo Finance\uC758 \uACF5\uC2DC\uB97C \uC62E\uAE34 \uBBF8\uAD6D \uB0A0\uC9DC\uC774\uACE0, "\uC608\uC0C1" \uC9C0\uAE09\uC77C\uC740 \uACFC\uAC70 \uBC30\uB2F9\uB77D\u2192\uC9C0\uAE09 \uAC04\uACA9\uC73C\uB85C \uACC4\uC0B0\uD588\uC2B5\uB2C8\uB2E4.${generatedAt ? ` ${generatedAt} \uC218\uC9D1 \u2014 \uB9E4\uC8FC \uAC31\uC2E0\uD569\uB2C8\uB2E4.` : ""} \uD22C\uC790 \uAD8C\uC720\uAC00 \uC544\uB2D9\uB2C8\uB2E4.`
+  note: (generatedAt) => `\uC6D4\uBC30\uB2F9 \uC5EC\uBD80\uB294 \uCD5C\uADFC \uBC30\uB2F9 \uC774\uB825\uC5D0\uC11C \uD310\uC815\uD588\uC2B5\uB2C8\uB2E4. \uBBF8\uAD6D \uC0C1\uC7A5 \uC885\uBAA9\uC740 \uB098\uC2A4\uB2E5 \uBC30\uB2F9 \uCE98\uB9B0\uB354\uC640 Yahoo Finance\uC758 \uACF5\uC2DC\uB97C \uC62E\uAE34 \uBBF8\uAD6D \uB0A0\uC9DC\uC774\uACE0 "\uC608\uC0C1" \uC9C0\uAE09\uC77C\uC740 \uACFC\uAC70 \uBC30\uB2F9\uB77D\u2192\uC9C0\uAE09 \uAC04\uACA9\uC73C\uB85C \uACC4\uC0B0\uD588\uC2B5\uB2C8\uB2E4. \uAD6D\uB0B4 \uC0C1\uC7A5 ETF\uB294 Yahoo Finance\uC5D0 \uBC18\uC601\uB41C \uD55C\uAD6D\uAC70\uB798\uC18C \uBD84\uBC30 \uAE30\uB85D\uC744 \uC62E\uAE34 \uD55C\uAD6D \uB0A0\uC9DC\uC785\uB2C8\uB2E4.${generatedAt ? ` ${generatedAt} \uC218\uC9D1 \u2014 \uB9E4\uC8FC \uAC31\uC2E0\uD569\uB2C8\uB2E4.` : ""} \uD22C\uC790 \uAD8C\uC720\uAC00 \uC544\uB2D9\uB2C8\uB2E4.`
 };
 
 // server/handlers/DividendDatesHtml/DividendDatesHtml.ts
@@ -17214,7 +17345,9 @@ var renderMonthlyPayDocument = (guide) => {
     path: DIVIDEND_MONTHLY_PAY_PATH,
     title: copy2.title(guide),
     description: copy2.description(guide),
-    bodyHtml: `<article><h1>${escapeHtmlText(copy2.heroTitle)}</h1><p>${escapeHtmlText(copy2.lede(guide))}</p>` + (guide.rows.length > 0 ? rowsTable(copy2.tableCaption(guide), copy2.tableHead, guide.rows, EX_DATE_GUIDE_COPY.tickerLabel) : `<p>${escapeHtmlText(copy2.empty)}</p>`) + faqHtml(copy2.faqTitle, copy2.faq) + `<p>${escapeHtmlText(copy2.note(guide.generatedAt))}</p>` + relatedNav(DIVIDEND_MONTHLY_PAY_PATH) + "</article>" + faqJsonLd(copy2.faq)
+    bodyHtml: `<article><h1>${escapeHtmlText(copy2.heroTitle)}</h1><p>${escapeHtmlText(copy2.lede(guide))}</p>` + guide.sections.map(
+      (section) => `<h2>${escapeHtmlText(copy2.sectionTitle(section.key))}</h2><p>${escapeHtmlText(copy2.sectionNote(section.key))}</p>` + (section.rows.length > 0 ? rowsTable(copy2.tableCaption(section.key, guide), copy2.tableHead, section.rows, EX_DATE_GUIDE_COPY.tickerLabel) : `<p>${escapeHtmlText(copy2.empty(section.key))}</p>`)
+    ).join("") + faqHtml(copy2.faqTitle, copy2.faq) + `<p>${escapeHtmlText(copy2.note(guide.generatedAt))}</p>` + relatedNav(DIVIDEND_MONTHLY_PAY_PATH) + "</article>" + faqJsonLd(copy2.faq)
   };
 };
 var PAGES = {
@@ -20631,24 +20764,10 @@ var isPostIndexable = (authorUserId, config = AI_REPORTER) => config.indexable |
 
 // shared/constants/marketCalendar/marketCalendar.generated.json
 var marketCalendar_generated_default = {
-  generatedAt: "2026-12-08",
-  rangeStart: "2026-12-08",
-  rangeEnd: "2027-03-05",
+  generatedAt: "2026-12-11",
+  rangeStart: "2026-12-11",
+  rangeEnd: "2027-03-10",
   economic: [
-    {
-      date: "2026-12-09",
-      timeEt: "08:30",
-      nameKo: "\uBB34\uC5ED\uC218\uC9C0",
-      nameEn: "Trade Balance",
-      major: false
-    },
-    {
-      date: "2026-12-10",
-      timeEt: "10:00",
-      nameKo: "\uAE30\uC874\uC8FC\uD0DD \uD310\uB9E4",
-      nameEn: "Existing Home Sales",
-      major: false
-    },
     {
       date: "2026-12-11",
       timeEt: "08:30",
@@ -20799,34 +20918,6 @@ var marketCalendar_generated_default = {
   ],
   earnings: [
     {
-      date: "2026-12-08",
-      ticker: "BHP",
-      nameEn: "BHP Group Limited",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2026-12-09",
-      ticker: "AVGO",
-      nameEn: "Broadcom Inc.",
-      session: "afterClose",
-      hasTickerPage: true
-    },
-    {
-      date: "2026-12-09",
-      ticker: "CPB",
-      nameEn: "The Campbell's Company",
-      session: "beforeOpen",
-      hasTickerPage: false
-    },
-    {
-      date: "2026-12-10",
-      ticker: "COST",
-      nameEn: "Costco Wholesale Corporation",
-      session: "afterClose",
-      hasTickerPage: true
-    },
-    {
       date: "2026-12-14",
       ticker: "ORCL",
       nameEn: "Oracle Corporation",
@@ -20838,6 +20929,13 @@ var marketCalendar_generated_default = {
       ticker: "NDSN",
       nameEn: "Nordson Corporation",
       session: "afterClose",
+      hasTickerPage: false
+    },
+    {
+      date: "2026-12-15",
+      ticker: "BHP",
+      nameEn: "BHP Group Limited",
+      session: "unknown",
       hasTickerPage: false
     },
     {
@@ -20883,10 +20981,10 @@ var marketCalendar_generated_default = {
       hasTickerPage: false
     },
     {
-      date: "2026-12-18",
+      date: "2026-12-22",
       ticker: "PAYX",
       nameEn: "Paychex, Inc.",
-      session: "unknown",
+      session: "beforeOpen",
       hasTickerPage: false
     },
     {
@@ -20926,17 +21024,17 @@ var marketCalendar_generated_default = {
     },
     {
       date: "2027-01-13",
-      ticker: "C",
-      nameEn: "Citigroup Inc.",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-13",
       ticker: "WFC",
       nameEn: "Wells Fargo & Company",
       session: "unknown",
       hasTickerPage: true
+    },
+    {
+      date: "2027-01-14",
+      ticker: "C",
+      nameEn: "Citigroup Inc.",
+      session: "beforeOpen",
+      hasTickerPage: false
     },
     {
       date: "2027-01-14",
@@ -21038,13 +21136,6 @@ var marketCalendar_generated_default = {
     },
     {
       date: "2027-01-20",
-      ticker: "PLD",
-      nameEn: "Prologis, Inc.",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
-      date: "2027-01-20",
       ticker: "SCHW",
       nameEn: "The Charles Schwab Corporation",
       session: "unknown",
@@ -21083,6 +21174,13 @@ var marketCalendar_generated_default = {
       ticker: "MS",
       nameEn: "Morgan Stanley",
       session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-21",
+      ticker: "PLD",
+      nameEn: "Prologis, Inc.",
+      session: "beforeOpen",
       hasTickerPage: true
     },
     {
@@ -21532,6 +21630,391 @@ var marketCalendar_generated_default = {
       nameEn: "Sumitomo Mitsui Financial Group Inc",
       session: "unknown",
       hasTickerPage: false
+    },
+    {
+      date: "2027-02-01",
+      ticker: "DIS",
+      nameEn: "Walt Disney Company (The)",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-01",
+      ticker: "SPG",
+      nameEn: "Simon Property Group, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-01",
+      ticker: "TSN",
+      nameEn: "Tyson Foods, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-01",
+      ticker: "MFG",
+      nameEn: "Mizuho Financial Group, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-01",
+      ticker: "PLTR",
+      nameEn: "Palantir Technologies Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "ADM",
+      nameEn: "Archer-Daniels-Midland Company",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "AMGN",
+      nameEn: "Amgen Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-02",
+      ticker: "ATO",
+      nameEn: "Atmos Energy Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "BALL",
+      nameEn: "Ball Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "CB",
+      nameEn: "Chubb Limited",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "CLX",
+      nameEn: "Clorox Company (The)",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "EMR",
+      nameEn: "Emerson Electric Company",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "EPD",
+      nameEn: "Enterprise Products Partners L.P.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "ETN",
+      nameEn: "Eaton Corporation, PLC",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "GWW",
+      nameEn: "W.W. Grainger, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "HRB",
+      nameEn: "H&R Block, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "ITW",
+      nameEn: "Illinois Tool Works Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-02",
+      ticker: "MDLZ",
+      nameEn: "Mondelez International, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "MPC",
+      nameEn: "Marathon Petroleum Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "MPLX",
+      nameEn: "MPLX LP",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "MRK",
+      nameEn: "Merck & Company, Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-02",
+      ticker: "PEP",
+      nameEn: "Pepsico, Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-02",
+      ticker: "PFE",
+      nameEn: "Pfizer, Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-02",
+      ticker: "PNR",
+      nameEn: "Pentair plc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "PRU",
+      nameEn: "Prudential Financial, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "WTW",
+      nameEn: "Willis Towers Watson Public Limited Company",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "AMD",
+      nameEn: "Advanced Micro Devices, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-02",
+      ticker: "SAN",
+      nameEn: "Banco Santander, S.A.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "ABBV",
+      nameEn: "AbbVie Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-03",
+      ticker: "AFL",
+      nameEn: "Aflac Incorporated",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "ALL",
+      nameEn: "Allstate Corporation (The)",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "CDW",
+      nameEn: "CDW Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "ESS",
+      nameEn: "Essex Property Trust, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "GOOGL",
+      nameEn: "Alphabet Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-03",
+      ticker: "JCI",
+      nameEn: "Johnson Controls International plc",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "LLY",
+      nameEn: "Eli Lilly and Company",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-03",
+      ticker: "MAA",
+      nameEn: "Mid-America Apartment Communities, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "MCK",
+      nameEn: "McKesson Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "MET",
+      nameEn: "MetLife, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "NVS",
+      nameEn: "Novartis AG",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "NYT",
+      nameEn: "New York Times Company (The)",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "ODFL",
+      nameEn: "Old Dominion Freight Line, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "PSX",
+      nameEn: "Phillips 66",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "QCOM",
+      nameEn: "QUALCOMM Incorporated",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-03",
+      ticker: "SWK",
+      nameEn: "Stanley Black & Decker, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "TROW",
+      nameEn: "T. Rowe Price Group, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "YUM",
+      nameEn: "Yum! Brands, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "ARM",
+      nameEn: "Arm Holdings plc",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "CME",
+      nameEn: "CME Group Inc.",
+      session: "beforeOpen",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "GOOG",
+      nameEn: "Alphabet Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "GSK",
+      nameEn: "GSK plc",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "MUFG",
+      nameEn: "Mitsubishi UFJ Financial Group Inc",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "NVO",
+      nameEn: "Novo Nordisk A/S",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "UBER",
+      nameEn: "Uber Technologies, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-03",
+      ticker: "UBS",
+      nameEn: "UBS AG",
+      session: "unknown",
+      hasTickerPage: false
     }
   ]
 };
@@ -21843,6 +22326,12 @@ var TICKER_CATEGORY_LABEL = {
   "covered-call": "\uCEE4\uBC84\uB4DC\uCF5C\xB7\uC635\uC158\uC778\uCEF4 ETF",
   reit: "\uB9AC\uCE20(REITs)",
   international: "\uD574\uC678 \uBC30\uB2F9 ETF",
+  /**
+   * 국내 상장 배당 ETF(2026-12-11). 가르는 기준은 **상장지**다 — 같은 미국 배당 지수를 따라도 원화로 사고,
+   * 분배금 세금(15.4%)과 담을 수 있는 계좌(연금저축·ISA)가 미국 상장과 다르다. 그 차이를 caution 한 줄로 먼저 말하려고
+   * 묶음을 갈랐다. 종목은 성격별 카테고리(배당성장·커버드콜·고배당)에도 **함께** 속한다(`categoryIds` 는 배열).
+   */
+  "korea-listed": "\uAD6D\uB0B4 \uC0C1\uC7A5 \uBC30\uB2F9 ETF",
   "core-index": "\uCF54\uC5B4 \uC9C0\uC218 ETF",
   /**
    * 섹터 ETF(2026-08-26). 코어 지수와 가르는 기준은 **분산의 범위**다 — 코어는 시장 전체를 사는
@@ -21898,6 +22387,11 @@ var TICKER_CATEGORY_META = {
     description: "\uBBF8\uAD6D \uC678 \uC9C0\uC5ED\uC758 \uBC30\uB2F9\uC8FC\uC5D0 \uD22C\uC790\uD558\uB294 ETF\uB97C \uBAA8\uC558\uC2B5\uB2C8\uB2E4. \uC5B4\uB290 \uC9C0\uC5ED\uC744 \uB2F4\uB294\uC9C0\uC640 \uD1B5\uD654\xB7\uACFC\uC138\uAC00 \uC5B4\uB5BB\uAC8C \uB2EC\uB77C\uC9C0\uB294\uC9C0 \uC815\uB9AC\uD588\uC2B5\uB2C8\uB2E4.",
     caution: "\uC9C0\uC5ED\uC744 \uB113\uD788\uBA74 \uBD84\uC0B0\uC740 \uB298\uC9C0\uB9CC \uD658\uC728\uACFC \uD604\uC9C0 \uC6D0\uCC9C\uC9D5\uC218\uB77C\uB294 \uBCC0\uC218\uAC00 \uD568\uAED8 \uB298\uC5B4\uB0A9\uB2C8\uB2E4."
   },
+  "korea-listed": {
+    metaTitle: "\uAD6D\uB0B4 \uC0C1\uC7A5 \uBC30\uB2F9 ETF \uBAA8\uC74C \u2014 \uC6D0\uD654\uB85C \uC0AC\uB294 \uC6D4\uBC30\uB2F9\xB7\uBBF8\uAD6D\uBC30\uB2F9 ETF",
+    description: "\uD55C\uAD6D\uAC70\uB798\uC18C\uC5D0 \uC0C1\uC7A5\uB41C \uBC30\uB2F9 ETF\uB97C \uBAA8\uC558\uC2B5\uB2C8\uB2E4. \uBBF8\uAD6D \uBC30\uB2F9 \uC9C0\uC218\uB97C \uB530\uB974\uB294 \uC0C1\uD488\uACFC \uCEE4\uBC84\uB4DC\uCF5C, \uAD6D\uB0B4 \uACE0\uBC30\uB2F9\uC8FC ETF\uAE4C\uC9C0 \uBB34\uC5C7\uC744 \uB2F4\uB294\uC9C0\uC640 \uBD84\uBC30 \uBC29\uC2DD, \uC138\uAE08\uC774 \uBBF8\uAD6D \uC0C1\uC7A5 ETF\uC640 \uC5B4\uB5BB\uAC8C \uB2E4\uB978\uC9C0 \uC815\uB9AC\uD588\uC2B5\uB2C8\uB2E4.",
+    caution: "\uC6D0\uD654\uB85C \uC0AC\uB354\uB77C\uB3C4 \uAE30\uCD08\uC790\uC0B0\uC774 \uBBF8\uAD6D \uC8FC\uC2DD\uC774\uBA74 \uD658\uC728 \uBCC0\uB3D9\uC774 \uADF8\uB300\uB85C \uC218\uC775\uB960\uC5D0 \uB4E4\uC5B4\uC635\uB2C8\uB2E4. \uBD84\uBC30\uAE08\uC5D0\uB294 \uBC30\uB2F9\uC18C\uB4DD\uC138 15.4%\uAC00 \uBD99\uACE0, \uC5F0\uAE08\uC800\uCD95\xB7ISA \uACC4\uC88C\uC5D0 \uB2F4\uC73C\uBA74 \uACFC\uC138 \uBC29\uC2DD\uC774 \uB2EC\uB77C\uC9D1\uB2C8\uB2E4."
+  },
   "core-index": {
     metaTitle: "\uCF54\uC5B4 \uC9C0\uC218 ETF \uBAA8\uC74C \u2014 \uBC30\uB2F9 \uD3EC\uD2B8\uD3F4\uB9AC\uC624\uC758 \uAE30\uC900\uC120",
     description: "\uC2DC\uC7A5 \uC804\uCCB4\uB97C \uB530\uB77C\uAC00\uB294 \uC9C0\uC218 ETF\uB97C \uBAA8\uC558\uC2B5\uB2C8\uB2E4. \uBC30\uB2F9\uC774 \uC8FC\uBAA9\uC801\uC740 \uC544\uB2C8\uC9C0\uB9CC \uBC30\uB2F9 \uD3EC\uD2B8\uD3F4\uB9AC\uC624\uC758 \uBE44\uAD50 \uAE30\uC900\uC73C\uB85C \uC790\uC8FC \uC4F0\uC785\uB2C8\uB2E4.",
@@ -21935,7 +22429,6 @@ var FREQUENCY_LABEL_KO = {
   none: "\uBC30\uB2F9 \uC5C6\uC74C"
 };
 var formatPercent = (value) => `${value.toFixed(2)}%`;
-var formatUsd = (value) => `$${value.toFixed(2)}`;
 var resolveTickerEngineFacts = (ticker) => {
   const preset = DIVIDEND_UNIVERSE[ticker];
   const koreanName = PRESET_TICKER_KOREAN_NAME_BY_TICKER[ticker];
@@ -21952,7 +22445,7 @@ var resolveTickerEngineFacts = (ticker) => {
     dividendYieldDisplay: formatPercent(preset.dividendYield),
     dividendGrowthDisplay: formatPercent(preset.dividendGrowth),
     expectedTotalReturnDisplay: formatPercent(preset.expectedTotalReturn),
-    initialPriceDisplay: formatUsd(preset.initialPrice)
+    initialPriceDisplay: formatListingPrice(ticker, preset.initialPrice)
   };
 };
 
@@ -40325,6 +40818,590 @@ var INTC_TICKER_CONTENT = {
   contentUpdatedAt: "2026-08-30"
 };
 
+// shared/constants/tickers/458730.ts
+var KR458730_TICKER_CONTENT = {
+  ticker: "458730.KS",
+  slug: "458730",
+  categoryIds: ["dividend-growth", "korea-listed"],
+  metaTitle: "TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4(458730) \uBD84\uBC30\uAE08\xB7\uCD1D\uBCF4\uC218\xB7SCHD\uC640 \uCC28\uC774 \uCD1D\uC815\uB9AC",
+  metaDescription: "TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4(458730)\uC758 \uAE30\uCD08\uC9C0\uC218\xB7\uCD1D\uBCF4\uC218\xB7\uC6D4 \uBD84\uBC30\xB7\uC138\uAE08\uC744 \uC815\uB9AC\uD588\uC2B5\uB2C8\uB2E4. SCHD\uC640 \uAC19\uC740 \uC9C0\uC218\uB97C \uC6D0\uD654\uB85C \uB9E4\uB2EC \uBC1B\uB294 \uAD6C\uC870\uC640, \uBBF8\uAD6D \uC0C1\uC7A5 SCHD\uC640 \uBB34\uC5C7\uC774 \uB2E4\uB978\uC9C0 \uD655\uC778\uD574 \uBCF4\uC138\uC694.",
+  heroTagline: "SCHD\uC640 \uAC19\uC740 \uBBF8\uAD6D \uBC30\uB2F9 100 \uC9C0\uC218\uB97C, \uC6D0\uD654\uB85C \uC0AC\uC11C \uB9E4\uB2EC \uBD84\uBC30\uAE08\uC73C\uB85C \uBC1B\uB294 \uAD6D\uB0B4 \uC0C1\uC7A5 ETF",
+  sections: [
+    {
+      id: "overview",
+      navLabel: "\uAC1C\uC694",
+      heading: "TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4, \uBB34\uC5C7\uC744 \uB2F4\uB294 ETF\uC778\uAC00",
+      paragraphs: [
+        "{{koreanName}}(\uC885\uBAA9\uCF54\uB4DC 458730)\uB294 \uBBF8\uB798\uC5D0\uC14B\uC790\uC0B0\uC6B4\uC6A9\uC774 2023\uB144 6\uC6D4 20\uC77C \uD55C\uAD6D\uAC70\uB798\uC18C\uC5D0 \uC0C1\uC7A5\uD55C ETF\uC785\uB2C8\uB2E4. \uAE30\uCD08\uC9C0\uC218\uB294 Dow Jones U.S. Dividend 100 \uC9C0\uC218\uB85C, \uBBF8\uAD6D \uC0C1\uC7A5 SCHD\uAC00 \uB530\uB974\uB294 \uC9C0\uC218\uC640 \uAC19\uC740 \uACC4\uC5F4\uC785\uB2C8\uB2E4. 10\uB144 \uC774\uC0C1 \uBC30\uB2F9\uC744 \uC774\uC5B4 \uC628 \uBBF8\uAD6D \uAE30\uC5C5 \uAC00\uC6B4\uB370 \uC7AC\uBB34 \uAC74\uC804\uC131\uACFC \uBC30\uB2F9 \uC9C0\uD45C\uAC00 \uC88B\uC740 100\uAC1C \uC548\uD30E\uC744 \uACE0\uB974\uB294 \uC9C0\uC218\uC785\uB2C8\uB2E4.",
+        "\uAC19\uC740 \uC9C0\uC218\uB97C \uB530\uB974\uC9C0\uB9CC \uC0AC\uB294 \uBC29\uC2DD\uC774 \uB2E4\uB985\uB2C8\uB2E4. \uC774 ETF\uB294 \uC6D0\uD654\uB85C \uAD6D\uB0B4 \uC99D\uAD8C \uACC4\uC88C\uC5D0\uC11C \uC0AC\uACE0\uD314\uBA70, \uBD84\uBC30\uAE08\uB3C4 \uC6D0\uD654\uB85C \uB4E4\uC5B4\uC635\uB2C8\uB2E4. \uBBF8\uAD6D \uC0C1\uC7A5 SCHD\uB294 \uBD84\uAE30\uB9C8\uB2E4 \uBC30\uB2F9\uD558\uC9C0\uB9CC \uC774 \uC0C1\uD488\uC740 \uB9E4\uC6D4 \uBD84\uBC30\uD569\uB2C8\uB2E4.",
+        "\uC774 \uC2DC\uBBAC\uB808\uC774\uD130\uC758 \uACC4\uC0B0 \uD504\uB9AC\uC14B\uC740 \uD604\uC7AC\uAC00 {{initialPrice}}, \uBD84\uBC30\uC728 {{dividendYield}}, \uC5F0 \uBD84\uBC30 \uC131\uC7A5\uB960(\uAC00\uC815) {{dividendGrowth}}, {{frequencyLabel}} \uC9C0\uAE09\uC744 \uAE30\uC900\uC73C\uB85C \uD569\uB2C8\uB2E4."
+      ],
+      stat: {
+        label: "\uAE30\uCD08\uC9C0\uC218",
+        value: "Dow Jones U.S. Dividend 100",
+        caption: "SCHD\uC640 \uAC19\uC740 \uACC4\uC5F4\uC758 \uBBF8\uAD6D \uBC30\uB2F9 100 \uC9C0\uC218(\uAC00\uACA9 \uC9C0\uC218 \uAE30\uC900)"
+      }
+    },
+    {
+      id: "dividend-yield",
+      navLabel: "\uBD84\uBC30\uC728",
+      heading: "\uBD84\uBC30\uC728 {{dividendYield}}, \uB9E4\uB2EC \uB098\uB220 \uBC1B\uB294 SCHD\uD615 \uBC30\uB2F9",
+      paragraphs: [
+        "\uBD84\uBC30\uC728\uC740 {{dividendYield}} \uC548\uD30E\uC73C\uB85C, \uAE30\uCD08\uC9C0\uC218\uC5D0 \uB2F4\uAE34 \uBBF8\uAD6D \uAE30\uC5C5\uB4E4\uC774 \uC8FC\uB294 \uBC30\uB2F9 \uC218\uC900\uC744 \uB530\uB77C\uAC11\uB2C8\uB2E4. \uC635\uC158\uC744 \uD314\uC544 \uBD84\uBC30\uAE08\uC744 \uD0A4\uC6B0\uB294 \uCEE4\uBC84\uB4DC\uCF5C \uC0C1\uD488\uC774 \uC544\uB2C8\uB77C\uC11C \uBD84\uBC30\uC728\uC774 \uB450 \uC790\uB9BF\uC218\uB85C \uB192\uC9C0\uB294 \uC54A\uC2B5\uB2C8\uB2E4.",
+        "\uBD84\uBC30 \uAE30\uC900\uC77C\uC740 \uB9E4\uC6D4 \uB9C8\uC9C0\uB9C9 \uC601\uC5C5\uC77C\uC785\uB2C8\uB2E4. \uBBF8\uAD6D \uAE30\uC5C5\uC758 \uBC30\uB2F9\uC740 \uBD84\uAE30\uC5D0 \uBAB0\uB824 \uB4E4\uC5B4\uC624\uB294\uB370 \uC774\uB97C \uB9E4\uB2EC \uB098\uB220 \uC8FC\uAE30 \uB54C\uBB38\uC5D0, \uB2EC\uB9C8\uB2E4 \uBD84\uBC30\uAE08 \uD06C\uAE30\uAC00 \uACE0\uB974\uC9C0 \uC54A\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4.",
+        "\uBD84\uBC30\uC728\uC740 \uC8FC\uAC00\uC640 \uBC30\uB2F9\uC5D0 \uB530\uB77C \uACC4\uC18D \uBC14\uB00C\uB294 \uAC12\uC785\uB2C8\uB2E4. \uB0B4 \uAE08\uC561\uC73C\uB85C \uB9E4\uB2EC \uC5BC\uB9C8\uAC00 \uB4E4\uC5B4\uC624\uB294\uC9C0\uB294 \uC2DC\uBBAC\uB808\uC774\uD130\uC5D0\uC11C \uC9C1\uC811 \uACC4\uC0B0\uD574 \uBCF4\uB294 \uD3B8\uC774 \uC815\uD655\uD569\uB2C8\uB2E4."
+      ],
+      stat: {
+        label: "\uBD84\uBC30\uC728(\uC138\uC804)",
+        value: "{{dividendYield}}",
+        caption: "\uC2DC\uBBAC\uB808\uC774\uD130 \uACC4\uC0B0 \uD504\uB9AC\uC14B \uAE30\uC900 \u2014 \uC2DC\uC7A5 \uB370\uC774\uD130 \uAC31\uC2E0 \uB54C \uD568\uAED8 \uBC14\uB01D\uB2C8\uB2E4"
+      }
+    },
+    {
+      id: "dividend-growth",
+      navLabel: "\uBC30\uB2F9\uC131\uC7A5",
+      heading: "\uBD84\uBC30\uAE08\uC774 \uB298\uC5B4\uB098\uB294 \uC18D\uB3C4, {{dividendGrowth}} \uAC00\uC815",
+      paragraphs: [
+        "\uC774 ETF\uB97C \uACE0\uB974\uB294 \uC774\uC720\uB294 \uC9C0\uAE08\uC758 \uBD84\uBC30\uC728\uBCF4\uB2E4 \uBD84\uBC30\uAE08\uC774 \uD574\uB9C8\uB2E4 \uB298\uC5B4\uB098\uB294 \uC18D\uB3C4\uC5D0 \uC788\uC2B5\uB2C8\uB2E4. \uAE30\uCD08\uC9C0\uC218\uAC00 \uBC30\uB2F9\uC744 \uAFB8\uC900\uD788 \uB298\uB824 \uC628 \uAE30\uC5C5\uC744 \uB2F4\uAE30 \uB54C\uBB38\uC785\uB2C8\uB2E4.",
+        "\uC774 \uC2DC\uBBAC\uB808\uC774\uD130\uB294 \uC5F0 \uBD84\uBC30 \uC131\uC7A5\uB960\uC744 {{dividendGrowth}}\uB85C \uAC00\uC815\uD569\uB2C8\uB2E4. \uC774 \uAC12\uC740 \uAD00\uCE21\uCE58\uAC00 \uC544\uB2C8\uB77C \uAE30\uB300 \uCD1D\uC218\uC775\uB960 {{expectedTotalReturn}}\uC5D0\uC11C \uBD84\uBC30\uC728\uC744 \uBE80 \uACC4\uC0B0 \uAC00\uC815\uC785\uB2C8\uB2E4. \uC2E4\uC81C \uC131\uC7A5\uB960\uC740 \uD574\uB9C8\uB2E4 \uB2E4\uB985\uB2C8\uB2E4.",
+        "\uC6D0\uD654\uB85C \uBC1B\uB294 \uBD84\uBC30\uAE08\uC5D0\uB294 \uD658\uC728\uB3C4 \uB4E4\uC5B4\uC635\uB2C8\uB2E4. \uB2EC\uB7EC \uBC30\uB2F9\uC774 \uADF8\uB300\uB85C\uC5EC\uB3C4 \uC6D0\xB7\uB2EC\uB7EC \uD658\uC728\uC774 \uB0B4\uB9AC\uBA74 \uC6D0\uD654 \uBD84\uBC30\uAE08\uC740 \uC904\uACE0, \uC624\uB974\uBA74 \uB298\uC5B4\uB0A9\uB2C8\uB2E4."
+      ]
+    },
+    {
+      id: "expense-ratio",
+      navLabel: "\uCD1D\uBCF4\uC218",
+      heading: "\uCD1D\uBCF4\uC218 \uC5F0 0.01%",
+      paragraphs: [
+        "\uCD1D\uBCF4\uC218\uB294 \uC5F0 0.01%\uB85C, \uBBF8\uAD6D \uC0C1\uC7A5 SCHD(\uC5F0 0.06%)\uBCF4\uB2E4\uB3C4 \uB0AE\uAC8C \uCC45\uC815\uB3FC \uC788\uC2B5\uB2C8\uB2E4. \uAD6D\uB0B4 \uC6B4\uC6A9\uC0AC\uB4E4\uC774 \uAC19\uC740 \uC9C0\uC218 \uC0C1\uD488\uC744 \uB450\uACE0 \uBCF4\uC218\uB97C \uACBD\uC7C1\uC801\uC73C\uB85C \uB0AE\uCD98 \uACB0\uACFC\uC785\uB2C8\uB2E4.",
+        "\uB2E4\uB9CC \uCD1D\uBCF4\uC218\uAC00 \uC2E4\uC81C \uBD80\uB2F4\uC758 \uC804\uBD80\uB294 \uC544\uB2D9\uB2C8\uB2E4. \uB9E4\uB9E4 \uBE44\uC6A9 \uAC19\uC740 \uAE30\uD0C0 \uBE44\uC6A9\uC774 \uB530\uB85C \uB4E4 \uC218 \uC788\uACE0, \uB9E4\uC218\xB7\uB9E4\uB3C4 \uD638\uAC00 \uCC28\uC774\uB3C4 \uD22C\uC790\uC790\uAC00 \uBD80\uB2F4\uD569\uB2C8\uB2E4. \uC774 \uD398\uC774\uC9C0\uB294 \uAE30\uD0C0 \uBE44\uC6A9\uC744 \uD3EC\uD568\uD55C \uC2E4\uC81C \uBD80\uB2F4\uB960(TER)\uC740 \uD655\uC778\uD558\uC9C0 \uBABB\uD574 \uC801\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4."
+      ],
+      stat: {
+        label: "\uCD1D\uBCF4\uC218",
+        value: "\uC5F0 0.01%",
+        caption: "2026-12-11 \uD655\uC778 \u2014 \uAE30\uD0C0 \uBE44\uC6A9 \uBCC4\uB3C4"
+      }
+    },
+    {
+      id: "tax-and-account",
+      navLabel: "\uC138\uAE08\xB7\uACC4\uC88C",
+      heading: "\uC138\uAE08\uACFC \uACC4\uC88C, \uBBF8\uAD6D \uC0C1\uC7A5 SCHD\uC640 \uAC00\uC7A5 \uB2E4\uB978 \uC810",
+      paragraphs: [
+        "\uAD6D\uB0B4 \uC0C1\uC7A5 \uD574\uC678 ETF\uB77C\uC11C \uBD84\uBC30\uAE08\uC5D0\uB294 \uBC30\uB2F9\uC18C\uB4DD\uC138 15.4%\uAC00 \uBD99\uC2B5\uB2C8\uB2E4. \uBBF8\uAD6D \uC0C1\uC7A5 SCHD\uB294 \uBC30\uB2F9\uC5D0 \uBBF8\uAD6D \uC138\uAE08 15%\uAC00 \uC6D0\uCC9C\uC9D5\uC218\uB418\uACE0, \uD314 \uB54C \uC0DD\uAE34 \uCC28\uC775\uC740 \uD574\uC678\uC8FC\uC2DD \uC591\uB3C4\uC18C\uB4DD\uC138 \uB300\uC0C1\uC785\uB2C8\uB2E4. \uAC19\uC740 \uC9C0\uC218\uB77C\uB3C4 \uC138\uAE08\uC774 \uBD99\uB294 \uBC29\uC2DD\uC774 \uB2E4\uB985\uB2C8\uB2E4.",
+        "\uAD6D\uB0B4 \uC0C1\uC7A5 ETF\uB294 \uC5F0\uAE08\uC800\uCD95\xB7IRP\xB7ISA \uACC4\uC88C\uC5D0 \uB2F4\uC744 \uC218 \uC788\uB2E4\uB294 \uC810\uC774 \uD070 \uCC28\uC774\uC785\uB2C8\uB2E4. \uC774 \uACC4\uC88C\uB4E4\uC740 \uC138\uAE08\uC744 \uB2A6\uCD94\uAC70\uB098 \uC904\uC5EC \uC8FC\uB294 \uB300\uC2E0 \uC778\uCD9C \uC870\uAC74\uC774 \uC788\uC2B5\uB2C8\uB2E4. \uACC4\uC88C\uBCC4 \uC138\uC81C\uB294 \uC790\uC8FC \uBC14\uB00C\uBBC0\uB85C \uAC00\uC785\uD55C \uC99D\uAD8C\uC0AC \uC548\uB0B4\uB97C \uD655\uC778\uD574 \uC8FC\uC138\uC694.",
+        "\uC774 \uC2DC\uBBAC\uB808\uC774\uD130\uB294 \uAD6D\uB0B4 \uC0C1\uC7A5 \uC885\uBAA9\uC5D0 \uBC30\uB2F9\uC18C\uB4DD\uC138 15.4%\uB97C \uAE30\uBCF8\uC73C\uB85C \uC801\uC6A9\uD569\uB2C8\uB2E4. \uACC4\uC88C\uAC00 \uB2E4\uB974\uBA74 \uC138\uC728\uC744 \uC9C1\uC811 \uBC14\uAFD4 \uACC4\uC0B0\uD574 \uBCFC \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+      ]
+    },
+    {
+      id: "who-and-tradeoffs",
+      navLabel: "\uC801\uD569\uC131\xB7\uD2B8\uB808\uC774\uB4DC\uC624\uD504",
+      heading: "\uB204\uAD6C\uC5D0\uAC8C \uB9DE\uACE0, \uBB34\uC5C7\uC744 \uD3EC\uAE30\uD558\uB098",
+      paragraphs: [
+        "\uC774 ETF\uB294 SCHD \uAC19\uC740 \uBC30\uB2F9\uC131\uC7A5 \uD22C\uC790\uB97C \uC6D0\uD654\uB85C, \uC5F0\uAE08\uC800\uCD95\xB7ISA \uAC19\uC740 \uAD6D\uB0B4 \uACC4\uC88C\uC5D0\uC11C \uD558\uACE0 \uC2F6\uC740 \uC0AC\uB78C\uC5D0\uAC8C \uB9DE\uC2B5\uB2C8\uB2E4. \uBD84\uBC30\uAE08\uC744 \uBD84\uAE30\uBCF4\uB2E4 \uC790\uC8FC \uBC1B\uACE0 \uC2F6\uC740 \uC0AC\uB78C\uC5D0\uAC8C\uB3C4 \uB9DE\uC2B5\uB2C8\uB2E4.",
+        "\uD3EC\uAE30\uD558\uB294 \uAC83\uB3C4 \uC788\uC2B5\uB2C8\uB2E4. \uCCAB\uC9F8, \uBD84\uBC30\uC728\uC774 \uCEE4\uBC84\uB4DC\uCF5C \uC0C1\uD488\uBCF4\uB2E4 \uB0AE\uC544 \uC9C0\uAE08 \uB2F9\uC7A5 \uBC1B\uB294 \uD604\uAE08\uC740 \uC801\uC2B5\uB2C8\uB2E4. \uB458\uC9F8, \uC6D0\uD654\uB85C \uC0AC\uB3C4 \uBBF8\uAD6D \uC8FC\uC2DD\uC5D0 \uD22C\uC790\uD558\uB294 \uAC83\uC774\uB77C \uD658\uC728 \uBCC0\uB3D9\uC774 \uC218\uC775\uB960\uC5D0 \uADF8\uB300\uB85C \uB4E4\uC5B4\uC635\uB2C8\uB2E4. \uC14B\uC9F8, \uB9E4\uB2EC \uBD84\uBC30\uD558\uC9C0\uB9CC \uB2EC\uB9C8\uB2E4 \uAE08\uC561\uC774 \uACE0\uB974\uC9C0 \uC54A\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4.",
+        "\uAC19\uC740 \uC9C0\uC218\uB97C \uB530\uB974\uB294 \uAD6D\uB0B4 \uC0C1\uD488\uC73C\uB85C\uB294 ACE \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4(402970)\uC640 KODEX \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4(489250)\uAC00 \uC788\uACE0, \uB354 \uD070 \uC6D4 \uBD84\uBC30\uAE08\uC744 \uC6D0\uD558\uBA74 \uAC19\uC740 \uC9C0\uC218\uC5D0 \uCF5C\uC635\uC158 \uB9E4\uB3C4\uB97C \uB354\uD55C KODEX \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C(483290)\uACFC \uBE44\uAD50\uD574 \uBCF4\uC138\uC694."
+      ]
+    }
+  ],
+  faqs: [
+    {
+      question: "TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uB294 SCHD\uC640 \uAC19\uC740 \uAC74\uAC00\uC694?",
+      answer: "\uAC19\uC740 \uACC4\uC5F4\uC758 \uC9C0\uC218(Dow Jones U.S. Dividend 100)\uB97C \uB530\uB974\uC9C0\uB9CC \uB2E4\uB978 \uC0C1\uD488\uC785\uB2C8\uB2E4. \uC774 ETF\uB294 \uD55C\uAD6D\uAC70\uB798\uC18C\uC5D0 \uC0C1\uC7A5\uB3FC \uC6D0\uD654\uB85C \uC0AC\uACE0\uD314\uACE0 \uB9E4\uC6D4 \uBD84\uBC30\uD558\uBA70, SCHD\uB294 \uBBF8\uAD6D\uC5D0 \uC0C1\uC7A5\uB3FC \uB2EC\uB7EC\uB85C \uAC70\uB798\uD558\uACE0 \uBD84\uAE30\uB9C8\uB2E4 \uBC30\uB2F9\uD569\uB2C8\uB2E4. \uC138\uAE08\uACFC \uB2F4\uC744 \uC218 \uC788\uB294 \uACC4\uC88C\uB3C4 \uB2E4\uB985\uB2C8\uB2E4."
+    },
+    {
+      question: "TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4 \uBD84\uBC30\uAE08\uC740 \uC5B8\uC81C \uB4E4\uC5B4\uC624\uB098\uC694?",
+      answer: "\uB9E4\uC6D4 \uBD84\uBC30\uD558\uBA70, \uBD84\uBC30 \uAE30\uC900\uC77C\uC740 \uB9E4\uC6D4 \uB9C8\uC9C0\uB9C9 \uC601\uC5C5\uC77C\uC785\uB2C8\uB2E4. \uAE30\uC900\uC77C\uC5D0 \uBCF4\uC720\uD558\uB824\uBA74 \uADF8 \uC804 \uC601\uC5C5\uC77C\uAE4C\uC9C0 \uC0AC\uC57C \uD569\uB2C8\uB2E4. \uC815\uD655\uD55C \uC9C0\uAE09\uC77C\uC740 \uC6B4\uC6A9\uC0AC \uBD84\uBC30 \uACF5\uC9C0\uC5D0\uC11C \uD655\uC778\uD574 \uC8FC\uC138\uC694."
+    },
+    {
+      question: "TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4 \uCD1D\uBCF4\uC218\uB294 \uC5BC\uB9C8\uC778\uAC00\uC694?",
+      answer: "\uCD1D\uBCF4\uC218\uB294 \uC5F0 0.01%\uC785\uB2C8\uB2E4. \uB9E4\uB9E4 \uBE44\uC6A9 \uAC19\uC740 \uAE30\uD0C0 \uBE44\uC6A9\uC740 \uB530\uB85C \uB4E4 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+    },
+    {
+      question: "TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4 \uBD84\uBC30\uC728\uC740 \uC5BC\uB9C8\uC778\uAC00\uC694?",
+      answer: "\uC774 \uC2DC\uBBAC\uB808\uC774\uD130\uC758 \uACC4\uC0B0 \uD504\uB9AC\uC14B \uAE30\uC900 \uBD84\uBC30\uC728(\uC138\uC804)\uC740 {{dividendYield}}\uC785\uB2C8\uB2E4. \uC8FC\uAC00\uC640 \uBC30\uB2F9\uC5D0 \uB530\uB77C \uBC14\uB00C\uB294 \uAC12\uC774\uB77C \uD22C\uC790 \uC804 \uCD5C\uC2E0 \uAC12\uC744 \uD655\uC778\uD558\uACE0, \uB0B4 \uAE08\uC561\uC73C\uB85C\uB294 \uC2DC\uBBAC\uB808\uC774\uD130\uC5D0\uC11C \uACC4\uC0B0\uD574 \uBCF4\uC138\uC694."
+    },
+    {
+      question: "TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4 \uBD84\uBC30\uAE08\uC5D0 \uC138\uAE08\uC774 \uBD99\uB098\uC694?",
+      answer: "\uAD6D\uB0B4 \uC0C1\uC7A5 \uD574\uC678 ETF\uB77C \uBD84\uBC30\uAE08\uC5D0 \uBC30\uB2F9\uC18C\uB4DD\uC138 15.4%\uAC00 \uBD99\uC2B5\uB2C8\uB2E4. \uC5F0\uAE08\uC800\uCD95\xB7IRP\xB7ISA \uACC4\uC88C\uC5D0 \uB2F4\uC73C\uBA74 \uACFC\uC138 \uBC29\uC2DD\uC774 \uB2EC\uB77C\uC9D1\uB2C8\uB2E4."
+    },
+    {
+      question: "TIGER\xB7ACE\xB7KODEX \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uB294 \uBB34\uC5C7\uC774 \uB2E4\uB978\uAC00\uC694?",
+      answer: "\uC14B \uB2E4 \uAC19\uC740 \uACC4\uC5F4\uC758 \uBBF8\uAD6D \uBC30\uB2F9 100 \uC9C0\uC218\uB97C \uB530\uB974\uB294 \uAD6D\uB0B4 \uC0C1\uC7A5 ETF\uC785\uB2C8\uB2E4. \uC6B4\uC6A9\uC0AC\xB7\uCD1D\uBCF4\uC218\xB7\uC0C1\uC7A5 \uC2DC\uAE30\xB7\uADDC\uBAA8\uAC00 \uB2E4\uB974\uACE0, \uAC19\uC740 \uC9C0\uC218\uB77C\uB3C4 \uC6B4\uC6A9 \uBC29\uC2DD\uC5D0 \uB530\uB77C \uC218\uC775\uB960\uC774 \uC870\uAE08\uC529 \uCC28\uC774 \uB0A0 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+    }
+  ],
+  reference: {
+    trackedIndex: "Dow Jones U.S. Dividend 100 Price Return Index",
+    inceptionYear: 2023,
+    expenseRatioPercent: 0.01,
+    holdingsCountApprox: 98,
+    paymentMonthsNote: "\uB9E4\uC6D4 \uBD84\uBC30 \u2014 \uBD84\uBC30 \uAE30\uC900\uC77C\uC740 \uB9E4\uC6D4 \uB9C8\uC9C0\uB9C9 \uC601\uC5C5\uC77C",
+    asOfNote: "\uAE30\uCD08\uC9C0\uC218\xB7\uC0C1\uC7A5\uC77C(2023-06-20)\xB7\uCD1D\uBCF4\uC218(\uC5F0 0.01%)\xB7\uBD84\uBC30 \uAE30\uC900\uC77C(\uB9E4\uC6D4 \uB9C8\uC9C0\uB9C9 \uC601\uC5C5\uC77C)\xB7\uBCF4\uC720 \uC885\uBAA9 \uC218(98\uC885\uBAA9, 2026-12-10 \uAE30\uC900)\uB294 \uB124\uC774\uBC84 \uAE08\uC735 ETF \uC815\uBCF4\uC640 FunETF\uB97C \uAD50\uCC28\uD574 2026-12-11 \uD655\uC778\uD588\uC2B5\uB2C8\uB2E4. \uC6B4\uC6A9\uC0AC \uACF5\uC2DD \uD398\uC774\uC9C0\uB294 \uC77D\uC9C0 \uBABB\uD588\uACE0, \uAE30\uD0C0 \uBE44\uC6A9\uC744 \uD3EC\uD568\uD55C \uC2E4\uBD80\uB2F4\uB960(TER)\uC740 \uD655\uC778\uD558\uC9C0 \uBABB\uD574 \uC801\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4. \uBD84\uBC30\uC728\xB7\uC131\uC7A5\uB960\xB7\uAE30\uB300\uC218\uC775\uB960\uC740 \uC2DC\uBBAC\uB808\uC774\uD130 \uACC4\uC0B0 \uD504\uB9AC\uC14B\uC744 \uADF8\uB300\uB85C \uB530\uB985\uB2C8\uB2E4."
+  },
+  relatedTickers: [
+    { ticker: "SCHD", relationLabel: "\uAC19\uC740 \uC9C0\uC218\uB97C \uBBF8\uAD6D \uC0C1\uC7A5\xB7\uB2EC\uB7EC\uB85C \uC0AC\uB824\uBA74" },
+    { ticker: "402970.KS", relationLabel: "\uAC19\uC740 \uC9C0\uC218\uC758 \uB2E4\uB978 \uAD6D\uB0B4 \uC0C1\uC7A5 ETF" },
+    { ticker: "483290.KS", relationLabel: "\uAC19\uC740 \uC9C0\uC218\uC5D0 \uCEE4\uBC84\uB4DC\uCF5C\uC744 \uB354\uD574 \uC6D4 \uBD84\uBC30\uAE08\uC744 \uD0A4\uC6B0\uB824\uBA74" },
+    { ticker: "161510.KS", relationLabel: "\uBBF8\uAD6D\uC774 \uC544\uB2C8\uB77C \uAD6D\uB0B4 \uACE0\uBC30\uB2F9\uC8FC\uB97C \uB2F4\uC73C\uB824\uBA74" }
+  ],
+  disclaimer: "\uC774 \uD398\uC774\uC9C0\uB294 \uC815\uBCF4 \uC81C\uACF5\uC744 \uBAA9\uC801\uC73C\uB85C \uD558\uBA70 \uD22C\uC790 \uC790\uBB38\uC774 \uC544\uB2D9\uB2C8\uB2E4. \uBD84\uBC30\uC728\xB7\uC8FC\uAC00\xB7\uCD1D\uBCF4\uC218\xB7\uC138\uC81C\xB7\uD658\uC728\uC740 \uC2DC\uC7A5 \uC0C1\uD669\uACFC \uC815\uCC45\uC5D0 \uB530\uB77C \uBC14\uB014 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uACFC\uAC70 \uC131\uACFC\uAC00 \uBBF8\uB798 \uC218\uC775\uC744 \uBCF4\uC7A5\uD558\uC9C0 \uC54A\uC73C\uBA70, \uC6D0\uAE08 \uC190\uC2E4\uC774 \uBC1C\uC0DD\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uD22C\uC790 \uD310\uB2E8\uACFC \uADF8 \uACB0\uACFC\uC5D0 \uB300\uD55C \uCC45\uC784\uC740 \uD22C\uC790\uC790 \uBCF8\uC778\uC5D0\uAC8C \uC788\uC2B5\uB2C8\uB2E4.",
+  contentUpdatedAt: "2026-12-11"
+};
+
+// shared/constants/tickers/483290.ts
+var KR483290_TICKER_CONTENT = {
+  ticker: "483290.KS",
+  slug: "483290",
+  categoryIds: ["covered-call", "korea-listed"],
+  metaTitle: "KODEX \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C(483290) \uBD84\uBC30\uC728\xB7\uC804\uB7B5\xB7\uCD1D\uBCF4\uC218 \uC815\uB9AC",
+  metaDescription: "KODEX \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C(483290)\uC774 SCHD \uC9C0\uC218\uC5D0 S&P500 \uCF5C\uC635\uC158 \uB9E4\uB3C4\uB97C \uB354\uD574 \uC5F0 10% \uD504\uB9AC\uBBF8\uC5C4\uC744 \uB178\uB9AC\uB294 \uAD6C\uC870\uC640 \uCD1D\uBCF4\uC218\xB7\uC6D4 \uBD84\uBC30\xB7\uC138\uAE08, \uADF8\uB9AC\uACE0 \uC0C1\uC2B9 \uC5EC\uB825\uC744 \uB0B4\uC8FC\uB294 \uD2B8\uB808\uC774\uB4DC\uC624\uD504\uB97C \uC815\uB9AC\uD588\uC2B5\uB2C8\uB2E4.",
+  heroTagline: "\uBBF8\uAD6D \uBC30\uB2F9 100 \uC9C0\uC218\uB97C \uB4E4\uACE0 S&P500 \uCF5C\uC635\uC158\uC744 \uD314\uC544, \uC5F0 10% \uD504\uB9AC\uBBF8\uC5C4\uC744 \uBAA9\uD45C\uB85C \uB9E4\uB2EC \uBD84\uBC30\uD558\uB294 \uAD6D\uB0B4 \uC0C1\uC7A5 \uCEE4\uBC84\uB4DC\uCF5C ETF",
+  sections: [
+    {
+      id: "overview",
+      navLabel: "\uAC1C\uC694",
+      heading: "KODEX \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C, \uC5B4\uB5BB\uAC8C \uC6C0\uC9C1\uC774\uB098",
+      paragraphs: [
+        "{{koreanName}}(\uC885\uBAA9\uCF54\uB4DC 483290)\uC740 \uC0BC\uC131\uC790\uC0B0\uC6B4\uC6A9\uC774 2024\uB144 5\uC6D4 28\uC77C \uC0C1\uC7A5\uD55C ETF\uC785\uB2C8\uB2E4. \uAE30\uCD08\uC9C0\uC218\uB294 Dow Jones U.S. Dividend 100 10% Premium Covered Call \uC9C0\uC218\uB85C, SCHD\uAC00 \uB530\uB974\uB294 \uBBF8\uAD6D \uBC30\uB2F9 100 \uC9C0\uC218\uC758 \uC885\uBAA9\uC744 \uADF8\uB300\uB85C \uB4E4\uACE0 \uCF5C\uC635\uC158\uC744 \uD30C\uB294 \uC804\uB7B5\uC744 \uC9C0\uC218\uB85C \uB9CC\uB4E0 \uAC83\uC785\uB2C8\uB2E4.",
+        "\uD314\uC544 \uB118\uAE30\uB294 \uCF5C\uC635\uC158\uC758 \uAE30\uCD08\uC790\uC0B0\uC740 S&P500 \uC9C0\uC218\uC785\uB2C8\uB2E4. 2026\uB144 12\uC6D4 10\uC77C \uAE30\uC900 \uBCF4\uC720 \uB0B4\uC5ED\uC5D0\uB3C4 \uBC30\uB2F9\uC8FC 98\uC885\uBAA9\uACFC \uD568\uAED8 S&P500 \uCF5C\uC635\uC158 \uB9E4\uB3C4 \uD3EC\uC9C0\uC158\uC774 \uC788\uC2B5\uB2C8\uB2E4. \uC635\uC158\uC744 \uD314\uC544 \uBC1B\uC740 \uD504\uB9AC\uBBF8\uC5C4\uC73C\uB85C \uC5F0 10%\uB97C \uB9CC\uB4DC\uB294 \uAC83\uC774 \uBAA9\uD45C\uC774\uACE0, \uC774 \uD504\uB9AC\uBBF8\uC5C4\uC774 \uBC30\uB2F9\uACFC \uD569\uCCD0\uC838 \uB9E4\uB2EC \uBD84\uBC30\uAE08\uC774 \uB429\uB2C8\uB2E4.",
+        "\uC774 \uC2DC\uBBAC\uB808\uC774\uD130\uC758 \uACC4\uC0B0 \uD504\uB9AC\uC14B\uC740 \uD604\uC7AC\uAC00 {{initialPrice}}, \uBD84\uBC30\uC728 {{dividendYield}}, {{frequencyLabel}} \uC9C0\uAE09\uC744 \uAE30\uC900\uC73C\uB85C \uD569\uB2C8\uB2E4."
+      ],
+      stat: {
+        label: "\uC804\uB7B5",
+        value: "\uBBF8\uAD6D \uBC30\uB2F9 100 + S&P500 \uCF5C\uC635\uC158 \uB9E4\uB3C4",
+        caption: "\uC635\uC158 \uD504\uB9AC\uBBF8\uC5C4 \uC5F0 10% \uBAA9\uD45C(\uAE30\uCD08\uC9C0\uC218 \uC774\uB984\uC5D0 \uB098\uC624\uB294 \uBAA9\uD45C\uCE58)"
+      }
+    },
+    {
+      id: "dividend-yield",
+      navLabel: "\uBD84\uBC30\uC728",
+      heading: "\uBD84\uBC30\uC728 {{dividendYield}}, \uBC30\uB2F9\uBCF4\uB2E4 \uC635\uC158 \uD504\uB9AC\uBBF8\uC5C4\uC774 \uD06C\uB2E4",
+      paragraphs: [
+        "\uBD84\uBC30\uC728 {{dividendYield}}\uB294 \uAC19\uC740 \uC9C0\uC218\uB97C \uADF8\uB0E5 \uB530\uB974\uB294 TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uBCF4\uB2E4 \uBA87 \uBC30 \uB192\uC2B5\uB2C8\uB2E4. \uCC28\uC774\uB294 \uAC70\uC758 \uC804\uBD80 \uC635\uC158 \uD504\uB9AC\uBBF8\uC5C4\uC5D0\uC11C \uB098\uC635\uB2C8\uB2E4. \uC8FC\uC2DD\uC774 \uC8FC\uB294 \uBC30\uB2F9\uC740 \uAC19\uACE0, \uCF5C\uC635\uC158\uC744 \uD310 \uB300\uAC00\uAC00 \uC5B9\uD799\uB2C8\uB2E4.",
+        '"\uD0C0\uAC9F 10%"\uB294 \uBAA9\uD45C\uC774\uC9C0 \uC57D\uC18D\uC774 \uC544\uB2D9\uB2C8\uB2E4. \uC635\uC158 \uAC00\uACA9\uC740 \uC2DC\uC7A5 \uBCC0\uB3D9\uC131\uC5D0 \uB530\uB77C \uB2EC\uB77C\uC9C0\uBBC0\uB85C \uC2E4\uC81C\uB85C \uBC1B\uB294 \uD504\uB9AC\uBBF8\uC5C4\uB3C4 \uB2EC\uB9C8\uB2E4 \uBC14\uB01D\uB2C8\uB2E4.',
+        "\uBD84\uBC30\uC728\uC774 \uB192\uB2E4\uACE0 \uCD1D\uC218\uC775\uC774 \uB192\uC740 \uAC83\uC740 \uC544\uB2D9\uB2C8\uB2E4. \uD504\uB9AC\uBBF8\uC5C4\uC744 \uBC1B\uB294 \uB300\uC2E0 \uC8FC\uAC00\uAC00 \uD06C\uAC8C \uC624\uB97C \uB54C\uC758 \uC0C1\uC2B9\uBD84\uC744 \uC635\uC158\uC744 \uC0B0 \uCABD\uC5D0 \uB0B4\uC8FC\uAE30 \uB54C\uBB38\uC785\uB2C8\uB2E4."
+      ],
+      stat: {
+        label: "\uBD84\uBC30\uC728(\uC138\uC804)",
+        value: "{{dividendYield}}",
+        caption: "\uC2DC\uBBAC\uB808\uC774\uD130 \uACC4\uC0B0 \uD504\uB9AC\uC14B \uAE30\uC900 \u2014 \uC635\uC158 \uD504\uB9AC\uBBF8\uC5C4 \uBE44\uC911\uC774 \uCEE4 \uBCC0\uB3D9\uC774 \uD07D\uB2C8\uB2E4"
+      }
+    },
+    {
+      id: "dividend-growth",
+      navLabel: "\uBD84\uBC30 \uC131\uC7A5",
+      heading: "\uC65C \uBD84\uBC30 \uC131\uC7A5\uB960\uC774 {{dividendGrowth}}\uC778\uAC00",
+      paragraphs: [
+        "\uC774 \uC2DC\uBBAC\uB808\uC774\uD130\uC758 \uBD84\uBC30 \uC131\uC7A5\uB960 {{dividendGrowth}}\uB294 \uAD00\uCE21\uD55C \uAC12\uC774 \uC544\uB2D9\uB2C8\uB2E4. \uAE30\uB300 \uCD1D\uC218\uC775\uB960 {{expectedTotalReturn}}\uC5D0\uC11C \uBD84\uBC30\uC728\uC744 \uBE80 \uACC4\uC0B0 \uAC00\uC815\uC785\uB2C8\uB2E4. \uBD84\uBC30\uC728\uC774 \uAE30\uB300 \uCD1D\uC218\uC775\uB960\uBCF4\uB2E4 \uB192\uC73C\uBA74 \uADF8 \uCC28\uC774\uB9CC\uD07C \uC8FC\uAC00(\uC640 \uBD84\uBC30\uAE08)\uAC00 \uC904\uC5B4\uB4E0\uB2E4\uACE0 \uBCF4\uB294 \uC148\uC785\uB2C8\uB2E4.",
+        "\uBC1B\uC740 \uBD84\uBC30\uAE08\uC744 \uC4F0\uAE30\uB9CC \uD558\uBA74 \uC6D0\uAE08\uC774 \uC11C\uC11C\uD788 \uC904 \uC218 \uC788\uACE0, \uBD84\uBC30\uAE08\uC744 \uB2E4\uC2DC \uC0AC\uB294 \uB370 \uC4F0\uBA74 \uBCF4\uC720 \uC218\uB7C9\uC774 \uB298\uC5B4\uB0A9\uB2C8\uB2E4. \uC774 \uC0C1\uD488\uC740 \uB298\uC5B4\uB098\uB294 \uBC30\uB2F9\uC774 \uC544\uB2C8\uB77C \uC9C0\uAE08\uC758 \uD604\uAE08\uD750\uB984\uC744 \uC0AC\uB294 \uC0C1\uD488\uC785\uB2C8\uB2E4."
+      ]
+    },
+    {
+      id: "expense-ratio",
+      navLabel: "\uCD1D\uBCF4\uC218",
+      heading: "\uCD1D\uBCF4\uC218 \uC5F0 0.39%",
+      paragraphs: [
+        "\uCD1D\uBCF4\uC218\uB294 \uC5F0 0.39%\uC785\uB2C8\uB2E4. \uAC19\uC740 \uC9C0\uC218\uB97C \uADF8\uB300\uB85C \uB530\uB974\uB294 \uAD6D\uB0B4 \uC0C1\uD488(\uC5F0 0.01% \uC218\uC900)\uBCF4\uB2E4 \uB192\uC740\uB370, \uB9E4\uB2EC \uC635\uC158\uC744 \uC0C8\uB85C \uD30C\uB294 \uC6B4\uC6A9\uC774 \uB354\uD574\uC9C0\uAE30 \uB54C\uBB38\uC785\uB2C8\uB2E4.",
+        "\uAE30\uD0C0 \uBE44\uC6A9\uC744 \uD3EC\uD568\uD55C \uC2E4\uC81C \uBD80\uB2F4\uB960(TER)\uC740 \uC774 \uD398\uC774\uC9C0\uC5D0\uC11C \uD655\uC778\uD558\uC9C0 \uBABB\uD574 \uC801\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4."
+      ],
+      stat: {
+        label: "\uCD1D\uBCF4\uC218",
+        value: "\uC5F0 0.39%",
+        caption: "2026-12-11 \uD655\uC778 \u2014 \uAE30\uD0C0 \uBE44\uC6A9 \uBCC4\uB3C4"
+      }
+    },
+    {
+      id: "who-and-tradeoffs",
+      navLabel: "\uC801\uD569\uC131\xB7\uD2B8\uB808\uC774\uB4DC\uC624\uD504",
+      heading: "\uD070 \uC6D4 \uBD84\uBC30\uAE08\uACFC \uB0B4\uC8FC\uB294 \uC0C1\uC2B9\uBD84",
+      paragraphs: [
+        "\uC774 ETF\uB294 \uB9E4\uB2EC \uB4E4\uC5B4\uC624\uB294 \uD604\uAE08 \uC790\uCCB4\uAC00 \uBAA9\uC801\uC778 \uC0AC\uB78C, \uC6D0\uD654\uB85C \uAD6D\uB0B4 \uACC4\uC88C(\uC5F0\uAE08\uC800\uCD95\xB7ISA \uB4F1)\uC5D0\uC11C \uCEE4\uBC84\uB4DC\uCF5C \uC18C\uB4DD\uC744 \uBC1B\uACE0 \uC2F6\uC740 \uC0AC\uB78C\uC5D0\uAC8C \uB9DE\uC2B5\uB2C8\uB2E4.",
+        "\uD3EC\uAE30\uD558\uB294 \uAC83\uC744 \uBA3C\uC800 \uC54C\uC544\uC57C \uD569\uB2C8\uB2E4. \uCCAB\uC9F8, \uAC15\uD55C \uC0C1\uC2B9\uC7A5\uC5D0\uC11C\uB294 \uCF5C\uC635\uC158\uC744 \uD310 \uB9CC\uD07C \uC0C1\uC2B9\uBD84\uC744 \uB0B4\uC918 \uAC19\uC740 \uC9C0\uC218\uB97C \uADF8\uB0E5 \uB4E4\uACE0 \uC788\uC744 \uB54C\uBCF4\uB2E4 \uB4A4\uCC98\uC9C8 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uB458\uC9F8, \uBD84\uBC30\uAE08\uC774 \uC635\uC158 \uAC00\uACA9\uC5D0 \uB530\uB77C \uB2EC\uB9C8\uB2E4 \uC624\uB974\uB0B4\uB9BD\uB2C8\uB2E4. \uC14B\uC9F8, \uD558\uB77D\uC7A5\uC5D0\uC11C\uB294 \uD504\uB9AC\uBBF8\uC5C4\uC774 \uC190\uC2E4\uC744 \uC870\uAE08 \uB35C\uC5B4 \uC904 \uBFD0 \uB9C9\uC544 \uC8FC\uC9C0\uB294 \uC54A\uC2B5\uB2C8\uB2E4. \uB137\uC9F8, \uC6D0\uD654\uB85C \uC0AC\uB3C4 \uBBF8\uAD6D \uC8FC\uC2DD\uC774\uB77C \uD658\uC728 \uBCC0\uB3D9\uC774 \uD568\uAED8 \uB4E4\uC5B4\uC635\uB2C8\uB2E4.",
+        "\uBD84\uBC30\uAE08\uBCF4\uB2E4 \uC131\uC7A5\uC744 \uB354 \uB0A8\uAE30\uACE0 \uC2F6\uB2E4\uBA74 \uAC19\uC740 \uC9C0\uC218\uC758 TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4(458730), \uBAA9\uD45C \uD504\uB9AC\uBBF8\uC5C4\uC774 \uC5F0 7%\uB85C \uB0AE\uC740 TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C2\uD638(458760), \uBBF8\uAD6D \uC0C1\uC7A5 \uCEE4\uBC84\uB4DC\uCF5C\uC778 JEPI\uC640 \uBE44\uAD50\uD574 \uBCF4\uC138\uC694."
+      ]
+    }
+  ],
+  faqs: [
+    {
+      question: "KODEX \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C \uBD84\uBC30\uC728\uC740 \uC5BC\uB9C8\uC778\uAC00\uC694?",
+      answer: "\uC774 \uC2DC\uBBAC\uB808\uC774\uD130\uC758 \uACC4\uC0B0 \uD504\uB9AC\uC14B \uAE30\uC900 \uBD84\uBC30\uC728(\uC138\uC804)\uC740 {{dividendYield}}\uC785\uB2C8\uB2E4. \uB300\uBD80\uBD84\uC774 \uC635\uC158 \uD504\uB9AC\uBBF8\uC5C4\uC774\uB77C \uC2DC\uC7A5 \uBCC0\uB3D9\uC131\uC5D0 \uB530\uB77C \uB2EC\uB77C\uC9D1\uB2C8\uB2E4."
+    },
+    {
+      question: "\uD0C0\uAC9F 10%\uB294 \uBB34\uC2A8 \uB73B\uC778\uAC00\uC694?",
+      answer: "\uCF5C\uC635\uC158\uC744 \uD314\uC544 \uBC1B\uB294 \uD504\uB9AC\uBBF8\uC5C4\uC73C\uB85C \uC5F0 10%\uB97C \uB9CC\uB4DC\uB294 \uAC83\uC744 \uBAA9\uD45C\uB85C \uD55C\uB2E4\uB294 \uB73B\uC785\uB2C8\uB2E4. \uBAA9\uD45C\uCE58\uC77C \uBFD0 \uBCF4\uC7A5\uB41C \uC218\uC775\uB960\uC774 \uC544\uB2C8\uBA70, \uC8FC\uAC00 \uC0C1\uC2B9\uBD84 \uC77C\uBD80\uB97C \uB0B4\uC8FC\uB294 \uB300\uAC00\uB85C \uBC1B\uB294 \uB3C8\uC785\uB2C8\uB2E4."
+    },
+    {
+      question: "SCHD\uC640 \uBB34\uC5C7\uC774 \uB2E4\uB978\uAC00\uC694?",
+      answer: "\uB2F4\uB294 \uC8FC\uC2DD\uC740 \uAC19\uC740 \uACC4\uC5F4\uC758 \uBBF8\uAD6D \uBC30\uB2F9 100 \uC9C0\uC218 \uC885\uBAA9\uC774\uC9C0\uB9CC, \uC774 ETF\uB294 S&P500 \uCF5C\uC635\uC158\uC744 \uD314\uC544 \uBD84\uBC30\uAE08\uC744 \uD0A4\uC6C1\uB2C8\uB2E4. \uADF8 \uB300\uAC00\uB85C \uC8FC\uAC00 \uC0C1\uC2B9\uBD84 \uC77C\uBD80\uB97C \uB0B4\uC8FC\uACE0 \uBD84\uBC30\uAE08\uC774 \uB9E4\uB2EC \uCD9C\uB801\uC785\uB2C8\uB2E4. \uC0C1\uC7A5 \uC2DC\uC7A5(\uD55C\uAD6D)\uACFC \uD1B5\uD654(\uC6D0), \uC138\uAE08\uB3C4 \uB2E4\uB985\uB2C8\uB2E4."
+    },
+    {
+      question: "\uBD84\uBC30\uAE08\uC740 \uC5B8\uC81C \uBC1B\uB098\uC694?",
+      answer: "\uB9E4\uC6D4 \uBD84\uBC30\uD558\uBA70 \uBD84\uBC30 \uAE30\uC900\uC77C\uC740 \uB9E4\uC6D4 \uB9C8\uC9C0\uB9C9 \uC601\uC5C5\uC77C\uC785\uB2C8\uB2E4(\uADF8\uB0A0\uC774 \uC601\uC5C5\uC77C\uC774 \uC544\uB2C8\uBA74 \uC9C1\uC804 \uC601\uC5C5\uC77C). \uC815\uD655\uD55C \uC9C0\uAE09\uC77C\uC740 \uC6B4\uC6A9\uC0AC \uBD84\uBC30 \uACF5\uC9C0\uC5D0\uC11C \uD655\uC778\uD574 \uC8FC\uC138\uC694."
+    },
+    {
+      question: "\uCD1D\uBCF4\uC218\uB294 \uC5BC\uB9C8\uC778\uAC00\uC694?",
+      answer: "\uCD1D\uBCF4\uC218\uB294 \uC5F0 0.39%\uC785\uB2C8\uB2E4. \uB9E4\uB2EC \uC635\uC158\uC744 \uC6B4\uC6A9\uD558\uB294 \uBE44\uC6A9\uC774 \uB4E4\uC5B4 \uC788\uC5B4 \uAC19\uC740 \uC9C0\uC218\uB97C \uADF8\uB300\uB85C \uB530\uB974\uB294 ETF\uBCF4\uB2E4 \uB192\uC2B5\uB2C8\uB2E4."
+    },
+    {
+      question: "\uC6D0\uAE08 \uC190\uC2E4 \uC704\uD5D8\uC774 \uC788\uB098\uC694?",
+      answer: "\uC788\uC2B5\uB2C8\uB2E4. \uBD84\uBC30\uC728\uC774 \uB192\uC544\uB3C4 \uC6D0\uAE08\uC740 \uBCF4\uC7A5\uB418\uC9C0 \uC54A\uACE0, \uD558\uB77D\uC7A5\uC5D0\uC11C\uB294 \uC8FC\uAC00\uAC00 \uD568\uAED8 \uB0B4\uB824\uAC11\uB2C8\uB2E4. \uC635\uC158 \uD504\uB9AC\uBBF8\uC5C4\uC740 \uC190\uC2E4\uC744 \uC870\uAE08 \uB35C\uC5B4 \uC904 \uBFD0 \uB9C9\uC544 \uC8FC\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."
+    }
+  ],
+  reference: {
+    trackedIndex: "Dow Jones U.S. Dividend 100 10% Premium Covered Call Index (TR)",
+    inceptionYear: 2024,
+    expenseRatioPercent: 0.39,
+    holdingsCountApprox: 98,
+    paymentMonthsNote: "\uB9E4\uC6D4 \uBD84\uBC30 \u2014 \uBD84\uBC30 \uAE30\uC900\uC77C\uC740 \uB9E4\uC6D4 \uB9C8\uC9C0\uB9C9 \uC601\uC5C5\uC77C(\uC601\uC5C5\uC77C\uC774 \uC544\uB2C8\uBA74 \uC9C1\uC804 \uC601\uC5C5\uC77C)",
+    asOfNote: "\uAE30\uCD08\uC9C0\uC218\xB7\uC0C1\uC7A5\uC77C(2024-05-28)\xB7\uCD1D\uBCF4\uC218(\uC5F0 0.39%)\xB7\uBD84\uBC30 \uAE30\uC900\uC77C\xB7\uC804\uB7B5(S&P500 \uCF5C\uC635\uC158 \uB9E4\uB3C4\uB85C \uC5F0 10% \uD504\uB9AC\uBBF8\uC5C4 \uBAA9\uD45C)\xB7\uBCF4\uC720 \uB0B4\uC5ED(\uBC30\uB2F9\uC8FC 98\uC885\uBAA9 + S&P500 \uCF5C\uC635\uC158, 2026-12-10 \uAE30\uC900)\uC740 \uB124\uC774\uBC84 \uAE08\uC735 ETF \uC815\uBCF4\uC640 FunETF\uB85C 2026-12-11 \uD655\uC778\uD588\uC2B5\uB2C8\uB2E4. \uC6B4\uC6A9\uC0AC \uACF5\uC2DD \uD398\uC774\uC9C0\uB294 \uC77D\uC9C0 \uBABB\uD588\uACE0, \uD569\uC131\uCD1D\uBCF4\uC218(TER)\uB294 \uD655\uC778\uD558\uC9C0 \uBABB\uD574 \uC801\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4. \uBD84\uBC30\uC728\xB7\uC131\uC7A5\uB960\xB7\uAE30\uB300\uC218\uC775\uB960\uC740 \uC2DC\uBBAC\uB808\uC774\uD130 \uACC4\uC0B0 \uD504\uB9AC\uC14B\uC744 \uADF8\uB300\uB85C \uB530\uB985\uB2C8\uB2E4."
+  },
+  relatedTickers: [
+    { ticker: "458730.KS", relationLabel: "\uAC19\uC740 \uC9C0\uC218\uB97C \uC635\uC158 \uC5C6\uC774 \uB2F4\uC73C\uB824\uBA74" },
+    { ticker: "458760.KS", relationLabel: "\uBAA9\uD45C \uD504\uB9AC\uBBF8\uC5C4\uC774 \uC5F0 7%\uC778 \uAD6D\uB0B4 \uCEE4\uBC84\uB4DC\uCF5C" },
+    { ticker: "JEPI", relationLabel: "\uBBF8\uAD6D \uC0C1\uC7A5 \uCEE4\uBC84\uB4DC\uCF5C\uACFC \uBE44\uAD50\uD558\uB824\uBA74" },
+    { ticker: "SCHD", relationLabel: "\uAC19\uC740 \uC9C0\uC218\uC758 \uBBF8\uAD6D \uC0C1\uC7A5 \uC6D0\uC870" }
+  ],
+  disclaimer: "\uC774 \uD398\uC774\uC9C0\uB294 \uC815\uBCF4 \uC81C\uACF5\uC744 \uBAA9\uC801\uC73C\uB85C \uD558\uBA70 \uD22C\uC790 \uC790\uBB38\uC774 \uC544\uB2D9\uB2C8\uB2E4. \uBD84\uBC30\uC728\xB7\uC8FC\uAC00\xB7\uCD1D\uBCF4\uC218\xB7\uC138\uC81C\xB7\uD658\uC728\uC740 \uC2DC\uC7A5 \uC0C1\uD669\uACFC \uC815\uCC45\uC5D0 \uB530\uB77C \uBC14\uB014 \uC218 \uC788\uACE0, \uC635\uC158 \uD504\uB9AC\uBBF8\uC5C4 \uBE44\uC911\uC774 \uD070 \uBD84\uBC30\uAE08\uC740 \uD2B9\uD788 \uBCC0\uB3D9\uC774 \uD074 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uACFC\uAC70 \uC131\uACFC\uAC00 \uBBF8\uB798 \uC218\uC775\uC744 \uBCF4\uC7A5\uD558\uC9C0 \uC54A\uC73C\uBA70, \uC6D0\uAE08 \uC190\uC2E4\uC774 \uBC1C\uC0DD\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uD22C\uC790 \uD310\uB2E8\uACFC \uADF8 \uACB0\uACFC\uC5D0 \uB300\uD55C \uCC45\uC784\uC740 \uD22C\uC790\uC790 \uBCF8\uC778\uC5D0\uAC8C \uC788\uC2B5\uB2C8\uB2E4.",
+  contentUpdatedAt: "2026-12-11"
+};
+
+// shared/constants/tickers/458760.ts
+var KR458760_TICKER_CONTENT = {
+  ticker: "458760.KS",
+  slug: "458760",
+  categoryIds: ["covered-call", "korea-listed"],
+  metaTitle: "TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C2\uD638(458760) \uBD84\uBC30\uC728\xB7\uC804\uB7B5\xB7\uCD1D\uBCF4\uC218 (\uC61B \uBBF8\uAD6D\uBC30\uB2F9+7%\uD504\uB9AC\uBBF8\uC5C4)",
+  metaDescription: "TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C2\uD638(458760, \uC61B TIGER \uBBF8\uAD6D\uBC30\uB2F9+7%\uD504\uB9AC\uBBF8\uC5C4\uB2E4\uC6B0\uC874\uC2A4)\uC758 \uC5F0 7% \uD504\uB9AC\uBBF8\uC5C4 \uBAA9\uD45C \uAD6C\uC870\uC640 \uCD1D\uBCF4\uC218\xB7\uC6D4 \uBD84\uBC30\xB7\uC138\uAE08, 10% \uBAA9\uD45C \uC0C1\uD488\uACFC\uC758 \uCC28\uC774\uB97C \uC815\uB9AC\uD588\uC2B5\uB2C8\uB2E4.",
+  heroTagline: "\uBBF8\uAD6D \uBC30\uB2F9 100 \uC9C0\uC218\uB97C \uB4E4\uACE0 \uC5F0 7% \uD504\uB9AC\uBBF8\uC5C4\uB9CC \uBAA9\uD45C\uB85C \uCF5C\uC635\uC158\uC744 \uD314\uC544, \uC0C1\uC2B9 \uC5EC\uB825\uC744 \uC870\uAE08 \uB354 \uB0A8\uAE30\uB294 \uAD6D\uB0B4 \uC0C1\uC7A5 \uCEE4\uBC84\uB4DC\uCF5C ETF",
+  sections: [
+    {
+      id: "overview",
+      navLabel: "\uAC1C\uC694",
+      heading: "TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C2\uD638, \uC5B4\uB5A4 \uC0C1\uD488\uC778\uAC00",
+      paragraphs: [
+        '{{koreanName}}(\uC885\uBAA9\uCF54\uB4DC 458760)\uB294 \uBBF8\uB798\uC5D0\uC14B\uC790\uC0B0\uC6B4\uC6A9\uC774 2023\uB144 6\uC6D4 20\uC77C \uC0C1\uC7A5\uD55C ETF\uC785\uB2C8\uB2E4. \uC0C1\uC7A5 \uB54C \uC774\uB984\uC740 "TIGER \uBBF8\uAD6D\uBC30\uB2F9+7%\uD504\uB9AC\uBBF8\uC5C4\uB2E4\uC6B0\uC874\uC2A4"\uC600\uACE0, 2024\uB144 9\uC6D4 \uCEE4\uBC84\uB4DC\uCF5C ETF \uC774\uB984 \uADDC\uCE59\uC774 \uBC14\uB00C\uBA74\uC11C \uC9C0\uAE08 \uC774\uB984\uC774 \uB410\uC2B5\uB2C8\uB2E4.',
+        "\uAE30\uCD08\uC9C0\uC218\uB294 DowJones U.S. Dividend 100 7% Premium Covered Call \uC9C0\uC218\uC785\uB2C8\uB2E4. SCHD\uAC00 \uB530\uB974\uB294 \uBBF8\uAD6D \uBC30\uB2F9 100 \uC9C0\uC218\uC758 \uC885\uBAA9\uC744 \uB2F4\uACE0, S&P500 \uC9C0\uC218 \uCF5C\uC635\uC158\uC744 \uD314\uC544 \uC5F0 7% \uD504\uB9AC\uBBF8\uC5C4\uC744 \uB9CC\uB4DC\uB294 \uAC83\uC774 \uBAA9\uD45C\uC785\uB2C8\uB2E4. 2026\uB144 12\uC6D4 10\uC77C \uAE30\uC900 \uBCF4\uC720 \uB0B4\uC5ED\uC5D0\uB3C4 \uBC30\uB2F9\uC8FC 98\uC885\uBAA9\uACFC S&P500 \uCF5C\uC635\uC158 \uB9E4\uB3C4 \uD3EC\uC9C0\uC158\uC774 \uC788\uC2B5\uB2C8\uB2E4.",
+        "\uC774 \uC2DC\uBBAC\uB808\uC774\uD130\uC758 \uACC4\uC0B0 \uD504\uB9AC\uC14B\uC740 \uD604\uC7AC\uAC00 {{initialPrice}}, \uBD84\uBC30\uC728 {{dividendYield}}, {{frequencyLabel}} \uC9C0\uAE09\uC744 \uAE30\uC900\uC73C\uB85C \uD569\uB2C8\uB2E4."
+      ],
+      stat: {
+        label: "\uBAA9\uD45C \uD504\uB9AC\uBBF8\uC5C4",
+        value: "\uC5F0 7%",
+        caption: "\uAE30\uCD08\uC9C0\uC218 \uC774\uB984\uC5D0 \uB098\uC624\uB294 \uBAA9\uD45C\uCE58 \u2014 \uBCF4\uC7A5\uB41C \uC218\uC775\uB960\uC774 \uC544\uB2D9\uB2C8\uB2E4"
+      }
+    },
+    {
+      id: "target-premium",
+      navLabel: "7% vs 10%",
+      heading: "\uBAA9\uD45C \uD504\uB9AC\uBBF8\uC5C4 7%\uC640 10%, \uBB34\uC5C7\uC774 \uB2E4\uB978\uAC00",
+      paragraphs: [
+        "\uAC19\uC740 \uBBF8\uAD6D \uBC30\uB2F9 100 \uC9C0\uC218\uB97C \uB2F4\uB294 \uAD6D\uB0B4 \uCEE4\uBC84\uB4DC\uCF5C\uC774\uB77C\uB3C4 \uBAA9\uD45C \uD504\uB9AC\uBBF8\uC5C4\uC774 \uB2E4\uB985\uB2C8\uB2E4. KODEX \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C(483290)\uC740 \uC5F0 10%, \uC774 \uC0C1\uD488\uC740 \uC5F0 7%\uB97C \uBAA9\uD45C\uB85C \uD569\uB2C8\uB2E4.",
+        "\uBAA9\uD45C \uD504\uB9AC\uBBF8\uC5C4\uC774 \uB0AE\uC73C\uBA74 \uCF5C\uC635\uC158\uC744 \uB35C \uD314\uC544\uB3C4 \uB429\uB2C8\uB2E4. \uADF8\uB9CC\uD07C \uC9C0\uAE08 \uBC1B\uB294 \uBD84\uBC30\uAE08\uC740 \uC791\uC544\uC9C0\uC9C0\uB9CC, \uC8FC\uAC00\uAC00 \uC624\uB97C \uB54C \uB0B4\uC8FC\uB294 \uC0C1\uC2B9\uBD84\uB3C4 \uC904\uC5B4\uB4ED\uB2C8\uB2E4. \uBD84\uBC30\uAE08\uACFC \uC131\uC7A5 \uC0AC\uC774\uC5D0\uC11C \uAC00\uC6B4\uB370\uCBE4\uC744 \uACE0\uB978 \uC0C1\uD488\uC785\uB2C8\uB2E4.",
+        "\uC5B4\uB290 \uCABD\uC774 \uB098\uC740\uC9C0\uB294 \uC815\uD574\uC838 \uC788\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uC9C0\uAE08 \uBC1B\uB294 \uD604\uAE08\uC774 \uB354 \uC911\uC694\uD558\uBA74 \uBAA9\uD45C\uAC00 \uB192\uC740 \uCABD, \uAE38\uAC8C \uBCF4\uC720\uD558\uBA70 \uC8FC\uAC00 \uC0C1\uC2B9\uB3C4 \uC77C\uBD80 \uB204\uB9AC\uACE0 \uC2F6\uC73C\uBA74 \uBAA9\uD45C\uAC00 \uB0AE\uC740 \uCABD\uC774 \uB9DE\uC2B5\uB2C8\uB2E4."
+      ]
+    },
+    {
+      id: "dividend-yield",
+      navLabel: "\uBD84\uBC30\uC728",
+      heading: "\uBD84\uBC30\uC728 {{dividendYield}}, \uBC30\uB2F9\uC5D0 \uC635\uC158 \uD504\uB9AC\uBBF8\uC5C4\uC744 \uB354\uD55C \uAC12",
+      paragraphs: [
+        "\uBD84\uBC30\uC728\uC740 {{dividendYield}} \uC548\uD30E\uC785\uB2C8\uB2E4. \uC8FC\uC2DD\uC774 \uC8FC\uB294 \uBC30\uB2F9\uC5D0 \uC635\uC158 \uD504\uB9AC\uBBF8\uC5C4\uC774 \uB354\uD574\uC9C4 \uAC12\uC774\uB77C, \uC635\uC158 \uAC00\uACA9\uC774 \uBC14\uB00C\uB294 \uB370 \uB530\uB77C \uB2EC\uB9C8\uB2E4 \uB2EC\uB77C\uC9D1\uB2C8\uB2E4.",
+        "\uC774 \uC2DC\uBBAC\uB808\uC774\uD130\uC758 \uBD84\uBC30 \uC131\uC7A5\uB960 {{dividendGrowth}}\uB294 \uAD00\uCE21\uCE58\uAC00 \uC544\uB2C8\uB77C \uAE30\uB300 \uCD1D\uC218\uC775\uB960 {{expectedTotalReturn}}\uC5D0\uC11C \uBD84\uBC30\uC728\uC744 \uBE80 \uACC4\uC0B0 \uAC00\uC815\uC785\uB2C8\uB2E4. \uBC1B\uC740 \uBD84\uBC30\uAE08\uC744 \uC4F0\uAE30\uB9CC \uD558\uBA74 \uC6D0\uAE08\uC774 \uC11C\uC11C\uD788 \uC904 \uC218 \uC788\uB2E4\uB294 \uB73B\uC73C\uB85C \uC77D\uC73C\uBA74 \uB429\uB2C8\uB2E4."
+      ],
+      stat: {
+        label: "\uBD84\uBC30\uC728(\uC138\uC804)",
+        value: "{{dividendYield}}",
+        caption: "\uC2DC\uBBAC\uB808\uC774\uD130 \uACC4\uC0B0 \uD504\uB9AC\uC14B \uAE30\uC900"
+      }
+    },
+    {
+      id: "expense-ratio",
+      navLabel: "\uCD1D\uBCF4\uC218",
+      heading: "\uCD1D\uBCF4\uC218 \uC5F0 0.39%",
+      paragraphs: [
+        "\uCD1D\uBCF4\uC218\uB294 \uC5F0 0.39%\uB85C, \uC635\uC158\uC744 \uC6B4\uC6A9\uD558\uC9C0 \uC54A\uB294 \uAC19\uC740 \uC9C0\uC218 \uC0C1\uD488\uBCF4\uB2E4 \uB192\uC2B5\uB2C8\uB2E4. \uAE30\uD0C0 \uBE44\uC6A9\uC744 \uD3EC\uD568\uD55C \uC2E4\uC81C \uBD80\uB2F4\uB960(TER)\uC740 \uC774 \uD398\uC774\uC9C0\uC5D0\uC11C \uD655\uC778\uD558\uC9C0 \uBABB\uD574 \uC801\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4."
+      ],
+      stat: {
+        label: "\uCD1D\uBCF4\uC218",
+        value: "\uC5F0 0.39%",
+        caption: "2026-12-11 \uD655\uC778 \u2014 \uAE30\uD0C0 \uBE44\uC6A9 \uBCC4\uB3C4"
+      }
+    },
+    {
+      id: "who-and-tradeoffs",
+      navLabel: "\uC801\uD569\uC131\xB7\uD2B8\uB808\uC774\uB4DC\uC624\uD504",
+      heading: "\uB204\uAD6C\uC5D0\uAC8C \uB9DE\uACE0, \uBB34\uC5C7\uC744 \uD3EC\uAE30\uD558\uB098",
+      paragraphs: [
+        "\uC774 ETF\uB294 \uB9E4\uB2EC \uBD84\uBC30\uAE08\uC744 \uBC1B\uACE0 \uC2F6\uC9C0\uB9CC \uC8FC\uAC00 \uC0C1\uC2B9\uC744 \uC804\uBD80 \uB0B4\uC8FC\uACE0 \uC2F6\uC9C0\uB294 \uC54A\uC740 \uC0AC\uB78C, \uC6D0\uD654\uB85C \uAD6D\uB0B4 \uACC4\uC88C\uC5D0\uC11C \uCEE4\uBC84\uB4DC\uCF5C \uC18C\uB4DD\uC744 \uBC1B\uACE0 \uC2F6\uC740 \uC0AC\uB78C\uC5D0\uAC8C \uB9DE\uC2B5\uB2C8\uB2E4.",
+        "\uD3EC\uAE30\uD558\uB294 \uAC83\uB3C4 \uC788\uC2B5\uB2C8\uB2E4. \uCCAB\uC9F8, \uCF5C\uC635\uC158\uC744 \uD30C\uB294 \uB9CC\uD07C \uAC15\uD55C \uC0C1\uC2B9\uC7A5\uC5D0\uC11C\uB294 \uAC19\uC740 \uC9C0\uC218\uB97C \uADF8\uB0E5 \uB4E4\uACE0 \uC788\uC744 \uB54C\uBCF4\uB2E4 \uB4A4\uCC98\uC9C8 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uB458\uC9F8, \uBD84\uBC30\uAE08\uC774 \uC635\uC158 \uAC00\uACA9\uC5D0 \uB530\uB77C \uC624\uB974\uB0B4\uB9BD\uB2C8\uB2E4. \uC14B\uC9F8, \uD558\uB77D\uC7A5\uC5D0\uC11C \uD504\uB9AC\uBBF8\uC5C4\uC740 \uC190\uC2E4\uC744 \uC870\uAE08 \uB35C\uC5B4 \uC904 \uBFD0\uC785\uB2C8\uB2E4. \uB137\uC9F8, \uBBF8\uAD6D \uC8FC\uC2DD\uC774\uB77C \uD658\uC728 \uBCC0\uB3D9\uC774 \uD568\uAED8 \uB4E4\uC5B4\uC635\uB2C8\uB2E4.",
+        "\uC635\uC158 \uC5C6\uC774 \uAC19\uC740 \uC9C0\uC218\uB97C \uB2F4\uC73C\uB824\uBA74 TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4(458730), \uBD84\uBC30\uAE08\uC744 \uB354 \uD0A4\uC6B0\uB824\uBA74 \uBAA9\uD45C 10%\uC758 KODEX \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C(483290), \uBBF8\uAD6D \uC0C1\uC7A5 \uCEE4\uBC84\uB4DC\uCF5C\uC740 JEPI\uC640 \uBE44\uAD50\uD574 \uBCF4\uC138\uC694."
+      ]
+    }
+  ],
+  faqs: [
+    {
+      question: "TIGER \uBBF8\uAD6D\uBC30\uB2F9+7%\uD504\uB9AC\uBBF8\uC5C4\uB2E4\uC6B0\uC874\uC2A4\uC640 \uAC19\uC740 \uC0C1\uD488\uC778\uAC00\uC694?",
+      answer: "\uB124, \uAC19\uC740 \uC0C1\uD488\uC785\uB2C8\uB2E4. 2024\uB144 9\uC6D4 \uCEE4\uBC84\uB4DC\uCF5C ETF \uC774\uB984 \uADDC\uCE59\uC774 \uBC14\uB00C\uBA74\uC11C TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C2\uD638\uB85C \uC774\uB984\uC774 \uBC14\uB00C\uC5C8\uC2B5\uB2C8\uB2E4. \uC885\uBAA9\uCF54\uB4DC(458760)\uB294 \uADF8\uB300\uB85C\uC785\uB2C8\uB2E4."
+    },
+    {
+      question: "\uBD84\uBC30\uC728\uC740 \uC5BC\uB9C8\uC778\uAC00\uC694?",
+      answer: "\uC774 \uC2DC\uBBAC\uB808\uC774\uD130\uC758 \uACC4\uC0B0 \uD504\uB9AC\uC14B \uAE30\uC900 \uBD84\uBC30\uC728(\uC138\uC804)\uC740 {{dividendYield}}\uC785\uB2C8\uB2E4. \uC635\uC158 \uD504\uB9AC\uBBF8\uC5C4\uC774 \uC11E\uC5EC \uC788\uC5B4 \uB2EC\uB9C8\uB2E4 \uB2EC\uB77C\uC9D1\uB2C8\uB2E4."
+    },
+    {
+      question: "483290(\uD0C0\uAC9F 10%)\uACFC \uBB34\uC5C7\uC774 \uB2E4\uB978\uAC00\uC694?",
+      answer: "\uB2F4\uB294 \uC9C0\uC218\uB294 \uAC19\uC740 \uACC4\uC5F4\uC774\uC9C0\uB9CC \uBAA9\uD45C \uD504\uB9AC\uBBF8\uC5C4\uC774 \uB2E4\uB985\uB2C8\uB2E4. \uC774 \uC0C1\uD488\uC740 \uC5F0 7%, 483290\uC740 \uC5F0 10%\uB97C \uBAA9\uD45C\uB85C \uD569\uB2C8\uB2E4. \uBAA9\uD45C\uAC00 \uB0AE\uC740 \uC774 \uC0C1\uD488\uC740 \uBD84\uBC30\uAE08\uC774 \uC791\uC740 \uB300\uC2E0 \uC8FC\uAC00 \uC0C1\uC2B9\uBD84\uC744 \uB35C \uB0B4\uC90D\uB2C8\uB2E4."
+    },
+    {
+      question: "\uBD84\uBC30\uAE08\uC740 \uC5B8\uC81C \uBC1B\uB098\uC694?",
+      answer: "\uB9E4\uC6D4 \uBD84\uBC30\uD558\uBA70 \uBD84\uBC30 \uAE30\uC900\uC77C\uC740 \uB9E4\uC6D4 \uB9C8\uC9C0\uB9C9 \uC601\uC5C5\uC77C\uC785\uB2C8\uB2E4. \uC815\uD655\uD55C \uC9C0\uAE09\uC77C\uC740 \uC6B4\uC6A9\uC0AC \uBD84\uBC30 \uACF5\uC9C0\uC5D0\uC11C \uD655\uC778\uD574 \uC8FC\uC138\uC694."
+    },
+    {
+      question: "\uCD1D\uBCF4\uC218\uB294 \uC5BC\uB9C8\uC778\uAC00\uC694?",
+      answer: "\uCD1D\uBCF4\uC218\uB294 \uC5F0 0.39%\uC785\uB2C8\uB2E4. \uAE30\uD0C0 \uBE44\uC6A9\uC740 \uB530\uB85C \uB4E4 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+    }
+  ],
+  reference: {
+    trackedIndex: "DowJones U.S. Dividend 100 7% Premium Covered Call Index (TR)",
+    inceptionYear: 2023,
+    expenseRatioPercent: 0.39,
+    holdingsCountApprox: 98,
+    paymentMonthsNote: "\uB9E4\uC6D4 \uBD84\uBC30 \u2014 \uBD84\uBC30 \uAE30\uC900\uC77C\uC740 \uB9E4\uC6D4 \uB9C8\uC9C0\uB9C9 \uC601\uC5C5\uC77C",
+    asOfNote: "\uD604\uC7AC \uC885\uBAA9\uBA85\xB7\uAE30\uCD08\uC9C0\uC218\xB7\uC0C1\uC7A5\uC77C(2023-06-20)\xB7\uCD1D\uBCF4\uC218(\uC5F0 0.39%)\xB7\uBD84\uBC30 \uAE30\uC900\uC77C\xB7\uBCF4\uC720 \uB0B4\uC5ED(\uBC30\uB2F9\uC8FC 98\uC885\uBAA9 + S&P500 \uCF5C\uC635\uC158, 2026-12-10 \uAE30\uC900)\uC740 \uB124\uC774\uBC84 \uAE08\uC735 ETF \uC815\uBCF4\uC640 FunETF\uB85C 2026-12-11 \uD655\uC778\uD588\uC2B5\uB2C8\uB2E4. \uC61B \uC774\uB984(TIGER \uBBF8\uAD6D\uBC30\uB2F9+7%\uD504\uB9AC\uBBF8\uC5C4\uB2E4\uC6B0\uC874\uC2A4)\uC5D0\uC11C 2024\uB144 9\uC6D4 \uAC1C\uBA85\uD588\uC2B5\uB2C8\uB2E4. \uC6B4\uC6A9\uC0AC \uACF5\uC2DD \uD398\uC774\uC9C0\uB294 \uC77D\uC9C0 \uBABB\uD588\uACE0, \uD569\uC131\uCD1D\uBCF4\uC218(TER)\uB294 \uC801\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4. \uBD84\uBC30\uC728\xB7\uC131\uC7A5\uB960\xB7\uAE30\uB300\uC218\uC775\uB960\uC740 \uC2DC\uBBAC\uB808\uC774\uD130 \uACC4\uC0B0 \uD504\uB9AC\uC14B\uC744 \uADF8\uB300\uB85C \uB530\uB985\uB2C8\uB2E4."
+  },
+  relatedTickers: [
+    { ticker: "483290.KS", relationLabel: "\uBAA9\uD45C \uD504\uB9AC\uBBF8\uC5C4\uC774 \uC5F0 10%\uC778 \uAD6D\uB0B4 \uCEE4\uBC84\uB4DC\uCF5C" },
+    { ticker: "458730.KS", relationLabel: "\uAC19\uC740 \uC9C0\uC218\uB97C \uC635\uC158 \uC5C6\uC774 \uB2F4\uC73C\uB824\uBA74" },
+    { ticker: "JEPI", relationLabel: "\uBBF8\uAD6D \uC0C1\uC7A5 \uCEE4\uBC84\uB4DC\uCF5C\uACFC \uBE44\uAD50\uD558\uB824\uBA74" },
+    { ticker: "SCHD", relationLabel: "\uAC19\uC740 \uC9C0\uC218\uC758 \uBBF8\uAD6D \uC0C1\uC7A5 \uC6D0\uC870" }
+  ],
+  disclaimer: "\uC774 \uD398\uC774\uC9C0\uB294 \uC815\uBCF4 \uC81C\uACF5\uC744 \uBAA9\uC801\uC73C\uB85C \uD558\uBA70 \uD22C\uC790 \uC790\uBB38\uC774 \uC544\uB2D9\uB2C8\uB2E4. \uBD84\uBC30\uC728\xB7\uC8FC\uAC00\xB7\uCD1D\uBCF4\uC218\xB7\uC138\uC81C\xB7\uD658\uC728\uC740 \uC2DC\uC7A5 \uC0C1\uD669\uACFC \uC815\uCC45\uC5D0 \uB530\uB77C \uBC14\uB014 \uC218 \uC788\uACE0, \uC635\uC158 \uD504\uB9AC\uBBF8\uC5C4 \uBE44\uC911\uC774 \uD070 \uBD84\uBC30\uAE08\uC740 \uD2B9\uD788 \uBCC0\uB3D9\uC774 \uD074 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uACFC\uAC70 \uC131\uACFC\uAC00 \uBBF8\uB798 \uC218\uC775\uC744 \uBCF4\uC7A5\uD558\uC9C0 \uC54A\uC73C\uBA70, \uC6D0\uAE08 \uC190\uC2E4\uC774 \uBC1C\uC0DD\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uD22C\uC790 \uD310\uB2E8\uACFC \uADF8 \uACB0\uACFC\uC5D0 \uB300\uD55C \uCC45\uC784\uC740 \uD22C\uC790\uC790 \uBCF8\uC778\uC5D0\uAC8C \uC788\uC2B5\uB2C8\uB2E4.",
+  contentUpdatedAt: "2026-12-11"
+};
+
+// shared/constants/tickers/441640.ts
+var KR441640_TICKER_CONTENT = {
+  ticker: "441640.KS",
+  slug: "441640",
+  categoryIds: ["covered-call", "korea-listed"],
+  metaTitle: "KODEX \uBBF8\uAD6D\uBC30\uB2F9\uCEE4\uBC84\uB4DC\uCF5C\uC561\uD2F0\uBE0C(441640) \uBD84\uBC30\uC728\xB7\uC804\uB7B5\xB7\uCD1D\uBCF4\uC218 (\uC61B \uBBF8\uAD6D\uBC30\uB2F9\uD504\uB9AC\uBBF8\uC5C4\uC561\uD2F0\uBE0C)",
+  metaDescription: "KODEX \uBBF8\uAD6D\uBC30\uB2F9\uCEE4\uBC84\uB4DC\uCF5C\uC561\uD2F0\uBE0C(441640, \uC61B KODEX \uBBF8\uAD6D\uBC30\uB2F9\uD504\uB9AC\uBBF8\uC5C4\uC561\uD2F0\uBE0C)\uAC00 \uBBF8\uAD6D \uBC30\uB2F9\uC8FC\uB97C \uC9C1\uC811 \uACE8\uB77C \uB2F4\uACE0 \uAC1C\uBCC4 \uC885\uBAA9 \uCF5C\uC635\uC158\uC744 \uD30C\uB294 \uC561\uD2F0\uBE0C \uAD6C\uC870\uC640 \uCD1D\uBCF4\uC218\xB7\uC6D4 \uBD84\uBC30\xB7\uC138\uAE08\uC744 \uC815\uB9AC\uD588\uC2B5\uB2C8\uB2E4.",
+  heroTagline: "\uC815\uD574\uC9C4 \uC9C0\uC218 \uB300\uC2E0 \uC6B4\uC6A9\uC5ED\uC774 \uBBF8\uAD6D \uBC30\uB2F9\uC8FC\uB97C \uACE0\uB974\uACE0, \uC885\uBAA9\uBCC4\uB85C \uCF5C\uC635\uC158\uC744 \uD314\uC544 \uB9E4\uB2EC \uBD84\uBC30\uD558\uB294 \uAD6D\uB0B4 \uC0C1\uC7A5 \uC561\uD2F0\uBE0C \uCEE4\uBC84\uB4DC\uCF5C ETF",
+  sections: [
+    {
+      id: "overview",
+      navLabel: "\uAC1C\uC694",
+      heading: "KODEX \uBBF8\uAD6D\uBC30\uB2F9\uCEE4\uBC84\uB4DC\uCF5C\uC561\uD2F0\uBE0C, \uBB34\uC5C7\uC774 \uB2E4\uB978\uAC00",
+      paragraphs: [
+        '{{koreanName}}(\uC885\uBAA9\uCF54\uB4DC 441640)\uB294 \uC0BC\uC131\uC790\uC0B0\uC6B4\uC6A9\uC774 2022\uB144 9\uC6D4 27\uC77C \uC0C1\uC7A5\uD55C \uC561\uD2F0\uBE0C ETF\uC785\uB2C8\uB2E4. \uC0C1\uC7A5 \uB54C \uC774\uB984\uC740 "KODEX \uBBF8\uAD6D\uBC30\uB2F9\uD504\uB9AC\uBBF8\uC5C4\uC561\uD2F0\uBE0C"\uC600\uACE0, 2024\uB144 9\uC6D4 \uCEE4\uBC84\uB4DC\uCF5C ETF \uC774\uB984 \uADDC\uCE59\uC774 \uBC14\uB00C\uBA74\uC11C \uC9C0\uAE08 \uC774\uB984\uC774 \uB410\uC2B5\uB2C8\uB2E4.',
+        "\uC561\uD2F0\uBE0C ETF\uB77C \uC815\uD574\uC9C4 \uC9C0\uC218\uB97C \uADF8\uB300\uB85C \uB530\uB974\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uC131\uACFC\uB97C \uACAC\uC8FC\uB294 \uBE44\uAD50\uC9C0\uC218\uB294 S&P 500\uC774\uACE0, \uB2F4\uC744 \uC885\uBAA9\uACFC \uC635\uC158\uC740 \uC6B4\uC6A9\uC5ED\uC774 \uC815\uD569\uB2C8\uB2E4. 2026\uB144 12\uC6D4 10\uC77C \uAE30\uC900 \uBCF4\uC720 \uB0B4\uC5ED\uC740 \uBBF8\uAD6D \uBC30\uB2F9\uC8FC\xB7ETF 34\uAC1C\uC640, \uADF8 \uAC00\uC6B4\uB370 \uBA87 \uC885\uBAA9(\uC560\uD50C\xB7\uBE44\uC790\xB7\uC554\uC820 \uB4F1)\uC5D0 \uB300\uD55C \uCF5C\uC635\uC158 \uB9E4\uB3C4 \uD3EC\uC9C0\uC158\uC785\uB2C8\uB2E4.",
+        "\uC774 \uC2DC\uBBAC\uB808\uC774\uD130\uC758 \uACC4\uC0B0 \uD504\uB9AC\uC14B\uC740 \uD604\uC7AC\uAC00 {{initialPrice}}, \uBD84\uBC30\uC728 {{dividendYield}}, {{frequencyLabel}} \uC9C0\uAE09\uC744 \uAE30\uC900\uC73C\uB85C \uD569\uB2C8\uB2E4."
+      ],
+      stat: {
+        label: "\uC6B4\uC6A9 \uBC29\uC2DD",
+        value: "\uC561\uD2F0\uBE0C \xB7 \uAC1C\uBCC4 \uC885\uBAA9 \uCF5C\uC635\uC158",
+        caption: "\uBE44\uAD50\uC9C0\uC218 S&P 500 \u2014 \uC9C0\uC218\uB97C \uADF8\uB300\uB85C \uB530\uB974\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4"
+      }
+    },
+    {
+      id: "strategy",
+      navLabel: "\uAD6C\uC131 \uBC29\uC2DD",
+      heading: "\uC9C0\uC218 \uC804\uCCB4\uAC00 \uC544\uB2C8\uB77C \uC885\uBAA9\uBCC4\uB85C \uC635\uC158\uC744 \uD310\uB2E4",
+      paragraphs: [
+        "\uAC19\uC740 \uAD6D\uB0B4 \uCEE4\uBC84\uB4DC\uCF5C\uC774\uB77C\uB3C4 483290\xB7458760\uC740 S&P500 \uC9C0\uC218 \uCF5C\uC635\uC158\uC744 \uD55C\uAEBC\uBC88\uC5D0 \uD31D\uB2C8\uB2E4. \uC774 \uC0C1\uD488\uC740 \uBCF4\uC720\uD55C \uAC1C\uBCC4 \uC885\uBAA9 \uC77C\uBD80\uC5D0 \uB300\uD574 \uCF5C\uC635\uC158\uC744 \uD31D\uB2C8\uB2E4. \uC5B4\uB290 \uC885\uBAA9\uC5D0 \uC5BC\uB9C8\uB098 \uC635\uC158\uC744 \uAC78\uC9C0 \uC6B4\uC6A9\uC5ED\uC774 \uACE0\uB97C \uC218 \uC788\uC5B4, \uB9CE\uC774 \uC624\uB97C \uAC83 \uAC19\uC740 \uC885\uBAA9\uC740 \uC635\uC158\uC744 \uB35C \uD314\uC544 \uC0C1\uC2B9\uBD84\uC744 \uB0A8\uAE30\uB294 \uC2DD\uC758 \uC870\uC808\uC774 \uAC00\uB2A5\uD569\uB2C8\uB2E4.",
+        "\uB300\uC2E0 \uACB0\uACFC\uAC00 \uC6B4\uC6A9\uC5ED\uC758 \uD310\uB2E8\uC5D0 \uB2EC\uB9BD\uB2C8\uB2E4. \uC9C0\uC218\uD615\uC740 \uADDC\uCE59\uB300\uB85C \uC6C0\uC9C1\uC5EC \uACB0\uACFC\uB97C \uC608\uC0C1\uD558\uAE30 \uC27D\uC9C0\uB9CC, \uC561\uD2F0\uBE0C\uB294 \uAC19\uC740 \uC2DC\uC7A5\uC5D0\uC11C\uB3C4 \uC6B4\uC6A9 \uACB0\uACFC\uC5D0 \uB530\uB77C \uC131\uACFC\uAC00 \uAC08\uB9BD\uB2C8\uB2E4. \uBCF4\uC720 \uC885\uBAA9 \uC218\uAC00 30\uC5EC \uAC1C\uB85C \uC9C0\uC218\uD615(100\uAC1C \uC548\uD30E)\uBCF4\uB2E4 \uC801\uB2E4\uB294 \uC810\uB3C4 \uD568\uAED8 \uBD10\uC57C \uD569\uB2C8\uB2E4."
+      ]
+    },
+    {
+      id: "dividend-yield",
+      navLabel: "\uBD84\uBC30\uC728",
+      heading: "\uBD84\uBC30\uC728 {{dividendYield}}",
+      paragraphs: [
+        "\uBD84\uBC30\uC728\uC740 {{dividendYield}} \uC548\uD30E\uC73C\uB85C, \uC8FC\uC2DD \uBC30\uB2F9\uC5D0 \uC635\uC158 \uD504\uB9AC\uBBF8\uC5C4\uC774 \uB354\uD574\uC9C4 \uAC12\uC785\uB2C8\uB2E4. \uC635\uC158 \uAC00\uACA9\uACFC \uC6B4\uC6A9 \uD310\uB2E8\uC5D0 \uB530\uB77C \uB2EC\uB9C8\uB2E4 \uB2EC\uB77C\uC9D1\uB2C8\uB2E4.",
+        "\uC774 \uC2DC\uBBAC\uB808\uC774\uD130\uC758 \uBD84\uBC30 \uC131\uC7A5\uB960 {{dividendGrowth}}\uB294 \uAD00\uCE21\uCE58\uAC00 \uC544\uB2C8\uB77C \uAE30\uB300 \uCD1D\uC218\uC775\uB960 {{expectedTotalReturn}}\uC5D0\uC11C \uBD84\uBC30\uC728\uC744 \uBE80 \uACC4\uC0B0 \uAC00\uC815\uC785\uB2C8\uB2E4."
+      ],
+      stat: {
+        label: "\uBD84\uBC30\uC728(\uC138\uC804)",
+        value: "{{dividendYield}}",
+        caption: "\uC2DC\uBBAC\uB808\uC774\uD130 \uACC4\uC0B0 \uD504\uB9AC\uC14B \uAE30\uC900"
+      }
+    },
+    {
+      id: "expense-ratio",
+      navLabel: "\uCD1D\uBCF4\uC218",
+      heading: "\uCD1D\uBCF4\uC218 \uC5F0 0.19%",
+      paragraphs: [
+        "\uCD1D\uBCF4\uC218\uB294 \uC5F0 0.19%\uB85C, \uC561\uD2F0\uBE0C \uCEE4\uBC84\uB4DC\uCF5C\uC778\uB370\uB3C4 \uAD6D\uB0B4 \uC9C0\uC218\uD615 \uCEE4\uBC84\uB4DC\uCF5C(\uC5F0 0.39%)\uBCF4\uB2E4 \uB0AE\uC2B5\uB2C8\uB2E4. \uAE30\uD0C0 \uBE44\uC6A9\uC744 \uD3EC\uD568\uD55C \uC2E4\uC81C \uBD80\uB2F4\uB960(TER)\uC740 \uC774 \uD398\uC774\uC9C0\uC5D0\uC11C \uD655\uC778\uD558\uC9C0 \uBABB\uD574 \uC801\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4."
+      ],
+      stat: {
+        label: "\uCD1D\uBCF4\uC218",
+        value: "\uC5F0 0.19%",
+        caption: "2026-12-11 \uD655\uC778 \u2014 \uAE30\uD0C0 \uBE44\uC6A9 \uBCC4\uB3C4"
+      }
+    },
+    {
+      id: "who-and-tradeoffs",
+      navLabel: "\uC801\uD569\uC131\xB7\uD2B8\uB808\uC774\uB4DC\uC624\uD504",
+      heading: "\uB204\uAD6C\uC5D0\uAC8C \uB9DE\uACE0, \uBB34\uC5C7\uC744 \uD3EC\uAE30\uD558\uB098",
+      paragraphs: [
+        "\uC774 ETF\uB294 \uB9E4\uB2EC \uBD84\uBC30\uAE08\uC744 \uBC1B\uC73C\uBA74\uC11C \uC8FC\uAC00 \uC0C1\uC2B9\uB3C4 \uC77C\uBD80 \uB0A8\uAE30\uACE0 \uC2F6\uC740 \uC0AC\uB78C, \uC6B4\uC6A9\uC5ED\uC758 \uC885\uBAA9 \uC120\uD0DD\uC744 \uBBFF\uACE0 \uB9E1\uAE38 \uC218 \uC788\uB294 \uC0AC\uB78C\uC5D0\uAC8C \uB9DE\uC2B5\uB2C8\uB2E4.",
+        "\uD3EC\uAE30\uD558\uB294 \uAC83\uB3C4 \uC788\uC2B5\uB2C8\uB2E4. \uCCAB\uC9F8, \uACB0\uACFC\uAC00 \uC6B4\uC6A9 \uD310\uB2E8\uC5D0 \uB2EC\uB824 \uC9C0\uC218\uD615\uBCF4\uB2E4 \uC608\uCE21\uC774 \uC5B4\uB835\uC2B5\uB2C8\uB2E4. \uB458\uC9F8, \uCF5C\uC635\uC158\uC744 \uD310 \uC885\uBAA9\uC774 \uD06C\uAC8C \uC624\uB974\uBA74 \uADF8 \uC0C1\uC2B9\uBD84\uC744 \uB0B4\uC90D\uB2C8\uB2E4. \uC14B\uC9F8, \uBD84\uBC30\uAE08\uC774 \uB2EC\uB9C8\uB2E4 \uC624\uB974\uB0B4\uB9BD\uB2C8\uB2E4. \uB137\uC9F8, \uBBF8\uAD6D \uC8FC\uC2DD\uC774\uB77C \uD658\uC728 \uBCC0\uB3D9\uC774 \uD568\uAED8 \uB4E4\uC5B4\uC635\uB2C8\uB2E4.",
+        "\uADDC\uCE59\uB300\uB85C \uC6C0\uC9C1\uC774\uB294 \uC9C0\uC218\uD615 \uCEE4\uBC84\uB4DC\uCF5C\uC744 \uC6D0\uD558\uBA74 KODEX \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4\uD0C0\uAC9F\uCEE4\uBC84\uB4DC\uCF5C(483290), \uBBF8\uAD6D \uC0C1\uC7A5 \uC561\uD2F0\uBE0C \uCEE4\uBC84\uB4DC\uCF5C\uC740 JEPI\uC640 \uBE44\uAD50\uD574 \uBCF4\uC138\uC694."
+      ]
+    }
+  ],
+  faqs: [
+    {
+      question: "KODEX \uBBF8\uAD6D\uBC30\uB2F9\uD504\uB9AC\uBBF8\uC5C4\uC561\uD2F0\uBE0C\uC640 \uAC19\uC740 \uC0C1\uD488\uC778\uAC00\uC694?",
+      answer: "\uB124, \uAC19\uC740 \uC0C1\uD488\uC785\uB2C8\uB2E4. 2024\uB144 9\uC6D4 \uCEE4\uBC84\uB4DC\uCF5C ETF \uC774\uB984 \uADDC\uCE59\uC774 \uBC14\uB00C\uBA74\uC11C KODEX \uBBF8\uAD6D\uBC30\uB2F9\uCEE4\uBC84\uB4DC\uCF5C\uC561\uD2F0\uBE0C\uB85C \uC774\uB984\uC774 \uBC14\uB00C\uC5C8\uC2B5\uB2C8\uB2E4. \uC885\uBAA9\uCF54\uB4DC(441640)\uB294 \uADF8\uB300\uB85C\uC785\uB2C8\uB2E4."
+    },
+    {
+      question: "\uBD84\uBC30\uC728\uC740 \uC5BC\uB9C8\uC778\uAC00\uC694?",
+      answer: "\uC774 \uC2DC\uBBAC\uB808\uC774\uD130\uC758 \uACC4\uC0B0 \uD504\uB9AC\uC14B \uAE30\uC900 \uBD84\uBC30\uC728(\uC138\uC804)\uC740 {{dividendYield}}\uC785\uB2C8\uB2E4. \uC635\uC158 \uD504\uB9AC\uBBF8\uC5C4\uACFC \uC6B4\uC6A9 \uD310\uB2E8\uC5D0 \uB530\uB77C \uB2EC\uB9C8\uB2E4 \uB2EC\uB77C\uC9D1\uB2C8\uB2E4."
+    },
+    {
+      question: "\uC561\uD2F0\uBE0C \uCEE4\uBC84\uB4DC\uCF5C\uC740 \uC9C0\uC218\uD615\uACFC \uBB34\uC5C7\uC774 \uB2E4\uB978\uAC00\uC694?",
+      answer: "\uC9C0\uC218\uD615\uC740 \uC815\uD574\uC9C4 \uADDC\uCE59\uB300\uB85C \uC9C0\uC218 \uCF5C\uC635\uC158\uC744 \uD314\uACE0, \uC561\uD2F0\uBE0C\uB294 \uC6B4\uC6A9\uC5ED\uC774 \uC885\uBAA9\uACFC \uC635\uC158 \uBE44\uC911\uC744 \uACE0\uB985\uB2C8\uB2E4. \uC0C1\uC2B9 \uC5EC\uB825\uC744 \uC885\uBAA9\uBCC4\uB85C \uB0A8\uAE38 \uC218 \uC788\uC9C0\uB9CC \uACB0\uACFC\uAC00 \uC6B4\uC6A9 \uD310\uB2E8\uC5D0 \uB2EC\uB9BD\uB2C8\uB2E4."
+    },
+    {
+      question: "\uCD1D\uBCF4\uC218\uB294 \uC5BC\uB9C8\uC778\uAC00\uC694?",
+      answer: "\uCD1D\uBCF4\uC218\uB294 \uC5F0 0.19%\uC785\uB2C8\uB2E4. \uAE30\uD0C0 \uBE44\uC6A9\uC740 \uB530\uB85C \uB4E4 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+    },
+    {
+      question: "\uBD84\uBC30\uAE08\uC740 \uB9E4\uB2EC \uBC1B\uB098\uC694?",
+      answer: "\uB124, \uB9E4\uC6D4 \uBD84\uBC30\uD569\uB2C8\uB2E4. \uBD84\uBC30 \uAE30\uC900\uC77C\uACFC \uC9C0\uAE09\uC77C\uC740 \uC6B4\uC6A9\uC0AC \uBD84\uBC30 \uACF5\uC9C0\uC5D0\uC11C \uD655\uC778\uD574 \uC8FC\uC138\uC694."
+    }
+  ],
+  reference: {
+    trackedIndex: "S&P 500 (\uBE44\uAD50\uC9C0\uC218 \u2014 \uC561\uD2F0\uBE0C \uC6B4\uC6A9)",
+    inceptionYear: 2022,
+    expenseRatioPercent: 0.19,
+    holdingsCountApprox: 34,
+    paymentMonthsNote: "\uB9E4\uC6D4 \uBD84\uBC30",
+    asOfNote: "\uD604\uC7AC \uC885\uBAA9\uBA85\xB7\uBE44\uAD50\uC9C0\uC218(S&P 500)\xB7\uC0C1\uC7A5\uC77C(2022-09-27)\xB7\uCD1D\uBCF4\uC218(\uC5F0 0.19%)\xB7\uBCF4\uC720 \uB0B4\uC5ED(\uC8FC\uC2DD\xB7ETF 34\uAC1C + \uAC1C\uBCC4 \uC885\uBAA9 \uCF5C\uC635\uC158, 2026-12-10 \uAE30\uC900)\uC740 \uB124\uC774\uBC84 \uAE08\uC735 ETF \uC815\uBCF4\uC640 FunETF\uB85C 2026-12-11 \uD655\uC778\uD588\uC2B5\uB2C8\uB2E4. \uBD84\uBC30 \uAE30\uC900\uC77C\uC740 \uCD9C\uCC98\uB07C\uB9AC \uB2EC\uB77C \uC801\uC9C0 \uC54A\uC558\uACE0, \uBAA9\uD45C \uBD84\uBC30\uC728\uACFC \uC790\uBB38 \uAD6C\uC870\uB3C4 \uC6B4\uC6A9\uC0AC \uC6D0\uBB38\uC73C\uB85C \uD655\uC778\uD558\uC9C0 \uBABB\uD574 \uC801\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4. \uBD84\uBC30\uC728\xB7\uC131\uC7A5\uB960\xB7\uAE30\uB300\uC218\uC775\uB960\uC740 \uC2DC\uBBAC\uB808\uC774\uD130 \uACC4\uC0B0 \uD504\uB9AC\uC14B\uC744 \uADF8\uB300\uB85C \uB530\uB985\uB2C8\uB2E4."
+  },
+  relatedTickers: [
+    { ticker: "483290.KS", relationLabel: "\uADDC\uCE59\uB300\uB85C \uC6C0\uC9C1\uC774\uB294 \uC9C0\uC218\uD615 \uAD6D\uB0B4 \uCEE4\uBC84\uB4DC\uCF5C" },
+    { ticker: "JEPI", relationLabel: "\uBBF8\uAD6D \uC0C1\uC7A5 \uC561\uD2F0\uBE0C \uCEE4\uBC84\uB4DC\uCF5C" },
+    { ticker: "DIVO", relationLabel: "\uC885\uBAA9\uBCC4 \uCF5C\uC635\uC158\uC744 \uD30C\uB294 \uBBF8\uAD6D \uC0C1\uC7A5 \uBC30\uB2F9 ETF" },
+    { ticker: "458730.KS", relationLabel: "\uC635\uC158 \uC5C6\uC774 \uBBF8\uAD6D \uBC30\uB2F9\uC8FC\uB97C \uB2F4\uC73C\uB824\uBA74" }
+  ],
+  disclaimer: "\uC774 \uD398\uC774\uC9C0\uB294 \uC815\uBCF4 \uC81C\uACF5\uC744 \uBAA9\uC801\uC73C\uB85C \uD558\uBA70 \uD22C\uC790 \uC790\uBB38\uC774 \uC544\uB2D9\uB2C8\uB2E4. \uBD84\uBC30\uC728\xB7\uC8FC\uAC00\xB7\uCD1D\uBCF4\uC218\xB7\uC138\uC81C\xB7\uD658\uC728\uC740 \uC2DC\uC7A5 \uC0C1\uD669\uACFC \uC815\uCC45\uC5D0 \uB530\uB77C \uBC14\uB014 \uC218 \uC788\uACE0, \uC561\uD2F0\uBE0C \uC6B4\uC6A9 \uC0C1\uD488\uC740 \uC6B4\uC6A9 \uD310\uB2E8\uC5D0 \uB530\uB77C \uC131\uACFC\uAC00 \uB2EC\uB77C\uC9D1\uB2C8\uB2E4. \uACFC\uAC70 \uC131\uACFC\uAC00 \uBBF8\uB798 \uC218\uC775\uC744 \uBCF4\uC7A5\uD558\uC9C0 \uC54A\uC73C\uBA70, \uC6D0\uAE08 \uC190\uC2E4\uC774 \uBC1C\uC0DD\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uD22C\uC790 \uD310\uB2E8\uACFC \uADF8 \uACB0\uACFC\uC5D0 \uB300\uD55C \uCC45\uC784\uC740 \uD22C\uC790\uC790 \uBCF8\uC778\uC5D0\uAC8C \uC788\uC2B5\uB2C8\uB2E4.",
+  contentUpdatedAt: "2026-12-11"
+};
+
+// shared/constants/tickers/161510.ts
+var KR161510_TICKER_CONTENT = {
+  ticker: "161510.KS",
+  slug: "161510",
+  categoryIds: ["high-dividend", "korea-listed"],
+  metaTitle: "PLUS \uACE0\uBC30\uB2F9\uC8FC(161510) \uBD84\uBC30\uC728\xB7\uAD6C\uC131\xB7\uCD1D\uBCF4\uC218 \uC815\uB9AC (\uC61B ARIRANG \uACE0\uBC30\uB2F9\uC8FC)",
+  metaDescription: "PLUS \uACE0\uBC30\uB2F9\uC8FC(161510, \uC61B ARIRANG \uACE0\uBC30\uB2F9\uC8FC)\uAC00 \uB2F4\uB294 \uAD6D\uB0B4 \uACE0\uBC30\uB2F9\uC8FC 30\uC885\uBAA9\uACFC \uAE30\uCD08\uC9C0\uC218\xB7\uCD1D\uBCF4\uC218\xB7\uC6D4 \uBD84\uBC30\xB7\uC138\uAE08, \uADF8\uB9AC\uACE0 \uBBF8\uAD6D \uBC30\uB2F9 ETF\uC640 \uBB34\uC5C7\uC774 \uB2E4\uB978\uC9C0 \uC815\uB9AC\uD588\uC2B5\uB2C8\uB2E4.",
+  heroTagline: "\uBC30\uB2F9\uC744 \uB9CE\uC774 \uC8FC\uB294 \uAD6D\uB0B4 \uC0C1\uC7A5 \uAE30\uC5C5 30\uC885\uBAA9 \uC548\uD30E\uC744 \uB2F4\uC544 \uB9E4\uB2EC \uBD84\uBC30\uD558\uB294, \uC624\uB798\uB41C \uAD6D\uB0B4 \uACE0\uBC30\uB2F9 ETF",
+  sections: [
+    {
+      id: "overview",
+      navLabel: "\uAC1C\uC694",
+      heading: "PLUS \uACE0\uBC30\uB2F9\uC8FC, \uBB34\uC5C7\uC744 \uB2F4\uB294 ETF\uC778\uAC00",
+      paragraphs: [
+        "{{koreanName}}(\uC885\uBAA9\uCF54\uB4DC 161510)\uB294 \uD55C\uD654\uC790\uC0B0\uC6B4\uC6A9\uC774 2012\uB144 8\uC6D4 29\uC77C \uC0C1\uC7A5\uD55C ETF\uB85C, \uC608\uC804 \uC774\uB984\uC740 ARIRANG \uACE0\uBC30\uB2F9\uC8FC\uC785\uB2C8\uB2E4. \uAE30\uCD08\uC9C0\uC218\uB294 FnGuide \uBC30\uB2F9\uC8FC \uC9C0\uC218\uC774\uACE0, 2026\uB144 12\uC6D4 10\uC77C \uAE30\uC900 \uBC30\uB2F9\uC218\uC775\uB960\uC774 \uB192\uC740 \uAD6D\uB0B4 \uC0C1\uC7A5 \uAE30\uC5C5 30\uC885\uBAA9\uC744 \uB2F4\uACE0 \uC788\uC2B5\uB2C8\uB2E4.",
+        "\uC774 \uD398\uC774\uC9C0\uC758 \uB2E4\uB978 \uAD6D\uB0B4 \uC0C1\uC7A5 ETF\uB4E4\uC774 \uBBF8\uAD6D \uC8FC\uC2DD\uC744 \uB2F4\uB294 \uAC83\uACFC \uB2EC\uB9AC, \uC774 \uC0C1\uD488\uC740 \uD55C\uAD6D \uAE30\uC5C5\uC5D0 \uD22C\uC790\uD569\uB2C8\uB2E4. \uD658\uC728 \uC601\uD5A5\uC774 \uC5C6\uACE0, \uAD6D\uB0B4 \uAE30\uC5C5\uC758 \uBC30\uB2F9 \uC815\uCC45\uACFC \uC5C5\uD669\uC744 \uADF8\uB300\uB85C \uB530\uB77C\uAC11\uB2C8\uB2E4.",
+        "\uC774 \uC2DC\uBBAC\uB808\uC774\uD130\uC758 \uACC4\uC0B0 \uD504\uB9AC\uC14B\uC740 \uD604\uC7AC\uAC00 {{initialPrice}}, \uBD84\uBC30\uC728 {{dividendYield}}, \uC5F0 \uBD84\uBC30 \uC131\uC7A5\uB960(\uAC00\uC815) {{dividendGrowth}}, {{frequencyLabel}} \uC9C0\uAE09\uC744 \uAE30\uC900\uC73C\uB85C \uD569\uB2C8\uB2E4."
+      ],
+      stat: {
+        label: "\uAE30\uCD08\uC9C0\uC218",
+        value: "FnGuide \uBC30\uB2F9\uC8FC \uC9C0\uC218",
+        caption: "\uBC30\uB2F9\uC218\uC775\uB960\uC774 \uB192\uC740 \uAD6D\uB0B4 \uC0C1\uC7A5 \uAE30\uC5C5 30\uC885\uBAA9 \uC548\uD30E(2026-12-10 \uAE30\uC900 30\uC885\uBAA9)"
+      }
+    },
+    {
+      id: "dividend-yield",
+      navLabel: "\uBD84\uBC30\uC728",
+      heading: "\uBD84\uBC30\uC728 {{dividendYield}}, \uAD6D\uB0B4 \uACE0\uBC30\uB2F9\uC8FC\uC758 \uBC30\uB2F9",
+      paragraphs: [
+        "\uBD84\uBC30\uC728\uC740 {{dividendYield}} \uC548\uD30E\uC785\uB2C8\uB2E4. \uC635\uC158 \uD504\uB9AC\uBBF8\uC5C4 \uC5C6\uC774 \uB2F4\uC740 \uAE30\uC5C5\uB4E4\uC774 \uC8FC\uB294 \uBC30\uB2F9\uC5D0\uC11C \uB098\uC624\uB294 \uAC12\uC785\uB2C8\uB2E4.",
+        "\uAD6D\uB0B4 \uAE30\uC5C5\uC740 \uC5F0\uB9D0\uC774\uB098 \uBD84\uAE30 \uB9D0\uC5D0 \uBC30\uB2F9\uC744 \uBAB0\uC544 \uC8FC\uB294 \uACBD\uC6B0\uAC00 \uB9CE\uC2B5\uB2C8\uB2E4. \uC774\uB97C \uB9E4\uB2EC \uB098\uB220 \uBD84\uBC30\uD558\uAE30 \uB54C\uBB38\uC5D0 \uB2EC\uB9C8\uB2E4 \uBD84\uBC30\uAE08 \uD06C\uAE30\uAC00 \uACE0\uB974\uC9C0 \uC54A\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uBD84\uBC30 \uAE30\uC900\uC77C\uC740 \uB9E4\uC6D4 \uB9C8\uC9C0\uB9C9 \uC601\uC5C5\uC77C\uACFC \uD68C\uACC4\uAE30\uAC04 \uC885\uB8CC\uC77C\uC785\uB2C8\uB2E4."
+      ],
+      stat: {
+        label: "\uBD84\uBC30\uC728(\uC138\uC804)",
+        value: "{{dividendYield}}",
+        caption: "\uC2DC\uBBAC\uB808\uC774\uD130 \uACC4\uC0B0 \uD504\uB9AC\uC14B \uAE30\uC900"
+      }
+    },
+    {
+      id: "sector-concentration",
+      navLabel: "\uAD6C\uC131",
+      heading: "\uACE0\uBC30\uB2F9\uC8FC ETF\uAC00 \uBAB0\uB9AC\uB294 \uACF3",
+      paragraphs: [
+        "\uBC30\uB2F9\uC218\uC775\uB960\uB85C \uC885\uBAA9\uC744 \uACE0\uB974\uBA74 \uAE08\uC735\xB7\uD1B5\uC2E0\xB7\uC5D0\uB108\uC9C0\uCC98\uB7FC \uC774\uC775\uC744 \uBC30\uB2F9\uC73C\uB85C \uB9CE\uC774 \uB3CC\uB824\uC8FC\uB294 \uC5C5\uC885\uC5D0 \uBE44\uC911\uC774 \uBAB0\uB9AC\uAE30 \uC27D\uC2B5\uB2C8\uB2E4. \uC2DC\uC7A5 \uC804\uCCB4\uB97C \uB2F4\uB294 ETF\uBCF4\uB2E4 \uC5C5\uC885\uC774 \uB35C \uBD84\uC0B0\uB41C\uB2E4\uB294 \uB73B\uC785\uB2C8\uB2E4.",
+        "\uBC30\uB2F9\uC218\uC775\uB960\uC774 \uB192\uC740 \uC774\uC720\uAC00 \uC8FC\uAC00 \uD558\uB77D\uC77C \uB54C\uB3C4 \uC788\uC2B5\uB2C8\uB2E4. \uBC30\uB2F9\uC740 \uADF8\uB300\uB85C\uC778\uB370 \uC8FC\uAC00\uAC00 \uB0B4\uB824 \uC218\uC775\uB960\uC774 \uB192\uC544 \uBCF4\uC774\uB294 \uC885\uBAA9\uC774 \uC11E\uC77C \uC218 \uC788\uC5B4, \uBD84\uBC30\uC728\uB9CC \uBCF4\uACE0 \uACE0\uB974\uBA74 \uC6D0\uAE08\uC774 \uC904\uC5B4\uB4DC\uB294 \uC870\uD569\uC774 \uB420 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+      ]
+    },
+    {
+      id: "expense-ratio",
+      navLabel: "\uCD1D\uBCF4\uC218",
+      heading: "\uCD1D\uBCF4\uC218 \uC5F0 0.23%",
+      paragraphs: [
+        "\uCD1D\uBCF4\uC218\uB294 \uC5F0 0.23%\uC785\uB2C8\uB2E4. \uAE30\uD0C0 \uBE44\uC6A9\uC744 \uD3EC\uD568\uD55C \uC2E4\uC81C \uBD80\uB2F4\uB960(TER)\uC740 \uC774 \uD398\uC774\uC9C0\uC5D0\uC11C \uD655\uC778\uD558\uC9C0 \uBABB\uD574 \uC801\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4.",
+        "\uAD6D\uB0B4 \uC8FC\uC2DD\uD615 ETF\uB77C\uC11C \uBD84\uBC30\uAE08\uC5D0\uB294 \uBC30\uB2F9\uC18C\uB4DD\uC138 15.4%\uAC00 \uBD99\uC2B5\uB2C8\uB2E4. \uC5F0\uAE08\uC800\uCD95\xB7IRP\xB7ISA \uACC4\uC88C\uC5D0 \uB2F4\uC73C\uBA74 \uACFC\uC138 \uBC29\uC2DD\uC774 \uB2EC\uB77C\uC9D1\uB2C8\uB2E4."
+      ],
+      stat: {
+        label: "\uCD1D\uBCF4\uC218",
+        value: "\uC5F0 0.23%",
+        caption: "2026-12-11 \uD655\uC778 \u2014 \uAE30\uD0C0 \uBE44\uC6A9 \uBCC4\uB3C4"
+      }
+    },
+    {
+      id: "who-and-tradeoffs",
+      navLabel: "\uC801\uD569\uC131\xB7\uD2B8\uB808\uC774\uB4DC\uC624\uD504",
+      heading: "\uB204\uAD6C\uC5D0\uAC8C \uB9DE\uACE0, \uBB34\uC5C7\uC744 \uD3EC\uAE30\uD558\uB098",
+      paragraphs: [
+        "\uC774 ETF\uB294 \uD658\uC728 \uAC71\uC815 \uC5C6\uC774 \uC6D0\uD654 \uBC30\uB2F9\uC744 \uBC1B\uACE0 \uC2F6\uC740 \uC0AC\uB78C, \uBBF8\uAD6D \uBC30\uB2F9 ETF \uC606\uC5D0 \uAD6D\uB0B4 \uACE0\uBC30\uB2F9\uC8FC\uB97C \uC11E\uC5B4 \uC9C0\uC5ED\uC744 \uB098\uB204\uACE0 \uC2F6\uC740 \uC0AC\uB78C\uC5D0\uAC8C \uB9DE\uC2B5\uB2C8\uB2E4.",
+        "\uD3EC\uAE30\uD558\uB294 \uAC83\uB3C4 \uC788\uC2B5\uB2C8\uB2E4. \uCCAB\uC9F8, \uD55C\uAD6D \uAE30\uC5C5 30\uC885\uBAA9 \uC548\uD30E\uC5D0 \uBAB0\uB824 \uC788\uC5B4 \uC5C5\uC885 \uBD84\uC0B0\uC774 \uB113\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uB458\uC9F8, \uAD6D\uB0B4 \uAE30\uC5C5\uC758 \uBC30\uB2F9\uC740 \uACBD\uAE30\uC640 \uC5C5\uD669\uC5D0 \uB530\uB77C \uC904 \uC218 \uC788\uC5B4 \uBD84\uBC30\uAE08\uC774 \uD574\uB9C8\uB2E4 \uB298\uC5B4\uB09C\uB2E4\uACE0 \uBCF4\uAE30 \uC5B4\uB835\uC2B5\uB2C8\uB2E4. \uC14B\uC9F8, \uBC30\uB2F9\uC218\uC775\uB960 \uAE30\uC900\uC774\uB77C \uC8FC\uAC00\uAC00 \uB0B4\uB9B0 \uC885\uBAA9\uC774 \uC11E\uC77C \uC218 \uC788\uC2B5\uB2C8\uB2E4.",
+        "\uBBF8\uAD6D \uBC30\uB2F9\uC131\uC7A5 \uAE30\uC5C5\uC744 \uC6D0\uD654\uB85C \uB2F4\uC73C\uB824\uBA74 TIGER \uBBF8\uAD6D\uBC30\uB2F9\uB2E4\uC6B0\uC874\uC2A4(458730), \uAC19\uC740 \uAD6D\uB0B4 \uACE0\uBC30\uB2F9 \uACC4\uC5F4\uB85C\uB294 KODEX \uACE0\uBC30\uB2F9(279530)\uACFC \uBE44\uAD50\uD574 \uBCF4\uC138\uC694."
+      ]
+    }
+  ],
+  faqs: [
+    {
+      question: "ARIRANG \uACE0\uBC30\uB2F9\uC8FC\uC640 \uAC19\uC740 \uC0C1\uD488\uC778\uAC00\uC694?",
+      answer: "\uB124, \uAC19\uC740 \uC0C1\uD488\uC785\uB2C8\uB2E4. \uC6B4\uC6A9\uC0AC \uBE0C\uB79C\uB4DC\uAC00 ARIRANG\uC5D0\uC11C PLUS\uB85C \uBC14\uB00C\uBA74\uC11C \uC774\uB984\uC774 \uBC14\uB00C\uC5C8\uACE0, \uC885\uBAA9\uCF54\uB4DC(161510)\uB294 \uADF8\uB300\uB85C\uC785\uB2C8\uB2E4."
+    },
+    {
+      question: "PLUS \uACE0\uBC30\uB2F9\uC8FC \uBD84\uBC30\uC728\uC740 \uC5BC\uB9C8\uC778\uAC00\uC694?",
+      answer: "\uC774 \uC2DC\uBBAC\uB808\uC774\uD130\uC758 \uACC4\uC0B0 \uD504\uB9AC\uC14B \uAE30\uC900 \uBD84\uBC30\uC728(\uC138\uC804)\uC740 {{dividendYield}}\uC785\uB2C8\uB2E4. \uB2F4\uC740 \uAE30\uC5C5\uB4E4\uC758 \uBC30\uB2F9\uACFC \uC8FC\uAC00\uC5D0 \uB530\uB77C \uB2EC\uB77C\uC9D1\uB2C8\uB2E4."
+    },
+    {
+      question: "PLUS \uACE0\uBC30\uB2F9\uC8FC \uBD84\uBC30\uAE08\uC740 \uB9E4\uB2EC \uB098\uC624\uB098\uC694?",
+      answer: "\uB124, \uB9E4\uC6D4 \uBD84\uBC30\uD569\uB2C8\uB2E4. \uBD84\uBC30 \uAE30\uC900\uC77C\uC740 \uB9E4\uC6D4 \uB9C8\uC9C0\uB9C9 \uC601\uC5C5\uC77C\uACFC \uD68C\uACC4\uAE30\uAC04 \uC885\uB8CC\uC77C\uC785\uB2C8\uB2E4. \uAD6D\uB0B4 \uAE30\uC5C5 \uBC30\uB2F9\uC774 \uD2B9\uC815 \uB2EC\uC5D0 \uBAB0\uB824 \uB2EC\uB9C8\uB2E4 \uAE08\uC561\uC774 \uB2E4\uB97C \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+    },
+    {
+      question: "PLUS \uACE0\uBC30\uB2F9\uC8FC \uCD1D\uBCF4\uC218\uB294 \uC5BC\uB9C8\uC778\uAC00\uC694?",
+      answer: "\uCD1D\uBCF4\uC218\uB294 \uC5F0 0.23%\uC785\uB2C8\uB2E4. \uAE30\uD0C0 \uBE44\uC6A9\uC740 \uB530\uB85C \uB4E4 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+    },
+    {
+      question: "\uBA87 \uC885\uBAA9\uC744 \uB2F4\uB098\uC694?",
+      answer: "2026\uB144 12\uC6D4 10\uC77C \uAE30\uC900 30\uC885\uBAA9\uC785\uB2C8\uB2E4. \uAE30\uCD08\uC9C0\uC218 \uC815\uAE30 \uBCC0\uACBD \uB54C \uC885\uBAA9\uC774 \uBC14\uB014 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+    },
+    {
+      question: "\uBBF8\uAD6D \uBC30\uB2F9 ETF\uC640 \uBB34\uC5C7\uC774 \uB2E4\uB978\uAC00\uC694?",
+      answer: "\uD55C\uAD6D \uAE30\uC5C5\uC5D0 \uD22C\uC790\uD558\uBBC0\uB85C \uD658\uC728 \uC601\uD5A5\uC774 \uC5C6\uACE0, \uAD6D\uB0B4 \uAE30\uC5C5\uC758 \uBC30\uB2F9 \uC815\uCC45\uC744 \uB530\uB985\uB2C8\uB2E4. \uBBF8\uAD6D \uBC30\uB2F9 ETF\uB294 \uB2EC\uB7EC \uC790\uC0B0\uC774\uB77C \uD658\uC728\uC774 \uC218\uC775\uB960\uC5D0 \uB4E4\uC5B4\uC624\uACE0, \uB2F4\uB294 \uAE30\uC5C5 \uC218\uC640 \uC5C5\uC885 \uAD6C\uC131\uB3C4 \uB2E4\uB985\uB2C8\uB2E4."
+    }
+  ],
+  reference: {
+    trackedIndex: "FnGuide \uBC30\uB2F9\uC8FC \uC9C0\uC218",
+    inceptionYear: 2012,
+    expenseRatioPercent: 0.23,
+    holdingsCountApprox: 30,
+    paymentMonthsNote: "\uB9E4\uC6D4 \uBD84\uBC30 \u2014 \uBD84\uBC30 \uAE30\uC900\uC77C\uC740 \uB9E4\uC6D4 \uB9C8\uC9C0\uB9C9 \uC601\uC5C5\uC77C \uBC0F \uD68C\uACC4\uAE30\uAC04 \uC885\uB8CC\uC77C",
+    asOfNote: "\uAE30\uCD08\uC9C0\uC218\xB7\uC0C1\uC7A5\uC77C(2012-08-29)\xB7\uCD1D\uBCF4\uC218(\uC5F0 0.23%)\xB7\uBD84\uBC30 \uAE30\uC900\uC77C\xB7\uBCF4\uC720 \uC885\uBAA9 \uC218(30\uC885\uBAA9, 2026-12-10 \uAE30\uC900)\uB294 \uB124\uC774\uBC84 \uAE08\uC735 ETF \uC815\uBCF4\uC640 FunETF\uB85C 2026-12-11 \uD655\uC778\uD588\uC2B5\uB2C8\uB2E4. \uC885\uBAA9 \uC120\uC815 \uADDC\uCE59\uC758 \uC138\uBD80\uC640 \uC815\uAE30 \uBCC0\uACBD \uC2DC\uAE30\uB294 \uCD9C\uCC98\uB97C \uD655\uC815\uD558\uC9C0 \uBABB\uD574 \uC801\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4. \uBD84\uBC30\uC728\xB7\uC131\uC7A5\uB960\xB7\uAE30\uB300\uC218\uC775\uB960\uC740 \uC2DC\uBBAC\uB808\uC774\uD130 \uACC4\uC0B0 \uD504\uB9AC\uC14B\uC744 \uADF8\uB300\uB85C \uB530\uB985\uB2C8\uB2E4."
+  },
+  relatedTickers: [
+    { ticker: "279530.KS", relationLabel: "\uAC19\uC740 \uAD6D\uB0B4 \uACE0\uBC30\uB2F9 \uACC4\uC5F4" },
+    { ticker: "458730.KS", relationLabel: "\uBBF8\uAD6D \uBC30\uB2F9\uC131\uC7A5 \uAE30\uC5C5\uC744 \uC6D0\uD654\uB85C \uB2F4\uC73C\uB824\uBA74" },
+    { ticker: "SCHD", relationLabel: "\uBBF8\uAD6D \uC0C1\uC7A5 \uBC30\uB2F9\uC131\uC7A5 ETF\uC640 \uBE44\uAD50\uD558\uB824\uBA74" },
+    { ticker: "104530.KS", relationLabel: "\uB2E4\uB978 \uAD6D\uB0B4 \uACE0\uBC30\uB2F9 ETF" }
+  ],
+  disclaimer: "\uC774 \uD398\uC774\uC9C0\uB294 \uC815\uBCF4 \uC81C\uACF5\uC744 \uBAA9\uC801\uC73C\uB85C \uD558\uBA70 \uD22C\uC790 \uC790\uBB38\uC774 \uC544\uB2D9\uB2C8\uB2E4. \uBD84\uBC30\uC728\xB7\uC8FC\uAC00\xB7\uCD1D\uBCF4\uC218\xB7\uC138\uC81C\uB294 \uC2DC\uC7A5 \uC0C1\uD669\uACFC \uC815\uCC45\uC5D0 \uB530\uB77C \uBC14\uB014 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uACFC\uAC70 \uC131\uACFC\uAC00 \uBBF8\uB798 \uC218\uC775\uC744 \uBCF4\uC7A5\uD558\uC9C0 \uC54A\uC73C\uBA70, \uC6D0\uAE08 \uC190\uC2E4\uC774 \uBC1C\uC0DD\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uD22C\uC790 \uD310\uB2E8\uACFC \uADF8 \uACB0\uACFC\uC5D0 \uB300\uD55C \uCC45\uC784\uC740 \uD22C\uC790\uC790 \uBCF8\uC778\uC5D0\uAC8C \uC788\uC2B5\uB2C8\uB2E4.",
+  contentUpdatedAt: "2026-12-11"
+};
+
 // shared/constants/tickers/registry.ts
 var TICKER_CONTENT_REGISTRY = {
   SCHD: SCHD_TICKER_CONTENT,
@@ -40454,7 +41531,12 @@ var TICKER_CONTENT_REGISTRY = {
   VGT: VGT_TICKER_CONTENT,
   SBUX: SBUX_TICKER_CONTENT,
   DIS: DIS_TICKER_CONTENT,
-  INTC: INTC_TICKER_CONTENT
+  INTC: INTC_TICKER_CONTENT,
+  "458730.KS": KR458730_TICKER_CONTENT,
+  "483290.KS": KR483290_TICKER_CONTENT,
+  "458760.KS": KR458760_TICKER_CONTENT,
+  "441640.KS": KR441640_TICKER_CONTENT,
+  "161510.KS": KR161510_TICKER_CONTENT
 };
 var TICKER_CONTENT_LIST = Object.values(TICKER_CONTENT_REGISTRY);
 var findTickerContentBySlug = (slug) => {
@@ -40625,7 +41707,7 @@ var renderPaySchedule = (ticker) => {
   const eventRows = events?.tableRows ?? [];
   const eventsTable = eventRows.length > 0 ? `<table><caption>${escapeHtmlText(eventsCopy.tableCaption(schedule.ticker))}</caption><thead><tr>${eventsCopy.tableHead.map((head) => `<th scope="col">${escapeHtmlText(head)}</th>`).join("")}</tr></thead><tbody>${eventRows.map(
     (row) => `<tr><th scope="row">${escapeHtmlText(row.exLabel)}</th><td>${escapeHtmlText(row.payLabel)}</td><td>${escapeHtmlText(row.amountLabel)}</td><td>${escapeHtmlText(eventsCopy.statusLabel(row))}</td></tr>`
-  ).join("")}</tbody></table><p>${escapeHtmlText(eventsCopy.note(events?.generatedAt ?? null))}</p><p><a href="${DIVIDEND_EX_DATES_PATH}">${escapeHtmlText(eventsCopy.allExDatesLink)}</a>` + (isMonthlyPayer(ticker) ? ` \xB7 <a href="${DIVIDEND_MONTHLY_PAY_PATH}">${escapeHtmlText(eventsCopy.monthlyPayLink)}</a>` : "") + "</p>" : "";
+  ).join("")}</tbody></table><p>${escapeHtmlText(eventsCopy.note(events?.generatedAt ?? null, ticker))}</p><p><a href="${DIVIDEND_EX_DATES_PATH}">${escapeHtmlText(eventsCopy.allExDatesLink)}</a>` + (isMonthlyPayer(ticker) ? ` \xB7 <a href="${DIVIDEND_MONTHLY_PAY_PATH}">${escapeHtmlText(eventsCopy.monthlyPayLink)}</a>` : "") + "</p>" : "";
   const table = schedule.source === "pay" ? `<table><thead><tr>${copy2.tableHead.map((head) => `<th>${escapeHtmlText(head)}</th>`).join("")}</tr></thead><tbody>${schedule.rows.map(
     (row) => `<tr><th scope="row">${row.month}\uC6D4</th><td>${escapeHtmlText(row.payLabel)}</td><td>${escapeHtmlText(row.exLabel ?? "\u2014")}</td></tr>`
   ).join("")}</tbody></table>` : "";

@@ -47,3 +47,19 @@ export const toKrwUnitPrice = ({ ticker, price, fxRate }: KrwUnitPriceParams): n
 
   return price * fxRate;
 };
+
+/**
+ * 상장지 통화로 **주가**를 적는다(2026-12-11, 국내 상장 종목 소개 페이지 신설) — `15,175원` / `$31.61`.
+ * 프리셋 `initialPrice` 가 상장지 통화 그대로라(위 머리말) 환산 없이 단위만 붙인다.
+ */
+export const formatListingPrice = (ticker: string, value: number): string =>
+  resolveTickerPriceCurrency(ticker) === 'KRW' ? `${Math.round(value).toLocaleString('ko-KR')}원` : `$${value.toFixed(2)}`;
+
+/**
+ * 상장지 통화로 **주당 배당금**을 적는다 — `57원` / `$0.2649`. 국내 분배금은 원 단위 정수로 공시된다.
+ * 달러는 소수 넷째 자리까지, 끝의 0 은 둘째 자리까지만 남긴다(`$0.27`, `$1.50`).
+ */
+export const formatListingDividendAmount = (ticker: string, amount: number): string =>
+  resolveTickerPriceCurrency(ticker) === 'KRW'
+    ? `${Math.round(amount).toLocaleString('ko-KR')}원`
+    : `$${amount.toFixed(4).replace(/0{1,2}$/, '')}`;

@@ -1,5 +1,7 @@
 import { DIVIDEND_SCHEDULE, type DividendScheduleEvent, type DividendScheduleSnapshot } from '@/shared/constants/dividendSchedule';
 import { MARKET_DATA } from '@/shared/constants/marketData';
+import { isKoreanListedTicker } from '@/shared/constants/tax';
+import { formatListingDividendAmount } from '@/shared/lib/tickerPrice';
 
 /**
  * 종목의 **발표된** 배당 — 다가오는 배당과 최근 배당(2026-12-11).
@@ -55,11 +57,11 @@ export const formatDividendDate = (date: string): string => {
   return `${Number(year)}년 ${Number(month)}월 ${Number(day)}일 (${WEEKDAY_KO[weekday]})`;
 };
 
-/** 주당 금액 — 소수 둘째 자리는 늘 보이고, 공시가 넷째 자리까지면 그대로(`$0.27` · `$0.2649` · `$1.50`). */
-export const formatDividendAmount = (amount: number): string => {
-  const fixed = amount.toFixed(4).replace(/0{1,2}$/, '');
-  return `$${fixed}`;
-};
+/**
+ * 주당 금액 — 상장지 통화로(`shared/lib/tickerPrice`). 달러는 소수 둘째 자리는 늘 보이고 공시가 넷째 자리까지면
+ * 그대로(`$0.27` · `$0.2649` · `$1.50`), 국내 상장은 원 단위(`57원`). `ticker` 를 빼면 미국 상장으로 본다.
+ */
+export const formatDividendAmount = (amount: number, ticker = ''): string => formatListingDividendAmount(ticker, amount);
 
 /** 배당락일 + 간격 — 주말에 떨어지면 다음 월요일(지급은 영업일에 된다). 휴장일까지는 보지 않는다(어차피 "쯤"이다). */
 const estimatePayDate = (exDate: string, lagDays: number): string => {
@@ -81,7 +83,7 @@ export const toDividendEventView = (event: DividendScheduleEvent, todayKey: stri
     exDate: event.exDate,
     exLabel: formatDividendDate(event.exDate),
     payLabel: event.payDate ? formatDividendDate(event.payDate) : estimatedPay ? `${formatDividendDate(estimatedPay)}쯤 (예상)` : '—',
-    amountLabel: formatDividendAmount(event.amount),
+    amountLabel: formatDividendAmount(event.amount, event.ticker),
     status,
     upcoming: status === 'beforeEx' || status === 'beforePay'
   };
@@ -134,7 +136,7 @@ export const TICKER_DIVIDEND_EVENTS_COPY = {
   /** 종목 페이지 → 이번 달 배당락일 지면(`/dividend/ex-dates`) 내부 링크 문구. */
   allExDatesLink: '이번 달 미국 배당주 배당락일 전체 보기',
   /** 월배당 종목일 때만 — `/dividend/monthly`. */
-  monthlyPayLink: '미국 월배당 ETF 지급일 모아 보기',
+  monthlyPayLink: '월배당 ETF 지급일 모아 보기',
   nextLabel: (view: TickerDividendEventView) => (view.status === 'beforeEx' ? '다음 배당락일' : '지급을 기다리는 배당'),
   nextValue: (view: TickerDividendEventView) =>
     `배당락 ${view.exLabel}${view.payLabel === '—' ? '' : ` · 지급 ${view.payLabel}`} · 주당 ${view.amountLabel}`,
@@ -147,8 +149,15 @@ export const TICKER_DIVIDEND_EVENTS_COPY = {
       paid: '지급 완료',
       exPassed: '배당락 지남'
     })[view.status],
-  note: (generatedAt: string | null) =>
-    `배당락일·주당 배당금은 거래소 공시 자료(나스닥 배당 캘린더 · Yahoo Finance)를 옮긴 미국 날짜입니다. "예상" 지급일은 과거 배당락→지급 간격으로 계산했습니다.${generatedAt ? ` ${generatedAt} 수집 —` : ''} 그 뒤 발표된 배당은 매주 갱신 때 더해집니다.`
+  /**
+   * 출처 고지. 🔴 국내 상장 종목(2026-12-11~)은 나스닥 캘린더에 없고 Yahoo 의 한국거래소 기록만 있다 — 날짜도 한국 날짜다.
+   * 지급일 공시를 받지 못하므로 지급일 칸은 비어 있다(지어 채우지 않는다).
+   */
+  note: (generatedAt: string | null, ticker = '') =>
+    (isKoreanListedTicker(ticker)
+      ? '배당락일·주당 분배금은 Yahoo Finance에 반영된 한국거래소 분배 기록을 옮긴 한국 날짜입니다. 지급일은 공시를 받지 못해 비워 두었습니다. 정확한 지급일은 운용사 분배 공지에서 확인해 주세요.'
+      : '배당락일·주당 배당금은 거래소 공시 자료(나스닥 배당 캘린더 · Yahoo Finance)를 옮긴 미국 날짜입니다. "예상" 지급일은 과거 배당락→지급 간격으로 계산했습니다.') +
+    `${generatedAt ? ` ${generatedAt} 수집 —` : ''} 그 뒤 발표된 배당은 매주 갱신 때 더해집니다.`
 } as const;
 
 /**

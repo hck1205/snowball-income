@@ -272,7 +272,7 @@ export const renderPaySchedule = (ticker: string): string => {
               `<td>${escapeHtmlText(row.amountLabel)}</td><td>${escapeHtmlText(eventsCopy.statusLabel(row))}</td></tr>`
           )
           .join('')}</tbody></table>` +
-        `<p>${escapeHtmlText(eventsCopy.note(events?.generatedAt ?? null))}</p>` +
+        `<p>${escapeHtmlText(eventsCopy.note(events?.generatedAt ?? null, ticker))}</p>` +
         `<p><a href="${DIVIDEND_EX_DATES_PATH}">${escapeHtmlText(eventsCopy.allExDatesLink)}</a>` +
         (isMonthlyPayer(ticker) ? ` · <a href="${DIVIDEND_MONTHLY_PAY_PATH}">${escapeHtmlText(eventsCopy.monthlyPayLink)}</a>` : '') +
         '</p>'

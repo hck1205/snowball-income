@@ -5,7 +5,7 @@ import { TickerPageShell } from '@/pages/Ticker/components';
 import { useDocumentMeta } from '@/pages/Ticker/hooks';
 import { DIVIDEND_MONTHLY_PAY_PATH } from '@/shared/constants/routes';
 import { MONTHLY_PAY_GUIDE_COPY, buildMonthlyPayGuide, kstCalendarDate } from '@/shared/lib/dividendDates';
-import { DatesFaq, DatesTable, Empty, Note, RelatedDates, Stack } from '../components';
+import { DatesFaq, DatesTable, Empty, Note, RelatedDates, Section, SectionHead, Stack } from '../components';
 
 const copy = MONTHLY_PAY_GUIDE_COPY;
 
@@ -21,7 +21,20 @@ export default function MonthlyPayPage() {
     <TickerPageShell>
       <Stack>
         <PageHero title={copy.heroTitle} titleAs="h1" lede={copy.lede(guide)} icon={<Repeat aria-hidden />} />
-        {guide.rows.length > 0 ? <DatesTable caption={copy.tableCaption(guide)} rows={guide.rows} /> : <Empty>{copy.empty}</Empty>}
+        {guide.sections.map((section) => {
+          const headingId = `monthly-pay-${section.key}`;
+          return (
+            <Section key={section.key} aria-labelledby={headingId}>
+              <SectionHead id={headingId}>{copy.sectionTitle(section.key)}</SectionHead>
+              <Note>{copy.sectionNote(section.key)}</Note>
+              {section.rows.length > 0 ? (
+                <DatesTable caption={copy.tableCaption(section.key, guide)} rows={section.rows} />
+              ) : (
+                <Empty>{copy.empty(section.key)}</Empty>
+              )}
+            </Section>
+          );
+        })}
         <DatesFaq id="monthly-pay-faq" title={copy.faqTitle} items={copy.faq} />
         <Note>{copy.note(guide.generatedAt)}</Note>
         <RelatedDates currentPath={DIVIDEND_MONTHLY_PAY_PATH} />

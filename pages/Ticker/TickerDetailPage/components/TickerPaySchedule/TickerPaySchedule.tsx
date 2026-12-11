@@ -82,7 +82,7 @@ const TickerPaySchedule = ({ schedule, events }: TickerPayScheduleProps) => {
       ) : null}
       {eventRows.length > 0 ? (
         <AnswerNote>
-          {eventsCopy.note(events?.generatedAt ?? null)} <Link to={DIVIDEND_EX_DATES_PATH}>{eventsCopy.allExDatesLink}</Link>
+          {eventsCopy.note(events?.generatedAt ?? null, schedule.ticker)} <Link to={DIVIDEND_EX_DATES_PATH}>{eventsCopy.allExDatesLink}</Link>
           {isMonthlyPayer(schedule.ticker) ? (
             <>
               {' · '}

@@ -147,7 +147,12 @@ export const TICKER_PAGE_INDEX = [
   { symbol: 'VGT', slug: 'vgt' },
   { symbol: 'SBUX', slug: 'sbux' },
   { symbol: 'DIS', slug: 'dis' },
-  { symbol: 'INTC', slug: 'intc' }
+  { symbol: 'INTC', slug: 'intc' },
+  { symbol: '458730.KS', slug: '458730' },
+  { symbol: '483290.KS', slug: '483290' },
+  { symbol: '458760.KS', slug: '458760' },
+  { symbol: '441640.KS', slug: '441640' },
+  { symbol: '161510.KS', slug: '161510' }
 ] as const;
 
 /** 인덱스 한 줄. 심볼은 대문자, slug 는 소문자(라우트 파라미터와 같은 형태). */
