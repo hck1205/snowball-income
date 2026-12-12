@@ -3116,8 +3116,8 @@ var marketData_generated_default = {
         6,
         9
       ],
-      payoutMonthsSource: "pay",
       exToPayLagDays: 6,
+      payoutMonthsSource: "pay",
       estimatedPayDayByMonth: {
         "1": 3,
         "3": 12,
@@ -5285,12 +5285,19 @@ var marketData_generated_default = {
       dividendYield: 1.57,
       frequency: "quarterly",
       payoutMonths: [
-        3,
-        6,
-        9,
-        12
+        1,
+        4,
+        7,
+        9
       ],
-      payoutMonthsSource: "ex"
+      payoutMonthsSource: "pay",
+      exToPayLagDays: 21,
+      estimatedPayDayByMonth: {
+        "1": 14,
+        "4": 2,
+        "7": 9,
+        "9": 24
+      }
     },
     M: {
       initialPrice: 21.4,
