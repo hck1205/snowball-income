@@ -138,8 +138,14 @@ export const canWriteCommunityFire = (isAdmin: boolean): boolean => !COMMUNITY_F
  * - 마이그레이션 전 → 컬럼 자체가 없어 `undefined` → 'free'
  * - 다른 클라이언트가 넣은 미지의 값 → 'free'
  */
+/**
+ * 저장된 분류 값을 읽는다. 🔴 **읽기 목록(`BOARD_FILTER_CATEGORY_IDS`)으로 판정한다**(2026-12-13) — 예전에는
+ * 글쓰기 선택지(`POST_CATEGORY_IDS`)로 판정해서 AI 리포터의 `news` 가 `free` 로 접혔다. 그 결과 "시장 기사"
+ * (`?cat=news`) 필터가 빈 목록이 되고 기사에 '자유' 배지가 붙었다. 사람이 고를 수 있는지는 이 함수가 아니라
+ * `getSelectablePostCategories` 가 정한다.
+ */
 export const toPostCategory = (value: unknown): PostCategory =>
-  POST_CATEGORY_IDS.includes(value as PostCategory) ? (value as PostCategory) : DEFAULT_POST_CATEGORY;
+  BOARD_FILTER_CATEGORY_IDS.includes(value as PostCategory) ? (value as PostCategory) : DEFAULT_POST_CATEGORY;
 
 /**
  * 이 사용자가 고를 수 있는 분류 목록. 비운영자는 '공지'가 빠져 4개다.

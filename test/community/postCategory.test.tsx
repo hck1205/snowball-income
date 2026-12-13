@@ -7,7 +7,7 @@ import { Provider } from 'jotai/react';
 import { createStore } from 'jotai/vanilla';
 import { profileAtom, sessionAtom } from '@/jotai/community';
 import type { PersistedScenarioState } from '@/jotai/snowball/types';
-import { COMMUNITY_COPY, getSelectablePostCategories, toPostCategory } from '@/shared/constants/community';
+import { COMMUNITY_COPY, getSelectablePostCategories, matchesBoardCategories, toPostCategory } from '@/shared/constants/community';
 
 /**
  * 자유게시판 글 종류(posts.category) — 자유 · 질문&고민 · 인사이트 · 건의사항 · 공지.
@@ -318,6 +318,18 @@ describe('toPostCategory — 서버 값 정규화', () => {
   it('확장된 슬러그(question · insight)도 그대로 통과한다', () => {
     expect(toPostCategory('question')).toBe('question');
     expect(toPostCategory('insight')).toBe('insight');
+  });
+
+  it("AI 리포터의 'news' 는 '자유'로 접히지 않는다 — 시장 기사 필터·뉴스 배지가 살아야 한다 (2026-12-13)", () => {
+    expect(toPostCategory('news')).toBe('news');
+    expect(COMMUNITY_COPY.write.categoryLabels[toPostCategory('news')]).toBe('뉴스');
+    expect(matchesBoardCategories(['news'], toPostCategory('news'))).toBe(true);
+    expect(matchesBoardCategories(['news'], toPostCategory('free'))).toBe(false);
+  });
+
+  it("'news' 는 글쓰기 선택지에 새로 생기지 않는다 — 수정 중인 글이 news 일 때만 덧붙는다", () => {
+    expect(getSelectablePostCategories(false)).not.toContain('news');
+    expect(getSelectablePostCategories(false, 'news')).toContain('news');
   });
 });
 
