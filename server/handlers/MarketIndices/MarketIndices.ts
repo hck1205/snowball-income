@@ -215,7 +215,13 @@ const fetchQuote = async (symbol: MarketIndexSymbol): Promise<MarketIndexQuote |
  *   섞이지 않는다 — 여기서 공통 헤더를 씌우지 마라.
  */
 export async function handler(request: Request): Promise<Response> {
-  if (new URL(request.url).searchParams.get('surface') === 'pulse') {
+  /*
+    🔴 get 이 아니라 getAll 이다(2026-12-14 사용자 신고: 시장 온도 "지표를 받지 못했습니다").
+    vercel.json rewrite 가 이 함수를 프록시 묶음(/api/proxy?surface=market-indices)으로 보내면서
+    surface 를 하나 더 붙인다 — 요청 URL 에는 surface=market-indices 와 surface=pulse 가 함께 있고
+    get 은 앞의 것만 읽어 온도 요청이 지수 응답으로 떨어졌다. 운영·dev 모두 같았다.
+  */
+  if (new URL(request.url).searchParams.getAll('surface').includes('pulse')) {
     return marketPulseHandler(request);
   }
 

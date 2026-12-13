@@ -755,7 +755,7 @@ var fetchQuote = async (symbol) => {
   }
 };
 async function handler3(request) {
-  if (new URL(request.url).searchParams.get("surface") === "pulse") {
+  if (new URL(request.url).searchParams.getAll("surface").includes("pulse")) {
     return handler2(request);
   }
   const settled = await Promise.allSettled(MARKET_INDEX_SYMBOLS.map(fetchQuote));
@@ -1090,7 +1090,7 @@ var ROUTES = {
 };
 var isSurface = (value) => value !== null && value in ROUTES;
 async function handler6(request) {
-  const surface = new URL(request.url).searchParams.get("surface");
+  const surface = new URL(request.url).searchParams.getAll("surface").find(isSurface) ?? null;
   if (isSurface(surface)) return ROUTES[surface](request);
   return new Response(JSON.stringify({ error: "unknown surface" }), {
     status: 404,
