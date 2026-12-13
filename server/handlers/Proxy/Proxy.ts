@@ -52,7 +52,11 @@ const ROUTES: Record<Surface, (request: Request) => Promise<Response>> = {
 const isSurface = (value: string | null): value is Surface => value !== null && value in ROUTES;
 
 export async function handler(request: Request): Promise<Response> {
-  const surface = new URL(request.url).searchParams.get('surface');
+  /*
+    surface 는 둘 이상일 수 있다 — rewrite 가 붙인 묶음 지면(market-indices)과 호출자가 보낸 하위 지면
+    (pulse)이 한 URL 에 같이 온다. 순서에 기대지 않고 아는 지면 중 첫째를 고른다.
+  */
+  const surface = new URL(request.url).searchParams.getAll('surface').find(isSurface) ?? null;
 
   if (isSurface(surface)) return ROUTES[surface](request);
 
