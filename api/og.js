@@ -20522,7 +20522,14 @@ var sanitizeTickerProfile = (input) => {
     dividendYield,
     dividendGrowth,
     expectedTotalReturn,
-    frequency
+    frequency,
+    /*
+     * 🔴 계좌 유형(ISA)을 버리지 않는다(2026-12-13). 예전에는 이 반환에 빠져 있어서 IndexedDB 복원·클라우드 정규화·
+     * 공유 링크 디코드의 마지막 단계에서 ISA 가 조용히 일반 계좌로 돌아갔다. 기본값(일반 계좌)은 키를 생략하는
+     * 기존 관례를 따른다. ⚠ 종목(국내 상장 여부)으로 거르지 않는다 — `isIsaSelectableFor` 주석대로 그 제약은
+     * "새로 고를 때"의 화면 규칙이고, 저장된 값은 그대로 열려야 한다.
+     */
+    ...parsed.accountType === "isa" ? { accountType: "isa" } : {}
   };
 };
 var sanitizePortfolioState = (input) => {
