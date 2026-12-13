@@ -5290,8 +5290,8 @@ var marketData_generated_default = {
         7,
         9
       ],
-      payoutMonthsSource: "pay",
       exToPayLagDays: 21,
+      payoutMonthsSource: "pay",
       estimatedPayDayByMonth: {
         "1": 14,
         "4": 2,
@@ -7087,11 +7087,18 @@ var marketData_generated_default = {
       frequency: "quarterly",
       payoutMonths: [
         3,
-        6,
+        7,
         9,
         12
       ],
-      payoutMonthsSource: "ex"
+      payoutMonthsSource: "pay",
+      exToPayLagDays: 6,
+      estimatedPayDayByMonth: {
+        "3": 29,
+        "7": 2,
+        "9": 30,
+        "12": 30
+      }
     },
     TROW: {
       initialPrice: 105.49,
