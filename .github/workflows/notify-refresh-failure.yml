@@ -51,6 +51,7 @@ on:
       - Refresh ETF holdings
       - Check curated calendar horizon
       - Main health check
+      - Live smoke check
       - AI reporter - prepare facts
       - AI reporter - publish
       - AI reporter - market candidates

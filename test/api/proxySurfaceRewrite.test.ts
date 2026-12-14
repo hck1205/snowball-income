@@ -1,6 +1,7 @@
 // @vitest-environment node — DOM 을 쓰지 않는 순수 테스트 (기준: vitest.config.ts)
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
+import { applyRewriteQuery } from '@/tools/apiBundle/rewriteQuery.mjs';
 
 /**
  * 시장 온도 요청이 **rewrite 를 지나서도** 시장 온도로 가는가 (2026-12-14 사용자 신고: "지표를 받지 못했습니다").
@@ -33,9 +34,7 @@ const applyVercelRewrite = (clientUrl: string): string => {
   const rule = config.rewrites.find((entry) => entry.source === path);
   if (!rule) return clientUrl;
   const [destinationPath, destinationQuery] = rule.destination.split('?');
-  const merged = new URLSearchParams(query);
-  for (const [key, value] of new URLSearchParams(destinationQuery)) merged.set(key, value);
-  return `${destinationPath}?${merged.toString()}`;
+  return `${destinationPath}?${applyRewriteQuery(query, destinationQuery)}`;
 };
 
 describe('시장 온도 요청의 rewrite 통과', () => {
