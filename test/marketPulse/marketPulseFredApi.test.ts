@@ -57,6 +57,21 @@ const stubUpstream = () => {
 };
 
 describe('buildMarketPulse 의 FRED 경로', () => {
+  it('🔴 FRED 요청에는 UA 를 붙인다 — Node 기본 UA 는 데이터센터에서 답을 못 받는다(운영 실측)', async () => {
+    for (const key of ['testkey', '']) {
+      vi.stubEnv('FRED_API_KEY', key);
+      const seen: (string | null)[] = [];
+      vi.stubGlobal('fetch', async (input: string | URL, init?: RequestInit) => {
+        const url = String(input);
+        if (url.includes('stlouisfed.org')) seen.push(new Headers(init?.headers).get('user-agent'));
+        return new Response('', { status: 503 });
+      });
+      await buildMarketPulse();
+      expect(seen).toHaveLength(5);
+      expect(seen.every((ua) => typeof ua === 'string' && ua.includes('HungryHippoBot'))).toBe(true);
+    }
+  });
+
   it('🔴 키가 있으면 공식 API 만 부르고 공개 CSV 는 부르지 않는다', async () => {
     vi.stubEnv('FRED_API_KEY', 'Bearer testkey');
     const calls = stubUpstream();

@@ -464,6 +464,10 @@ async function getText(url, headers, timeoutMs = TIMEOUT_MS) {
   }
 }
 var FRED_API = "https://api.stlouisfed.org/fred/series/observations";
+var FRED_HEADERS = {
+  "User-Agent": "Mozilla/5.0 (compatible; HungryHippoBot/1.0; +https://hungry-hippo.xyz)",
+  Accept: "application/json, text/csv, text/plain, */*"
+};
 var fredObservationStart = (now) => {
   const start = new Date(Date.UTC(now.getUTCFullYear() - 11, now.getUTCMonth(), 1));
   return start.toISOString().slice(0, 10);
@@ -472,13 +476,13 @@ var fredSeries = async (id) => {
   const apiKey = normalizeFredApiKey(process.env.FRED_API_KEY);
   if (apiKey) {
     const query = new URLSearchParams({ series_id: id, api_key: apiKey, file_type: "json", observation_start: fredObservationStart(/* @__PURE__ */ new Date()) });
-    const json2 = await getText(`${FRED_API}?${query.toString()}`, void 0, FRED_TIMEOUT_MS);
+    const json2 = await getText(`${FRED_API}?${query.toString()}`, FRED_HEADERS, FRED_TIMEOUT_MS);
     if (!json2.ok) return json2;
     const fromApi = parseFredApiJson(json2.value);
     if (fromApi.length === 0) return { ok: false, reason: "\uC6D0\uC790\uB8CC\uB97C \uC77D\uC9C0 \uBABB\uD568" };
     return { ok: true, value: fromApi };
   }
-  const text = await getText(`${FRED_CSV}${id}`, void 0, FRED_TIMEOUT_MS);
+  const text = await getText(`${FRED_CSV}${id}`, FRED_HEADERS, FRED_TIMEOUT_MS);
   if (!text.ok) return text;
   const points = parseFredCsv(text.value);
   if (points.length === 0) return { ok: false, reason: "\uC6D0\uC790\uB8CC\uB97C \uC77D\uC9C0 \uBABB\uD568" };
