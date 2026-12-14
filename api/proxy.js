@@ -340,6 +340,31 @@ var parseFredCsv = (csv) => {
   }
   return points;
 };
+var parseFredApiJson = (text) => {
+  let body;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    return [];
+  }
+  const observations = body.observations;
+  if (!Array.isArray(observations)) return [];
+  const points = [];
+  for (const entry of observations) {
+    if (typeof entry !== "object" || entry === null) continue;
+    const { date, value: raw } = entry;
+    if (typeof date !== "string" || typeof raw !== "string" || raw.trim() === "") continue;
+    const value = Number(raw.trim());
+    if (!Number.isFinite(value)) continue;
+    points.push({ date: date.trim(), value });
+  }
+  return points;
+};
+var normalizeFredApiKey = (raw) => {
+  if (!raw) return void 0;
+  const key = raw.trim().replace(/^['"]|['"]$/g, "").replace(/^bearer(\s+|$)/i, "").trim();
+  return key.length > 0 ? key : void 0;
+};
 var parseCboeCsv = (csv) => {
   const lines = csv.trim().split(/\r?\n/);
   const points = [];
@@ -438,7 +463,21 @@ async function getText(url, headers, timeoutMs = TIMEOUT_MS) {
     clearTimeout(timer);
   }
 }
+var FRED_API = "https://api.stlouisfed.org/fred/series/observations";
+var fredObservationStart = (now) => {
+  const start = new Date(Date.UTC(now.getUTCFullYear() - 11, now.getUTCMonth(), 1));
+  return start.toISOString().slice(0, 10);
+};
 var fredSeries = async (id) => {
+  const apiKey = normalizeFredApiKey(process.env.FRED_API_KEY);
+  if (apiKey) {
+    const query = new URLSearchParams({ series_id: id, api_key: apiKey, file_type: "json", observation_start: fredObservationStart(/* @__PURE__ */ new Date()) });
+    const json2 = await getText(`${FRED_API}?${query.toString()}`, void 0, FRED_TIMEOUT_MS);
+    if (!json2.ok) return json2;
+    const fromApi = parseFredApiJson(json2.value);
+    if (fromApi.length === 0) return { ok: false, reason: "\uC6D0\uC790\uB8CC\uB97C \uC77D\uC9C0 \uBABB\uD568" };
+    return { ok: true, value: fromApi };
+  }
   const text = await getText(`${FRED_CSV}${id}`, void 0, FRED_TIMEOUT_MS);
   if (!text.ok) return text;
   const points = parseFredCsv(text.value);

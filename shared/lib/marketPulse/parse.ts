@@ -38,6 +38,51 @@ export const parseFredCsv = (csv: string): PulseSeriesPoint[] => {
 };
 
 /**
+ * FRED **공식 API**(`/fred/series/observations?file_type=json`) 응답 (2026-12-14).
+ *
+ *   { "observations": [ { "date": "2026-12-10", "value": "4.93" }, { "date": "...", "value": "." } ] }
+ *
+ * 왜 공식 API 인가: 공개 CSV(fredgraph.csv)는 Vercel 데이터센터에서 20초를 기다려도 답하지 않는다(운영 실측 —
+ * 같은 주소가 가정 회선에서는 9초). 키를 받는 공식 경로를 쓴다. 결측(`.`)은 CSV 와 같이 버린다 — 0 으로 만들지 않는다.
+ * 모양이 다르면(오류 JSON·HTML) 빈 배열 → 호출부가 "원자료를 읽지 못함"으로 다룬다.
+ */
+export const parseFredApiJson = (text: string): PulseSeriesPoint[] => {
+  let body: unknown;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    return [];
+  }
+  const observations = (body as { observations?: unknown }).observations;
+  if (!Array.isArray(observations)) return [];
+
+  const points: PulseSeriesPoint[] = [];
+  for (const entry of observations) {
+    if (typeof entry !== 'object' || entry === null) continue;
+    const { date, value: raw } = entry as { date?: unknown; value?: unknown };
+    if (typeof date !== 'string' || typeof raw !== 'string' || raw.trim() === '') continue;
+    const value = Number(raw.trim());
+    if (!Number.isFinite(value)) continue;
+    points.push({ date: date.trim(), value });
+  }
+  return points;
+};
+
+/**
+ * 환경변수의 FRED 키를 정리한다. 사람이 `Bearer xxx` 를 통째로 넣거나 앞뒤 공백·따옴표를 붙이는 일이 흔하다 —
+ * 그대로 쓰면 키가 틀렸다는 응답만 온다. 비었으면 undefined(→ 공개 CSV 로 받는다).
+ */
+export const normalizeFredApiKey = (raw: string | undefined): string | undefined => {
+  if (!raw) return undefined;
+  const key = raw
+    .trim()
+    .replace(/^['"]|['"]$/g, '')
+    .replace(/^bearer(\s+|$)/i, '')
+    .trim();
+  return key.length > 0 ? key : undefined;
+};
+
+/**
  * Cboe 지수 히스토리 CSV.
  *
  *   DATE,OPEN,HIGH,LOW,CLOSE
