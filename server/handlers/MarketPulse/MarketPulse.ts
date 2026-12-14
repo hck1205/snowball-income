@@ -67,9 +67,18 @@ type Fetched<T> = { ok: true; value: T } | { ok: false; reason: string };
 
 const TIMEOUT_MS = 8000;
 
-async function getText(url: string, headers?: Record<string, string>): Promise<Fetched<string>> {
+/**
+ * 🔴 FRED 는 **크기와 무관하게 9~14초** 걸린다(2026-12-14 실측: fredgraph.csv 가 전 구간 27만 바이트든 1만 바이트든
+ * 9초대, 연달아 부르면 10~14초). 공용 8초로 끊었더니 운영에서 FRED 지표 다섯이 전부 "상류 응답 지연"으로 비었다 —
+ * 운영 상시 점검(scripts/liveSmoke)이 첫 실행에서 잡았다. 기간(cosd)을 줄여도 빨라지지 않아 기다리는 수밖에 없다.
+ * ⚠ 함수 최대 실행 시간(vercel.json 의 api/proxy.js maxDuration)보다 짧아야 한다 — 그쪽이 먼저 끊으면 응답 전체가
+ *   죽는다. 둘의 관계는 test/marketPulse/marketPulseTimeout.test.ts 가 잠근다.
+ */
+export const FRED_TIMEOUT_MS = 20_000;
+
+async function getText(url: string, headers?: Record<string, string>, timeoutMs = TIMEOUT_MS): Promise<Fetched<string>> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(url, { headers, signal: controller.signal });
     if (!response.ok) return { ok: false, reason: `상류 응답 ${response.status}` };
@@ -83,7 +92,7 @@ async function getText(url: string, headers?: Record<string, string>): Promise<F
 }
 
 const fredSeries = async (id: string): Promise<Fetched<PulseSeriesPoint[]>> => {
-  const text = await getText(`${FRED_CSV}${id}`);
+  const text = await getText(`${FRED_CSV}${id}`, undefined, FRED_TIMEOUT_MS);
   if (!text.ok) return text;
   const points = parseFredCsv(text.value);
   /* 봇 차단 페이지는 HTML 이라 파싱하면 0건이 된다 — 성공으로 넘기면 빈 그래프가 그려진다. */
@@ -110,7 +119,7 @@ const missing = (base: Omit<PulseIndicator, 'observation' | 'zone' | 'series'>, 
 
 export async function buildMarketPulse(): Promise<{ snapshot: MarketPulseSnapshot; complete: boolean }> {
   /*
-   * 🔴 **동시에 받는다.** 순차로 부르면 8개 × 최대 8초라 함수 타임아웃에 닿는다.
+   * 🔴 **동시에 받는다.** 순차로 부르면 FRED 5개 × 최대 20초라 함수 타임아웃에 닿는다.
    * ⚠ 그런데 FRED 는 연속 호출을 싫어한다(실측). 동시 6건은 통과했지만, 늘릴 때는 반드시
    *   다시 재 보고 늘려라 — 차단되면 파싱이 0건이 되어 위 `reason` 으로 떨어진다.
    */

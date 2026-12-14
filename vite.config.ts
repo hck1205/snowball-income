@@ -8,6 +8,7 @@ import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import type { SimulationOutput } from './shared/types';
 import { API_BUNDLES } from './tools/apiBundle/manifest.mjs';
+import { applyRewriteQuery } from './tools/apiBundle/rewriteQuery.mjs';
 import { escapeHtmlText, replaceLinkHref, replaceMetaContent, replaceTitleTag } from './shared/lib/og/metaHtml';
 import { injectIntoRoot, stripLandingShellBody } from './shared/lib/og/shellBody';
 import { buildCrawlerSiteNavHtml } from './shared/lib/og/crawlerSiteNav';
@@ -960,12 +961,14 @@ const apiDevPlugin = (): Plugin => ({
       const [requestPath = '', requestQuery] = (req.url ?? '').split('?');
       /*
        * 프로덕션에서 vercel.json 이 해 주는 일을 여기서 한 번 한다(`/api/fx` → `/api/proxy?surface=fx`).
-       * 원래 쿼리는 **뒤에** 붙인다 — 목적지가 실은 분기 키(`surface`)라 그것이 먼저 서야 한다.
+       * 🔴 Vercel 과 **같은 의미**로 합친다 — 목적지 쿼리가 같은 이름의 요청 쿼리를 **덮어쓴다.**
+       *    예전에는 둘을 이어 붙여 dev 에서만 surface 가 둘이 됐고, 그래서 운영에서 surface=pulse 가
+       *    지워지던 시장 온도 고장이 dev 에서는 재현되지 않았다(2026-12-14).
        */
       const destination = apiRewrites.get(requestPath);
       if (destination) {
         const [destinationPath, destinationQuery] = destination.split('?');
-        const query = [destinationQuery, requestQuery].filter(Boolean).join('&');
+        const query = applyRewriteQuery(requestQuery, destinationQuery);
         req.url = query ? `${destinationPath}?${query}` : destinationPath;
       }
 

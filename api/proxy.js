@@ -423,9 +423,10 @@ var CNN_HEADERS = {
   Origin: "https://edition.cnn.com"
 };
 var TIMEOUT_MS = 8e3;
-async function getText(url, headers) {
+var FRED_TIMEOUT_MS = 2e4;
+async function getText(url, headers, timeoutMs = TIMEOUT_MS) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(url, { headers, signal: controller.signal });
     if (!response.ok) return { ok: false, reason: `\uC0C1\uB958 \uC751\uB2F5 ${response.status}` };
@@ -438,7 +439,7 @@ async function getText(url, headers) {
   }
 }
 var fredSeries = async (id) => {
-  const text = await getText(`${FRED_CSV}${id}`);
+  const text = await getText(`${FRED_CSV}${id}`, void 0, FRED_TIMEOUT_MS);
   if (!text.ok) return text;
   const points = parseFredCsv(text.value);
   if (points.length === 0) return { ok: false, reason: "\uC6D0\uC790\uB8CC\uB97C \uC77D\uC9C0 \uBABB\uD568" };
@@ -755,7 +756,8 @@ var fetchQuote = async (symbol) => {
   }
 };
 async function handler3(request) {
-  if (new URL(request.url).searchParams.get("surface") === "pulse") {
+  const params = new URL(request.url).searchParams;
+  if (params.get("view") === "pulse" || params.getAll("surface").includes("pulse")) {
     return handler2(request);
   }
   const settled = await Promise.allSettled(MARKET_INDEX_SYMBOLS.map(fetchQuote));
@@ -1090,7 +1092,7 @@ var ROUTES = {
 };
 var isSurface = (value) => value !== null && value in ROUTES;
 async function handler6(request) {
-  const surface = new URL(request.url).searchParams.get("surface");
+  const surface = new URL(request.url).searchParams.getAll("surface").find(isSurface) ?? null;
   if (isSurface(surface)) return ROUTES[surface](request);
   return new Response(JSON.stringify({ error: "unknown surface" }), {
     status: 404,

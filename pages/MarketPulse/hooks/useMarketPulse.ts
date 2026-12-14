@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { MARKET_PULSE_ENDPOINT } from '@/shared/constants/apiEndpoints';
 import type { MarketPulseSnapshot } from '@/shared/lib/marketPulse';
 
 /**
@@ -8,6 +9,9 @@ import type { MarketPulseSnapshot } from '@/shared/lib/marketPulse';
  *    부르면 차단만 굳어진다. 실패는 화면에 그대로 말하고, 다시 받는 것은 **사람이 누를 때만** 한다.
  * ⚠ 엣지가 6시간 캐시하므로 대부분의 방문은 상류까지 가지 않는다. 이 훅이 가벼운 이유다.
  */
+/** 주소의 정본과 그 이유(rewrite 가 surface 를 덮어쓴다)는 shared/constants/apiEndpoints 에 있다. */
+export { MARKET_PULSE_ENDPOINT };
+
 export type MarketPulseState =
   | { status: 'loading' }
   | { status: 'ready'; snapshot: MarketPulseSnapshot }
@@ -26,7 +30,7 @@ export function useMarketPulse() {
        *    `market-indices` 함수에 얹혀 간다(그쪽 handler 머리말 참고). 주소를 예뻐 보이게
        *    고치려면 함수를 하나 더 만들어야 하고, 그러면 **배포가 실패한다.**
        */
-      const response = await fetch('/api/market-indices?surface=pulse');
+      const response = await fetch(MARKET_PULSE_ENDPOINT);
       if (!response.ok) throw new Error(String(response.status));
       const snapshot = (await response.json()) as MarketPulseSnapshot;
       /*

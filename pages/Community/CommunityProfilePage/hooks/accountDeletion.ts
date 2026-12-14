@@ -6,7 +6,9 @@
  * 실패 이유만 돌려준다. 이 결정을 여기 순수 코드에 못 박아 훅/뷰가 우회할 수 없게 한다.
  */
 
-export const ACCOUNT_DELETE_ENDPOINT = '/api/account-delete';
+import { ACCOUNT_DELETE_ENDPOINT } from '@/shared/constants/apiEndpoints';
+
+export { ACCOUNT_DELETE_ENDPOINT };
 
 export type AccountDeleteOutcome =
   | { ok: true }

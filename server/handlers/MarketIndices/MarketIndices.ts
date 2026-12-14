@@ -215,7 +215,14 @@ const fetchQuote = async (symbol: MarketIndexSymbol): Promise<MarketIndexQuote |
  *   섞이지 않는다 — 여기서 공통 헤더를 씌우지 마라.
  */
 export async function handler(request: Request): Promise<Response> {
-  if (new URL(request.url).searchParams.get('surface') === 'pulse') {
+  /*
+    🔴 분기 키는 view=pulse 다(2026-12-14 사용자 신고: 시장 온도 "지표를 받지 못했습니다").
+    vercel.json rewrite 가 이 함수를 /api/proxy?surface=market-indices 로 보내면서 목적지 쿼리로
+    요청 쿼리를 **덮어쓴다** — 예전 키 surface=pulse 는 운영에서 늘 지워져 지수 응답이 갔다.
+    surface 쪽 판정은 프록시를 직접 부르는 경우(두 값이 함께 오는 경우)를 위해 남긴다.
+  */
+  const params = new URL(request.url).searchParams;
+  if (params.get('view') === 'pulse' || params.getAll('surface').includes('pulse')) {
     return marketPulseHandler(request);
   }
 
