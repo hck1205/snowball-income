@@ -87,7 +87,7 @@ async function getText(url: string, headers?: Record<string, string>, timeoutMs 
     return { ok: true, value: await response.text() };
   } catch (error) {
     const name = error instanceof Error ? error.name : '';
-    return { ok: false, reason: name === 'AbortError' ? '상류 응답 지연' : '상류에 닿지 못함' };
+    return { ok: false, reason: name === 'AbortError' ? FRED_TIMEOUT_REASON : '상류에 닿지 못함' };
   } finally {
     clearTimeout(timer);
   }
@@ -115,24 +115,29 @@ const fredObservationStart = (now: Date): string => {
   return start.toISOString().slice(0, 10);
 };
 
+const FRED_TIMEOUT_REASON = '상류 응답 지연';
+
 /**
- * 🔴 키가 있으면 **공식 API 만** 쓴다(2026-12-14). 공개 CSV 는 Vercel 데이터센터에서 답하지 않아(운영 실측: 20초 대기 후 전부
- * "상류 응답 지연") FRED 지표 다섯이 늘 비어 있었다. 공식 API 가 실패했을 때 CSV 로 한 번 더 가면 두 대기가 합쳐져 함수 한도
- * (api/proxy.js maxDuration)에 닿는다 — 그래서 되돌아가지 않고 사유를 그대로 화면에 올린다(키가 틀리면 운영 상시 점검이 잡는다).
- * 키가 없을 때(로컬 dev 등)만 공개 CSV 를 쓴다.
+ * 키가 있으면 공식 API 를 먼저 부르고, **빨리 실패하면**(거절·빈 응답) 공개 CSV 로 한 번 더 간다(2026-12-14 운영 실측).
+ * 운영에서 키가 400 으로 거절됐는데 공개 CSV 는 UA 를 붙인 뒤 0.5초에 답했다 — 키 하나가 틀렸다고 지표 다섯이 비면 안 된다.
+ * 🔴 **대기 초과일 때는 되돌아가지 않는다** — 두 대기(각 FRED_TIMEOUT_MS)가 합쳐지면 함수 한도(api/proxy.js maxDuration 30초)를
+ * 넘어 시장 온도 전체가 죽는다. 그때는 사유를 그대로 화면에 올린다(운영 상시 점검이 잡는다).
  * ⚠ 키는 URL 쿼리로만 실어 보내고 어디에도 찍지 않는다 — 실패 사유는 상태코드만 담는다(getText).
  */
 const fredSeries = async (id: string): Promise<Fetched<PulseSeriesPoint[]>> => {
   const apiKey = normalizeFredApiKey(process.env.FRED_API_KEY);
-  if (apiKey) {
-    const query = new URLSearchParams({ series_id: id, api_key: apiKey, file_type: 'json', observation_start: fredObservationStart(new Date()) });
-    const json = await getText(`${FRED_API}?${query.toString()}`, FRED_HEADERS, FRED_TIMEOUT_MS);
-    if (!json.ok) return json;
-    const fromApi = parseFredApiJson(json.value);
-    if (fromApi.length === 0) return { ok: false, reason: '원자료를 읽지 못함' };
-    return { ok: true, value: fromApi };
-  }
+  if (!apiKey) return fredCsvSeries(id);
 
+  const query = new URLSearchParams({ series_id: id, api_key: apiKey, file_type: 'json', observation_start: fredObservationStart(new Date()) });
+  const json = await getText(`${FRED_API}?${query.toString()}`, FRED_HEADERS, FRED_TIMEOUT_MS);
+  if (!json.ok && json.reason === FRED_TIMEOUT_REASON) return json;
+  const fromApi = json.ok ? parseFredApiJson(json.value) : [];
+  if (fromApi.length > 0) return { ok: true, value: fromApi };
+  return fredCsvSeries(id);
+};
+
+/** 공개 CSV(fredgraph.csv) — 키가 없을 때(로컬 dev)와 공식 API 가 빨리 실패했을 때. */
+const fredCsvSeries = async (id: string): Promise<Fetched<PulseSeriesPoint[]>> => {
   const text = await getText(`${FRED_CSV}${id}`, FRED_HEADERS, FRED_TIMEOUT_MS);
   if (!text.ok) return text;
   const points = parseFredCsv(text.value);

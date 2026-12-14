@@ -67,7 +67,8 @@ describe('buildMarketPulse 의 FRED 경로', () => {
         return new Response('', { status: 503 });
       });
       await buildMarketPulse();
-      expect(seen).toHaveLength(5);
+      // 키가 있으면 503 에 CSV 로 한 번 더 간다 — 그 요청에도 UA 가 실려야 한다
+      expect(seen).toHaveLength(key ? 10 : 5);
       expect(seen.every((ua) => typeof ua === 'string' && ua.includes('HungryHippoBot'))).toBe(true);
     }
   });
@@ -98,7 +99,24 @@ describe('buildMarketPulse 의 FRED 경로', () => {
     expect(calls.some((url) => url.startsWith('https://api.stlouisfed.org/'))).toBe(false);
   });
 
-  it('공식 API 가 거절하면 지표는 비고 사유가 남는다 — 키가 화면·사유에 새지 않는다', async () => {
+  it('🔴 공식 API 가 키를 거절하면(400) 공개 CSV 로 받는다 — 운영 실측(2026-12-14)', async () => {
+    vi.stubEnv('FRED_API_KEY', 'secretkey');
+    const calls: string[] = [];
+    vi.stubGlobal('fetch', async (input: string | URL) => {
+      const url = String(input);
+      calls.push(url);
+      if (url.startsWith('https://api.stlouisfed.org/')) return new Response('{"error_code":400}', { status: 400 });
+      if (url.includes('fredgraph.csv')) return new Response('observation_date,X\n2026-12-11,1.5\n');
+      return new Response('', { status: 503 });
+    });
+    const { snapshot } = await buildMarketPulse();
+    expect(calls.filter((url) => url.includes('fredgraph.csv'))).toHaveLength(5);
+    const hy = snapshot.indicators.find((indicator) => indicator.id === 'hy-spread');
+    expect(hy?.observation).toEqual({ value: 1.5, asOf: '2026-12-11' });
+    expect(JSON.stringify(snapshot)).not.toContain('secretkey');
+  });
+
+  it('둘 다 실패하면 지표는 비고 사유가 남는다 — 키가 화면·사유에 새지 않는다', async () => {
     vi.stubEnv('FRED_API_KEY', 'secretkey');
     vi.stubGlobal('fetch', async (input: string | URL) =>
       String(input).startsWith('https://api.stlouisfed.org/') ? new Response('{"error_code":400}', { status: 400 }) : new Response('', { status: 503 })
@@ -106,6 +124,20 @@ describe('buildMarketPulse 의 FRED 경로', () => {
     const { snapshot } = await buildMarketPulse();
     const hy = snapshot.indicators.find((indicator) => indicator.id === 'hy-spread');
     expect(hy?.observation).toBeNull();
+    expect(hy?.unavailableReason).toBeTruthy();
     expect(JSON.stringify(snapshot)).not.toContain('secretkey');
+  });
+
+  it('🔴 공식 API 가 대기 초과면 CSV 로 되돌아가지 않는다 — 두 대기가 합쳐지면 함수 한도를 넘는다', async () => {
+    vi.stubEnv('FRED_API_KEY', 'secretkey');
+    const calls: string[] = [];
+    vi.stubGlobal('fetch', async (input: string | URL) => {
+      const url = String(input);
+      calls.push(url);
+      if (url.startsWith('https://api.stlouisfed.org/')) throw Object.assign(new Error('aborted'), { name: 'AbortError' });
+      return new Response('', { status: 503 });
+    });
+    await buildMarketPulse();
+    expect(calls.some((url) => url.includes('fredgraph.csv'))).toBe(false);
   });
 });

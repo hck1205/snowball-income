@@ -458,7 +458,7 @@ async function getText(url, headers, timeoutMs = TIMEOUT_MS) {
     return { ok: true, value: await response.text() };
   } catch (error) {
     const name = error instanceof Error ? error.name : "";
-    return { ok: false, reason: name === "AbortError" ? "\uC0C1\uB958 \uC751\uB2F5 \uC9C0\uC5F0" : "\uC0C1\uB958\uC5D0 \uB2FF\uC9C0 \uBABB\uD568" };
+    return { ok: false, reason: name === "AbortError" ? FRED_TIMEOUT_REASON : "\uC0C1\uB958\uC5D0 \uB2FF\uC9C0 \uBABB\uD568" };
   } finally {
     clearTimeout(timer);
   }
@@ -472,16 +472,18 @@ var fredObservationStart = (now) => {
   const start = new Date(Date.UTC(now.getUTCFullYear() - 11, now.getUTCMonth(), 1));
   return start.toISOString().slice(0, 10);
 };
+var FRED_TIMEOUT_REASON = "\uC0C1\uB958 \uC751\uB2F5 \uC9C0\uC5F0";
 var fredSeries = async (id) => {
   const apiKey = normalizeFredApiKey(process.env.FRED_API_KEY);
-  if (apiKey) {
-    const query = new URLSearchParams({ series_id: id, api_key: apiKey, file_type: "json", observation_start: fredObservationStart(/* @__PURE__ */ new Date()) });
-    const json2 = await getText(`${FRED_API}?${query.toString()}`, FRED_HEADERS, FRED_TIMEOUT_MS);
-    if (!json2.ok) return json2;
-    const fromApi = parseFredApiJson(json2.value);
-    if (fromApi.length === 0) return { ok: false, reason: "\uC6D0\uC790\uB8CC\uB97C \uC77D\uC9C0 \uBABB\uD568" };
-    return { ok: true, value: fromApi };
-  }
+  if (!apiKey) return fredCsvSeries(id);
+  const query = new URLSearchParams({ series_id: id, api_key: apiKey, file_type: "json", observation_start: fredObservationStart(/* @__PURE__ */ new Date()) });
+  const json2 = await getText(`${FRED_API}?${query.toString()}`, FRED_HEADERS, FRED_TIMEOUT_MS);
+  if (!json2.ok && json2.reason === FRED_TIMEOUT_REASON) return json2;
+  const fromApi = json2.ok ? parseFredApiJson(json2.value) : [];
+  if (fromApi.length > 0) return { ok: true, value: fromApi };
+  return fredCsvSeries(id);
+};
+var fredCsvSeries = async (id) => {
   const text = await getText(`${FRED_CSV}${id}`, FRED_HEADERS, FRED_TIMEOUT_MS);
   if (!text.ok) return text;
   const points = parseFredCsv(text.value);
