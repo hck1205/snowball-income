@@ -96,6 +96,17 @@ async function getText(url: string, headers?: Record<string, string>, timeoutMs 
 const FRED_API = 'https://api.stlouisfed.org/fred/series/observations';
 
 /**
+ * 🔴 FRED 요청에는 **신원을 밝히는 UA 를 붙인다** (2026-12-14 운영 실측).
+ * 머리글 없이(Node 기본 UA) 보내면 Vercel 데이터센터에서 FRED 가 20초를 넘겨도 답하지 않았다 — 대기를 늘려도(#446),
+ * 공식 API 로 바꿔도(#449) 똑같았다. 같은 함수(api/proxy.js)의 링크 미리보기는 UA 를 붙여 같은 FRED 도메인을 0.4초에
+ * 받았다. 같은 IP·같은 함수에서 다른 것은 머리글뿐이었다. 가정 회선에서는 UA 가 없어도 통과해 로컬에서 재현되지 않는다.
+ */
+const FRED_HEADERS = {
+  'User-Agent': 'Mozilla/5.0 (compatible; HungryHippoBot/1.0; +https://hungry-hippo.xyz)',
+  Accept: 'application/json, text/csv, text/plain, */*'
+};
+
+/**
  * 공식 API 로 받는 과거 구간. 백분위 비교가 약 10년(HISTORY_POINTS)을 쓰므로 11년 앞부터 받는다 —
  * DGS10 처럼 1962년부터 있는 계열을 통째로 받을 이유가 없다.
  */
@@ -115,14 +126,14 @@ const fredSeries = async (id: string): Promise<Fetched<PulseSeriesPoint[]>> => {
   const apiKey = normalizeFredApiKey(process.env.FRED_API_KEY);
   if (apiKey) {
     const query = new URLSearchParams({ series_id: id, api_key: apiKey, file_type: 'json', observation_start: fredObservationStart(new Date()) });
-    const json = await getText(`${FRED_API}?${query.toString()}`, undefined, FRED_TIMEOUT_MS);
+    const json = await getText(`${FRED_API}?${query.toString()}`, FRED_HEADERS, FRED_TIMEOUT_MS);
     if (!json.ok) return json;
     const fromApi = parseFredApiJson(json.value);
     if (fromApi.length === 0) return { ok: false, reason: '원자료를 읽지 못함' };
     return { ok: true, value: fromApi };
   }
 
-  const text = await getText(`${FRED_CSV}${id}`, undefined, FRED_TIMEOUT_MS);
+  const text = await getText(`${FRED_CSV}${id}`, FRED_HEADERS, FRED_TIMEOUT_MS);
   if (!text.ok) return text;
   const points = parseFredCsv(text.value);
   /* 봇 차단 페이지는 HTML 이라 파싱하면 0건이 된다 — 성공으로 넘기면 빈 그래프가 그려진다. */
