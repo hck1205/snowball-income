@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
-import { DATA_RADIUS, color, font, media, motion, pageHue, pageHueMix, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, DATA_RADIUS, cardElevation, color, font, media, motion, pageHue, pageHueMix, radius, space } from '@/shared/styles';
 
 /* --------------------------------------------------------------------------
  * 투자 성향 테스트 — **결과 화면**의 스타일.
@@ -234,10 +234,12 @@ export const NextGrid = styled.ul`
 
 export const NextLink = styled(Link)`
   display: block;
+  min-height: 48px;
   padding: ${space[3]} ${space[4]};
-  border: 1px solid ${color.border};
+  /* 이어서 볼 곳 카드 안의 안쪽 면이다(카드 안 카드 금지). */
+  border: 1px solid transparent;
   border-radius: ${DATA_RADIUS};
-  background: ${color.surface};
+  background: ${color.surfaceMuted};
   color: ${color.text};
   font-size: ${font.size.sm};
   font-weight: ${font.weight.medium};
@@ -262,10 +264,9 @@ export const NextLink = styled(Link)`
 export const Panel = styled.section`
   display: grid;
   gap: ${space[3]};
-  padding: ${space[4]};
-  border: 1px solid ${color.border};
-  border-radius: ${DATA_RADIUS};
-  background: ${color.surface};
+  padding: clamp(18px, 2.6vw, 24px);
+  border-radius: ${CARD_RADIUS};
+  ${cardElevation('base')}
 `;
 
 export const PanelTitle = styled.h2`
@@ -364,11 +365,12 @@ export const ShareButton = styled.button`
   display: inline-flex;
   align-items: center;
   gap: ${space[2]};
+  min-height: 48px;
   padding: ${space[2]} ${space[4]};
-  border: 1px solid ${color.border};
+  border: 1px solid transparent;
   border-radius: ${DATA_RADIUS};
-  background: ${color.surface};
-  color: ${color.text};
+  background: color-mix(in srgb, ${color.brand} 10%, transparent);
+  color: ${color.brandText};
   font-size: ${font.size.sm};
   font-weight: ${font.weight.medium};
   cursor: pointer;

@@ -42,6 +42,7 @@ import {
   MonthlyStatRow,
   MonthlyStatValue,
   CriterionBadge,
+  PlainSection,
   HeroBlock,
   HeroMascot,
   HubLink,
@@ -298,7 +299,7 @@ export default function DividendListView({ viewModel }: DividendListViewProps) {
           <Body>{list.coverageNote}</Body>
         </Section>
 
-        <Section>
+        <PlainSection>
           <SectionTitle>{copy.relatedHeading}</SectionTitle>
           <RelatedGrid aria-label={copy.relatedHeading}>
             {others.map((other) => (
@@ -311,7 +312,7 @@ export default function DividendListView({ viewModel }: DividendListViewProps) {
             ))}
           </RelatedGrid>
           <HubLink to={DIVIDEND_LIST_HUB_PATH}>{copy.hubLink}</HubLink>
-        </Section>
+        </PlainSection>
       </Sections>
 
       {/* 각주 + 사이트 공통 고지 = 공용 푸터 한 벌. `TickerPageShell` 의 슬롯으로 포털되어

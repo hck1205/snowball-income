@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { color, font, motion, radius, space } from '@/shared/styles';
+import { color, fieldSurface, font, radius, space } from '@/shared/styles';
 import type { QuantityInputSize } from './QuantityInput.types';
 
 /**
@@ -15,13 +15,13 @@ export const QuantityRoot = styled.span<{ $size: QuantityInputSize }>`
   display: inline-flex;
   align-items: center;
   width: 100%;
-  max-width: ${({ $size }) => ($size === 'sm' ? '72px' : '140px')};
+  max-width: ${({ $size }) => ($size === 'sm' ? '84px' : '160px')};
 `;
 
 export const QuantityField = styled.input<{ $size: QuantityInputSize }>`
   width: 100%;
   min-width: 0;
-  min-height: ${({ $size }) => ($size === 'sm' ? '28px' : '40px')};
+  min-height: ${({ $size }) => ($size === 'sm' ? '36px' : '48px')};
   box-sizing: border-box;
   /*
    * 오른쪽 안쪽 여백은 단위 표기('주') 자리다 — 글자 크기에 비례해야 값과 겹치지 않는다.
@@ -33,28 +33,14 @@ export const QuantityField = styled.input<{ $size: QuantityInputSize }>`
     $size === 'sm'
       ? `${space[1]} calc(${space[2]} + 1.2em) ${space[1]} ${space[2]}`
       : `${space[2]} calc(${space[3]} + 1.6em) ${space[2]} ${space[3]}`};
-  border: 1px solid ${color.borderStrong};
-  border-radius: ${radius.sm};
-  background-color: ${color.surface};
-  color: ${color.text};
+  ${fieldSurface}
+  border-radius: ${({ $size }) => ($size === 'sm' ? radius.sm : radius.md)};
   font-size: ${({ $size }) => ($size === 'sm' ? font.size.sm : font.size.base)};
   font-family: inherit;
   text-align: right;
   ${font.numeric}
-  transition: border-color ${motion.fast} ${motion.ease};
-
-  &:hover:not(:disabled) {
-    border-color: ${color.brandBorder};
-  }
-
-  &:disabled {
-    background: ${color.surfaceSunken};
-    color: ${color.textMuted};
-    cursor: not-allowed;
-  }
 `;
 
-/** 단위 표기('주'). 값의 일부가 아니라 장식이라 클릭이 입력으로 통과한다. */
 export const QuantityUnit = styled.span<{ $size: QuantityInputSize }>`
   position: absolute;
   right: ${({ $size }) => ($size === 'sm' ? space[2] : space[3])};

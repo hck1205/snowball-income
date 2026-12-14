@@ -7,7 +7,8 @@ import {
   Chip,
   PageFooter,
   PageHero,
-  PickCard
+  PickCard,
+  StickySummaryBar
 } from '@/components/common';
 import { ICON } from '@/shared/styles';
 import MarketIndexStrip from '@/components/MarketIndexStrip';
@@ -17,6 +18,7 @@ import {
   HoldingPicker,
   HoldingPickerDrawer,
   ManualTickerForm,
+  PORTFOLIO_SUMMARY_ID,
   PortfolioWorkbench
 } from '../components';
 import type { ManualTickerSubmitResult } from '../components';
@@ -110,6 +112,15 @@ export default function PortfolioPageView({
   const quantityRefs = useRef(new Map<string, HTMLInputElement | null>());
   const deleteRefs = useRef(new Map<string, HTMLButtonElement | null>());
   const addButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  /* 하단 고정 요약 바의 "요약 보기" — 요약 카드로 스크롤하고 포커스도 옮긴다(키보드 사용자). */
+  const scrollToSummary = useCallback(() => {
+    const target = document.getElementById(PORTFOLIO_SUMMARY_ID);
+    if (!target) return;
+    const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof target.scrollIntoView === 'function') target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    target.focus({ preventScroll: true });
+  }, []);
 
   const registerQuantityInput = useCallback((ticker: string, node: HTMLInputElement | null) => {
     if (node === null) quantityRefs.current.delete(ticker);
@@ -441,6 +452,22 @@ export default function PortfolioPageView({
           ...(goal ? [copy.footnote.goal] : [])
         ]}
       />
+
+      {/* 좁은 폭(≤980px)에서는 요약 카드가 보유 표·목표 카드 **아래**에 있다(카드 순서는 사용자 확정 —
+          바꾸지 않는다). 그래서 대표 숫자 하나를 탭바 위에 고정해 수량을 고치는 동안에도 답이 보이게 한다.
+          값·라벨은 요약 카드의 hero 타일과 **같은 모델**이다(새 숫자를 만들지 않는다). */}
+      {viewModel.showEmptyState || viewModel.isLoading ? null : (
+        <StickySummaryBar
+          ariaLabel={copy.cta.stickySummaryLabel}
+          label={viewModel.heroTile.label}
+          value={viewModel.heroTile.value}
+          action={
+            <Button type="button" variant="secondary" size="sm" onClick={scrollToSummary}>
+              {copy.cta.viewSummary}
+            </Button>
+          }
+        />
+      )}
 
       {/* 패널은 항상 마운트된다(열림은 CSS) — 언마운트하면 검색어·스크롤이 매번 날아간다. */}
       <HoldingPickerDrawer

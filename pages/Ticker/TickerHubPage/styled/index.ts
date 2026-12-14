@@ -50,7 +50,7 @@
  *   empty.ts         검색 결과 0건의 빈 상태
  */
 
-export { CARD_MIN_WIDTH } from './tokens';
+export { CARD_MIN_WIDTH, CAT_GROUP_1, CAT_GROUP_2 } from './tokens';
 
 export {
   LibrarySpec,
@@ -58,7 +58,6 @@ export {
   LibrarySpecLabel,
   LibrarySpecValue,
   Masthead,
-
   MastheadLede,
   MastheadMascot,
   MastheadTitle
@@ -87,7 +86,6 @@ export {
   SectionCount,
   SectionEmpty,
   SectionEyebrow,
-  SectionGlyph,
   SectionHead,
   SectionHeading,
   SimulatorOnlyNote,
@@ -123,6 +121,7 @@ export {
   TableNumberCell,
   TableRow,
   TableScroll,
+  TableCard,
   TableSelectCell,
   TableTickerCell,
   TableTickerLink,

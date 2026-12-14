@@ -1,10 +1,10 @@
-import { memo, type CSSProperties } from 'react';
+import { memo } from 'react';
 import { LineChart } from 'lucide-react';
 import { PageHero } from '@/components/common';
 import SettingsEntryButton from '@/pages/Main/components/SettingsEntryButton';
 import ResultCaptureButton from '@/pages/Main/components/ResultCaptureButton';
 import ResultShareButton from '@/pages/Main/components/ResultShareButton';
-import { useResultCapture, useStickyHeroAction } from '@/pages/Main/hooks';
+import { useResultCapture } from '@/pages/Main/hooks';
 import { useDisplayCurrencyViewAtomValue } from '@/jotai';
 import { SIMULATOR_COPY, TOUR_TARGET } from '@/shared/constants';
 import { formatKRW } from '@/shared/utils';
@@ -20,11 +20,14 @@ import type { SimulatorHeroProps } from './SimulatorHero.types';
  * `meta` 는 **표시 통화가 달러일 때만** 렌더한다 — 시세 기준일은 푸터(`MarketDataAsOf`)가,
  * 환율 위젯은 드로어가 이미 소유하고 있어 원화 모드에서는 여기 적을 새로운 근거가 없다.
  *
- * 설정 진입 버튼은 제목 **우측**(히어로 액션 슬롯)에 있고, 스크롤로 히어로가 헤더 위로 올라가면
- * 같은 버튼이 헤더 아래에 고정된다(`useStickyHeroAction`). 그래서 헤더에 중복 진입점을 둘 필요가
- * 없어졌다 — 헤더의 구 "설정 열기" 버튼은 2026-07-29 에 삭제됐다.
+ * ### 액션 줄 (2026-12-14 개편)
+ * `[공유][캡처]` 는 **아이콘 버튼**으로 오른쪽에 선다(접근 이름은 그대로 — "결과 공유" · 캡처 문구).
+ * "투자 설정" 버튼은 **1단(980px 이하)에서만** 그린다(`showSettingsEntry`). PC 는 조건 패널이 결과 왼쪽에
+ * 상시 서 있어 이 버튼이 할 일이 없다. 종전에는 스크롤하면 이 버튼이 헤더 아래에 고정됐는데
+ * (구 useStickyHeroAction), 모바일에서는 하단 요약 바의 "조건 바꾸기"가 엄지 자리에서 그 역할을 맡는다.
+ * 헤더의 구 "설정 열기" 버튼은 2026-07-29 에 삭제됐다 — 되돌리지 마라.
  */
-function SimulatorHeroComponent({ drawerId, isSettingsOpen, onOpenSettings }: SimulatorHeroProps) {
+function SimulatorHeroComponent({ drawerId, isSettingsOpen, onOpenSettings, showSettingsEntry = true }: SimulatorHeroProps) {
   /* 환율 조회·선호 통화에만 반응하는 파생 atom이라 폼 타건으로는 값이 바뀌지 않는다.
      `currency`는 환율이 없으면 원화로 떨어지는 **적용** 통화라 USD면 rate는 항상 있지만,
      타입상 null 가능이므로 근거 문장을 못 만들면 meta 자체를 렌더하지 않는다. */
@@ -33,8 +36,6 @@ function SimulatorHeroComponent({ drawerId, isSettingsOpen, onOpenSettings }: Si
     display.currency === 'USD' && display.rate !== null
       ? `달러로 표시 중 · ${formatKRW(display.rate)} 기준`
       : undefined;
-
-  const { slotRef, pinned, box } = useStickyHeroAction();
 
   /*
    * 결과 **이미지 저장**. 이 훅은 설계상 어떤 폼 원자도 구독하지 않으므로(시나리오 이름은 클릭 시점
@@ -80,49 +81,26 @@ function SimulatorHeroComponent({ drawerId, isSettingsOpen, onOpenSettings }: Si
               onDismissFailure={capture.dismissFailure}
             />
           </CaptureAction>
-          <SettingsSlot
-            ref={slotRef}
-            $pinned={pinned}
-            /*
-             * 🔴 `headerprobe` 가 이 표식으로 승격 버튼을 **정확히** 집는다(랜딩의 `data-landing-cta` 와 같은 방식).
-             *
-             * 예전에는 프로브가 "화면의 모든 `position: fixed` 버튼"을 승격 액션으로 셌다. 그러다
-             * 화면 **아래**에 있어야 할 "맨 위로"(ScrollTopButton)도 fixed 라 함께 잡혀, 5개 라우트가
-             * "헤더에서 775px 떨어져 있다"며 늘 빨간불이었다 — 늘 실패하는 가드는 아무도 안 본다.
-             * 반대 방향의 위험이 더 컸다: 다른 fixed 버튼이 우연히 헤더 밑 8px 에 서 있으면 승격이
-             * 죽었어도 **검사가 통과**한다. 표식으로 집으면 둘 다 사라진다.
-             *
-             * ⚠ 지우거나 이름을 바꾸면 프로브의 4번 검사가 "요소 0건"으로 실패한다(조용히 통과하지
-             *   않는다 — 그게 의도다). tools/dev/headerprobe.mjs 의 STICKY_HERO_ACTION_SELECTOR 와 한 쌍이다.
-             */
-            data-hero-action="settings"
-            data-pinned={pinned ? 'true' : 'false'}
-            style={
-              box
-                ? ({
-                    /* 좌측이 아니라 **우측**을 못 박는다 — 붙는 순간 아이콘만 남아 폭이 줄기 때문이다
-                       (근거는 `useStickyHeroAction` 의 `right` 필드 주석). */
-                    '--pin-right': `${box.right}px`,
-                    '--pin-width': `${box.width}px`,
-                    '--pin-height': `${box.height}px`,
-                    '--pin-top': `${box.top}px`
-                  } as CSSProperties)
-                : undefined
-            }
-          >
-            <SettingsEntryButton
-              variant="hero"
-              drawerId={drawerId}
-              isOpen={isSettingsOpen}
-              onOpen={onOpenSettings}
-              /* 고정되면 라벨을 접고 톱니만 남긴다(사용자 지시 2026-08-17). 붙는 자리가 시나리오 탭 바와
-                 같은 띠라 폭이 귀하다 — 접근성 이름은 `aria-label` 로 유지된다. */
-              iconOnly={pinned}
-              /* 투어 1단계의 앵커. 헤더 버튼이 사라졌으므로 이 버튼이 유일한 상시 진입점이자 앵커다
-                 (앵커가 없으면 투어는 그 단계를 **조용히** 건너뛴다 — test/main/tourAnchors.test.tsx 가 지킨다). */
-              dataTour={TOUR_TARGET.openSettings}
-            />
-          </SettingsSlot>
+          {showSettingsEntry ? (
+            <SettingsSlot
+              /*
+               * 개발 도구(tools/dev/headerprobe.mjs)가 이 표식으로 설정 진입 버튼을 집는다.
+               * ⚠ 이 버튼은 이제 고정(pin)되지 않는다 — 프로브의 "헤더 아래 고정" 검사는 이 화면에서 기대값이 바뀌었다.
+               */
+              data-hero-action="settings"
+            >
+              <SettingsEntryButton
+                variant="hero"
+                drawerId={drawerId}
+                isOpen={isSettingsOpen}
+                onOpen={onOpenSettings}
+                /* 투어 1단계의 앵커. 1단에서는 이 버튼이 조건으로 가는 상시 진입점이다(PC 에서는 버튼이 없으므로
+                   투어가 이 단계를 건너뛰고 왼쪽 패널의 종목·투자 설정 단계로 바로 간다 — 보이는 대상만 남기는 규칙).
+                   test/main/tourAnchors.test.tsx 가 앵커를 지킨다. */
+                dataTour={TOUR_TARGET.openSettings}
+              />
+            </SettingsSlot>
+          ) : null}
         </>
       }
     />

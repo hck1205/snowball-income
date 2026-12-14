@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import {
-  DATA_RADIUS,
+  CARD_RADIUS,
   appHeaderHeight,
   cardElevation,
   color,
@@ -59,8 +59,8 @@ export const IndexRail = styled.aside`
     /* 앱 헤더 **실측 높이** 아래에 붙는다(AppHeader 가 발행). 하드코딩하면 헤더 줄 수가 바뀔 때 어긋난다. */
     top: calc(${appHeaderHeight} + ${space[3]});
     align-self: start;
-    padding: ${space[4]};
-    border-radius: ${DATA_RADIUS};
+    padding: ${space[5]} ${space[4]};
+    border-radius: ${CARD_RADIUS};
     ${cardElevation('base')}
     max-height: calc(100vh - ${appHeaderHeight} - ${space[5]});
     overflow-y: auto;
@@ -109,9 +109,9 @@ export const RailControls = styled.div`
      * 좌우로 조금 넓혀 지면 가장자리까지 덮는다(그 자리를 안 덮으면 글자가 옆으로 새어 보인다).
      */
     margin: 0 calc(-1 * ${space[2]});
-    padding: ${space[2]};
+    padding: ${space[3]} ${space[2]};
     background: ${color.bg};
-    border-bottom: 1px solid ${color.border};
+    box-shadow: 0 1px 0 ${color.border};
   }
 `;
 
@@ -148,11 +148,9 @@ export const ControlTrack = styled.div`
 /** 레일 안 한 묶음(검색 / 조건 / 목차)의 제목. 좁은 화면에서는 자리를 먹으므로 감춘다. */
 export const RailGroupLabel = styled.p`
   margin: 0;
-  font-size: ${font.size['2xs']};
-  font-weight: ${font.weight.bold};
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: ${color.textMuted};
+  font-size: ${font.size.sm};
+  font-weight: ${font.weight.extrabold};
+  color: ${color.text};
 
   ${media.down('layout')} {
     display: none;

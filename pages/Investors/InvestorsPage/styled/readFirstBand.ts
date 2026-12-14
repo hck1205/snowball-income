@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { DATA_RADIUS, color, font, media, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, color, font, media, radius, space } from '@/shared/styles';
 
 /* ── ① 읽기 전 고지 밴드 (지연 경고 + 한계 3항목) ──────────────────────────── */
 
@@ -21,9 +21,9 @@ export const ReadFirstBand = styled.section`
   grid-template-columns: minmax(0, 1fr);
   gap: ${space[5]};
   padding: clamp(18px, 2.2vw, 26px);
-  border: 1px solid ${color.warning};
-  border-left-width: 5px;
-  border-radius: ${DATA_RADIUS};
+  /* 2026-12-14 개편: 테두리·왼쪽 띠를 걷고 경고 틴트 면 하나로 — 경고는 굵은 제목 줄과 글리프가 말한다. */
+  border: 0;
+  border-radius: ${CARD_RADIUS};
   background: ${color.warningSurface};
   min-width: 0;
 
@@ -64,7 +64,6 @@ export const DelayText = styled.div`
 export const DelayHeadline = styled.strong`
   display: block;
   color: ${color.warning};
-  font-family: ${font.display};
   font-size: clamp(${font.size.xl}, 2.1vw, ${font.size['3xl']});
   font-weight: ${font.weight.extrabold};
   letter-spacing: -0.03em;
@@ -75,7 +74,7 @@ export const DelayBody = styled.p`
   margin: 0;
   max-width: 46ch;
   color: ${color.text};
-  font-size: ${font.size.sm};
+  font-size: ${font.size.base};
   line-height: ${font.leading.normal};
 `;
 

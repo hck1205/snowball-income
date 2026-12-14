@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
-import { DATA_RADIUS, color, font, motion, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, CONTROL_HEIGHT, cardElevation, color, font, motion, radius, space } from '@/shared/styles';
 
 /* -------------------------------------------------------------------------- */
 /* 빈 상태                                                                      */
@@ -15,20 +15,17 @@ import { DATA_RADIUS, color, font, motion, radius, space } from '@/shared/styles
  *
  * ⚠ 면은 중립이다(마스코트가 서는 브랜드 표면이지만 채도 면은 아니다).
  *
- * 🔴 면이 `surface` 가 아니라 `surfaceMuted` 인 이유: 흰 캔버스에서 `surface` 는 페이지 배경과
- * **같은 값**이라 이 패널이 통째로 사라진다(구 회색 캔버스에서는 흰 카드가 곧 덩어리였다).
- * 그리고 `surfaceSunken` 까지 내리지 않는 이유는 이 패널이 **버튼을 품기 때문**이다 — velog
- * 라이트에서 sunken 과 `surfaceHover` 가 같은 값(#f1f3f5)이라 아래 조건 지우기·대안 칩이
- * hover 피드백을 잃는다. 같은 판정을 `FeedStates.EmptyRoot` 가 먼저 실측으로 적어 뒀다.
+ * 2026-12-14 개편: 점선 회색 상자 → **본문 카드**(`cardElevation('base')`). 기본 프리셋(hippo)은
+ * 틴트 캔버스라 흰 카드가 곧 덩어리이고, 흰 캔버스 프리셋에서는 같은 선언이 헤어라인 테두리로
+ * 읽힌다(surfaces.ts 의 base 주석) — 어느 쪽에서도 패널이 사라지지 않는다.
  */
 export const EmptyState = styled.div`
   display: grid;
   justify-items: center;
   gap: ${space[3]};
   padding: clamp(32px, 5vw, 56px) ${space[4]};
-  border-radius: ${DATA_RADIUS};
-  border: 1px dashed ${color.borderStrong};
-  background: ${color.surfaceMuted};
+  border-radius: ${CARD_RADIUS};
+  ${cardElevation('base')}
   text-align: center;
 `;
 
@@ -54,8 +51,8 @@ export const EmptyTitle = styled.p`
 export const EmptyText = styled.p`
   margin: 0;
   max-width: 44ch;
-  font-size: ${font.size.sm};
-  line-height: ${font.leading.snug};
+  font-size: ${font.size.base};
+  line-height: ${font.leading.normal};
   color: ${color.textSecondary};
   word-break: keep-all;
 `;
@@ -73,12 +70,13 @@ export const EmptySuggestion = styled(Link)`
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px ${space[3]};
+  min-height: ${CONTROL_HEIGHT.md};
+  padding: 0 ${space[4]};
   border-radius: ${radius.pill};
-  border: 1px solid ${color.border};
-  background: ${color.surface};
+  border: 1px solid transparent;
+  background: color-mix(in srgb, ${color.brand} 10%, transparent);
   color: ${color.text};
-  font-size: ${font.size.xs};
+  font-size: ${font.size.sm};
   font-weight: ${font.weight.bold};
   text-decoration: none;
   ${font.numeric};
@@ -86,6 +84,5 @@ export const EmptySuggestion = styled(Link)`
 
   &:hover {
     border-color: ${color.brand};
-    background: ${color.surfaceHover};
   }
 `;

@@ -1,6 +1,6 @@
 import { keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
-import { color, font, media, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, cardElevation, color, font, media, radius, space } from '@/shared/styles';
 
 /**
  * 글쓰기 로딩 — **들어올 작업대의 모양**으로 자리를 잡는다.
@@ -59,8 +59,7 @@ export const BarRow = styled.div`
   gap: ${space[4]};
   padding: ${space[3]} clamp(${space[3]}, 2vw, ${space[5]});
   border-radius: ${radius.lg};
-  background: ${color.surface};
-  border: 1px solid ${color.border};
+  ${cardElevation('raised')}
 `;
 
 export const BarActions = styled.div`
@@ -86,16 +85,15 @@ export const Sheet = styled.div`
   gap: ${space[5]};
   min-width: 0;
   padding: clamp(${space[4]}, 3vw, ${space[8]});
-  border: 1px solid ${color.border};
-  border-radius: ${radius.lg};
-  background: ${color.surface};
+  ${cardElevation('base')}
+  border-radius: ${CARD_RADIUS};
 `;
 
 /** 본문 에디터가 설 자리 — 실제 지면(clamp(320,44vh,560))과 같은 높이라 로드 뒤 튐이 없다. */
 export const Canvas = styled.div`
   min-height: clamp(320px, 44vh, 560px);
   border-radius: ${radius.lg};
-  border: 1px solid ${color.border};
+  background: ${color.surfaceSunken};
 `;
 
 export const Side = styled.div`
@@ -108,8 +106,8 @@ export const Tile = styled.div`
   display: grid;
   gap: ${space[3]};
   padding: clamp(${space[4]}, 2vw, ${space[5]});
-  border-radius: ${radius.lg};
-  background: ${color.surfaceSunken};
+  ${cardElevation('base')}
+  border-radius: ${CARD_RADIUS};
 `;
 
 /** 스크린리더용 한 줄 — 시각적으로는 스켈레톤이, 보조기기에는 이 문장이 상태를 말한다. */

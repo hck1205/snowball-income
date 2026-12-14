@@ -21,15 +21,15 @@ export const FaqList = styled.div`
  * 종전에는 위아래 1px 선만 있는 목록이라 문단 흐름에 묻혔다. 이제 각 질문이 카드가 되어 "여기부터는
  * 묻고 답하는 구간"이 형태로 읽힌다.
  */
+/* 자주 묻는 질문 카드 안에 서므로 안쪽 면(surfaceMuted)이다 — 카드 안 카드 금지. */
 export const FaqItem = styled.details`
-  border: 1px solid ${color.border};
   border-radius: ${radius.md};
-  background: ${color.surface};
-  transition: border-color ${motion.fast} ${motion.ease};
+  background: ${color.surfaceMuted};
+  transition: background-color ${motion.fast} ${motion.ease};
 
   &:hover,
   &[open] {
-    border-color: ${color.borderStrong};
+    background: ${color.surfaceHover};
   }
 `;
 

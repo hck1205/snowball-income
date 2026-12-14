@@ -1,17 +1,15 @@
 import styled from '@emotion/styled';
 import {
   PICK_RADIUS,
-  brandPanel,
   cardElevation,
   color,
   font,
-  heroTitleFontSize,
   radius,
   space
 } from '@/shared/styles';
 
 /* ==========================================================================
-   로그인 게이트 — 반전 헤드 + 흰 바디의 한 장짜리 카드
+   로그인 게이트 — 브랜드 틴트 헤드 + 흰 바디의 한 장짜리 카드(2026-12-14 개편: 네이비 반전·금색 제거)
    구 게이트는 점선 파스텔 상자 아래 버튼 셋이 떠 있는 형태라 "카드"로 읽히지 않았다.
    ========================================================================== */
 
@@ -32,7 +30,7 @@ export const GateCard = styled.div`
 `;
 
 export const GateHead = styled.div`
-  ${brandPanel()}
+  background: color-mix(in srgb, ${color.brand} 9%, ${color.surface});
   display: grid;
   justify-items: center;
   gap: ${space[3]};
@@ -47,16 +45,14 @@ export const GateGlyph = styled.span`
   width: 64px;
   height: 64px;
   border-radius: ${radius.pill};
-  color: ${color.onPanelGold};
-  border: 1px solid color-mix(in srgb, ${color.onPanelGold} 34%, transparent);
-  background: color-mix(in srgb, ${color.onPanelGold} 10%, transparent);
+  color: ${color.brandText};
+  background: color-mix(in srgb, ${color.brand} 12%, transparent);
 `;
 
 export const GateTitle = styled.h1`
   margin: 0;
-  color: ${color.onPanel};
-  font-family: ${font.display};
-  font-size: ${heroTitleFontSize};
+  color: ${color.text};
+  font-size: ${font.size['3xl']};
   font-weight: ${font.weight.bold};
   line-height: ${font.leading.tight};
   letter-spacing: -0.02em;
@@ -66,7 +62,7 @@ export const GateTitle = styled.h1`
 export const GateSubtitle = styled.p`
   margin: 0;
   max-width: 34ch;
-  color: ${color.onPanelMuted};
+  color: ${color.textSecondary};
   font-size: ${font.size.sm};
   line-height: ${font.leading.relaxed};
   word-break: keep-all;
@@ -81,7 +77,7 @@ export const GateBody = styled.div`
 export const GateBodyLabel = styled.p`
   margin: 0;
   color: ${color.textMuted};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
   letter-spacing: 0.12em;
   text-transform: uppercase;

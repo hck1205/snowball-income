@@ -32,6 +32,15 @@ export const ModalBackdrop = styled.div<{ $phase?: OverlayPhase }>`
   z-index: ${zIndex.modal};
   contain: paint;
 
+  /*
+   * 2026-12-13 개편: 모바일에서는 **아래에서 올라오는 시트**다 — 엄지가 닿는 자리에 행동 버튼이 온다.
+   * 패널을 화면 아래에 붙이고 좌우 여백을 없앤다(패널 쪽 규칙은 ModalPanel 의 같은 분기).
+   */
+  ${media.down('mobileWide')} {
+    place-items: end stretch;
+    padding: 0;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     animation: sb-modal-fade ${motion.base} ${motion.ease};
 
@@ -71,11 +80,11 @@ export const ModalPanel = styled.section<{ $phase?: OverlayPhase; $size?: 'md' |
    * 다크 글래스 알파는 0.85 미만 금지(0.78에서는 밝은 teal 위 text-secondary 4.41:1로 탈락 실측).
    */
   background: ${color.surfaceGlassFallback};
-  border: 1px solid ${color.border};
-  border-radius: ${radius.lg};
-  padding: ${space[5]};
+  border: 0;
+  border-radius: ${radius.xl};
+  padding: ${space[6]};
   display: grid;
-  gap: ${space[3]};
+  gap: ${space[4]};
   align-content: start;
   overflow-y: auto;
   scrollbar-gutter: stable;
@@ -113,7 +122,40 @@ export const ModalPanel = styled.section<{ $phase?: OverlayPhase; $size?: 'md' |
   }
 
   ${media.down('mobileWide')} {
-    padding: ${space[4]};
+    width: 100%;
+    max-height: 90dvh;
+    padding: ${space[3]} ${space[5]} calc(${space[5]} + env(safe-area-inset-bottom, 0px));
+    border-radius: ${radius.xl} ${radius.xl} 0 0;
+
+    /* 손잡이 — 이 면이 시트임을 말하는 표시(장식. 끌어서 닫는 동작은 없다). */
+    &::before {
+      content: '';
+      justify-self: center;
+      width: 40px;
+      height: 4px;
+      border-radius: ${radius.pill};
+      background: ${color.border};
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: sb-sheet-rise ${motion.base} ${motion.easeDrawer};
+
+      ${({ $phase }) =>
+        $phase === 'exit' &&
+        `animation: sb-sheet-sink ${motion.exit} ${motion.ease} forwards;`}
+    }
+  }
+
+  @keyframes sb-sheet-rise {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes sb-sheet-sink {
+    to {
+      transform: translateY(100%);
+    }
   }
 `;
 
@@ -144,4 +186,11 @@ export const ModalActions = styled.div`
   justify-content: flex-end;
   gap: ${space[2]};
   margin-top: ${space[1]};
+
+  /* 시트에서는 버튼이 폭을 나눠 쓴다 — 엄지로 누르기 쉬운 큰 목표. */
+  ${media.down('mobileWide')} {
+    > * {
+      flex: 1 1 0;
+    }
+  }
 `;

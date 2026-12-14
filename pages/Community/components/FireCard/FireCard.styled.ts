@@ -102,7 +102,7 @@ export const Source = styled.span`
   align-items: center;
   gap: 6px;
   color: ${color.textMuted};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
   letter-spacing: 0.02em;
   overflow: hidden;
@@ -156,7 +156,7 @@ export const Foot = styled.span`
   padding: ${space[3]} ${space[4]};
   border-top: 1px solid ${color.border};
   color: ${color.textMuted};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
 `;
 
 export const FootAuthor = styled.span`

@@ -1,10 +1,13 @@
-import { MinusCircle, PiggyBank, PlusCircle } from 'lucide-react';
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import { ArrowLeftRight, BarChart3, FileText, MinusCircle, PiggyBank, PlusCircle, ScanSearch } from 'lucide-react';
 import {
-  DataSection,
   DataTable,
+  IconTile,
   NoteList,
   OverflowTooltip,
   PageHero,
+  SectionHeader,
   SectionLink,
   SectionMeta,
   SectionStack,
@@ -16,6 +19,7 @@ import {
 } from '@/components/common';
 import { useCompareSelection } from '@/pages/Ticker/hooks';
 import type { CompareSelection } from '@/pages/Ticker/hooks';
+import type { IconTileTone } from '@/components/common';
 import { ICON } from '@/shared/styles';
 import { tickerForCusip } from '@/shared/constants/investors/cusipToTicker';
 import type { NpsHolding, NpsMove } from '@/shared/constants/npsPortfolio';
@@ -29,6 +33,8 @@ import {
 } from '../utils';
 import type { NpsViewProps } from './NpsPage.types';
 import {
+  Block,
+  BlockCard,
   ChangeValue,
   EmptyNote,
   Issuer,
@@ -38,12 +44,31 @@ import {
   MoveHead,
   MoveHeading,
   MoveIssuerCell,
+  MoreButton,
   NewBadge,
   Num,
   ReclassMark
 } from './styled';
 
 const copy = NPS_COPY;
+
+/** 보유 표가 처음에 보여 주는 줄 수(2026-12-14). 나머지는 "모두 보기"로 그 자리에서 펼친다. */
+const HOLDING_PREVIEW_ROWS = 10;
+
+const HEAD_GLYPH = { size: ICON.sm, strokeWidth: ICON.stroke } as const;
+
+/** 섹션 머리 — 아이콘 타일(장식) + 제목(h2) + 한 줄 설명. */
+const blockHead = (title: string, icon: ReactNode, tone: IconTileTone, subtitle?: string) => (
+  <SectionHeader
+    title={title}
+    description={subtitle}
+    icon={
+      <IconTile tone={tone} size="sm">
+        {icon}
+      </IconTile>
+    }
+  />
+);
 
 /**
  * 보유 종목 표의 열. **선택 상태를 받아야 하므로 상수가 아니라 함수다.**
@@ -121,6 +146,8 @@ export default function NpsView({ viewModel }: NpsViewProps) {
    */
   const compare = useCompareSelection('nps');
   const holdingColumns = buildHoldingColumns(compare);
+  const [showAllHoldings, setShowAllHoldings] = useState(false);
+  const visibleHoldings = showAllHoldings ? holdings : holdings.slice(0, HOLDING_PREVIEW_ROWS);
 
   /* 신규·청산 두 표가 같은 열을 쓴다. `reclassified` 를 닫아 잡으므로 컴포넌트 안에서 만든다. */
   const moveColumns = [
@@ -154,7 +181,8 @@ export default function NpsView({ viewModel }: NpsViewProps) {
       />
 
       <SectionStack>
-        <DataSection title={copy.summary.heading}>
+        <Block>
+          {blockHead(copy.summary.heading, <ScanSearch {...HEAD_GLYPH} />, 'brand')}
           <SummaryGrid>
             <StatTile
               label={copy.summary.totalValue}
@@ -200,24 +228,32 @@ export default function NpsView({ viewModel }: NpsViewProps) {
               hint={copy.summary.movesHint}
             />
           </SummaryGrid>
-        </DataSection>
+        </Block>
 
         {/* 🔴 표보다 **먼저** 온다. */}
         <NoteList title={copy.limits.heading} items={copy.limits.items} />
 
-        <DataSection
-          title={copy.holdings.heading}
-          subtitle={copy.holdings.subtitle(snapshot.totalHoldingCount, holdings.length)}
-          meta={copy.holdings.weightNote}
-        >
-          <DataTable columns={holdingColumns} rows={[...holdings]} />
-        </DataSection>
+        <Block>
+          {blockHead(
+            copy.holdings.heading,
+            <BarChart3 {...HEAD_GLYPH} />,
+            'accent',
+            copy.holdings.subtitle(snapshot.totalHoldingCount, holdings.length)
+          )}
+          <SectionMeta>{copy.holdings.weightNote}</SectionMeta>
+          <BlockCard>
+            <DataTable columns={holdingColumns} rows={[...visibleHoldings]} />
+            {holdings.length > HOLDING_PREVIEW_ROWS ? (
+              <MoreButton type="button" aria-expanded={showAllHoldings} onClick={() => setShowAllHoldings((prev) => !prev)}>
+                {showAllHoldings ? copy.holdings.showLess : copy.holdings.showAll(holdings.length)}
+              </MoreButton>
+            ) : null}
+          </BlockCard>
+        </Block>
 
-        <DataSection
-          title={copy.moves.heading}
-          subtitle={copy.moves.subtitle}
-          meta={snapshot.previousReportDate ? undefined : copy.moves.noComparison}
-        >
+        <Block>
+          {blockHead(copy.moves.heading, <ArrowLeftRight {...HEAD_GLYPH} />, 'identity', copy.moves.subtitle)}
+          {snapshot.previousReportDate ? null : <SectionMeta>{copy.moves.noComparison}</SectionMeta>}
           <MoveGrid>
             {/* 🔴 방향은 **아이콘 + 글자**가 진다(면색이 아니라) — 이 화면에서 색은 손익을 뜻한다. */}
             <MoveColumn aria-labelledby="nps-moves-opened">
@@ -250,19 +286,22 @@ export default function NpsView({ viewModel }: NpsViewProps) {
             </MoveColumn>
           </MoveGrid>
           {reclassified.size > 0 ? <SectionMeta>{copy.moves.reclassifiedNote}</SectionMeta> : null}
-        </DataSection>
+        </Block>
 
-        <DataSection title={copy.source.heading}>
-          <SectionMeta>
-            <span>{`${copy.source.registrantLabel} ${snapshot.registrantName}`}</span>
-            <span>{`${copy.source.reportLabel} ${snapshot.reportDate}`}</span>
-            <span>{`${copy.source.filedLabel} ${snapshot.filingDate}`}</span>
-            <span>{`${copy.source.asOf} ${snapshot.generatedAt}`}</span>
-            <SectionLink href={snapshot.sourceUrl} target="_blank" rel="noreferrer noopener">
-              {copy.source.linkLabel}
-            </SectionLink>
-          </SectionMeta>
-        </DataSection>
+        <Block>
+          {blockHead(copy.source.heading, <FileText {...HEAD_GLYPH} />, 'neutral')}
+          <BlockCard>
+            <SectionMeta>
+              <span>{`${copy.source.registrantLabel} ${snapshot.registrantName}`}</span>
+              <span>{`${copy.source.reportLabel} ${snapshot.reportDate}`}</span>
+              <span>{`${copy.source.filedLabel} ${snapshot.filingDate}`}</span>
+              <span>{`${copy.source.asOf} ${snapshot.generatedAt}`}</span>
+              <SectionLink href={snapshot.sourceUrl} target="_blank" rel="noreferrer noopener">
+                {copy.source.linkLabel}
+              </SectionLink>
+            </SectionMeta>
+          </BlockCard>
+        </Block>
       </SectionStack>
 
       {/* 🔴 `SectionStack` 밖이다 — `position: fixed` 라 조상이 스태킹 컨텍스트를 만들면 갇힌다. */}

@@ -1,7 +1,7 @@
-import { useCallback, useMemo, useState, type ChangeEvent } from 'react';
+import { useCallback, useId, useMemo, useState, type ChangeEvent } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Receipt } from 'lucide-react';
-import { CalculatorFormGrid, CalculatorNote, CalculatorPanel, CalculatorStack, InputField, PageHero } from '@/components/common';
+import { Receipt, SlidersHorizontal } from 'lucide-react';
+import { Button, CalculatorNote, IconTile, InputField, PageHero, StickySummaryBar } from '@/components/common';
 import { TickerPageShell } from '@/pages/Ticker/components';
 import { useDocumentMeta } from '@/pages/Ticker/hooks';
 import { DIVIDEND_TAX_PATH } from '@/shared/constants/routes';
@@ -13,9 +13,21 @@ import {
   type HealthInsuranceStatus
 } from '@/shared/lib/dividendTax';
 import { manInputToWon, parsePositiveInput } from '@/shared/utils';
-import { AccountComparePanel, ResultShare, SegmentedChoice, TaxResultCards } from '../components';
+import { AccountComparePanel, ResultShare, SegmentedChoice, TaxResultCards, buildResultCards } from '../components';
 import { DIVIDEND_TAX_COPY } from '../copy';
-import { Footnotes } from './DividendTaxPage.styled';
+import {
+  ConditionCard,
+  ConditionGrid,
+  ConditionHead,
+  ConditionTitle,
+  DetailArea,
+  Footnotes,
+  KpiArea,
+  PageColumn,
+  ShareCard,
+  TaxAside,
+  TaxSplit
+} from './DividendTaxPage.styled';
 
 const copy = DIVIDEND_TAX_COPY;
 const HEALTH: readonly HealthInsuranceStatus[] = ['employee', 'regional', 'dependent'];
@@ -59,75 +71,120 @@ export default function DividendTaxPage() {
 
   const buildShareUrl = useCallback(() => `${window.location.origin}${DIVIDEND_TAX_PATH}${formToSearch(form)}`, [form]);
 
+  /*
+   * 모바일 하단 고정 요약 바(2026-12-14 개편). 숫자는 결과 카드와 **같은 모델**(`buildResultCards`)에서 읽는다 —
+   * 바가 따로 계산하면 카드와 갈라질 자리가 생긴다. "조건 바꾸기"는 조건 카드로 스크롤하고 첫 칸에 포커스를 준다.
+   */
+  const conditionsId = useId();
+  const [netCard, comprehensiveCard, healthCard] = buildResultCards(result);
+  const goToConditions = () => {
+    const panel = document.getElementById(conditionsId);
+    if (!panel) return;
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    panel.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true });
+  };
+
   return (
     <TickerPageShell>
-      <CalculatorStack>
+      <PageColumn>
         <PageHero title={copy.heroTitle} titleAs="h1" lede={copy.lede} icon={<Receipt aria-hidden />} />
 
-        <CalculatorPanel as="form" onSubmit={(event) => event.preventDefault()} aria-label="계산 조건">
-          <CalculatorFormGrid>
-            <InputField
-              label={copy.inputs.monthlyUs}
-              type="number"
-              min={0}
-              value={form.monthlyUs}
-              suffix="만원"
-              onChange={onText('monthlyUs')}
-            />
-            <SegmentedChoice
-              label={copy.inputs.health}
-              options={HEALTH_OPTIONS}
-              value={form.health}
-              onChange={(value) => set('health', value)}
-            />
-            <InputField
-              label={copy.inputs.otherFinancial}
-              type="number"
-              min={0}
-              value={form.otherFinancial}
-              suffix="만원"
-              onChange={onText('otherFinancial')}
-            />
-            <InputField
-              label={copy.inputs.otherTaxBase}
-              type="number"
-              min={0}
-              value={form.otherTaxBase}
-              suffix="만원"
-              hint={copy.inputs.otherTaxBaseHint}
-              onChange={onText('otherTaxBase')}
-            />
-            {form.health === 'dependent' ? (
-              <InputField
-                label={copy.inputs.otherIncomeForDependent}
-                type="number"
-                min={0}
-                value={form.otherIncomeForDependent}
-                suffix="만원"
-                onChange={onText('otherIncomeForDependent')}
-              />
-            ) : null}
-          </CalculatorFormGrid>
-        </CalculatorPanel>
+        <TaxSplit>
+          <KpiArea>
+            <TaxResultCards result={result} />
+          </KpiArea>
 
-        <TaxResultCards result={result} />
+          <TaxAside>
+            <ConditionCard
+              id={conditionsId}
+              onSubmit={(event) => event.preventDefault()}
+              aria-label="계산 조건"
+            >
+              <ConditionHead>
+                <IconTile tone="brand" size="sm">
+                  <SlidersHorizontal />
+                </IconTile>
+                <ConditionTitle>{copy.conditionsTitle}</ConditionTitle>
+              </ConditionHead>
+              <ConditionGrid>
+                <InputField
+                  label={copy.inputs.monthlyUs}
+                  type="number"
+                  min={0}
+                  value={form.monthlyUs}
+                  suffix="만원"
+                  onChange={onText('monthlyUs')}
+                />
+                <SegmentedChoice
+                  label={copy.inputs.health}
+                  options={HEALTH_OPTIONS}
+                  value={form.health}
+                  onChange={(value) => set('health', value)}
+                />
+                <InputField
+                  label={copy.inputs.otherFinancial}
+                  type="number"
+                  min={0}
+                  value={form.otherFinancial}
+                  suffix="만원"
+                  onChange={onText('otherFinancial')}
+                />
+                <InputField
+                  label={copy.inputs.otherTaxBase}
+                  type="number"
+                  min={0}
+                  value={form.otherTaxBase}
+                  suffix="만원"
+                  hint={copy.inputs.otherTaxBaseHint}
+                  onChange={onText('otherTaxBase')}
+                />
+                {form.health === 'dependent' ? (
+                  <InputField
+                    label={copy.inputs.otherIncomeForDependent}
+                    type="number"
+                    min={0}
+                    value={form.otherIncomeForDependent}
+                    suffix="만원"
+                    onChange={onText('otherIncomeForDependent')}
+                  />
+                ) : null}
+              </ConditionGrid>
+            </ConditionCard>
+          </TaxAside>
 
-        <AccountComparePanel
-          result={result}
-          usAnnual={manInputToWon(form.monthlyUs) * 12}
-          isaSeomin={form.isaSeomin}
-          onToggleIsaSeomin={() => set('isaSeomin', !form.isaSeomin)}
-          pensionAge={form.pensionAge}
-          onPensionAgeChange={(band) => set('pensionAge', band)}
+          <DetailArea>
+            <AccountComparePanel
+              result={result}
+              usAnnual={manInputToWon(form.monthlyUs) * 12}
+              isaSeomin={form.isaSeomin}
+              onToggleIsaSeomin={() => set('isaSeomin', !form.isaSeomin)}
+              pensionAge={form.pensionAge}
+              onPensionAgeChange={(band) => set('pensionAge', band)}
+            />
+
+            <ShareCard>
+              <ResultShare buildUrl={buildShareUrl} title={copy.share.title(String(parsePositiveInput(form.monthlyUs)))} />
+            </ShareCard>
+
+            <Footnotes>
+              <CalculatorNote>{copy.basis}</CalculatorNote>
+              <CalculatorNote>{copy.disclaimer}</CalculatorNote>
+            </Footnotes>
+          </DetailArea>
+        </TaxSplit>
+
+        <StickySummaryBar
+          ariaLabel={copy.summaryBar.ariaLabel}
+          label={copy.summaryBar.label}
+          value={netCard?.value}
+          hint={copy.summaryBar.hint(comprehensiveCard?.value ?? '', healthCard?.value ?? '')}
+          action={
+            <Button type="button" variant="primary" size="sm" aria-controls={conditionsId} onClick={goToConditions}>
+              {copy.summaryBar.action}
+            </Button>
+          }
         />
-
-        <ResultShare buildUrl={buildShareUrl} title={copy.share.title(String(parsePositiveInput(form.monthlyUs)))} />
-
-        <Footnotes>
-          <CalculatorNote>{copy.basis}</CalculatorNote>
-          <CalculatorNote>{copy.disclaimer}</CalculatorNote>
-        </Footnotes>
-      </CalculatorStack>
+      </PageColumn>
     </TickerPageShell>
   );
 }

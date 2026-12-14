@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { DATA_RADIUS, PICK_RADIUS, brandPanel, color, font, media, radius, space } from '@/shared/styles';
+import { DATA_RADIUS, PICK_RADIUS, cardElevation, color, font, media, radius, space } from '@/shared/styles';
 
 /* ==========================================================================
    로딩 — 구 화면은 점선 상자 안 글자 한 줄이었다. 이제 들어올 화면의 골격을 미리 세운다.
@@ -18,7 +18,7 @@ export const BootWrap = styled.div`
 `;
 
 export const BootRail = styled.div`
-  ${brandPanel()}
+  ${cardElevation('base')}
   border-radius: ${PICK_RADIUS};
   padding: clamp(${space[5]}, 2.4vw, ${space[7]});
   display: grid;
@@ -31,7 +31,7 @@ export const BootRailBar = styled.span<{ w: string; h: string }>`
   width: ${({ w }) => w};
   height: ${({ h }) => h};
   border-radius: ${radius.sm};
-  background: color-mix(in srgb, ${color.onPanel} 18%, transparent);
+  background: ${color.border};
 `;
 
 export const BootBody = styled.div`
@@ -39,8 +39,7 @@ export const BootBody = styled.div`
   gap: ${space[4]};
   padding: clamp(${space[5]}, 2.2vw, ${space[7]});
   border-radius: ${DATA_RADIUS};
-  border: 1px solid ${color.border};
-  background: ${color.surface};
+  ${cardElevation('base')}
 `;
 
 /** 자리표시 블록 — 흰 `BootBody` 위에서 sunken(1.11)은 얇아 `border`(1.49)로 올렸다(자매 화면과 동일). */

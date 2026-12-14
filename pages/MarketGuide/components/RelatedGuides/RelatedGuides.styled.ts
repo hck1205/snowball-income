@@ -1,16 +1,10 @@
 import styled from '@emotion/styled';
-import { color, font, space } from '@/shared/styles';
+import { space } from '@/shared/styles';
 
+/* 제목은 공용 SectionHeader 가 그린다(2026-12-14 개편) — 여기는 간격만 갖는다. */
 export const RelatedSection = styled.section`
   display: flex;
   flex-direction: column;
-  gap: ${space[3]};
-  margin-top: ${space[4]};
-`;
-
-export const SectionTitle = styled.h2`
-  margin: 0;
-  font-size: ${font.size.xl};
-  font-weight: ${font.weight.bold};
-  color: ${color.text};
+  gap: ${space[4]};
+  margin-top: ${space[6]};
 `;

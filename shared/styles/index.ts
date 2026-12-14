@@ -1,7 +1,9 @@
 export {
   BREAKPOINT,
+  CARD_RADIUS,
   CHART_SERIES,
   CHART_SERIES_VARS,
+  CONTROL_HEIGHT,
   DARK_THEME,
   DATA_SURFACE,
   LIGHT_THEME,
@@ -31,7 +33,13 @@ export { globalStyles } from './globalStyles';
 
 export {
   APP_HEADER_HEIGHT_VAR,
+  APP_HEADER_ROW_HEIGHT,
+  BOTTOM_NAV_HEIGHT_VAR,
+  BOTTOM_NAV_ROW_HEIGHT,
   appHeaderHeight,
+  bottomNavHeight,
+  headerCompactRange,
+  shellHairline,
   headerControlsGrid,
   headerGlassSurface,
   headerSolidSurface
@@ -47,7 +55,7 @@ export {
 } from './heroTitleRow';
 
 export { iconSwapIn } from './iconSwap';
-export { inputSurface } from './inputSurface';
+export { fieldSurface, inputSurface } from './inputSurface';
 export { stackedTableShell } from './stackedTable';
 
 export { PAGE_HUE_TOKEN, PAGE_HUE_VAR, pageHue, pageHueMix } from './pageHue';

@@ -61,9 +61,13 @@ Provider 없이 단독 렌더되기 때문이다. CSS 변수는 Provider가 필�
 
 ### 팔레트 프리셋
 
-8종 × light/dark = 16세트. 기본값 **`velog`**.
+9종 × light/dark = 18세트. 기본값 **`hippo`**(2026-12-13 개편 — 종전 `velog`).
 
-`velog` · `forest` · `aurora` · `vivid` · `navy-gold` · `grape` · `sunset` · `ink`
+`hippo` 만 **틴트 캔버스**다: 라이트 `bg #f5f4fa` 위에 흰 카드(`surface #ffffff`)가 **테두리 없이**
+면 차이와 옅은 그림자로 선다(brand 바이올렛 · accent 민트 · accentAlt 그린). 나머지 8종은 순백 캔버스 +
+테두리 카드 그대로다 — 카드가 어느 수단을 쓰는지는 프리셋의 `card-border`/`card-shadow` 토큰이 정한다.
+
+`hippo` · `velog` · `forest` · `aurora` · `vivid` · `navy-gold` · `grape` · `sunset` · `ink`
 
 역할 이름은 프리셋이 바뀌어도 그대로다. **컴포넌트는 hex를 모른다.**
 
@@ -113,7 +117,7 @@ Provider 없이 단독 렌더되기 때문이다. CSS 변수는 Provider가 필�
 | 역할 | 서체 | 어디에 |
 |---|---|---|
 | `sans` | Wanted Sans | 본문·라벨·힌트·버튼·입력 **(기본값)** |
-| `display` | Snowball Display (원본 Gmarket Sans) | 워드마크, 헤딩 h1~h6 |
+| `display` | Snowball Display (원본 Gmarket Sans) | **워드마크 전용**(2026-12-13 — 헤딩 h1~h6 은 `sans` 700~800 으로 옮겼다) |
 | `heroNumeric` | LINE Seed Sans KR | **화면당 딱 한 곳** — hero StatTile 값 |
 | `dataNumeric` | Snowball Numeric (원본 Inter+tabular) | 그 외 모든 숫자 |
 
@@ -127,12 +131,12 @@ Provider 없이 단독 렌더되기 때문이다. CSS 변수는 Provider가 필�
 
 ### 스케일
 
-크기 `2xs 11 / xs 12 / sm 13 / base 14 / md 15 / lg 16 / xl 18 / 2xl 20 / 3xl 24 / 4xl 30 / 5xl 38 / 6xl 44`
+크기 `2xs 12 / xs 13 / sm 14 / base 16 / md 16 / lg 17 / xl 18 / 2xl 20 / 3xl 24 / 4xl 28 / 5xl 36 / 6xl 44`
 굵기 `regular 400 / medium 500 / semibold 600 / bold 700 / extrabold 800`
 행간 `tight 1.25 / snug 1.4 / normal 1.5 / relaxed 1.6`
 
-본문 14px 은 **의도**다. 금융 대시보드는 정보 밀도가 높아 본문을 키우면 화면이 터진다.
-위계는 지표 값 쪽 큰 단계(4xl~6xl)로 만든다.
+**본문 16px · 보조 14px**(2026-12-13 개편 — 종전 본문 14px). 13px 미만은 쓰지 않고, 12px(`2xs`)는
+배지·조밀한 표 칸에만 남긴다. 페이지 제목 24~28 · 섹션 20 · 카드 제목 17 · 대표 숫자 36~44.
 
 ### 숫자
 
@@ -180,6 +184,11 @@ small,blockquote`)라서 `span`·`div` 로 그린 본문은 못 받는다. 그�
 | `DataTable` | 820px 아래 카드형 전환. 숫자 열은 우측 정렬 + `font.numeric` |
 | `StatTile` | `hero` 변형은 화면당 1개 |
 | `Banner` | 톤 `info`/`warning`/`danger`. 해결책 없는 불안 문구 금지 |
+| `IconTile` · `SectionHeader` · `StickySummaryBar` | 2026-12-13 신설 — 아이콘 타일 / 카드 묶음의 머리 / 하단 고정 요약 바. props 는 [docs/redesign/FOUNDATION.md](docs/redesign/FOUNDATION.md) |
+
+> 2026-12-13 개편으로 모양이 바뀌었다(props·동작은 그대로): 버튼 높이 48/40 · secondary 는 브랜드 틴트 면,
+> 입력칸은 48px 채움형(`fieldSurface`), 탭·칩은 pill, 히어로는 상자 없이 아이콘 타일 + 제목,
+> 모달·드로어는 640px 이하에서 아래에서 올라오는 시트.
 
 ### 아이콘
 
@@ -229,6 +238,8 @@ small,blockquote`)라서 `span`·`div` 로 그린 본문은 못 받는다. 그�
 - 🔴 **한 면은 테두리와 그림자 중 하나만 선언한다.** 둘 다면 약한 그림자가 묻히고 모든 카드가
   같은 무게로 보인다(2026-07-31 이전의 실제 상태 — "유령 카드"). 카드 3단은
   `cardElevation(tier)` 한 곳에서 나온다: **주역=그림자(e2) · 본문=테두리 · 부속=면색**.
+  본문 카드의 수단은 프리셋이 고른다(`card-border`/`card-shadow`) — 기본 `hippo` 는 **투명 테두리 + 옅은
+  그림자**, 나머지는 테두리 + 그림자 없음. 어느 쪽이든 둘을 동시에 켜지 않는다(`contrast.test.ts` 가 잠근다).
   주역은 **화면당 하나**이고, hero 타일을 가진 그 카드다.
 
 ### 동심원 반경 (2026-07-30 채택 — 이 레포에 없던 규칙)
@@ -238,7 +249,8 @@ small,blockquote`)라서 `span`·`div` 로 그린 본문은 못 받는다. 그�
 중첩된 면의 반경이 어긋난 것이 "인터페이스가 어딘가 이상하다"의 가장 흔한 원인이다.
 부모와 자식에 같은 반경을 주면 안쪽 모서리가 **찌그러져 보인다**.
 
-스케일 `xs 4 / sm 8 / md 12 / lg 16 / xl 20 / pill 999`
+스케일 `xs 6 / sm 10 / md 12 / lg 16 / xl 20 / pill 999` (2026-12-13 — 컨트롤 12, 카드는 `CARD_RADIUS` =
+모바일 16 · 데스크톱 20 한 벌. 아래 예시의 숫자는 종전 스케일 기준이고 **공식은 그대로**다)
 
 ```
 카드(padding 8) 안에 버튼(radius sm=8)  →  카드 radius = 8 + 8 = 16 (lg)
@@ -278,7 +290,7 @@ small,blockquote`)라서 `span`·`div` 로 그린 본문은 못 받는다. 그�
 ## 8. Responsive Behavior
 
 - 모바일 우선은 아니지만 **모바일에서 깨지지 않는 것이 하한**이다.
-- 터치 타겟 최소 **44×44**(`TOUCH_TARGET`, WCAG 2.5.5 / iOS HIG).
+- 터치 타겟 최소 **48×48**(`TOUCH_TARGET`, 2026-12-13 에 44 → 48. 컨트롤 높이는 `CONTROL_HEIGHT` lg 48 / md 40 / sm 32).
   밀집한 데스크톱 UI라면 최소 40×40. 보이는 요소가 작으면 의사요소로 넓힌다 —
   손으로 적지 말고 `shared/styles/surfaces.ts` 의 유틸을 쓴다:
   - `hitArea()` — 이웃이 멀 때. `max(100%, 44px)`

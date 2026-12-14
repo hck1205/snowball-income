@@ -104,7 +104,6 @@ export const IndexOrdinal = styled.span`
 
 export const IndexLabel = styled.span`
   min-width: 0;
-  font-family: ${font.display};
   font-size: ${font.size.xl};
   font-weight: ${font.weight.bold};
   line-height: ${font.leading.snug};

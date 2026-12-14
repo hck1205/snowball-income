@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { DATA_RADIUS, color, font, media, radius, space, surface } from '@/shared/styles';
+import { DATA_RADIUS, TOUCH_TARGET, cardElevation, color, font, media, radius, space, surface } from '@/shared/styles';
 import { VERDICT_PAD } from './constants';
 
 /* ── "이 종목으로 계산" — 비교 → 시뮬레이터 액션 ──────────────────────────────
@@ -12,10 +12,10 @@ import { VERDICT_PAD } from './constants';
 /** 읽는 면이라 채도 면을 깔지 않는다 — 가라앉은 중립 면 + 1px 테두리로 표·결론과 같은 격을 유지한다. */
 export const SimulateSection = styled.section`
   ${surface(DATA_RADIUS, VERDICT_PAD)}
+  /* 2026-12-14 개편: 손으로 그린 테두리 상자 → 본문 카드(테두리 없는 흰 카드). */
+  ${cardElevation('base')}
   display: grid;
   gap: ${space[4]};
-  border: 1px solid ${color.border};
-  background: ${color.surfaceSunken};
   min-width: 0;
 `;
 
@@ -28,7 +28,7 @@ export const SimulateHead = styled.div`
 export const SimulateTitle = styled.h2`
   margin: 0;
   color: ${color.text};
-  font-size: ${font.size.lg};
+  font-size: ${font.size['2xl']};
   font-weight: ${font.weight.bold};
   line-height: ${font.leading.snug};
 `;
@@ -63,9 +63,9 @@ export const SimulateItem = styled.li<{ $series: string }>`
   gap: ${space[2]} ${space[3]};
   padding: ${space[3]};
   padding-left: ${space[4]};
-  border: 1px solid ${color.border};
+  min-height: ${TOUCH_TARGET};
   border-radius: ${radius.md};
-  background: ${color.surface};
+  background: ${color.surfaceMuted};
   min-width: 0;
 
   /* 왼쪽 귀 — 높이는 행 전체, 폭 4px. 면이 아니라 선이라 채도 예산에 들지 않는다. */
@@ -75,6 +75,17 @@ export const SimulateItem = styled.li<{ $series: string }>`
     inset: 0 auto 0 0;
     width: 4px;
     background: ${({ $series }) => $series};
+  }
+
+  /* 좁은 폭: 이름 줄 아래 버튼을 전폭으로 — 행마다 버튼 자리가 들쭉날쭉하지 않고 엄지로 닿는다. */
+  ${media.down('mobileWide')} {
+    flex-direction: column;
+    align-items: stretch;
+
+    & > button {
+      width: 100%;
+      min-height: ${TOUCH_TARGET};
+    }
   }
 `;
 

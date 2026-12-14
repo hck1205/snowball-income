@@ -30,15 +30,9 @@ export const TableWrap = styled.div`
 /* 좁은 폭에서는 행을 카드로 접는다. DataTable 과 같은 규칙·같은 중단점. */
 /*
  * 골격은 공용(`stackedTableShell`)이다 — 예전엔 DataTable 의 CSS 가 **바이트 단위로** 복붙돼 있었다.
- * 이 표만 다른 것은 caption 하나뿐이다(표 제목을 카드 모드에서도 보여 준다).
+ * 카드 모드의 caption 블록 처리도 이제 골격이 맡는다(예전엔 이 표만 덧대고 있었다).
  */
-const stackedTable = `
-  ${stackedTableShell}
-
-  caption {
-    display: block;
-  }
-`;
+const stackedTable = stackedTableShell;
 
 /*
  * 🔴 `min-width` 이력: 열 넷 640 → 일곱 900 → **여섯 720**(2026-08-04, "확인한 자료" 열 제거).

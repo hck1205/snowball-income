@@ -25,7 +25,8 @@ import { font } from './tokens';
  * `0.9rem + 1.8vw` → 355px 이하에서 하한 20px, 865px 이상에서 상한 30px, 그 사이는 선형.
  * (구 `4vw` 단독 대비 640px 근처 실측 차이 0.3px — 크기 인상은 그대로 두고 확대 대응만 얻었다.)
  */
-export const heroTitleFontSize = `clamp(${font.size['2xl']}, calc(0.9rem + 1.8vw), ${font.size['4xl']})`;
+/* 2026-12-13 개편: 페이지 제목 **모바일 24px · 데스크톱 28px**(구 20~30). */
+export const heroTitleFontSize = `clamp(${font.size['3xl']}, calc(1.1rem + 1.2vw), ${font.size['4xl']})`;
 
 /**
  * 카드·섹션 제목(차트 카드 헤더 등) 크기. **전 페이지 공통 규칙**이다 — 카드마다 다른 축소 곡선을
@@ -121,7 +122,8 @@ export const iconOpticalAlign = (role: TextInkRole, textFontSize: string) => {
 };
 
 /** 히어로 제목 옆 아이콘 배지 — 위 유틸을 헤딩 서체 · 히어로 제목 크기로 적용한 것. */
-export const heroIconOpticalAlign = iconOpticalAlign('display', heroTitleFontSize);
+/* 히어로 제목이 본문 서체(sans)가 됐다 — 잉크 보정도 sans 기준(= 0)이다(2026-12-13). */
+export const heroIconOpticalAlign = iconOpticalAlign('sans', heroTitleFontSize);
 
 /**
  * **여러 줄** 조합(아이콘 + 여러 줄 설명문)의 아이콘 보정.

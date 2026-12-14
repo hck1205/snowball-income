@@ -46,6 +46,12 @@ export const color = {
 
   border: 'var(--sb-border)',
   borderStrong: 'var(--sb-border-strong)',
+  /*
+   * 본문 카드의 윤곽·그림자 — **프리셋이 둘 중 하나만 켠다**(presets/sharedTokens.ts CARD_OUTLINE).
+   * 직접 쓰지 말고 `cardElevation('base')` 로 받는다.
+   */
+  cardBorder: 'var(--sb-card-border)',
+  cardShadow: 'var(--sb-card-shadow)',
 
   text: 'var(--sb-text)',
   textSecondary: 'var(--sb-text-secondary)',

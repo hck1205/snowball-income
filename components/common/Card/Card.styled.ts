@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { cardElevation, color, font, outerRadius, radius, sectionTitleFontSize, space } from '@/shared/styles';
+import { CARD_RADIUS, cardElevation, color, font, radius, sectionTitleFontSize, space } from '@/shared/styles';
 import type { SurfaceTier } from '@/shared/styles';
 import type { CardTone } from './Card.types';
 
@@ -7,19 +7,13 @@ import type { CardTone } from './Card.types';
  * 공용 `Card` 의 패딩. **여기가 단일 원천이다** — 아래 바깥 반경이 이 값에서 역산되므로
  * 다른 곳에서 카드 패딩을 따로 적으면 동심이 조용히 어긋난다.
  */
-const CARD_PADDING = 'clamp(16px, 1.8vw, 20px)';
+const CARD_PADDING = 'clamp(16px, 2vw, 24px)';
 
-/**
- * 바깥 면(카드)의 반경 = **안쪽 컨트롤(8px) + 카드 패딩**(DESIGN.md §6 동심 라운드).
- *
- * 왜 상수 28px 이 아닌가: 패딩이 `clamp(16px, 1.8vw, 20px)` 라 폭마다 달라서, 28px 은 패딩이
- * 20px 로 포화되는 폭(≈1111px 이상)에서만 동심이다 — 390px 에서는 24px 이어야 맞다.
- * `calc()` 만이 모든 폭에서 성립한다(`surfaces.ts` 가 `calc()` 를 쓰는 바로 그 이유).
- *
- * 자식(Button·InputField 8px · StatTile·sunken 12px)의 반경은 **바꾸지 않는다** — 이 결정은
- * "바깥을 키운다"이지 "속을 낮춘다"가 아니다.
+/*
+ * 바깥 면(카드)의 반경은 `shared/styles` 의 **CARD_RADIUS**(모바일 16px · 데스크톱 20px) 한 벌이다.
+ * 2026-12-13 개편에서 "안쪽 컨트롤 + 패딩" 역산(24~28px)을 버렸다 — 근거는 tokens.ts 의 CARD_RADIUS 주석.
+ * 자식(Button·InputField·StatTile·sunken)은 12px 로 받는다.
  */
-const CARD_RADIUS = outerRadius(radius.sm, CARD_PADDING);
 
 /**
  * tone → 면의 격. `wash` 는 **본문 카드의 장식 변형**이라 위계상 `base` 이고 배경만 다르다.
@@ -72,10 +66,10 @@ export const CardHeader = styled.div<{ inlineTitleRight?: boolean }>`
   align-items: center;
   flex-wrap: wrap;
   justify-content: ${({ inlineTitleRight }) => (inlineTitleRight ? 'flex-start' : 'space-between')};
-  gap: ${space[2]};
+  gap: ${space[3]};
   row-gap: ${space[2]};
   margin: 0 0 ${space[4]};
-  min-height: 28px;
+  min-height: 32px;
 `;
 
 export const CardTitleGroup = styled.div`
@@ -102,7 +96,7 @@ export const CardTitle = styled.h2`
 export const CardSubtitle = styled.p`
   margin: 0;
   color: ${color.textMuted};
-  font-size: ${font.size.xs};
-  font-weight: ${font.weight.medium};
+  font-size: ${font.size.sm};
+  font-weight: ${font.weight.regular};
   line-height: ${font.leading.snug};
 `;

@@ -1,6 +1,7 @@
 import styled from '@emotion/styled';
 import {
   DATA_RADIUS,
+  cardElevation,
   color,
   font,
   media,
@@ -19,10 +20,10 @@ export const Verdict = styled.section`
   position: relative;
   overflow: hidden;
   ${surface(DATA_RADIUS, VERDICT_PAD)}
+  /* 2026-12-14 개편: 이 화면의 주역 카드 — raised(테두리 없이 그림자). 화면당 하나. */
+  ${cardElevation('raised')}
   display: grid;
   gap: ${space[4]};
-  border: 1px solid ${color.border};
-  background: ${color.surfaceSunken};
   min-width: 0;
 
   &::before {
@@ -135,8 +136,7 @@ export const DeltaChip = styled.p<{ $tone: 'up' | 'down' | 'flat' }>`
   font-weight: ${font.weight.semibold};
   ${font.numeric}
   color: ${({ $tone }) => ($tone === 'up' ? color.warning : color.textSecondary)};
-  background: ${({ $tone }) => ($tone === 'up' ? color.warningSurface : color.surface)};
-  border: 1px solid ${({ $tone }) => ($tone === 'up' ? 'transparent' : color.border)};
+  background: ${({ $tone }) => ($tone === 'up' ? color.warningSurface : color.surfaceMuted)};
   animation: overlap-delta-in ${motion.base} ${motion.ease};
 
   @keyframes overlap-delta-in {
@@ -188,15 +188,14 @@ export const StatGrid = styled.dl`
 export const Stat = styled.div`
   display: grid;
   gap: 2px;
-  padding: ${space[2]} ${space[3]};
-  border: 1px solid ${color.border};
+  padding: ${space[3]};
   border-radius: ${radius.md};
-  background: ${color.surface};
+  background: ${color.surfaceMuted};
   min-width: 0;
 
   dt {
-    color: ${color.textMuted};
-    font-size: ${font.size['2xs']};
+    color: ${color.textSecondary};
+    font-size: ${font.size.xs};
   }
 
   dd {

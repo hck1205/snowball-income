@@ -67,7 +67,7 @@ describe('노출 목록을 되돌리면 (팔레트 감추기 해제)', () => {
     const wrapper = ({ children }: { children: ReactNode }) => <Provider store={store}>{children}</Provider>;
 
     renderHook(() => useApplyPalettePreset(), { wrapper });
-    expect(document.documentElement.getAttribute('data-palette')).toBe('velog');
+    expect(document.documentElement.getAttribute('data-palette')).toBe('hippo');
 
     act(() => {
       store.set(palettePresetAtom, 'navy-gold');

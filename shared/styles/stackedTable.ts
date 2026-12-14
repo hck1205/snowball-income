@@ -12,7 +12,7 @@ import { color, radius, space } from './tokens';
  *
  * ## 쓰는 곳과 안 쓰는 곳
  * - `DataTable`(공용) · `DividendListTable` — **이 골격을 그대로 쓴다**(원래 두 파일의 CSS 가
- *   바이트 단위로 같았다. `DividendListTable` 은 `caption { display: block; }` 만 더한다).
+ *   바이트 단위로 같았다).
  * - `LedgerTable` · `HoldingsTable` — **일부러 안 쓴다.** 카드 외형이 진짜로 다르다(가계부는
  *   `grid-template-areas` 로 날짜·금액·분류를 배치하고, 보유 표는 카드 왼쪽 변 전체가 종목 색이다).
  *   억지로 공유하면 오버라이드가 골격보다 길어진다. 다만 위 `minmax(0, 1fr)` 근거는 그 둘에도
@@ -22,6 +22,16 @@ export const stackedTableShell = `
   display: block;
   min-width: 0;
 
+  /*
+   * 표가 block 으로 접히면 caption 은 table-caption 으로 남아 폭이 0 에 가까운 익명 상자에 갇힌다 —
+   * 캡션 글자가 한 자씩 세로로 쌓였다(2026-12-13 티커 상세 지급 일정 표에서 실측). 접히는 조건 안에서만
+   * 블록으로 돌린다(이 조각은 언제나 접힘 쿼리 안에 끼워진다). 예전엔 DividendListTable 과 티커 상세가
+   * 각자 같은 규칙을 덧대고 있었다.
+   */
+  caption {
+    display: block;
+  }
+
   thead {
     display: none;
   }
@@ -29,14 +39,14 @@ export const stackedTableShell = `
   tbody {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: ${space[2]};
+    gap: ${space[3]};
   }
 
   tbody tr {
     display: block;
     border: 1px solid ${color.border};
-    border-radius: ${radius.md};
-    padding: ${space[1]} ${space[3]};
+    border-radius: ${radius.lg};
+    padding: ${space[2]} ${space[4]};
     background: ${color.surfaceMuted};
   }
 

@@ -1,9 +1,8 @@
 import { useCallback, useId, useMemo, useState } from 'react';
 import { Card } from '@/components';
-import { BrandGlyph, PickCard } from '@/components/common';
-import { TOUR_TARGET } from '@/shared/constants';
+import { BrandGlyph, Button, PickCard } from '@/components/common';
+import { SIMULATOR_COPY, TOUR_TARGET } from '@/shared/constants';
 import {
-  PORTFOLIO_PRESET_VISIBLE_PER_GROUP,
   PRESET_ICON_BY_ID,
   PRESET_ICON_FALLBACK,
   PRESET_ICON_STROKE,
@@ -37,8 +36,12 @@ import {
   PortfolioPresetMetrics,
   PortfolioPresetMetricValue,
   PortfolioPresetMoreButton,
-  PortfolioPresetStep,
-  PortfolioPresetSteps,
+  PortfolioPresetShowAllRow,
+  QuickStartAction,
+  QuickStartBody,
+  QuickStartItem,
+  QuickStartList,
+  QuickStartTitle,
   type PresetTone
 } from './PortfolioPresetBoard.styled';
 import { PRESET_CAP_AXIS } from './PortfolioPresetBoard.utils';
@@ -56,21 +59,16 @@ const BOARD_COPY = {
 } as const;
 
 /**
- * 첫 진입의 3단계. **결과가 나오기까지 무슨 일이 일어나는지**를 미리 말해 준다 —
- * 빈 화면에서 사용자가 가진 유일한 질문이 그것이다.
+ * 결과가 이미 있는 화면(`browse`)에서 그룹마다 처음 펼쳐 두는 카드 수 — **0** 이다. 결과 아래에서 프리셋 벽이
+ * 결과보다 길어지면 화면의 주인이 바뀐다. 그룹 이름 네 줄만 남기고 카드는 사용자가 펼칠 때 그린다.
  */
-const ONBOARDING_STEPS = [
-  '성향에 맞는 구성을 고릅니다',
-  '배당 현금흐름이 곧바로 계산됩니다',
-  '조건을 바꿔 가며 비교합니다'
-] as const;
+const BROWSE_VISIBLE_PER_GROUP = 0;
 
 /**
- * 처음부터 펼쳐 두는 카드 수.
- * `browse` 는 **0** 이다 — 결과가 이미 있는 화면에서 프리셋 벽이 결과보다 길어지면 화면의 주인이 바뀐다.
- * 그룹 이름 네 줄만 남기고 카드는 사용자가 펼칠 때 그린다.
+ * 빈 상태의 **대표 카드** — 성향 묶음마다 맨 앞 한 장(그래서 4장). 어느 프리셋이 대표인지는 데이터 순서가 정한다
+ * (화면에 id 를 적지 않는다 — test/main/portfolioPresetGroups.test.ts 가 지킨다). 나머지는 "전체 보기"가 연다.
  */
-const VISIBLE_PER_GROUP_BY_VARIANT = { onboarding: PORTFOLIO_PRESET_VISIBLE_PER_GROUP, browse: 0 } as const;
+const FEATURED_PER_GROUP = 1;
 
 /**
  * 시뮬레이션 결과가 없을 때의 대체 카드이자, **결과가 있을 때 아래에 붙는 "다른 구성" 고르개**다.
@@ -88,11 +86,32 @@ function PortfolioPresetBoard({
   isPortfolioEmpty,
   onPresetSelect,
   variant = 'onboarding',
-  appliedPresetId = null
+  appliedPresetId = null,
+  onAddTicker,
+  onOpenSettings,
+  isSplitLayout = false,
+  settingsTargetId
 }: PortfolioPresetBoardProps) {
   const headingIdPrefix = useId();
-  const sections = useMemo(() => groupPortfolioPresets(VISIBLE_PER_GROUP_BY_VARIANT[variant]), [variant]);
+  const groupsId = useId();
+  const isOnboarding = variant === 'onboarding';
+  /* browse 는 그룹 머리만(0장), onboarding 은 전체 목록(펼침)을 위해 모든 카드를 visible 쪽에 담는다. */
+  const sections = useMemo(() => groupPortfolioPresets(isOnboarding ? Number.MAX_SAFE_INTEGER : BROWSE_VISIBLE_PER_GROUP), [
+    isOnboarding
+  ]);
+  const featured = useMemo(
+    () =>
+      groupPortfolioPresets(FEATURED_PER_GROUP).flatMap(({ group, visible }) =>
+        visible.map((preset) => ({ preset, tone: group.tone }))
+      ),
+    []
+  );
+  const totalPresetCount = useMemo(() => sections.reduce((sum, section) => sum + section.visible.length + section.hidden.length, 0), [
+    sections
+  ]);
   const [expandedGroups, setExpandedGroups] = useState<readonly PortfolioPresetGroupId[]>([]);
+  /* 빈 상태에서 대표 4장 → 전체(묶음별) 목록으로 펼쳤는가. */
+  const [isShowingAll, setIsShowingAll] = useState(false);
 
   const toggleGroup = useCallback((groupId: PortfolioPresetGroupId) => {
     setExpandedGroups((prev) =>
@@ -101,7 +120,6 @@ function PortfolioPresetBoard({
   }, []);
 
   const copy = BOARD_COPY[variant];
-  const visiblePerGroup = VISIBLE_PER_GROUP_BY_VARIANT[variant];
 
   if (!isPortfolioEmpty && variant === 'onboarding') {
     return (
@@ -122,15 +140,15 @@ function PortfolioPresetBoard({
    * 말하는데, 이 화면에서 정확한 말은 **"지금 적용됨"**(고른 것이 이미 계산에 반영돼 있다)이다.
    * 둘을 함께 켜면 같은 자리에 배지가 두 개 뜬다.
    */
-  const renderCard = (preset: PortfolioPresetPlaceholder, tone: PresetTone) => {
+  const renderCard = (preset: PortfolioPresetPlaceholder, tone: PresetTone, titleAs: 'h3' | 'h4' = 'h4') => {
     const PresetIcon = PRESET_ICON_BY_ID[preset.id] ?? PRESET_ICON_FALLBACK;
     const isApplied = appliedPresetId === preset.id;
 
     return (
       <PickCard
         key={preset.id}
-        /* h3(묶음) → h4(카드). 레벨을 건너뛰지 않는다. */
-        titleAs="h4"
+        /* h3(묶음) → h4(카드). 레벨을 건너뛰지 않는다 — 묶음 머리가 없는 대표 카드는 h3 다. */
+        titleAs={titleAs}
         title={preset.title}
         ariaLabel={`${preset.title} 구성 적용`}
         onClick={() => onPresetSelect(preset)}
@@ -159,84 +177,139 @@ function PortfolioPresetBoard({
     );
   };
 
-  const isOnboarding = variant === 'onboarding';
+  /** 묶음별 목록 — browse(그룹 머리 + 펼치기)와 빈 상태의 "전체 보기"가 같은 모양을 쓴다. */
+  const renderGroupSections = () =>
+    sections.map(({ group, visible, hidden }) => {
+      const headingId = `${headingIdPrefix}-${group.id}`;
+      const isExpanded = isOnboarding || expandedGroups.includes(group.id);
+      const GroupIcon = group.icon;
+      const shown = isExpanded ? [...visible, ...hidden] : visible;
+
+      return (
+        <PortfolioPresetGroupSection key={group.id} aria-labelledby={headingId}>
+          <PortfolioPresetGroupHead>
+            <PortfolioPresetGroupBadge tone={group.tone}>
+              <GroupIcon size={14} strokeWidth={PRESET_ICON_STROKE} aria-hidden focusable={false} />
+            </PortfolioPresetGroupBadge>
+            <PortfolioPresetGroupTitle id={headingId}>{group.label}</PortfolioPresetGroupTitle>
+            <PortfolioPresetGroupHint>{group.hint}</PortfolioPresetGroupHint>
+            {!isOnboarding && hidden.length > 0 ? (
+              <PortfolioPresetMoreButton type="button" aria-expanded={isExpanded} onClick={() => toggleGroup(group.id)}>
+                {/* browse 는 앞서 보이는 카드가 없으므로 "더"를 뺀다(spec 13장 카피 규칙). */}
+                {isExpanded ? '접기' : `${hidden.length}개 보기`}
+              </PortfolioPresetMoreButton>
+            ) : null}
+          </PortfolioPresetGroupHead>
+
+          {shown.length > 0 ? (
+            <PortfolioPresetGrid>{shown.map((preset) => renderCard(preset, group.tone))}</PortfolioPresetGrid>
+          ) : null}
+        </PortfolioPresetGroupSection>
+      );
+    });
+
+  if (!isOnboarding) {
+    return (
+      /* 결과가 이미 있는 화면(browse)에서는 평범한 본문 카드다 — 결과 카드들 아래에 큰 틴트 면이 또 깔리면
+         한 화면 틴트 상한을 넘는다. 카드 헤더 한 줄로 충분하다. */
+      <Card title={copy.title} subtitle={copy.subtitle}>
+        {/* `role="group"` 을 명시한다 — 이름표를 단 평범한 div 는 접근성 트리에서 이름이 **무시된다**
+            (제네릭 역할엔 접근명이 붙지 않는다). 앵커도 이 요소가 갖는다. */}
+        <PortfolioPresetGroups role="group" data-tour={TOUR_TARGET.portfolioPresets} aria-label="포트폴리오 프리셋 목록">
+          {renderGroupSections()}
+        </PortfolioPresetGroups>
+      </Card>
+    );
+  }
+
+  const quick = SIMULATOR_COPY.quickStart;
 
   return (
-    <Card
-      /* 빈 상태는 이 앱의 첫인상이다 — 회색 면이 아니라 "여기서 시작하세요"라고 말하는
-         장식 표면(파스텔 워시)으로 둔다. 결과가 이미 있는 화면(browse)에서는 평범한 본문 카드다:
-         결과 카드들 아래에 2,000px 짜리 틴트 면이 또 깔리면 한 화면 틴트 상한을 넘는다. */
-      tone={isOnboarding ? 'wash' : 'default'}
-      /* 🔴 온보딩에서는 카드 제목을 **비운다** — 제목은 아래 `PortfolioPresetIntro` 의 큰 제목이
-         이미 지고 있고, 카드 헤더까지 켜면 같은 문장이 두 번(그것도 다른 크기로) 서서 위계가 깨진다.
-         browse 변형은 결과 아래의 조용한 고르개라 예전처럼 카드 헤더 한 줄로 충분하다. */
-      title={isOnboarding ? undefined : copy.title}
-      subtitle={isOnboarding ? undefined : copy.subtitle}
-    >
-      {isOnboarding ? (
-        <PortfolioPresetIntro>
-          {/* 마스코트는 brand 면(고르는 면)에만 — data 면(표·차트)에는 두지 않는다는 규칙 그대로다. */}
-          <PortfolioPresetIntroGlyph>
-            {/* 96 = 브랜드 마크 계단의 "빈 상태 마스코트" 자리다(test/shared/iconConsistency).
-                아이콘 계단(12~24)과 섞지 않는다 — 이건 아이콘이 아니라 마크다. */}
-            <BrandGlyph size={96} />
-          </PortfolioPresetIntroGlyph>
-          <PortfolioPresetIntroCopy>
-            <PortfolioPresetIntroEyebrow>시작하기</PortfolioPresetIntroEyebrow>
-            <PortfolioPresetIntroTitle>{copy.title}</PortfolioPresetIntroTitle>
-            <PortfolioPresetIntroLede>{copy.subtitle}</PortfolioPresetIntroLede>
-            <PortfolioPresetSteps>
-              {ONBOARDING_STEPS.map((step) => (
-                <PortfolioPresetStep key={step}>{step}</PortfolioPresetStep>
-              ))}
-            </PortfolioPresetSteps>
-          </PortfolioPresetIntroCopy>
-        </PortfolioPresetIntro>
-      ) : null}
+    /* 빈 상태는 이 앱의 첫인상이다 — 회색 면이 아니라 "여기서 시작하세요"라고 말하는 장식 표면(파스텔 워시)으로 둔다.
+       🔴 카드 제목은 **비운다** — 제목은 아래 Intro 의 큰 제목이 지고 있고, 카드 헤더까지 켜면 같은 문장이 두 번 선다. */
+    <Card tone="wash">
+      <PortfolioPresetIntro>
+        {/* 마스코트는 빈 상태(고르는 면)에만 — data 면(표·차트)에는 두지 않는다는 규칙 그대로다. */}
+        <PortfolioPresetIntroGlyph>
+          {/* 96 = 브랜드 마크 계단의 "빈 상태 마스코트" 자리다(test/shared/iconConsistency).
+              아이콘 계단(12~24)과 섞지 않는다 — 이건 아이콘이 아니라 마크다. */}
+          <BrandGlyph size={96} />
+        </PortfolioPresetIntroGlyph>
+        <PortfolioPresetIntroCopy>
+          <PortfolioPresetIntroEyebrow>시작하기</PortfolioPresetIntroEyebrow>
+          <PortfolioPresetIntroTitle>{copy.title}</PortfolioPresetIntroTitle>
+          <PortfolioPresetIntroLede>{copy.subtitle}</PortfolioPresetIntroLede>
+        </PortfolioPresetIntroCopy>
+      </PortfolioPresetIntro>
 
-      {isOnboarding ? <PortfolioPresetGroupsLead>성향으로 고르기</PortfolioPresetGroupsLead> : null}
+      {/*
+        🔴 **3단계 빠른 시작**(2026-12-14 개편). 예전 빈 상태는 13장짜리 프리셋 벽이라 스크롤만 길었다.
+        지금은 "결과가 나오려면 무엇을 하면 되는지"를 세 칸으로 먼저 말한다 — ①고르기 ②직접 추가 ③조건.
+        ③은 폭에 따라 갈린다: PC 는 조건 패널이 이미 왼쪽에 있어 안내만, 1단은 드로어를 여는 버튼.
+      */}
+      <QuickStartList aria-label={quick.ariaLabel}>
+        <QuickStartItem>
+          <QuickStartTitle>{quick.pickTitle}</QuickStartTitle>
+          <QuickStartBody>{quick.pickBody}</QuickStartBody>
+        </QuickStartItem>
+        <QuickStartItem>
+          <QuickStartTitle>{quick.addTitle}</QuickStartTitle>
+          <QuickStartBody>{quick.addBody}</QuickStartBody>
+          {onAddTicker ? (
+            <QuickStartAction>
+              <Button type="button" variant="secondary" size="sm" onClick={onAddTicker}>
+                {quick.addAction}
+              </Button>
+            </QuickStartAction>
+          ) : null}
+        </QuickStartItem>
+        <QuickStartItem>
+          <QuickStartTitle>{quick.conditionTitle}</QuickStartTitle>
+          <QuickStartBody>{isSplitLayout ? quick.conditionBodySplit : quick.conditionBodyCompact}</QuickStartBody>
+          {!isSplitLayout && onOpenSettings ? (
+            <QuickStartAction>
+              <Button type="button" variant="secondary" size="sm" aria-controls={settingsTargetId} onClick={onOpenSettings}>
+                {quick.conditionAction}
+              </Button>
+            </QuickStartAction>
+          ) : null}
+        </QuickStartItem>
+      </QuickStartList>
 
-      {/* `role="group"` 을 명시한다 — 이름표를 단 평범한 div 는 접근성 트리에서 이름이 **무시된다**
-          (제네릭 역할엔 접근명이 붙지 않는다). 앵커도 이 요소가 갖는다. */}
+      <PortfolioPresetGroupsLead>{quick.featuredLead}</PortfolioPresetGroupsLead>
+
+      {/*
+        대표 4장(성향마다 1장) → "전체 보기"로 묶음별 전체. 🔴 프리셋은 **전부** 계속 고를 수 있어야 한다 —
+        펼침 버튼이 사라지거나 대표만 남으면 나머지가 화면에서 닿지 않는다.
+        투어 앵커(portfolio-presets)는 접힘·펼침과 무관하게 이 묶음이 갖는다.
+      */}
       <PortfolioPresetGroups
+        id={groupsId}
         role="group"
         data-tour={TOUR_TARGET.portfolioPresets}
         aria-label="포트폴리오 프리셋 목록"
       >
-        {sections.map(({ group, visible, hidden }) => {
-          const headingId = `${headingIdPrefix}-${group.id}`;
-          const isExpanded = expandedGroups.includes(group.id);
-          const GroupIcon = group.icon;
-          const shown = isExpanded ? [...visible, ...hidden] : visible;
-
-          return (
-            <PortfolioPresetGroupSection key={group.id} aria-labelledby={headingId}>
-              <PortfolioPresetGroupHead>
-                <PortfolioPresetGroupBadge tone={group.tone}>
-                  <GroupIcon size={14} strokeWidth={PRESET_ICON_STROKE} aria-hidden focusable={false} />
-                </PortfolioPresetGroupBadge>
-                <PortfolioPresetGroupTitle id={headingId}>{group.label}</PortfolioPresetGroupTitle>
-                <PortfolioPresetGroupHint>{group.hint}</PortfolioPresetGroupHint>
-                {hidden.length > 0 ? (
-                  <PortfolioPresetMoreButton
-                    type="button"
-                    aria-expanded={isExpanded}
-                    onClick={() => toggleGroup(group.id)}
-                  >
-                    {isExpanded
-                      ? '접기'
-                      : `${hidden.length}개 ${visiblePerGroup > 0 ? '더 ' : ''}보기`}
-                  </PortfolioPresetMoreButton>
-                ) : null}
-              </PortfolioPresetGroupHead>
-
-              {shown.length > 0 ? (
-                <PortfolioPresetGrid>{shown.map((preset) => renderCard(preset, group.tone))}</PortfolioPresetGrid>
-              ) : null}
-            </PortfolioPresetGroupSection>
-          );
-        })}
+        {isShowingAll ? (
+          renderGroupSections()
+        ) : (
+          <PortfolioPresetGrid>{featured.map(({ preset, tone }) => renderCard(preset, tone, 'h3'))}</PortfolioPresetGrid>
+        )}
       </PortfolioPresetGroups>
+
+      {totalPresetCount > featured.length ? (
+        <PortfolioPresetShowAllRow>
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            aria-expanded={isShowingAll}
+            aria-controls={groupsId}
+            onClick={() => setIsShowingAll((prev) => !prev)}
+          >
+            {isShowingAll ? quick.collapse : quick.showAll(totalPresetCount)}
+          </Button>
+        </PortfolioPresetShowAllRow>
+      ) : null}
     </Card>
   );
 }

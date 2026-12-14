@@ -7,13 +7,17 @@
  * - ⚠ 프리셋을 추가/삭제하면 index.html의 프리페인트 인라인 스크립트(유효값 목록 하드코딩)도
  *   함께 갱신해야 한다.
  */
-/** 순서 = 스위처 노출 순서 — 기본(velog) 첫 항목, 이후 색상군 논리(그린 → 블루 → 퍼플 → 웜 → 모노). */
-export const PALETTE_PRESET_IDS = ['velog', 'forest', 'aurora', 'vivid', 'navy-gold', 'grape', 'sunset', 'ink'] as const;
+/**
+ * 순서 = 스위처 노출 순서 — 기본(hippo) 첫 항목, 이후 색상군 논리(그린 → 블루 → 퍼플 → 웜 → 모노).
+ * `hippo` 는 2026-12-13 UI/UX 개편의 기본 프리셋이다(틴트 캔버스 + 흰 카드, docs/redesign/BRIEF.md §2).
+ * 기존 8종은 지우지 않는다 — 값·대비 게이트가 그대로 살아 있다.
+ */
+export const PALETTE_PRESET_IDS = ['hippo', 'velog', 'forest', 'aurora', 'vivid', 'navy-gold', 'grape', 'sunset', 'ink'] as const;
 
 export type PalettePresetId = (typeof PALETTE_PRESET_IDS)[number];
 
-/** 저장값이 없거나 잘못됐을 때의 기본 팔레트. */
-export const DEFAULT_PALETTE_PRESET_ID: PalettePresetId = 'velog';
+/** 저장값이 없거나 잘못됐을 때의 기본 팔레트. (2026-12-13: velog → hippo) */
+export const DEFAULT_PALETTE_PRESET_ID: PalettePresetId = 'hippo';
 
 export const isPalettePresetId = (value: unknown): value is PalettePresetId =>
   typeof value === 'string' && (PALETTE_PRESET_IDS as readonly string[]).includes(value);

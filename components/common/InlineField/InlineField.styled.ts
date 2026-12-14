@@ -5,8 +5,8 @@ export const InlineField = styled.label`
   display: grid;
   gap: ${space[2]};
   min-width: 0;
-  font-size: ${font.size.base};
-  font-weight: ${font.weight.medium};
+  font-size: ${font.size.sm};
+  font-weight: ${font.weight.semibold};
   color: ${color.textSecondary};
 `;
 

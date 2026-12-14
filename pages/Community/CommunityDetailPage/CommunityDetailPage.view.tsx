@@ -44,6 +44,7 @@ import {
   Dot,
   Kicker,
   Masthead,
+  Paper,
   RailLike,
   ShareButton,
   ShareToast,
@@ -185,109 +186,112 @@ export default function CommunityDetailView({ viewModel }: CommunityDetailViewPr
          * 머리글. 카드를 벗기고 제목을 화면에서 가장 큰 타이포로 올렸다.
          * 작성자·시간·조회수는 아바타 거터 오른쪽 두 줄로 접어 제목과 무게를 다투지 않게 한다.
          */}
-        <Masthead>
-          <Kicker aria-hidden="true" />
+        {/* 글 종이 — 머리글·본문·반응 줄이 한 장의 흰 카드에 앉는다(2026-12-14 개편). */}
+        <Paper>
+          <Masthead>
+            <Kicker aria-hidden="true" />
+            {/*
+             * `tabIndex={-1}` 은 "맨 위로" 버튼이 포커스를 넘길 자리다(탭 순서에는 들어가지 않는다).
+             * 전역 포커스 링은 `[tabindex='-1']` 을 일부러 제외한다.
+             */}
+            <Title ref={titleRef} tabIndex={-1}>
+              {post.title}
+            </Title>
+            <Byline>
+              <BylineAvatar>
+                <Avatar displayName={authorName} avatarUrl={post.author?.avatar_url} authorId={post.author?.id ?? post.user_id} size="md" />
+              </BylineAvatar>
+              <AuthorLine>
+                <AuthorName>{authorName}</AuthorName>
+                <AiReporterBadge authorId={post.author?.id ?? post.user_id} />
+              </AuthorLine>
+              <BylineMeta>
+                <RelativeTime iso={post.created_at} />
+                <Dot aria-hidden="true">·</Dot>
+                <span className="views">
+                  {COMMUNITY_COPY.gallery.metaViews} {detail.viewCount}
+                </span>
+              </BylineMeta>
+            </Byline>
+          </Masthead>
+
           {/*
-           * `tabIndex={-1}` 은 "맨 위로" 버튼이 포커스를 넘길 자리다(탭 순서에는 들어가지 않는다).
-           * 전역 포커스 링은 `[tabindex='-1']` 을 일부러 제외한다.
+           * 🔴 DOM 순서는 [본문][레일] 이다 — 모바일에서는 이 순서 그대로 흐르고(기존 배치와 동일),
+           * 데스크톱에서만 grid-template-areas 가 레일을 본문 왼쪽으로 옮겨 sticky 로 세운다.
            */}
-          <Title ref={titleRef} tabIndex={-1}>
-            {post.title}
-          </Title>
-          <Byline>
-            <BylineAvatar>
-              <Avatar displayName={authorName} avatarUrl={post.author?.avatar_url} authorId={post.author?.id ?? post.user_id} size="md" />
-            </BylineAvatar>
-            <AuthorLine>
-              <AuthorName>{authorName}</AuthorName>
-              <AiReporterBadge authorId={post.author?.id ?? post.user_id} />
-            </AuthorLine>
-            <BylineMeta>
-              <RelativeTime iso={post.created_at} />
-              <Dot aria-hidden="true">·</Dot>
-              <span className="views">
-                {COMMUNITY_COPY.gallery.metaViews} {detail.viewCount}
-              </span>
-            </BylineMeta>
-          </Byline>
-        </Masthead>
+          <BodyGrid>
+            <BodyColumn>
+              {/*
+                🔴 **영상 링크 글의 본체**(파이어족들). `parseLinkPayload` 를 통과하는 payload 일
+                   때만 그려지므로 kind 를 여기까지 배선하지 않는다 — 모양이 곧 판정이다.
+                   통과하지 못하면 컴포넌트가 스스로 아무것도 그리지 않는다.
+                ⚠ 본문보다 **위**다. 이 글에서 사람이 먼저 보려는 것은 영상이지 소개 글이 아니다.
+              */}
+              <FireLinkBlock payload={post.payload} />
 
-        {/*
-         * 🔴 DOM 순서는 [본문][레일] 이다 — 모바일에서는 이 순서 그대로 흐르고(기존 배치와 동일),
-         * 데스크톱에서만 grid-template-areas 가 레일을 본문 왼쪽으로 옮겨 sticky 로 세운다.
-         */}
-        <BodyGrid>
-          <BodyColumn>
-            {/*
-              🔴 **영상 링크 글의 본체**(파이어족들). `parseLinkPayload` 를 통과하는 payload 일
-                 때만 그려지므로 kind 를 여기까지 배선하지 않는다 — 모양이 곧 판정이다.
-                 통과하지 못하면 컴포넌트가 스스로 아무것도 그리지 않는다.
-              ⚠ 본문보다 **위**다. 이 글에서 사람이 먼저 보려는 것은 영상이지 소개 글이 아니다.
-            */}
-            <FireLinkBlock payload={post.payload} />
+              {post.body ? <RichTextContent html={post.body} /> : null}
+              <AiReporterNote authorId={post.author?.id ?? post.user_id} />
 
-            {post.body ? <RichTextContent html={post.body} /> : null}
-            <AiReporterNote authorId={post.author?.id ?? post.user_id} />
+              {/*
+                🔴 `post.payload` 만 보면 안 된다 — 링크 글(파이어족들)의 payload 도 참이라
+                   시뮬 미리보기가 없는 `portfolio` 를 읽다 터졌다(2026-08-09).
+                   **모양으로** 가른다: `isScenarioPayload`.
+              */}
+              {isScenarioPayload(post.payload) && detail.openInSimulatorHref ? (
+                <AttachCard aria-label={d.attachCtaTitle}>
+                  <AttachRail aria-hidden="true" />
+                  <AttachHead>
+                    <AttachTitle>{d.attachCtaTitle}</AttachTitle>
+                    {/* 래퍼가 하는 일은 하나 — 헤딩 서체의 잉크 중심에 버튼을 맞추는 광학 보정이다. */}
+                    <AttachAction>
+                      <Button variant="primary" onClick={onOpenInSimulator}>
+                        {d.attachCtaButton}
+                      </Button>
+                    </AttachAction>
+                  </AttachHead>
+                  {/* 조건 3종을 라벨/값 격자로 세운다 — 이 글이 다루는 전제이므로 읽히는 무게를 올렸다. */}
+                  <AttachStats>
+                    <AttachStat>
+                      <dt>{ATTACH_STAT_LABELS.ticker}</dt>
+                      <dd>{`${ticker}종목`}</dd>
+                    </AttachStat>
+                    <AttachStat>
+                      <dt>{ATTACH_STAT_LABELS.initial}</dt>
+                      <dd>{formatKRW(initial)}</dd>
+                    </AttachStat>
+                    <AttachStat>
+                      <dt>{ATTACH_STAT_LABELS.monthly}</dt>
+                      <dd>{formatKRW(monthly)}</dd>
+                    </AttachStat>
+                  </AttachStats>
+                  <ScenarioPreview payload={post.payload} />
+                </AttachCard>
+              ) : null}
+            </BodyColumn>
 
-            {/*
-              🔴 `post.payload` 만 보면 안 된다 — 링크 글(파이어족들)의 payload 도 참이라
-                 시뮬 미리보기가 없는 `portfolio` 를 읽다 터졌다(2026-08-09).
-                 **모양으로** 가른다: `isScenarioPayload`.
-            */}
-            {isScenarioPayload(post.payload) && detail.openInSimulatorHref ? (
-              <AttachCard aria-label={d.attachCtaTitle}>
-                <AttachRail aria-hidden="true" />
-                <AttachHead>
-                  <AttachTitle>{d.attachCtaTitle}</AttachTitle>
-                  {/* 래퍼가 하는 일은 하나 — 헤딩 서체의 잉크 중심에 버튼을 맞추는 광학 보정이다. */}
-                  <AttachAction>
-                    <Button variant="primary" onClick={onOpenInSimulator}>
-                      {d.attachCtaButton}
-                    </Button>
-                  </AttachAction>
-                </AttachHead>
-                {/* 조건 3종을 라벨/값 격자로 세운다 — 이 글이 다루는 전제이므로 읽히는 무게를 올렸다. */}
-                <AttachStats>
-                  <AttachStat>
-                    <dt>{ATTACH_STAT_LABELS.ticker}</dt>
-                    <dd>{`${ticker}종목`}</dd>
-                  </AttachStat>
-                  <AttachStat>
-                    <dt>{ATTACH_STAT_LABELS.initial}</dt>
-                    <dd>{formatKRW(initial)}</dd>
-                  </AttachStat>
-                  <AttachStat>
-                    <dt>{ATTACH_STAT_LABELS.monthly}</dt>
-                    <dd>{formatKRW(monthly)}</dd>
-                  </AttachStat>
-                </AttachStats>
-                <ScenarioPreview payload={post.payload} />
-              </AttachCard>
-            ) : null}
-          </BodyColumn>
-
-          {/* 반응 레일 — 데스크톱에서는 본문 왼쪽에 서서 따라 내려온다(긴 글 도중에도 손이 닿는다). */}
-          <ActionRail>
-            <RailLike>
-              <LikeButton
-                size="md"
-                liked={detail.liked}
-                count={detail.likeCount}
-                disabled={detail.likePending}
-                onToggle={detail.toggleLike}
-              />
-            </RailLike>
-            {canShare ? (
-              /* 🔴 아이콘 크기는 ICON.lg(18) 다 — 옆의 LikeButton 이 md 에서 쓰는 값과 **같은 값**이어야
-                 두 원이 한 줄에서 같은 무게로 선다(종전에는 16 이 하드코딩돼 하트보다 작았다).
-                 🔴 글자("공유")를 지웠다(2026-08-04 사용자 지시) — 이름은 aria-label 이 계속 진다.
-                 옆의 좋아요가 아이콘+숫자라 글자가 하나 더 붙으면 두 버튼의 폭이 갈린다. */
-              <ShareButton type="button" aria-label={d.shareAria} onClick={onShare}>
-                <ShareIcon size={ICON.lg} strokeWidth={1.8} />
-              </ShareButton>
-            ) : null}
-          </ActionRail>
-        </BodyGrid>
+            {/* 반응 레일 — 데스크톱에서는 본문 왼쪽에 서서 따라 내려온다(긴 글 도중에도 손이 닿는다). */}
+            <ActionRail>
+              <RailLike>
+                <LikeButton
+                  size="md"
+                  liked={detail.liked}
+                  count={detail.likeCount}
+                  disabled={detail.likePending}
+                  onToggle={detail.toggleLike}
+                />
+              </RailLike>
+              {canShare ? (
+                /* 🔴 아이콘 크기는 ICON.lg(18) 다 — 옆의 LikeButton 이 md 에서 쓰는 값과 **같은 값**이어야
+                   두 원이 한 줄에서 같은 무게로 선다(종전에는 16 이 하드코딩돼 하트보다 작았다).
+                   🔴 글자("공유")를 지웠다(2026-08-04 사용자 지시) — 이름은 aria-label 이 계속 진다.
+                   옆의 좋아요가 아이콘+숫자라 글자가 하나 더 붙으면 두 버튼의 폭이 갈린다. */
+                <ShareButton type="button" aria-label={d.shareAria} onClick={onShare}>
+                  <ShareIcon size={ICON.lg} strokeWidth={1.8} />
+                </ShareButton>
+              ) : null}
+            </ActionRail>
+          </BodyGrid>
+        </Paper>
 
         <CommentsBand>
           <CommentSection

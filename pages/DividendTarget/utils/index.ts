@@ -6,6 +6,7 @@ export {
   MONTHLY_TARGET_MAX_MAN,
   MONTHLY_TARGET_MIN_MAN,
   parseDividendTargetQuery,
+  TARGET_PICKER_ID,
   sanitizeMonthlyMan,
   toDividendTargetQuery,
   type DividendTargetQueryState

@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { color, font, media, space } from '@/shared/styles';
+import { CARD_RADIUS, cardElevation, color, font, media, space } from '@/shared/styles';
 
 /**
  * S3 "배당을 알기 전에, 세 단어" — 주식 → ETF → 배당주.
@@ -25,7 +25,7 @@ export const ConceptGrid = styled.ol`
   padding: 0;
   list-style: none;
   min-width: 0;
-  gap: clamp(20px, 2.6vw, 36px);
+  gap: clamp(12px, 1.6vw, 20px);
 
   ${media.up('tabletSm')} {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -39,8 +39,10 @@ export const ConceptItem = styled.li`
   align-content: start;
   gap: ${space[2]};
   min-width: 0;
-  padding-top: ${space[4]};
-  border-top: 2px solid ${color.accentBorder};
+  /* 2026-12-14 개편: 용어 하나가 흰 카드 한 장이다(맨 글줄 3열은 캔버스 위에서 묶음이 보이지 않았다). */
+  padding: clamp(18px, 2.2vw, 26px);
+  border-radius: ${CARD_RADIUS};
+  ${cardElevation('base')}
 `;
 
 /**
@@ -64,7 +66,6 @@ export const ConceptOrder = styled.span`
 export const ConceptTitle = styled.h3`
   margin: 0;
   min-width: 0;
-  font-family: ${font.display};
   /* 🔴 장 제목(h2, 20~30px)과 본문(13px) 사이의 단이다. before 는 14px 이라 본문과 붙어 있었다. */
   font-size: ${font.size['2xl']};
   font-weight: ${font.weight.bold};
@@ -76,7 +77,7 @@ export const ConceptTitle = styled.h3`
 export const ConceptBody = styled.p`
   margin: 0;
   font-family: ${font.sans};
-  font-size: ${font.size.sm};
+  font-size: ${font.size.base};
   line-height: ${font.leading.relaxed};
   color: ${color.textSecondary};
   word-break: keep-all;

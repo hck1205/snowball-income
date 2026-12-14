@@ -1,25 +1,26 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
-import { color, font, media, motion, radius, shadow, space } from '@/shared/styles';
+import { CARD_RADIUS, cardElevation, color, font, hiddenScrollbar, media, motion, radius, shadow, space } from '@/shared/styles';
 import type { LandingGoalKind } from '@/shared/constants/landingGoals';
 
 /* --------------------------------------------------------------------------
- * 첫 화면(/)의 **목표 여섯** — 이 지면의 전부다.
+ * 첫 화면(/)의 **목표 여섯**.
  *
- * 🔴 성패 기준은 하나다: **여섯 칸이 전부 접힘 위에 있는가.** 390×664(iOS Safari 의 100svh 최소)에서
- * 헤더 56 + 제목 + 리드 + 두 묶음(라벨 + 3칸)이 그 예산 안이어야 한다. 카드에 줄을 더하거나
- * 위쪽에 배지·리본을 넣기 전에 **그 폭에서 재라** — 하나만 들어와도 배당 세 칸이 아래로 내려가고,
- * 그러면 "배당 계산기"가 첫 화면에서 배당을 못 보여 주는 상태가 된다.
+ * ## 2026-12-14 개편 — 히어로 아래로 내려왔다
+ * 전에는 이 여섯이 첫 화면의 전부였고 390px 접힘 예산이 여기 걸려 있었다(그래서 좁은 폭에서도 3열로
+ * 욱여넣었다). 지금은 히어로 바로 계산(QuickCalc)이 첫 화면의 질문에 즉답하고, 이 카드들은 그 아래에서
+ * **목표별 입구**가 된다. 접힘 예산이 풀린 대신 글자가 커졌다.
+ *  · 좁은 폭(640 이하): 묶음마다 **가로로 미는 카드 줄**. 세 장이 2.3장쯤 보여 더 있다는 것을 형태가 말한다.
+ *  · 그 위: 3열 격자.
  *
- * 🔴 **3열을 유지한다**(좁은 폭 포함). 1열로 떨어뜨리면 여섯 칸이 세로로 늘어서 접힘 예산이 즉시
- * 깨진다. 한 줄에 셋이라 라벨은 짧아야 하고(1억 만들기·월 50만원), 그 제약이 카드 문구가
- * 길어지는 것을 막아 준다 — 데이터 파일의 "숫자를 늘리지 마라"와 같은 계약이다.
+ * ## 새 카드 언어
+ * 흰 카드 · 테두리 없음 · 옅은 그림자(cardElevation base). 틴트 면과 손그림 테두리는 걷었다.
+ * 🔴 답 숫자에 축 색을 칠하지 않는다 — 본문색이다(DESIGN.md 1장, 숫자는 진지하게).
  *
- * ## 색을 쓴다 — 다만 **묶음 단위로만** (2026-08-27 사용자 지시)
- * 처음엔 전부 중립 면에 테두리만 두었다가 "너무 허접하다"는 지적을 받았다. 그래서 색을 넣되
- * 규율을 정했다: **틴트는 묶음이 소유하고 카드 여섯 장은 그 안에서 균일하다.**
+ * ## 색은 **묶음 단위로만**
  *  · 자산 → accent(틸) — 토큰 정의상 **성장·복리**의 축이다.
  *  · 배당 → accentAlt(그린) — 토큰 정의상 **목표·현금흐름**의 축이다.
+ * 색이 서는 자리는 묶음 머리의 막대와 카드의 아이콘 타일뿐이다.
  * 🔴 카드마다 다른 색을 주지 마라. 여섯 색이 서면 위계가 아니라 소음이고, **어느 목표를 권하는
  *   것처럼** 보인다(투자 권유 금지). 자산 셋과 배당 셋의 시각 무게는 서로 같아야 한다 — 그래야
  *   어느 쪽이 실제로 눌리는지 읽을 수 있다(goal_selected 가 재려는 값이다).
@@ -30,208 +31,141 @@ import type { LandingGoalKind } from '@/shared/constants/landingGoals';
 /** 묶음의 색 축. 🔴 카드가 아니라 **묶음**이 고른다(위 머리말). */
 type Toned = { tone: LandingGoalKind };
 
-const toneRamp = (tone: LandingGoalKind) =>
-  tone === 'asset'
-    ? { fill: color.accent, text: color.accentText, subtle: color.accentSubtle, border: color.accentBorder }
-    : {
-        fill: color.accentAlt,
-        text: color.accentAltText,
-        subtle: color.accentAltSubtle,
-        border: color.accentAltBorder
-      };
+const toneFill = (tone: LandingGoalKind) => (tone === 'asset' ? color.accent : color.accentAlt);
 
-/**
- * 🔴 **폭을 가둔다**(2026-08-27 실측). 넓은 화면에서 여섯 칸이 전폭으로 늘어나자 카드 한 장이
- * 390px 짜리 빈 사각형이 되고 내용은 가운데 손톱만큼 남았다 — 카드가 커진 게 아니라 **여백이**
- * 커진 것이라, 정확히 "허접해 보인다"는 상태다. 폭을 묶고 내용을 키우는 편이 둘 다 해결한다.
- * ⚠ 좁은 폭에서는 가두지 않는다(가둘 폭이 애초에 없다).
- */
 export const PickerRoot = styled.div`
   display: grid;
-  gap: ${space[4]};
-  margin-top: ${space[5]};
-
-  ${media.up('tablet')} {
-    width: 100%;
-    max-width: 1040px;
-    margin-inline: auto;
-    gap: ${space[5]};
-  }
+  gap: ${space[5]};
+  min-width: 0;
 `;
 
 export const GoalGroup = styled.section`
   display: grid;
-  gap: ${space[2]};
+  gap: ${space[3]};
+  min-width: 0;
 `;
 
 /**
- * 묶음 머리. 라벨과 힌트가 **한 줄**에 앉는다 — 두 줄이 되면 접힘 예산을 먹는다.
+ * 묶음 머리. 라벨과 힌트가 **한 줄**에 앉는다.
  * 라벨 앞의 색 막대가 이 묶음의 축을 말한다(글자에 색을 칠하지 않는 이유: 대비를 잃는다).
  */
-export const GroupHead = styled.h2<Toned>`
+export const GroupHead = styled.h3<Toned>`
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: ${space[2]};
   margin: 0;
-  font-size: ${font.size.sm};
+  font-size: ${font.size.base};
   font-weight: ${font.weight.bold};
   color: ${color.text};
 
   &::before {
     content: '';
     align-self: center;
-    width: 3px;
+    width: 4px;
     height: 0.95em;
     border-radius: ${radius.pill};
-    background: ${({ tone }) => toneRamp(tone).fill};
+    background: ${({ tone }) => toneFill(tone)};
   }
 `;
 
 export const GroupHint = styled.span`
-  font-size: ${font.size.xs};
+  font-size: ${font.size.sm};
   font-weight: ${font.weight.regular};
   color: ${color.textMuted};
 `;
 
-/** 🔴 세 칸 고정. 위 머리말의 접힘 예산이 이 값에 걸려 있다. */
+/**
+ * 좁은 폭은 가로 줄, 넓은 폭은 3열.
+ * ⚠ 가로 줄의 위아래 여백은 카드 그림자가 잘리지 않게 하는 자리다(overflow 가 그림자까지 자른다).
+ */
 export const GoalGrid = styled.ul`
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: ${space[2]};
-  margin: 0;
-  padding: 0;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(156px, 44%);
+  gap: ${space[3]};
+  margin: calc(-1 * ${space[2]}) 0;
+  padding: ${space[2]} 0;
   list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  ${hiddenScrollbar};
 
   ${media.up('mobileWide')} {
-    gap: ${space[3]};
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
   }
 `;
 
 export const GoalItem = styled.li`
   min-width: 0;
+  scroll-snap-align: start;
 `;
 
 /**
- * 카드. 틴트 면 + 같은 축의 1px 경계다.
+ * 카드. 흰 면 + 옅은 그림자.
  * ⚠ 호버에서 **위로 뜬다**(2px). 크기·색이 아니라 높이로 반응해야 여섯 장의 무게가 유지된다.
  */
-export const GoalCard = styled(Link)<Toned>`
-  position: relative;
+export const GoalCard = styled(Link)`
+  ${cardElevation('base')};
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: ${space[1]};
+  gap: ${space[3]};
   height: 100%;
-  padding: ${space[3]} ${space[2]};
-  border: 1px solid ${({ tone }) => toneRamp(tone).border};
-  border-radius: ${radius.md};
-  background: ${({ tone }) => toneRamp(tone).subtle};
+  padding: ${space[4]};
+  border-radius: ${CARD_RADIUS};
   color: ${color.text};
-  text-align: center;
   text-decoration: none;
-  transition: transform ${motion.ease}, box-shadow ${motion.ease}, border-color ${motion.ease};
+  transition: transform ${motion.base} ${motion.ease}, box-shadow ${motion.base} ${motion.ease};
 
   &:hover {
     transform: translateY(-2px);
-    border-color: ${({ tone }) => toneRamp(tone).fill};
     box-shadow: ${shadow.e2};
   }
 
   &:active {
     transform: translateY(0);
-    box-shadow: none;
   }
 
-  ${media.up('mobileWide')} {
-    padding: ${space[4]} ${space[3]};
-    gap: ${space[2]};
-    border-radius: ${radius.lg};
-  }
-
-  /* 넓은 폭에서는 **내용이 자란다.** 여백만 자라면 카드가 빈 사각형이 된다(PickerRoot 주석). */
+  /* 넓은 폭에서는 **내용이 자란다.** 여백만 자라면 카드가 빈 사각형이 된다. */
   ${media.up('tablet')} {
-    padding: ${space[6]} ${space[4]};
-    gap: ${space[3]};
+    padding: ${space[5]} ${space[6]};
   }
 `;
 
-/**
- * 아이콘 배지.
- *
- * 🔴 **축 색을 채움으로 쓰지 않는다.** 채움 위 글리프는 프리셋 16종 × 라이트/다크에서 대비를
- * 일일이 보증해야 하는데, 그 보증이 있는 조합은 panel/brand 뿐이다(토큰 주석). 여기서는
- * 반대로 뒤집었다 — 카드가 이미 틴트 면이므로 배지를 **떠 있는 중립 면**으로 두고 글리프에만
- * 축 색(text 램프, 본문 대비가 보증된 값)을 준다. 대비가 안전하고 카드에 깊이도 생긴다.
- */
-export const GoalBadge = styled.span<Toned>`
-  display: inline-flex;
+/** 아이콘 타일 + 목표 이름 한 줄. */
+export const GoalTop = styled.span`
+  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid ${({ tone }) => toneRamp(tone).border};
-  border-radius: ${radius.pill};
-  background: ${color.surface};
-  color: ${({ tone }) => toneRamp(tone).text};
-
-  /* 글리프가 배지와 **함께 자란다.** 크기를 TSX 의 size prop 으로 주면 폭마다 다르게 줄 수 없다. */
-  & > svg {
-    width: 55%;
-    height: 55%;
-  }
-
-  ${media.up('mobileWide')} {
-    width: 38px;
-    height: 38px;
-  }
-
-  ${media.up('tablet')} {
-    width: 48px;
-    height: 48px;
-  }
+  gap: ${space[2]};
 `;
 
-/** 목표 그 자체. 카드에서 **가장 큰 글자**다 — 훑는 눈이 여기서 멈춘다. */
+/** 목표 그 자체. 카드 제목 크기다 — 훑는 눈이 여기서 멈춘다. */
 export const GoalLabel = styled.span`
-  font-size: ${font.size.base};
+  font-size: ${font.size.lg};
   font-weight: ${font.weight.bold};
-  line-height: 1.25;
+  line-height: ${font.leading.tight};
   word-break: keep-all;
 
-  ${media.up('mobileWide')} {
-    font-size: ${font.size.lg};
-  }
-
   ${media.up('tablet')} {
-    font-size: ${font.size['2xl']};
-  }
-`;
-
-/** 라벨과 답 사이의 실선. 카드가 "이름"과 "답" 두 칸임을 눈으로 말한다. */
-export const GoalRule = styled.span<Toned>`
-  width: 20px;
-  height: 2px;
-  border-radius: ${radius.pill};
-  /* ⚠ border 램프는 이 크기에서 보이지 않는다(1280 실측). 축 색 자체를 쓰되 길이를 짧게 둔다. */
-  background: ${({ tone }) => toneRamp(tone).fill};
-  opacity: 0.5;
-
-  ${media.up('tablet')} {
-    width: 28px;
+    font-size: ${font.size.xl};
   }
 `;
 
 export const GoalPreviewBlock = styled.span`
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1px;
+  gap: 2px;
 `;
 
 /** 조건절. 답보다 반드시 작고 흐리다 — 같은 무게면 숫자가 문장에 묻힌다. */
 export const GoalPreviewLead = styled.span`
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   color: ${color.textMuted};
   word-break: keep-all;
 
@@ -240,86 +174,29 @@ export const GoalPreviewLead = styled.span`
   }
 `;
 
-/** 답. 🔴 **이 화면의 후킹**이라 카드에서 두 번째로 크고, 색은 그 묶음의 축이다. */
-export const GoalPreviewValue = styled.span<Toned>`
-  font-size: ${font.size.base};
+/** 답. 이 카드의 후킹이라 카드에서 가장 큰 글자다. 🔴 색은 본문색(숫자에 accent 금지). */
+export const GoalPreviewValue = styled.span`
+  font-family: ${font.dataNumeric};
+  font-size: ${font.size['2xl']};
   font-weight: ${font.weight.bold};
-  color: ${({ tone }) => toneRamp(tone).text};
-  word-break: keep-all;
+  line-height: ${font.leading.tight};
+  color: ${color.text};
+  ${font.numeric};
+  white-space: nowrap;
 
-  ${media.up('mobileWide')} {
-    font-size: ${font.size.lg};
-  }
-
-  /* 🔴 넓은 폭에서 **라벨과 같은 급**이 된다. 이 화면의 후킹이 그 숫자이기 때문이다. */
   ${media.up('tablet')} {
-    font-size: ${font.size['2xl']};
+    font-size: ${font.size['3xl']};
   }
 `;
 
 /** 목표의 뜻("첫 목돈"·"생활비의 절반"). 셋 중 가장 약하다. */
 export const GoalCaption = styled.span`
-  font-size: ${font.size['2xs']};
+  margin-top: auto;
+  font-size: ${font.size.xs};
   color: ${color.textMuted};
   word-break: keep-all;
 
   ${media.up('tablet')} {
     font-size: ${font.size.sm};
-  }
-`;
-
-/* --------------------------------------------------------------------------
- * 🔴 가정 공개 — **접거나 숨기지 마라.** 위 카드의 숫자가 전부 여기서 나온다.
- * 근거를 함께 적지 않은 숫자는 투자 권유로 읽힌다(전 표면 공통 규율).
- *
- * ⚠ 한 문장으로 흘려 두었더니 "하나도 안 읽힌다"는 지적을 받았다(2026-08-27). 그래서 카드로
- *   세우고 값 셋을 **각각 칩**으로 끊었다 — 셋이 서로 다른 가정임이 형태로 보여야 읽힌다.
- * -------------------------------------------------------------------------- */
-
-export const AssumptionCard = styled.aside`
-  justify-self: center;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: ${space[2]};
-  padding: ${space[2]} ${space[3]};
-  border: 1px dashed ${color.border};
-  border-radius: ${radius.md};
-  background: ${color.surfaceMuted};
-`;
-
-export const AssumptionLabel = styled.span`
-  display: inline-flex;
-  align-items: center;
-  gap: ${space[1]};
-  font-size: ${font.size['2xs']};
-  font-weight: ${font.weight.semibold};
-  color: ${color.textSecondary};
-`;
-
-export const AssumptionChips = styled.ul`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: ${space[1]};
-  margin: 0;
-  padding: 0;
-  list-style: none;
-`;
-
-export const AssumptionChip = styled.li`
-  padding: 2px ${space[2]};
-  border: 1px solid ${color.border};
-  border-radius: ${radius.pill};
-  background: ${color.surface};
-  font-size: ${font.size['2xs']};
-  color: ${color.textSecondary};
-  white-space: nowrap;
-
-  /* 값만 진하게 — 이름("연 수익률")과 값("7%")이 같은 무게면 칩이 읽히지 않는다. */
-  & > b {
-    font-weight: ${font.weight.bold};
-    color: ${color.text};
   }
 `;

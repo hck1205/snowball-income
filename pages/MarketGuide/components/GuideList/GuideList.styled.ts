@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { color, font, media, radius, space } from '@/shared/styles';
+import { cardElevation, color, font, media, radius, space } from '@/shared/styles';
 
 /**
  * 안내 지면 세 장(휴장일 · FOMC · 이번 주)이 함께 쓰는 목록 부품(2026-11-12 정렬 재작업, 11-13 분리).
@@ -23,12 +23,13 @@ export const Row = styled('li', { shouldForwardProp: (prop) => prop !== 'state' 
   align-items: center;
   gap: ${space[3]};
   padding: ${space[3]} ${space[4]};
-  border: 1px solid ${({ state }) => (state === 'next' ? color.brand : color.border)};
-  border-radius: ${radius.md};
-  background: ${({ state }) => (state === 'next' ? color.brandSubtle : color.surface)};
+  /* 2026-12-14 개편: 테두리 상자 대신 본문 카드 면(cardElevation). 다음 일정은 브랜드 알파 틴트 면 + "다음" 배지. */
+  ${cardElevation('base')};
+  border-radius: ${radius.lg};
+  ${({ state }) => (state === 'next' ? `background: color-mix(in srgb, ${color.brand} 10%, ${color.surface});` : '')}
   opacity: ${({ state }) => (state === 'past' ? 0.55 : 1)};
 
-  ${media.down('mobileNarrow')} {
+  ${media.down('mobile')} {
     grid-template-columns: 64px minmax(0, 1fr);
     > :last-child {
       grid-column: 2;
@@ -61,8 +62,8 @@ export const RowSide = styled.div`
   text-align: right;
   ${font.numeric};
 
-  /* 좁은 폭: 배지 · 시각 · "한국시간"을 한 줄로 흘린다 — 세로로 쌓으면 일정 하나가 5줄이 됐다(2026-11-13, 320px). */
-  ${media.down('mobileNarrow')} {
+  /* 좁은 폭(560 이하): 배지 · 시각 · "한국시간"을 제목 아래 한 줄로 흘린다 — 오른쪽 열에 세우면 제목이 서너 줄로 꺾였다(2026-12-14 390px 실측). */
+  ${media.down('mobile')} {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -110,18 +111,17 @@ export const Section = styled.section`
 `;
 
 export const SectionHead = styled.h2`
-  margin: 0;
-  padding-bottom: ${space[1]};
-  border-bottom: 1px solid ${color.border};
-  font-size: ${font.size.lg};
-  font-weight: ${font.weight.bold};
+  margin: ${space[2]} 0 0;
+  font-size: ${font.size['2xl']};
+  font-weight: ${font.weight.extrabold};
+  letter-spacing: -0.02em;
   color: ${color.text};
 `;
 
 export const Footnotes = styled.div`
   display: grid;
   gap: ${space[2]};
-  padding: ${space[4]};
-  border-radius: ${radius.md};
+  padding: ${space[4]} ${space[5]};
+  border-radius: ${radius.lg};
   background: ${color.surfaceSunken};
 `;

@@ -121,27 +121,48 @@ describe('출구', () => {
 });
 
 describe('곁길 셋의 자리', () => {
-  it('🔴 성향 테스트가 둘러보기보다 **앞**에 온다 — 한쪽은 답을 주고 한쪽은 읽을 거리를 준다', () => {
+  /*
+   * 2026-12-14 개편: 재방문 카드는 **히어로 바로 아래**로 올라갔다(돌아온 사람에게는 그것이 가장 할 일이다).
+   * 성향 테스트 · 둘러보기는 여전히 목표 여섯 **뒤**다 — "여섯 중 내 것이 없다"는 사람의 출구라서다.
+   */
+  it('🔴 이어서 계산하기가 맨 앞, 그다음 성향 테스트가 둘러보기보다 **앞**에 온다', () => {
     setWorkspaceMarker(true);
     renderHomePage();
 
     const cards = Array.from(document.querySelectorAll('[data-home-cta]'));
     expect(cards.map((card) => card.getAttribute('data-home-cta'))).toEqual([
+      'resume',
       'investor-type',
-      'about',
-      'resume'
+      'about'
     ]);
   });
 
-  it('🔴 목표 여섯보다 **뒤**에 온다 — 곁길이 먼저 눈에 걸리면 목표 화면을 만든 뜻이 사라진다', () => {
+  it('🔴 이어서 계산하기는 목표 여섯보다 **앞**, 히어로 계산보다 **뒤**다', () => {
+    setWorkspaceMarker(true);
     renderHomePage();
 
+    const hero = document.querySelector('[data-quick-calc-result]');
+    const resume = document.querySelector('[data-home-cta="resume"]');
     const firstGoal = document.querySelector('[data-home-goal]');
-    const firstExtra = document.querySelector('[data-home-cta]');
+    expect(hero).not.toBeNull();
+    expect(resume).not.toBeNull();
     expect(firstGoal).not.toBeNull();
-    expect(firstExtra).not.toBeNull();
+    expect(hero!.compareDocumentPosition(resume!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(resume!.compareDocumentPosition(firstGoal!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('🔴 성향 테스트·둘러보기는 목표 여섯보다 **뒤**에 온다 — 곁길이 먼저 눈에 걸리면 목표를 고르는 뜻이 사라진다', () => {
+    renderHomePage();
+
+    const lastGoal = Array.from(document.querySelectorAll('[data-home-goal]')).pop();
+    const quiz = document.querySelector('[data-home-cta="investor-type"]');
+    const browse = document.querySelector('[data-home-cta="about"]');
+    expect(lastGoal).toBeDefined();
     // DOM 순서 = 화면 순서(이 지면은 요소를 재배치하지 않는다).
-    expect(firstGoal!.compareDocumentPosition(firstExtra!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    for (const extra of [quiz, browse]) {
+      expect(extra).not.toBeNull();
+      expect(lastGoal!.compareDocumentPosition(extra!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
   });
 });
 

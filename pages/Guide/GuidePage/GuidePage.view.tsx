@@ -327,7 +327,7 @@ export default function GuideView({ viewModel }: GuideViewProps) {
             </FaqList>
           </Section>
 
-          <Section id={NEXT_SECTION_ID} tabIndex={-1} $shown aria-labelledby="next-heading">
+          <Section id={NEXT_SECTION_ID} tabIndex={-1} $shown $plain aria-labelledby="next-heading">
             <SectionHead>
               <SectionEyebrow>
                 <span>다음 걸음</span>

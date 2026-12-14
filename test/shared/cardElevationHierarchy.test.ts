@@ -65,8 +65,16 @@ const CARD_SURFACES: { file: string; block: string; tier: SurfaceTier }[] = [
 describe('cardElevation — 층마다 수단은 하나다', () => {
   it.each(['raised', 'base', 'sunken'] as const)('%s 는 테두리와 그림자를 동시에 선언하지 않는다', (tier) => {
     const declared = declarationsOf(cardElevation(tier));
-    const hasBorder = isDeclared(declared.get('border'));
-    const hasShadow = isDeclared(declared.get('box-shadow'));
+    /*
+     * 2026-12-13 개편: 본문 카드(base)의 테두리·그림자는 프리셋 토큰(`card-border`·`card-shadow`)이고
+     * **프리셋이 둘 중 하나만 켠다**(contrast.test.ts 가 전 테마에서 잠근다). 그 토큰 쌍은 "둘 다
+     * 선언"으로 세지 않는다 — 한 시점에 실제로 보이는 수단은 여전히 하나다.
+     */
+    const presetChosen =
+      (declared.get('border') ?? '').includes('--sb-card-border') &&
+      (declared.get('box-shadow') ?? '').includes('--sb-card-shadow');
+    const hasBorder = !presetChosen && isDeclared(declared.get('border'));
+    const hasShadow = !presetChosen && isDeclared(declared.get('box-shadow'));
 
     expect(
       hasBorder && hasShadow,
@@ -87,8 +95,11 @@ describe('cardElevation — 층마다 수단은 하나다', () => {
     expect(isDeclared(raised.get('box-shadow'))).toBe(true);
     expect(isDeclared(raised.get('border'))).toBe(false);
 
-    expect(isDeclared(base.get('border'))).toBe(true);
-    expect(isDeclared(base.get('box-shadow'))).toBe(false);
+    // 본문은 프리셋이 고른 **한 가지**(흰 캔버스 = 헤어라인 · 틴트 캔버스 = 옅은 그림자/면 차이)로 뜬다.
+    expect(base.get('border')).toBe('1px solid var(--sb-card-border)');
+    expect(base.get('box-shadow')).toBe('var(--sb-card-shadow)');
+    // 주역의 그림자(e2)를 본문이 빌려 쓰지 않는다 — 그러면 주역과 본문이 같은 무게가 된다.
+    expect(cardElevation('base')).not.toContain('--sb-shadow-2');
 
     expect(isDeclared(sunken.get('border'))).toBe(false);
     expect(isDeclared(sunken.get('box-shadow'))).toBe(false);

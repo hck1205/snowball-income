@@ -17,7 +17,6 @@ export const CompareRoot = styled.div`
   display: grid;
   gap: ${space[4]};
   padding: clamp(20px, 3vw, 32px);
-  border-top: 1px dashed ${color.border};
   background: ${color.surfaceMuted};
 
   ${media.up('tablet')} {
@@ -35,8 +34,8 @@ export const CompareIntro = styled.div`
 
 export const CompareTitle = styled.h3`
   margin: 0;
-  font-family: ${font.display};
-  font-size: ${font.size['2xl']};
+  font-size: ${font.size.lg};
+  font-weight: ${font.weight.bold};
   color: ${color.text};
 `;
 

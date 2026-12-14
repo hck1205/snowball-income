@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { PICK, PICK_RADIUS, cardElevation, color, font, media, radius, space, topRail } from '@/shared/styles';
+import { PICK_RADIUS, cardElevation, color, font, media, radius, space } from '@/shared/styles';
 import { bodyCard } from './surfaces';
 
 /* -------------------------------------------------------------------------- */
@@ -42,22 +42,14 @@ export const StartCard = styled.div`
   padding: clamp(22px, 3vw, 32px);
   border-radius: ${PICK_RADIUS};
   ${cardElevation('raised')}
-  /* 🔴 아래 레일을 카드 모서리에서 잘라내는 **유일한 장치**다. 이 카드 안에는 툴팁·팝오버가 없으므로
+  /* 모서리 밖으로 자식이 비어져 나오지 않게 자른다. 이 카드 안에는 툴팁·팝오버가 없으므로
      안전하다(지도 카드가 3변 bleed 를 포기한 이유가 그 반대 경우다 — workbench.ts 의 CardHead 주석). */
   overflow: hidden;
 
   /*
-   * 상단 리본은 공용 topRail() 이 낸다(2026-08-03). 손으로 적던 top/left/right 를 헬퍼로 바꾼
-   * 이유는 모양이 아니라 **감사**다: 소스 레벨 리본 가드(shared/styles/geometry.test.ts)가 잡는
-   * 서명은 inset:0 0 auto 0 과 topRail( 둘뿐이라, 구 표기는 반경을 가진 이 카드에서 overflow 가
-   * 지워져도 조용히 통과했다. 이제는 문다.
-   * ⚠ 높이는 PICK.railHeight(6px) — 8px 이 되는 순간 tintscan 이 선이 아니라 면으로 세어 이 라우트의
-   *   틴트 예산을 먹는다. 올리지 마라.
+   * 2026-12-14 개편: 상단 그라디언트 리본(topRail)을 걷었다 — 공용 PickCard 와 같은 처방으로 색은
+   * 아래 글리프 타일이 말한다(docs/redesign/FOUNDATION.md 1절 "PickCard 띠 제거").
    */
-  &::before {
-    ${topRail(PICK.railHeight)}
-    background: ${color.gradientAurora};
-  }
 `;
 
 /**
@@ -71,9 +63,8 @@ export const EmptyGlyph = styled.span`
   justify-self: start;
   width: 48px;
   height: 48px;
-  border-radius: ${radius.lg};
-  border: 1px solid ${color.brandBorder};
-  background: ${color.brandSubtle};
+  border-radius: ${radius.md};
+  background: color-mix(in srgb, ${color.brand} 12%, transparent);
   color: ${color.brandText};
 `;
 

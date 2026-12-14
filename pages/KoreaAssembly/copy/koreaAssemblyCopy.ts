@@ -58,7 +58,10 @@ export const KOREA_ASSEMBLY_COPY = {
     columnMembers: '의원 수',
     columnShares: '신고 주식 수',
     columnWho: '신고한 의원',
-    unitMember: '명'
+    unitMember: '명',
+    /** 2026-12-14 개편: 처음에는 앞부분만 보이고, 이 버튼으로 그 자리에서 전부 펼친다. */
+    showAll: (count: number) => `종목 ${count}개 모두 보기`,
+    showLess: '앞부분만 보기'
   },
 
   members: {
@@ -68,7 +71,10 @@ export const KOREA_ASSEMBLY_COPY = {
     columnCount: '종목 수',
     columnRelations: '명의',
     columnTopIssuers: '주로 신고한 종목',
-    unitIssuer: '종'
+    unitIssuer: '종',
+    /** 2026-12-14 개편: 처음에는 앞부분만 보이고, 이 버튼으로 그 자리에서 전부 펼친다. */
+    showAll: (count: number) => `의원 ${count}명 모두 보기`,
+    showLess: '앞부분만 보기'
   },
 
   /** 미국 화면으로 건너가는 다리. 두 자료의 성질이 다르다는 것을 여기서 한 번 더 말한다. */

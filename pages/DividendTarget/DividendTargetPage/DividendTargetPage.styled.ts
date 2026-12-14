@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { color, font, media, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, TOUCH_TARGET, cardElevation, color, font, media, radius, space } from '@/shared/styles';
 
 /* --------------------------------------------------------------------------
  * /dividend/how-much 의 세로 흐름:
@@ -17,18 +17,17 @@ export const PageStack = styled.div`
   flex-direction: column;
   gap: clamp(24px, 4vw, 40px);
   width: 100%;
-  max-width: 1080px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding-bottom: ${space[12]};
+  padding-bottom: ${space[10]};
 `;
 
 export const NotesCard = styled.section`
   display: grid;
   gap: ${space[4]};
   padding: clamp(18px, 2.4vw, 28px);
-  border: 1px solid ${color.border};
-  border-radius: ${radius.xl};
-  background: ${color.surface};
+  ${cardElevation('base')}
+  border-radius: ${CARD_RADIUS};
 
   ${media.up('tablet')} {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -38,6 +37,9 @@ export const NotesCard = styled.section`
 
 export const NotesTitle = styled.h2`
   grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: ${space[3]};
   margin: 0;
   font-size: ${font.size.lg};
   font-weight: ${font.weight.extrabold};
@@ -48,8 +50,8 @@ export const TaxNotice = styled.div<{ $warn: boolean }>`
   display: flex;
   gap: ${space[3]};
   padding: ${space[4]};
-  border: 1px solid ${({ $warn }) => ($warn ? color.warning : color.border)};
-  border-radius: ${radius.lg};
+  border: 1px solid ${({ $warn }) => ($warn ? color.warning : 'transparent')};
+  border-radius: ${radius.md};
   background: ${({ $warn }) => ($warn ? color.warningSurface : color.surfaceMuted)};
 
   > svg {
@@ -128,9 +130,8 @@ export const FinalCard = styled.section`
   flex-direction: column;
   gap: ${space[3]};
   padding: clamp(20px, 3vw, 36px);
-  border: 1px solid ${color.accentAltBorder};
-  border-radius: ${radius.xl};
-  background: ${color.accentAltSubtle};
+  border-radius: ${CARD_RADIUS};
+  background: color-mix(in srgb, ${color.accentAlt} 12%, transparent);
 
   ${media.up('tablet')} {
     flex-direction: row;
@@ -148,15 +149,16 @@ export const FinalText = styled.div`
 
 export const FinalTitle = styled.h2`
   margin: 0;
-  font-family: ${font.display};
-  font-size: clamp(20px, 2.6vw, 26px);
+  font-size: ${font.size['2xl']};
+  font-weight: ${font.weight.extrabold};
+  letter-spacing: -0.02em;
   color: ${color.text};
   word-break: keep-all;
 `;
 
 export const FinalBody = styled.p`
   margin: 0;
-  font-size: ${font.size.md};
+  font-size: ${font.size.base};
   line-height: ${font.leading.relaxed};
   color: ${color.textSecondary};
   word-break: keep-all;
@@ -164,10 +166,10 @@ export const FinalBody = styled.p`
 
 export const FinalButton = styled.button`
   flex: none;
-  min-height: 48px;
+  min-height: ${TOUCH_TARGET};
   padding: 0 ${space[6]};
   border: 0;
-  border-radius: ${radius.pill};
+  border-radius: ${radius.md};
   background: ${color.brand};
   color: ${color.onBrand};
   font-size: ${font.size.md};
@@ -181,7 +183,7 @@ export const FinalButton = styled.button`
 
 export const NotAdvice = styled.p`
   margin: 0;
-  font-size: ${font.size.xs};
+  font-size: ${font.size.sm};
   line-height: ${font.leading.normal};
   color: ${color.textMuted};
   text-align: center;

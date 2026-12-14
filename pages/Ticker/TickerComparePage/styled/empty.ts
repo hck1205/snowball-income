@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { PICK_RADIUS, color, font, media, radius, sectionTitleFontSize, space, surface } from '@/shared/styles';
+import { PICK_RADIUS, cardElevation, color, font, media, radius, sectionTitleFontSize, space, surface } from '@/shared/styles';
 import { EMPTY_PAD } from './constants';
 
 /* ── 빈 상태 ───────────────────────────────────────────────────────────────── */
@@ -31,8 +31,8 @@ export const EmptyBlock = styled.section`
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: ${space[3]} clamp(${space[4]}, 3vw, ${space[8]});
-  border: 1px dashed ${color.borderStrong};
-  background: ${color.surfaceMuted};
+  /* 2026-12-14 개편: 틴트 캔버스 위에서는 점선 상자 대신 흰 카드가 "여기서 시작"을 말한다(카드가 위계). */
+  ${cardElevation('base')}
   min-width: 0;
 
   ${media.down('tabletSm')} {
@@ -75,9 +75,8 @@ export const PartialNotice = styled.p`
   grid-column: 1 / -1;
   margin: 0;
   padding: ${space[2]} ${space[3]};
-  border: 1px dashed ${color.accentBorder};
-  border-radius: ${radius.sm};
-  background: ${color.surfaceSunken};
+  border-radius: ${radius.md};
+  background: color-mix(in srgb, ${color.brand} 8%, transparent);
   color: ${color.textSecondary};
   font-size: ${font.size.sm};
   line-height: ${font.leading.snug};

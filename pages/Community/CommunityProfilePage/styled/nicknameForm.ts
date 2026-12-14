@@ -50,7 +50,6 @@ export const NicknameInput = styled.input<{ invalid?: boolean }>`
   border-radius: 0;
   background: transparent;
   color: ${color.text};
-  font-family: ${font.display};
   font-size: ${font.size['3xl']};
   font-weight: ${font.weight.bold};
   letter-spacing: -0.02em;

@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { color, font, radius, sectionTitleFontSize, space } from '@/shared/styles';
+import { color, font, radius, space } from '@/shared/styles';
 
 /**
  * 404 화면의 스타일.
@@ -55,9 +55,8 @@ export const DestinationSection = styled.section`
 
 export const DestinationTitle = styled.h2`
   margin: 0;
-  font-family: ${font.display};
-  font-size: ${sectionTitleFontSize};
-  font-weight: ${font.weight.bold};
+  font-size: ${font.size['2xl']};
+  font-weight: ${font.weight.extrabold};
   letter-spacing: -0.02em;
   color: ${color.text};
 `;
@@ -65,7 +64,7 @@ export const DestinationTitle = styled.h2`
 /** 카드 본문의 한 줄 설명. 카드 제목이 목적지 이름을 말하고, 이 줄이 "거기서 무엇을 하는가"를 말한다. */
 export const DestinationHint = styled.span`
   display: block;
-  font-size: ${font.size.xs};
-  line-height: ${font.leading.snug};
+  font-size: ${font.size.sm};
+  line-height: ${font.leading.normal};
   color: ${color.textSecondary};
 `;

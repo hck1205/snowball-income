@@ -57,7 +57,7 @@ export default function PostFeedRow({ item, simSummary }: PostFeedRowProps) {
       <RowHead>
         <RowKicker>
           {showCategoryBadge ? (
-            <RowCategoryBadge $emphasis={category === 'notice'}>
+            <RowCategoryBadge $category={category} $emphasis={category === 'notice'}>
               {COMMUNITY_COPY.write.categoryLabels[category]}
             </RowCategoryBadge>
           ) : null}

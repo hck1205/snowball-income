@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { color, font, motion, radius, space } from '@/shared/styles';
+import { CONTROL_HEIGHT, color, fieldSurface, font, media, motion, radius, space } from '@/shared/styles';
 
 /* ── 조건 칩·정렬·보기 ────────────────────────────────────────────────────── */
 
@@ -21,52 +21,65 @@ export const FilterRow = styled.div`
  */
 export const ChipGroupLabel = styled.span`
   flex: none;
-  color: ${color.textMuted};
-  font-size: ${font.size['2xs']};
+  color: ${color.textSecondary};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
-  letter-spacing: 0.04em;
   white-space: nowrap;
 `;
 
 /**
- * 지급 주기 칩 묶음.
+ * 조건 칩(배당률 · 지급 주기) — **pill**, 눌린 칩은 브랜드 채움(2026-12-14 개편, FOUNDATION §1 "탭·칩").
  *
- * 🔴 면은 중립이고, 눌린 칩은 **테두리 굵기와 글자 무게**로 말한다. 폭이 짧아(<180px) 채도를 깔아도
- * 면으로 세어지진 않지만, 눌린 칩만 색면이 되면 그 색이 카테고리 색·티커 색과 세 번째 색 축이 되어
- * 화면의 색 문법이 깨진다. 색 축은 둘로 족하다(카테고리 · 티커).
+ * 상태는 색만으로 말하지 않는다 — 버튼의 `aria-pressed` 와 글자 무게가 함께 말한다.
+ * 높이는 `CONTROL_HEIGHT.md`(40px)이고, 거친 포인터(손가락)에서는 44px 로 키운다.
  */
 export const FrequencyChip = styled.button<{ $active: boolean }>`
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  padding: 5px ${space[3]};
+  min-height: ${CONTROL_HEIGHT.md};
+  padding: 0 ${space[4]};
   border-radius: ${radius.pill};
   cursor: pointer;
-  background: ${({ $active }) => ($active ? color.surface : 'transparent')};
-  border: 1px solid ${({ $active }) => ($active ? color.brand : color.border)};
-  color: ${({ $active }) => ($active ? color.text : color.textSecondary)};
-  font-size: ${font.size.xs};
-  font-weight: ${({ $active }) => ($active ? font.weight.bold : font.weight.medium)};
-  transition: border-color ${motion.fast} ${motion.ease}, color ${motion.fast} ${motion.ease};
+  background: ${({ $active }) => ($active ? color.brand : color.surfaceMuted)};
+  border: 1px solid transparent;
+  color: ${({ $active }) => ($active ? color.onBrand : color.textSecondary)};
+  font-size: ${font.size.sm};
+  font-weight: ${({ $active }) => ($active ? font.weight.bold : font.weight.semibold)};
+  white-space: nowrap;
+  transition: background ${motion.fast} ${motion.ease}, color ${motion.fast} ${motion.ease};
 
   &:hover {
-    border-color: ${color.borderStrong};
-    color: ${color.text};
+    background: ${({ $active }) => ($active ? color.brandHover : color.surfaceHover)};
+    color: ${({ $active }) => ($active ? color.onBrand : color.text)};
+  }
+
+  @media (pointer: coarse) {
+    min-height: 44px;
+  }
+
+  /* 좁은 화면의 조건 바는 캔버스(bg) 위라 꺼진 칩의 muted 면이 묻힌다 — 흰 면으로 띄운다. */
+  ${media.down('layout')} {
+    background: ${({ $active }) => ($active ? color.brand : color.surface)};
   }
 `;
 
-/** 정렬 셀렉트. 네이티브 `select` 라 모바일에서 OS 피커가 뜬다(직접 만든 드롭다운보다 낫다). */
+/** 정렬 셀렉트. 네이티브 `select` 라 모바일에서 OS 피커가 뜬다(직접 만든 드롭다운보다 낫다). 면은 공용 채움형. */
 export const SortSelect = styled.select`
+  ${fieldSurface}
   min-width: 0;
   flex: 1 1 auto;
-  padding: 7px ${space[3]};
-  border-radius: ${radius.sm};
-  border: 1px solid ${color.border};
-  background: ${color.surface};
+  height: ${CONTROL_HEIGHT.md};
+  padding: 0 ${space[3]};
   color: ${color.text};
-  font-size: ${font.size.xs};
+  font-size: ${font.size.sm};
   font-weight: ${font.weight.semibold};
   cursor: pointer;
+
+  @media (pointer: coarse) {
+    height: 44px;
+  }
 `;
 
 /**
@@ -78,29 +91,33 @@ export const SortSelect = styled.select`
 export const ViewToggle = styled.div`
   display: inline-flex;
   flex: 0 0 auto;
-  padding: 2px;
+  padding: 3px;
   gap: 2px;
-  border-radius: ${radius.sm};
+  border-radius: ${radius.pill};
   background: ${color.surfaceMuted};
-  border: 1px solid ${color.border};
 `;
 
 export const ViewToggleButton = styled.button<{ $active: boolean }>`
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px ${space[2]};
+  min-height: calc(${CONTROL_HEIGHT.md} - 6px);
+  padding: 0 ${space[3]};
   border: none;
-  border-radius: ${radius.xs};
+  border-radius: ${radius.pill};
   cursor: pointer;
   background: ${({ $active }) => ($active ? color.surface : 'transparent')};
-  color: ${({ $active }) => ($active ? color.text : color.textMuted)};
-  font-size: ${font.size['2xs']};
+  color: ${({ $active }) => ($active ? color.text : color.textSecondary)};
+  font-size: ${font.size.sm};
   font-weight: ${font.weight.bold};
-  box-shadow: ${({ $active }) => ($active ? `inset 0 0 0 1px ${color.border}` : 'none')};
+  box-shadow: ${({ $active }) => ($active ? `0 1px 2px color-mix(in srgb, ${color.text} 12%, transparent)` : 'none')};
   transition: background ${motion.fast} ${motion.ease}, color ${motion.fast} ${motion.ease};
 
   &:hover {
     color: ${color.text};
+  }
+
+  @media (pointer: coarse) {
+    min-height: 38px;
   }
 `;

@@ -36,7 +36,7 @@ export const Breadcrumb = styled.nav`
 /* -------------------------------------------------------------------------- */
 
 export const Layout = styled.div`
-  margin-top: clamp(28px, 4vw, 48px);
+  margin-top: clamp(24px, 3.2vw, 40px);
   display: grid;
   grid-template-columns: ${RAIL_COLUMN} minmax(0, 1fr);
   gap: clamp(24px, 4vw, 56px);
@@ -45,13 +45,14 @@ export const Layout = styled.div`
   ${media.down('layout')} {
     grid-template-columns: 1fr;
     /* 모바일: 히어로와 sticky 목차 가로바 사이 상단 여백 축소. 데스크톱 2단은 그대로. */
-    margin-top: ${space[3]};
+    margin-top: ${space[5]};
     gap: ${space[4]};
   }
 `;
 
+/* 카드 사이 간격 — 카드가 구획을 만들므로 종전(36~64px)처럼 크게 벌리지 않는다. */
 export const Content = styled.div`
   display: grid;
-  gap: clamp(36px, 5vw, 64px);
+  gap: clamp(16px, 2vw, 24px);
   min-width: 0;
 `;

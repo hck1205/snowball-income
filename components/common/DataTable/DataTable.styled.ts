@@ -64,13 +64,13 @@ export const TH = styled.th`
   &:first-of-type {
     text-align: left;
   }
-  border-bottom: 1px solid ${color.borderStrong};
-  padding: ${space[2]} ${space[2]} ${space[2]};
+  /* 2026-12-13 개편: 머리행은 조용하게 — 굵은 밑줄 대신 헤어라인, 글자는 13px 보조색. */
+  border-bottom: 1px solid ${color.border};
+  padding: ${space[3]} ${space[3]};
   color: ${color.textMuted};
   font-size: ${font.size.xs};
   font-weight: ${font.weight.semibold};
   white-space: nowrap;
-  letter-spacing: 0.02em;
 
   ${container.down('tablet')} {
     display: none;
@@ -111,7 +111,7 @@ const stackedCell = `
    */
   gap: ${space[3]};
   text-align: right;
-  padding: ${space[2]} ${space[1]};
+  padding: 10px ${space[1]};
   border-bottom: 1px solid ${color.border};
 
   /*
@@ -146,7 +146,8 @@ export const TD = styled.td`
     text-align: left;
   }
   border-bottom: 1px solid ${color.border};
-  padding: ${space[2]};
+  /* 행 높이 넉넉하게(약 48px) — 손가락으로 행을 짚을 수 있는 높이. */
+  padding: 14px ${space[3]};
   color: ${color.text};
   white-space: nowrap;
   /*

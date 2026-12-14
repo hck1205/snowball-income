@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { color, font, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, cardElevation, color, font, space } from '@/shared/styles';
 
 /**
  * "자료를 정리해 보여 주는 화면"들의 공통 조판.
@@ -33,8 +33,6 @@ export const SectionHead = styled.div`
   display: grid;
   gap: ${space[1]};
   min-width: 0;
-  padding-bottom: ${space[3]};
-  border-bottom: 1px solid ${color.border};
 `;
 
 /**
@@ -44,10 +42,11 @@ export const SectionHead = styled.div`
 export const SectionTitle = styled.h2`
   margin: 0;
   color: ${color.text};
-  font-family: ${font.display};
-  font-size: clamp(${font.size.xl}, 1.9vw, ${font.size['3xl']});
+  /* 섹션 제목 20px, 본문 서체 굵게(2026-12-13 개편 — 밑줄·display 서체를 걷었다). */
+  font-family: ${font.sans};
+  font-size: ${font.size['2xl']};
   font-weight: ${font.weight.extrabold};
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: ${font.leading.tight};
 `;
 
@@ -55,8 +54,8 @@ export const SectionSubtitle = styled.p`
   margin: 0;
   max-width: 62ch;
   color: ${color.textSecondary};
-  font-size: ${font.size.xs};
-  line-height: ${font.leading.snug};
+  font-size: ${font.size.sm};
+  line-height: ${font.leading.normal};
 `;
 
 /**
@@ -81,10 +80,9 @@ export const NotePanel = styled.div<{ $tone?: 'neutral' | 'brand' }>`
   display: grid;
   gap: ${space[3]};
   padding: clamp(${space[4]}, 2.4vw, ${space[6]});
-  border: 1px solid ${({ $tone }) => ($tone === 'brand' ? color.brandBorder : color.border)};
-  ${({ $tone }) => ($tone === 'brand' ? '' : `border-left: 3px solid ${color.accentAlt};`)}
-  border-radius: ${radius.lg};
-  background: ${({ $tone }) => ($tone === 'brand' ? color.brandSubtle : color.surfaceSunken)};
+  /* 중립 = 본문 카드(틴트를 뺀 카드), brand = 브랜드 틴트 면. 테두리·왼쪽 색 띠 없음. */
+  ${({ $tone }) => ($tone === 'brand' ? `border: 0; background: ${color.brandSubtle};` : cardElevation('base'))}
+  border-radius: ${CARD_RADIUS};
 `;
 
 export const NoteList = styled.ul`

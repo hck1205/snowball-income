@@ -1,5 +1,7 @@
+import { MessageCircleQuestionMark } from 'lucide-react';
+import { IconTile } from '@/components/common';
 import { Section, SectionHead } from '../DatesLayout';
-import { Answer, Question } from './DatesFaq.styled';
+import { Answer, FaqItem, FaqList, HeadRow, Question } from './DatesFaq.styled';
 
 export type DatesFaqProps = {
   readonly id: string;
@@ -11,13 +13,20 @@ export type DatesFaqProps = {
 export default function DatesFaq({ id, title, items }: DatesFaqProps) {
   return (
     <Section aria-labelledby={id}>
-      <SectionHead id={id}>{title}</SectionHead>
-      {items.map((item) => (
-        <div key={item.question}>
-          <Question>{item.question}</Question>
-          <Answer>{item.answer}</Answer>
-        </div>
-      ))}
+      <HeadRow>
+        <IconTile tone="accentAlt" size="sm">
+          <MessageCircleQuestionMark />
+        </IconTile>
+        <SectionHead id={id}>{title}</SectionHead>
+      </HeadRow>
+      <FaqList>
+        {items.map((item) => (
+          <FaqItem key={item.question}>
+            <Question>{item.question}</Question>
+            <Answer>{item.answer}</Answer>
+          </FaqItem>
+        ))}
+      </FaqList>
     </Section>
   );
 }

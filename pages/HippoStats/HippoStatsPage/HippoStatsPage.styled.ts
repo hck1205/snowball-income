@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { color, font, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, cardElevation, color, font, radius, space } from '@/shared/styles';
 
 export const PageBody = styled.div`
   display: grid;
@@ -11,16 +11,28 @@ export const PageBody = styled.div`
 export const Disclaimer = styled.p`
   margin: 0;
   padding: ${space[3]} ${space[4]};
-  border: 1px solid ${color.border};
-  border-radius: ${radius.md};
-  background: ${color.surfaceMuted};
+  border-radius: ${radius.lg};
+  /* 캔버스 위 틴트는 투명 혼합으로(불투명 subtle 은 틴트 캔버스에서 보이지 않는다). */
+  background: color-mix(in srgb, ${color.brand} 7%, transparent);
   font-size: ${font.size.sm};
   line-height: 1.7;
   color: ${color.textSecondary};
 `;
 
+/* 2026-12-14 개편: 섹션 하나가 흰 카드 한 장이다(카드가 위계다). 안쪽 조각은 면 색 차이로만 나눈다. */
 export const Section = styled.section`
   display: grid;
+  gap: ${space[3]};
+  min-width: 0;
+  padding: clamp(18px, 2.6vw, 28px);
+  border-radius: ${CARD_RADIUS};
+  ${cardElevation('base')}
+`;
+
+/** 섹션 머리 왼쪽 — 아이콘 타일(장식) + 제목. 제목은 언제나 글자로 선다. */
+export const SectionHeadTitle = styled.div`
+  display: flex;
+  align-items: center;
   gap: ${space[3]};
   min-width: 0;
 `;
@@ -45,7 +57,7 @@ export const SectionHead = styled.div`
 
 export const SectionTitle = styled.h2`
   margin: 0;
-  font-size: ${font.size.lg};
+  font-size: ${font.size['2xl']};
   font-weight: ${font.weight.bold};
   color: ${color.text};
 `;
@@ -61,9 +73,8 @@ export const ChartBox = styled.div<{ $height: number }>`
   height: ${(props) => props.$height}px;
   min-width: 0;
   padding: ${space[3]};
-  border: 1px solid ${color.border};
   border-radius: ${radius.lg};
-  background: ${color.surface};
+  background: ${color.surfaceMuted};
 `;
 
 /**
@@ -113,10 +124,10 @@ export const CompareItem = styled.li`
   display: flex;
   align-items: center;
   gap: ${space[3]};
+  min-height: 48px;
   padding: ${space[2]} ${space[3]};
-  border: 1px solid ${color.border};
   border-radius: ${radius.md};
-  background: ${color.surface};
+  background: ${color.surfaceMuted};
 `;
 
 export const CompareTickerLabel = styled.span`
@@ -165,8 +176,8 @@ export const StatusBox = styled.div`
   gap: ${space[3]};
   justify-items: center;
   padding: ${space[10]} ${space[4]};
-  border: 1px dashed ${color.border};
   border-radius: ${radius.lg};
+  background: ${color.surfaceMuted};
   text-align: center;
   color: ${color.textSecondary};
 `;
@@ -178,7 +189,6 @@ export const SummaryRow = styled.div`
   flex-wrap: wrap;
   gap: ${space[3]};
   padding: ${space[4]};
-  border: 1px solid ${color.border};
   border-radius: ${radius.lg};
   background: ${color.surfaceMuted};
 `;

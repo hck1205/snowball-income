@@ -28,6 +28,7 @@ export type { ResultShareButtonProps } from './ResultShareButton';
 export { default as ScenarioCompare } from './ScenarioCompare';
 export type { ScenarioCompareProps } from './ScenarioCompare';
 export { default as ScenarioTabsRow } from './ScenarioTabsRow';
+export { default as SettingsAside } from './SettingsAside';
 export { default as SettingsDrawer } from './SettingsDrawer';
 export { default as SettingsEntryButton } from './SettingsEntryButton';
 export { default as ShareFlowLayer } from './ShareFlowLayer';

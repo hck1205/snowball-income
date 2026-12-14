@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import { Link, NavLink } from 'react-router-dom';
-import { color, font, media, pageHueMix, radius, shadow, space, subtleScrollbar } from '@/shared/styles';
+import { color, font, headerCompactRange, media, radius, shadow, space, subtleScrollbar } from '@/shared/styles';
 
 /**
  * 전역 nav 랜드마크 — 브랜드 링크(+ 선택적으로 라우트 링크)를 한 줄로.
@@ -101,6 +101,11 @@ export const BrandWordmark = styled.span`
   line-height: 1.2;
   white-space: nowrap;
   text-align: left;
+
+  /* 한 줄 헤더의 조밀 구간 — 내비 7칸에 폭을 내준다(shared/styles 의 headerCompactRange 주석). */
+  ${headerCompactRange} {
+    font-size: 15px;
+  }
 
   ${media.down('mobileWide')} {
     font-size: 15px;
@@ -209,13 +214,11 @@ export const WordmarkTail = styled.span`
 `;
 
 /**
- * 라우트 메뉴 스크롤 컨테이너(nav 랜드마크). 스크롤바는 얇게 두되 없애지 않는다 —
- * 넘칠 수 있다는 사실 자체가 UI 정보다.
+ * 라우트 메뉴 스크롤 컨테이너(nav 랜드마크) — 한 줄 헤더(≥1024)의 가운데 트랙에 선다.
  *
- * 상하 여백은 모드에 따라 다르다. **한 줄 헤더(≥1024)에서는 이 패딩이 곧 헤더 높이**라
- * 포커스 링이 살 최소치(4px)만 둔다. **두 줄(≤1023)에서는** 윗줄 컨트롤·헤더 하단 경계와
- * 메뉴 줄 사이의 숨통이 필요해 한 단계 넓힌다(사용자 요청 2026-07-25).
- * 좌우 2px 는 포커스 링이 스크롤 클리핑에 잘리지 않게 하는 최소값 그대로 둔다.
+ * 가로 스크롤은 **최후 방어선**이다. 7칸이 1024px 에서 넘치지 않도록 칸을 조밀하게 잡았고
+ * (라벨 + 화살표, 아이콘 없음) 실측으로 확인했다 — 그래도 글꼴 폴백·확대로 넘치면 잘리지 않고 스크롤된다.
+ * 좌우 2px 는 포커스 링이 스크롤 클리핑에 잘리지 않게 하는 최소값이다.
  */
 export const NavScroller = styled.nav`
   width: 100%;
@@ -223,19 +226,8 @@ export const NavScroller = styled.nav`
   min-width: 0;
   overflow-x: auto;
   padding: ${space[1]} 2px;
-  /*
-   * 🔴 좌우 2px 은 **포커스 링 자리**이지 여백이 아니다(스크롤 클리핑에 링이 잘리는 것을 막는다).
-   * 같은 값만큼 음수 마진으로 되돌려, 링 자리는 지키면서 **항목의 시작선은 워드마크와 같은 x** 가
-   * 되게 한다(2026-08-05 사용자 지시: "메뉴가 Hungry Hippo 와 같은 start 에서 나열되게").
-   * ⚠ 패딩을 0 으로 없애는 방식으로 하지 마라 — 그러면 첫·마지막 항목의 포커스 링이 잘린다.
-   */
-  margin-inline: -2px;
   -webkit-overflow-scrolling: touch;
   ${subtleScrollbar}
-
-  ${media.down('headerStack')} {
-    padding: ${space[2]} 2px;
-  }
 `;
 
 export const NavItems = styled.div<{ $scrollRow?: boolean }>`
@@ -243,103 +235,70 @@ export const NavItems = styled.div<{ $scrollRow?: boolean }>`
   align-items: center;
   /* 그리드 2열의 정중앙에 놓는다(Nav 주석 참고). drawer↓ flex 폴백에선 무시된다. */
   justify-self: center;
-  /* 라우트 링크 사이 간격. 한 줄 헤더(≥1024)에서는 브랜드·컨트롤과 같은 줄을 나눠 쓰므로 8px 로
-     좁힌다 — 16px 이면 로그인한 사용자의 1024px 화면에서 메뉴가 곧바로 가로 스크롤로 밀린다(실측).
-     항목 안쪽 패딩(12px)은 그대로라 칩끼리 붙어 보이지는 않는다. */
-  gap: ${space[2]};
+  /* 칸 사이 간격. 칸 안쪽 패딩이 이미 숨통을 주므로 2px 만 둔다 — 1024px 에서 7칸이 들어가는 값이다. */
+  gap: 2px;
   min-width: 0;
 
-  /* 두 줄 모드에서는 메뉴가 줄 전체를 쓰므로 원래의 넉넉한 간격으로 돌아간다. */
-  ${media.down('headerStack')} {
-    gap: ${space[4]};
-  }
-
-  ${media.down('drawer')} {
-    gap: ${space[3]};
-  }
-
-  ${media.down('mobileWide')} {
-    gap: ${space[1]};
-  }
-
   /*
-   * 스크롤 줄 모드(헤더 메뉴 줄) — **줄 전폭을 쓰고 남는 폭을 항목 사이로 균등 분배**한다.
+   * 헤더 메뉴 줄 — **내용 폭 그대로, 남는 폭의 가운데**에 선다(2026-12-13 한 줄 헤더).
    *
-   * 🔴 종전의 가운데 뭉침(margin-inline: auto)을 2026-08-05 사용자 지시로 걷어냈다. 첫 항목이
-   * 워드마크와 같은 x 에서 시작하고 마지막 항목이 줄 끝에 닿는다 — 헤더 두 줄의 좌우 끝선이 맞는다.
-   * ⚠ width: 100% 는 **필수**다. 이것이 없으면 inline-flex 가 내용 폭으로 줄어들어
-   *   space-between 이 나눌 남는 폭 자체가 생기지 않는다(간격이 gap 그대로 붙어 버린다).
-   * ⚠ 항목이 줄보다 넓어지면 간격은 gap 최솟값으로 수렴하고 줄은 왼쪽부터 스크롤된다 —
-   *   center 정렬과 달리 넘친 항목이 스크롤로 못 닿는 자리로 잘려 나가지 않는다.
+   * 🔴 가운데 정렬은 auto 마진으로 한다. justify-content: center 는 넘친 왼쪽을 잘라 스크롤로도
+   *    못 닿게 만든다 — auto 마진은 넘치면 0 으로 떨어져 줄이 왼쪽부터 스크롤된다.
+   * ⚠ 종전(두 줄 헤더)에는 space-between 으로 전폭에 흩었다. 한 줄에서는 칸이 흩어지면 로고·컨트롤과
+   *   간격이 같아져 덩어리가 안 읽힌다 — 내비는 한 묶음으로 붙어 있어야 한다.
    */
   ${({ $scrollRow }) =>
     $scrollRow
       ? `
-    width: 100%;
-    justify-content: space-between;
+    flex: 0 0 auto;
+    margin-inline: auto;
     flex-wrap: nowrap;
   `
       : ''}
 `;
 
 /**
- * 현재 라우트의 색(`--sb-page-hue`)을 헤더 표면 쪽으로 섞은 **장식용 파생값**.
- * 값·폴백·비율 관례는 `shared/styles/pageHue.ts` 가 소유한다 — 변수가 없는 라우트에서는
- * 브랜드 색으로 떨어져 현행 그대로 보인다. 55% 는 그 파일이 말하는 "경계" 대역이다.
- */
-const navPageHueRing = pageHueMix(55);
-
-/**
- * ── 활성 표기 스타일(현재 페이지) — **A안: 브랜드 채움 pill + 페이지 hue 헤일로** ──────────────
+ * ── 활성 표기 스타일(현재 위치) — **옅은 브랜드 면 + 굵기 + 색** ──────────────────────────
  *
  * 활성 표기를 한 블록에 모아 둔다(다른 안으로 갈아끼울 때 여기만 바꾸면 된다).
- * A안 = 브랜드 색으로 꽉 채운 pill + 살짝 뜬 그림자. 라벨/아이콘은 반드시 `color.onBrand`
- * (브랜드 채움 위 라벨 규칙 — velog·sunset·ink 다크에서 흰색 하드코딩은 대비가 깨진다).
- * 아이콘은 `currentColor`(lucide 기본)라 색이 자동으로 따라온다.
+ * 🔴 채널이 셋이다(면 · 굵기 · 색). 색 하나로만 말하면 색각 이상에서 사라진다(이 레포 공통 규율).
  *
- * **페이지 hue 연동** — 라우트마다 `usePageHue` 가 `--sb-page-hue` 를 문서 루트에 발행한다
- * (`/`=identity 쿨블루 · 포트폴리오=accentAlt 그린 · 캘린더=accent 틸 · 커뮤니티=brand).
- * 활성 pill 은 그 색을 **헤일로(링)로만** 읽는다 — 그래서 히어로와 상단 내비가 같은 말을 한다.
- * 변수가 없는 라우트·아직 안 붙은 화면에서는 `color.brand` 로 떨어져 현행 그대로 보인다.
- *
- * 🔴 **왜 채움이 아니라 링인가** — hue 로 pill 을 채우면 그 위 라벨의 대비가 검증 대상 밖으로 나간다.
- * 특히 `/` 의 identity 채움은 **다크에서 흰 라벨 2.79:1** 이라고 semantic.ts 가 명시적으로 금지한다
- * (`identity` 채움 위 텍스트 금지). 그래서 텍스트는 대비가 검증된 brand 채움 위에 그대로 두고,
- * 텍스트가 얹히지 않는 링에만 hue 를 쓴다. 같은 이유로 링 색은 `color-mix` 파생이어도 안전하다
- * (파생 면 위에는 아무 글자도 없다).
- *
- * ⚠ `box-shadow` 를 두 번 선언하는 것은 의도다 — `color-mix` 를 모르는 엔진에서 두 번째 선언이
- * 통째로 무시되고 첫 줄(그림자만)이 남는다.
+ * 2026-12-13 전면 개편으로 **꽉 채운 브랜드 pill 에서 옅은 면으로** 내렸다. 한 줄 헤더에서는 내비가
+ * 로고·로그인 버튼과 같은 줄에 서는데, 채움 pill 은 그 줄에서 주 행동 버튼처럼 읽힌다 — 현재 위치는
+ * "누르라"가 아니라 "여기 있다"라서 한 단 조용해야 한다. 전체 메뉴 시트·목록 안의 활성 표기와도
+ * 같은 말(brandSubtle + brandText)이 된다.
  */
 const navItemActiveStyle = `
-  background: ${color.brand};
-  color: ${color.onBrand};
+  background: ${color.brandSubtle};
+  color: ${color.brandText};
   font-weight: ${font.weight.bold};
-  box-shadow: ${shadow.e1};
-  box-shadow: 0 0 0 2px ${navPageHueRing}, ${shadow.e1};
+`;
+
+const navItemActiveHoverStyle = `
+  background: ${color.brandSubtleHover};
+  color: ${color.brandText};
 `;
 
 /**
  * nav 항목 한 칸의 생김새 — **링크(NavItem)와 드롭다운 트리거(NavMenuTrigger)가 공유한다.**
  *
- * 🔴 둘이 같은 줄에 나란히 서므로 여기 한 곳에서만 정한다. 복사해 두면 언젠가 한쪽만 고쳐져
- * 같은 줄에서 높이·패딩이 어긋난다(그 어긋남은 스크린샷으로만 잡히고 테스트로는 안 잡힌다).
+ * 🔴 둘이 같은 줄에 나란히 서므로 여기 한 곳에서만 정한다.
+ * ⚠ 높이 40px · 좌우 10px 은 1024px 에서 7칸이 넘치지 않는 값이다. 키우기 전에 실측하라.
  */
 const navItemBaseStyle = `
-  /* 활성 인디케이터(::after)를 쓰는 대안 안(B/C)을 위해 좌표계를 미리 잡아 둔다. */
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: ${space[1]};
-  padding: ${space[1]} ${space[3]};
-  min-height: 32px;
-  border-radius: ${radius.sm};
+  gap: 2px;
+  padding: 0 10px;
+  min-height: 40px;
+  border-radius: ${radius.md};
   color: ${color.textSecondary};
-  font-size: ${font.size.sm};
-  font-weight: ${font.weight.medium};
+  font-size: ${font.size.base};
+  font-weight: ${font.weight.semibold};
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+  transition: background-color 150ms ease, color 150ms ease;
 
   &:hover {
     background: ${color.surfaceHover};
@@ -348,12 +307,11 @@ const navItemBaseStyle = `
 
   &:focus-visible {
     outline: 2px solid ${color.focusRing};
-    outline-offset: 2px;
+    outline-offset: -2px;
   }
 
-  /* 좁은 폭: 라벨은 유지한 채(표시 결정) 패딩만 줄인다. 넘치면 스크롤 줄이 받는다. */
-  ${media.down('mobileWide')} {
-    padding: ${space[1]} ${space[2]};
+  ${headerCompactRange} {
+    padding: 0 ${space[2]};
   }
 `;
 
@@ -373,8 +331,7 @@ export const NavItem = styled(NavLink)`
   /* 활성 항목 위 hover가 비활성 hover 규칙에 덮이지 않도록(동일 특이도 → 뒤에 선언). */
   &.active:hover,
   &[aria-current='page']:hover {
-    background: ${color.brandHover};
-    color: ${color.onBrand};
+    ${navItemActiveHoverStyle}
   }
 `;
 
@@ -405,8 +362,7 @@ export const NavMenuTrigger = styled.button<{ $active: boolean }>`
       ? `
   ${navItemActiveStyle}
   &:hover {
-    background: ${color.brandHover};
-    color: ${color.onBrand};
+    ${navItemActiveHoverStyle}
   }`
       : ''}
 `;
@@ -414,8 +370,17 @@ export const NavMenuTrigger = styled.button<{ $active: boolean }>`
 /** 열림 상태를 방향으로도 말한다(색만으로 말하지 않는다). */
 export const NavMenuChevron = styled.span<{ $open: boolean }>`
   display: inline-flex;
-  transition: transform 120ms ease;
+  opacity: 0.7;
+  transition: transform 150ms ease;
+  /*
+   * 조밀 구간(1024~1199)에서는 화살표를 걷는다(맨 아래 규칙) — 7칸 × 16px 이 그 폭에서 넘침을 만드는 양이다.
+   * 열림 상태는 aria-expanded 와 바로 아래에 떨어진 목록이 말한다.
+   */
   transform: rotate(${({ $open }) => ($open ? '180deg' : '0deg')});
+
+  ${headerCompactRange} {
+    display: none;
+  }
 `;
 
 /**
@@ -434,15 +399,15 @@ export const NavMenu = styled.div`
   z-index: 30;
   display: grid;
   gap: 2px;
-  min-width: 12rem;
+  min-width: 13rem;
   /* 좌표 clamp(PrimaryNav 의 syncPosition)와 짝이다: 이쪽이 폭을, 저쪽이 위치를 막는다.
      줄 오른쪽 끝 칸의 목록이 화면 밖으로 나가지 않게 한다. */
   max-width: calc(100vw - ${space[4]});
-  padding: ${space[1]};
-  border: 1px solid ${color.border};
-  border-radius: ${radius.md};
-  background: ${color.surface};
-  box-shadow: ${shadow.e2};
+  padding: ${space[2]};
+  /* 테두리 없이 그림자로만 뜬다(개편 원칙: 카드에 테두리를 두르지 않는다). */
+  border-radius: ${radius.lg};
+  background: ${color.surfaceRaised};
+  box-shadow: ${shadow.e3};
 `;
 
 /*
@@ -455,26 +420,35 @@ export const NavMenu = styled.div`
 export const NavMenuItem = styled(NavLink)`
   display: flex;
   align-items: center;
-  gap: ${space[2]};
-  padding: ${space[2]};
+  gap: ${space[3]};
+  min-height: 40px;
+  padding: 0 ${space[3]};
   border-radius: ${radius.sm};
-  color: ${color.textSecondary};
-  font-size: ${font.size.sm};
+  color: ${color.text};
+  font-size: ${font.size.base};
   font-weight: ${font.weight.medium};
   text-decoration: none;
   white-space: nowrap;
 
-  &:hover {
-    background: ${color.surfaceHover};
-    color: ${color.text};
+  svg {
+    flex: none;
+    color: ${color.textMuted};
   }
 
-  /* 메뉴 안에서는 채움 pill 이 과하다 — 글자 굵기와 색으로만 현재 위치를 말한다. */
+  &:hover {
+    background: ${color.surfaceHover};
+  }
+
+  /* 현재 위치 — 면 + 굵기 + 색(트리거·전체 메뉴 시트와 같은 말). */
   &.active,
   &[aria-current='page'] {
-    background: ${color.accentSubtle};
-    color: ${color.accentText};
+    background: ${color.brandSubtle};
+    color: ${color.brandText};
     font-weight: ${font.weight.bold};
+
+    svg {
+      color: currentColor;
+    }
   }
 
   &:focus-visible {
@@ -483,12 +457,5 @@ export const NavMenuItem = styled(NavLink)`
   }
 `;
 
-/**
- * 라우트 링크 라벨 — **어떤 폭에서도 숨기지 않는다**(사용자 결정 2026-07-25: 아이콘만 남기지 말 것).
- * 좁은 화면에선 글자를 줄이고, 넘치는 만큼은 NavScroller 의 가로 스크롤이 받는다.
- */
-export const NavLabel = styled.span`
-  ${media.down('mobileWide')} {
-    font-size: 12px;
-  }
-`;
+/** 라우트 링크 라벨 — **어떤 폭에서도 숨기지 않는다**(사용자 결정 2026-07-25: 아이콘만 남기지 말 것). */
+export const NavLabel = styled.span``;

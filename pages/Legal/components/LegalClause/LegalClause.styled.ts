@@ -1,7 +1,6 @@
 import styled from '@emotion/styled';
 import {
   appHeaderHeight,
-  cardElevation,
   color,
   font,
   media,
@@ -86,7 +85,6 @@ export const ClauseHeading = styled.h2`
   /* 목차에서 넘어왔을 때 sticky 헤더가 제목을 먹지 않게. */
   scroll-margin-top: calc(${appHeaderHeight} + 24px);
   outline-offset: 6px;
-  font-family: ${font.display};
   /* 하한이 2xl(20px)인 이유 — 390px 에서 본문이 15px 이라 xl(18px)로 두면 대비가 1.2배뿐이다(위계가 안 선다). */
   font-size: clamp(${font.size['2xl']}, 2.4vw, ${font.size['3xl']});
   font-weight: ${font.weight.bold};
@@ -204,7 +202,9 @@ export const DefinitionList = styled.dl`
   max-width: ${PROSE_WIDTH};
   border-radius: ${radius.lg};
   overflow: hidden;
-  ${cardElevation('base')}
+  /* 2026-12-14: 조항들이 흰 문서 카드 안에 서므로 이 상자는 카드가 아니라 헤어라인 틀이다(카드 안 카드 금지). */
+  border: 1px solid ${color.border};
+  background: ${color.surface};
 `;
 
 export const DefinitionRow = styled.div`
@@ -255,7 +255,8 @@ export const DefinitionDescription = styled.dd`
 export const TableScroller = styled.div`
   overflow-x: auto;
   border-radius: ${radius.lg};
-  ${cardElevation('base')}
+  border: 1px solid ${color.border};
+  background: ${color.surface};
   ${subtleScrollbar}
 `;
 
@@ -271,7 +272,6 @@ export const TableCaption = styled.caption`
   padding: clamp(14px, 2vw, 18px) clamp(16px, 2vw, 20px);
   border-bottom: 1px solid ${color.border};
   text-align: left;
-  font-family: ${font.display};
   font-size: ${font.size.base};
   font-weight: ${font.weight.bold};
   color: ${color.text};

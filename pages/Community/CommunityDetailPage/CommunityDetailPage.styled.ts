@@ -1,8 +1,9 @@
 import { keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 import {
-  DATA_RADIUS,
+  CARD_RADIUS,
   appHeaderHeight,
+  cardElevation,
   color,
   font,
   iconOpticalAlign,
@@ -30,16 +31,22 @@ import {
  * | 본문(BodyGrid) | 산문 + 첨부 + 액션 레일 | 좌측 72px 레일(좋아요·공유) + 본문 칼럼의 2열. 레일은 sticky |
  * | 댓글(CommentsBand) | 대화 | `surfaceSunken` 슬래브 — 본문에서 **가라앉혀** 성격이 다른 지면임을 면색으로 말한다 |
  *
+ * 2026-12-14 개편: 머리글·본문은 흰 종이 카드(Paper), 댓글은 같은 폭의 별도 카드(CommentsBand)다.
+ * 위 표의 "카드 없음"은 옛 판단이다 — 틴트 캔버스 위에서는 카드가 위계를 만든다(BRIEF 원칙 5).
+ *
  * 🔴 `Article` 은 `DetailShell` 의 **직계 자식**이어야 한다 — 상단 바와 같은 부모라는 구조를
  * `test/community/communityDetailTopBar.test.ts` 가 고정한다(좌우 경계 정합).
  */
 
 export const DetailShell = styled.div`
   /*
-   * 🔴 폭 제한을 두지 않는다 — 셸('CommunityMain')이 앱 공통 1200px 로 잡는다.
-   * 글줄 길이는 폭이 아니라 'RichTextContent' 의 72ch 상한이 맡는다("지면은 넓게, 읽는 줄만 짧게").
+   * 2026-12-14 개편: 글을 흰 종이 카드(Paper)에 담으면서 폭 상한 920px 을 둔다. 1200px 카드 안에
+   * 72ch 글줄만 서면 카드 오른쪽 절반이 비는 흰 면이 된다(BRIEF 원칙 7 — 넓은 화면은 폭 상한).
+   * 상단 바·종이·댓글 카드가 모두 이 셸의 자식이라 좌우 경계가 함께 맞는다.
    */
   width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
   min-width: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -49,7 +56,24 @@ export const DetailShell = styled.div`
 export const Article = styled.article`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(${space[8]}, 5vw, ${space[16]});
+  gap: clamp(${space[4]}, 2vw, ${space[6]});
+`;
+
+/**
+ * 글 종이 — 머리글 + 본문 + 반응 줄을 담는 흰 카드(2026-12-14 개편, BRIEF 원칙 5 카드가 위계다).
+ * 댓글은 같은 폭·같은 안쪽 여백의 **별도 카드**(CommentsBand)라 두 카드의 글 시작선이 일치한다
+ * (2026-08-04 "댓글은 본문 위치에 맞게 align" 지시를 그대로 지킨다).
+ * 안쪽 여백을 변수로 내보내는 이유: 넓은 화면의 반응 레일이 종이 **바깥**으로 나가려면 이 값만큼 더 당겨야 한다.
+ */
+export const Paper = styled.div`
+  --detail-paper-pad: clamp(${space[4]}, 4vw, ${space[10]});
+  ${cardElevation('base')}
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(${space[6]}, 3vw, ${space[10]});
+  min-width: 0;
+  border-radius: ${CARD_RADIUS};
+  padding: var(--detail-paper-pad);
 `;
 
 /* ── 머리글 ──────────────────────────────────────────────────────────────────
@@ -78,15 +102,16 @@ export const Title = styled.h1`
   margin: 0;
   /* 헤드라인 글줄. ch 는 '0' 자 폭(≈0.5em)이라 한글 기준으로는 이 값의 절반 글자 수다 — 실측상
      1280px 에서 두세 줄로 앉는다(한 줄짜리 헤드라인은 이 크기에서 오히려 허전하다). */
-  max-width: 24ch;
+  max-width: 32ch;
   color: ${color.text};
   /*
    * 그전에는 20~24px 였다 — 본문(15px)과 5px 차이라 "제목처럼 생긴 문단"이었다.
    * 26~44px 로 벌리면 본문과의 비가 1.6~2.75 가 되어 스캔할 때 제목이 먼저 잡힌다.
    */
-  font-size: clamp(${font.size['3xl']}, 4.6vw, ${font.size['6xl']});
+  /* 2026-12-14: 종이 카드 안의 제목이라 24~36px 로 줄였다(페이지 제목 28 · 대표 숫자 36~44 위계). */
+  font-size: clamp(${font.size['3xl']}, 3.4vw, ${font.size['5xl']});
   font-weight: ${font.weight.extrabold};
-  line-height: 1.18;
+  line-height: 1.25;
   letter-spacing: -0.03em;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -222,7 +247,8 @@ export const ActionRail = styled.div`
     justify-self: start;
     align-self: start;
     height: max-content;
-    margin-left: calc(-72px - clamp(${space[6]}, 3vw, ${space[10]}));
+    /* 종이 카드 안쪽 여백(--detail-paper-pad)까지 더 당겨 레일이 카드 **바깥** 왼쪽에 선다. */
+    margin-left: calc(-72px - ${space[5]} - var(--detail-paper-pad, 0px));
     position: sticky;
     /* 헤더 아래 한 칸. CSS 변수명을 직접 쓰지 않고 토큰 appHeaderHeight 를 쓴다 —
        AppHeader 가 실측해 발행하는 그 변수의 이름은 shared/styles 가 소유한다. */
@@ -249,12 +275,13 @@ export const ShareButton = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  /* 2026-12-14: 36 → 44px(터치 타깃), 테두리 대신 들어간 면. */
+  width: 44px;
+  height: 44px;
   padding: 0;
   border-radius: ${radius.pill};
-  border: 1px solid ${color.borderStrong};
-  background: ${color.surface};
+  border: 0;
+  background: ${color.surfaceSunken};
   color: ${color.textSecondary};
   font-size: ${font.size.sm};
   font-weight: ${font.weight.semibold};
@@ -263,8 +290,8 @@ export const ShareButton = styled.button`
     border-color ${motion.fast} ${motion.ease}, transform ${motion.fast} ${motion.ease};
 
   &:hover {
-    border-color: ${color.brand};
-    color: ${color.brand};
+    background: ${color.surfaceHover};
+    color: ${color.brandText};
   }
 
   &:active {
@@ -304,16 +331,16 @@ export const AttachCard = styled.section`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  border-radius: ${DATA_RADIUS};
-  border: 1px solid ${color.border};
-  background: ${color.surface};
+  /* 종이 카드 안이라 카드 안 카드 금지 — 테두리 상자 대신 브랜드 알파 틴트 면(안쪽 칸은 흰 면). */
+  border-radius: ${radius.lg};
+  background: color-mix(in srgb, ${color.brand} 6%, ${color.surface});
   overflow: hidden;
 `;
 
 /** 카드 머리의 6px 컬러 줄 — 높이 6 < 8 이라 면으로 세어지지 않는다(선이다). */
+/* 2026-12-14: 카드 위쪽 색 띠는 새 시각 언어에서 걷었다(PickCard 와 같은 판단). 요소는 남기고 그리지 않는다. */
 export const AttachRail = styled.div`
-  height: 6px;
-  background: ${pageHue};
+  display: none;
 `;
 
 export const AttachHead = styled.div`
@@ -366,7 +393,7 @@ export const AttachStat = styled.div`
   min-width: 0;
   padding: ${space[3]} ${space[4]};
   border-radius: ${radius.md};
-  background: ${color.surfaceSunken};
+  background: ${color.surface};
 
   dt {
     color: ${color.textMuted};
@@ -426,11 +453,12 @@ export const CommentsBand = styled.div`
    * 게다가 이 화면의 면 예산(tintscan)도 그만큼 가벼워진다.
    * ⚠ 판을 되살리려면 좌우 패딩을 0 으로 두거나 본문 정렬을 함께 다시 재라 — 둘은 한 쌍이다.
    */
-  margin-top: clamp(${space[8]}, 4vw, ${space[12]});
-  padding-top: clamp(${space[6]}, 3vw, ${space[10]});
-  border-top: 1px solid ${color.border};
+  /* 2026-12-14 개편: 종이 카드와 같은 폭·같은 안쪽 여백의 별도 흰 카드 — 두 카드의 글 시작선이 같다. */
+  ${cardElevation('base')}
+  border-radius: ${CARD_RADIUS};
+  padding: clamp(${space[4]}, 4vw, ${space[10]});
 
-  /* 위 헤어라인이 경계를 말하므로 CommentSection 루트가 갖고 있는 자체 구분선은 접는다. */
+  /* 카드가 경계를 말하므로 CommentSection 루트가 갖고 있는 자체 구분선은 접는다. */
   & > section {
     margin-top: 0;
     padding-top: 0;

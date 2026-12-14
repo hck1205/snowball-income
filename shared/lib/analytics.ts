@@ -372,9 +372,10 @@ export const ANALYTICS_EVENT = {
    *   `market_pulse_to_simulator` 셋이 같은 질문을 서로 다른 이름으로 재고 있다(그 셋은 이미
    *   배포돼 데이터 연속성이 있어 그대로 둔다). 여기서 다섯 개를 더 만들면 "어느 지면이 잘
    *   보내는가"를 물을 때마다 리포트를 여덟 번 합쳐야 한다.
-   * ⚠ 값공간: surface = ticker | guide (늘어날 수 있다) · slot = hero | toc (지면 안 위치).
+   * ⚠ 값공간: surface = ticker | guide (늘어날 수 있다) · slot = hero | toc | sticky (지면 안 위치).
    *   slot 을 가르는 이유: 같은 지면에서도 **글 위 버튼과 목차 레일 버튼의 성적이 다르고**,
    *   그 차이가 곧 "본문을 읽고 눌렀나, 훑다가 눌렀나"다.
+   *   `sticky` = 티커 상세 모바일 하단 고정 "이 종목으로 계산" 바(2026-12-14 UI 개편에서 추가).
    */
   CONTENT_TO_SIMULATOR: "content_to_simulator",
 

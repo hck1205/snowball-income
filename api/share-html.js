@@ -5549,25 +5549,25 @@ var SPACE_SCALE = {
   16: "64px"
 };
 var RADIUS_SCALE = {
-  xs: "4px",
-  sm: "8px",
+  xs: "6px",
+  sm: "10px",
   md: "12px",
   lg: "16px",
   xl: "20px",
   pill: "999px"
 };
 var FONT_SIZE_SCALE = {
-  "2xs": "11px",
-  xs: "12px",
-  sm: "13px",
-  base: "14px",
-  md: "15px",
-  lg: "16px",
+  "2xs": "12px",
+  xs: "13px",
+  sm: "14px",
+  base: "16px",
+  md: "16px",
+  lg: "17px",
   xl: "18px",
   "2xl": "20px",
   "3xl": "24px",
-  "4xl": "30px",
-  "5xl": "38px",
+  "4xl": "28px",
+  "5xl": "36px",
   /** hero 지표 값 상한 (clamp 상한으로 쓴다) */
   "6xl": "44px"
 };
@@ -5587,8 +5587,8 @@ var LEADING_SCALE = {
 };
 
 // shared/constants/palette/index.ts
-var PALETTE_PRESET_IDS = ["velog", "forest", "aurora", "vivid", "navy-gold", "grape", "sunset", "ink"];
-var DEFAULT_PALETTE_PRESET_ID = "velog";
+var PALETTE_PRESET_IDS = ["hippo", "velog", "forest", "aurora", "vivid", "navy-gold", "grape", "sunset", "ink"];
+var DEFAULT_PALETTE_PRESET_ID = "hippo";
 
 // shared/styles/presets/chartSeriesTokens.ts
 var chartSeriesTokens = (series) => Object.fromEntries(series.map((hex, index) => [`chart-series-${index}`, hex]));
@@ -5640,6 +5640,10 @@ var BRAND_PANEL = {
   "on-panel-muted": "#b7b3e6",
   "on-panel-gold": "#f6b34a"
 };
+var CARD_OUTLINE = {
+  "card-border": "var(--sb-border)",
+  "card-shadow": "none"
+};
 var COMMON_LIGHT = {
   "data-positive": up2.light,
   "data-positive-surface": up2.soft,
@@ -5652,6 +5656,7 @@ var COMMON_LIGHT = {
   danger: danger2.light,
   "danger-surface": danger2.soft,
   "danger-border": danger2.softBorder,
+  ...CARD_OUTLINE,
   ...IDENTITY_LIGHT,
   ...WORDMARK_LIGHT,
   ...BRAND_PANEL
@@ -5668,6 +5673,7 @@ var COMMON_DARK = {
   danger: danger2.dark,
   "danger-surface": danger2.softDark,
   "danger-border": danger2.softDarkBorder,
+  ...CARD_OUTLINE,
   ...IDENTITY_DARK,
   ...WORDMARK_DARK,
   /* 패널은 라이트/다크 같은 값이다 — 스스로 어두운 면이라 모드에 따라 뒤집을 것이 없다. */
@@ -6156,6 +6162,143 @@ var GRAPE_DARK = {
   "chart-label": "#b4abd1",
   "chart-slice-border": "#221a3a",
   ...chartSeriesTokens(GRAPE_CHART_SERIES),
+  "picker-filter": "invert(0.86)"
+};
+
+// shared/styles/presets/hippo.ts
+var HIPPO_CHART_SERIES = [
+  "#7a53da",
+  "#c26d22",
+  "#47955e",
+  "#cf5f7d",
+  "#1f7ba5",
+  "#9a7b14",
+  "#9c4f92",
+  "#6b7785"
+];
+var HIPPO_LIGHT = {
+  /* 🔴 캔버스 ≠ 카드. 아주 옅은 라벤더 그레이 위에 흰 카드가 뜬다. */
+  bg: "#f5f4fa",
+  surface: "#ffffff",
+  "surface-raised": "#ffffff",
+  /* 카드 '안'의 타일·입력칸 면. 공통 data-positive 가 이 위에서 4.5:1 을 지켜야 해 더 어둡게 못 내린다. */
+  "surface-muted": "#f8f7fc",
+  "surface-sunken": "#f1eff8",
+  "surface-hover": "#f1edfc",
+  /* 옅게 — 이 프리셋에서 경계선은 주역이 아니라 구분선이다. */
+  border: "#e7e4f0",
+  "border-strong": "#847e9c",
+  text: "#1a1630",
+  "text-secondary": "#4a4562",
+  "text-muted": "#625d7a",
+  "text-inverse": "#ffffff",
+  brand: "#6a3df0",
+  "brand-hover": "#5a2fd6",
+  "brand-subtle": "#f1ecff",
+  "brand-subtle-hover": "#e5dcff",
+  "brand-border": "#cfc0fb",
+  "brand-text": "#5a2fd6",
+  "on-brand": "#ffffff",
+  /* 민트/틸 */
+  accent: "#0c9d8a",
+  "accent-text": "#08705f",
+  "accent-subtle": "#e2f7f2",
+  "accent-border": "#a3dfd3",
+  /* 그린 */
+  "accent-alt": "#2ba24c",
+  "accent-alt-text": "#157535",
+  "accent-alt-subtle": "#e7f6ea",
+  "accent-alt-border": "#aadcb6",
+  ...COMMON_LIGHT,
+  /* 이 프리셋만 카드를 면 차이 + 옅은 그림자로 세운다(테두리 없음). */
+  "card-border": "transparent",
+  "card-shadow": "0 1px 2px rgba(31, 23, 64, 0.04), 0 4px 16px rgba(31, 23, 64, 0.04)",
+  overlay: "rgba(22, 17, 44, 0.48)",
+  "focus-ring": "#6a3df0",
+  "focus-shadow": "rgba(106, 61, 240, 0.24)",
+  "shadow-1": "0 1px 2px rgba(31, 23, 64, 0.04), 0 4px 16px rgba(31, 23, 64, 0.04)",
+  "shadow-2": "0 2px 4px rgba(31, 23, 64, 0.04), 0 10px 28px rgba(31, 23, 64, 0.09)",
+  "shadow-3": "0 4px 12px rgba(31, 23, 64, 0.08), 0 20px 48px rgba(31, 23, 64, 0.16)",
+  "ribbon-stop-1": "#6a3df0",
+  /* 리본의 틸은 accent 보다 한 단 어둡다 — brand-subtle·progress-track 위 3:1(accent 는 2.8~2.9). */
+  "ribbon-stop-2": "#0a8573",
+  "ribbon-stop-3": "#4b62ee",
+  "cta-stop-1": "#6a3df0",
+  "cta-stop-2": "#6236e4",
+  "cta-stop-3": "#5a2fd6",
+  "progress-track": "#ebe8f6",
+  "gradient-aurora": buildAuroraGradient(["#6a3df0", "#0a8573", "#4b62ee"]),
+  "gradient-cta": buildDuotoneGradient("#6a3df0", "#5a2fd6"),
+  /* 히어로 면 — 단색(= surface / surface-muted). contrast.test.ts 가 잠근다. */
+  "gradient-hero": "#ffffff",
+  "gradient-hero-soft": "#f8f7fc",
+  "bg-glow": "#f5f4fa",
+  "surface-glass": "rgba(255, 255, 255, 0.84)",
+  "surface-glass-fallback": "#ffffff",
+  "chart-axis-line": "#dcd8ea",
+  "chart-split-line": "#ebe8f6",
+  "chart-label": "#4a4562",
+  "chart-slice-border": "#ffffff",
+  ...chartSeriesTokens(HIPPO_CHART_SERIES),
+  "picker-filter": "none"
+};
+var HIPPO_DARK = {
+  bg: "#131120",
+  surface: "#1e1b30",
+  "surface-raised": "#2a2641",
+  "surface-muted": "#242138",
+  "surface-sunken": "#181627",
+  "surface-hover": "#322d4d",
+  border: "#343050",
+  "border-strong": "#787399",
+  text: "#eeecf8",
+  "text-secondary": "#b8b3d0",
+  "text-muted": "#9c97b8",
+  "text-inverse": "#131120",
+  brand: "#7a53da",
+  "brand-hover": "#8f6cf0",
+  "brand-subtle": "#2a2152",
+  "brand-subtle-hover": "#342a64",
+  "brand-border": "#4c4088",
+  "brand-text": "#c0b0f8",
+  "on-brand": "#ffffff",
+  accent: "#3dd6bd",
+  "accent-text": "#3dd6bd",
+  "accent-subtle": "#12302c",
+  "accent-border": "#1f5a50",
+  "accent-alt": "#74e08a",
+  "accent-alt-text": "#74e08a",
+  "accent-alt-subtle": "#17291d",
+  "accent-alt-border": "#2c5a3a",
+  ...COMMON_DARK,
+  /* 다크에서는 그림자가 보이지 않는다 — 면 밝기(surface > bg)가 카드를 세운다. */
+  "card-border": "transparent",
+  "card-shadow": "none",
+  overlay: "rgba(8, 6, 18, 0.7)",
+  "focus-ring": "#c0b0f8",
+  "focus-shadow": "rgba(192, 176, 248, 0.3)",
+  "shadow-1": "0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.24)",
+  "shadow-2": "0 2px 4px rgba(0, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.36)",
+  "shadow-3": "0 2px 6px rgba(0, 0, 0, 0.36), 0 12px 32px rgba(0, 0, 0, 0.48)",
+  "ribbon-stop-1": "#a184f2",
+  "ribbon-stop-2": "#3dd6bd",
+  "ribbon-stop-3": "#8f9bff",
+  "cta-stop-1": "#7a53da",
+  "cta-stop-2": "#714cd0",
+  "cta-stop-3": "#6845c6",
+  "progress-track": "#181627",
+  "gradient-aurora": buildAuroraGradient(["#a184f2", "#3dd6bd", "#8f9bff"]),
+  "gradient-cta": buildDuotoneGradient("#7a53da", "#6845c6"),
+  "gradient-hero": "#1e1b30",
+  "gradient-hero-soft": "#242138",
+  "bg-glow": "#131120",
+  "surface-glass": "rgba(42, 38, 65, 0.86)",
+  "surface-glass-fallback": "#2a2641",
+  "chart-axis-line": "#3e3960",
+  "chart-split-line": "#2a2641",
+  "chart-label": "#b8b3d0",
+  "chart-slice-border": "#1e1b30",
+  ...chartSeriesTokens(HIPPO_CHART_SERIES),
   "picker-filter": "invert(0.86)"
 };
 
@@ -6922,6 +7065,13 @@ var VIVID_DARK = {
 
 // shared/styles/presets/index.ts
 var THEME_PRESETS = {
+  /** 기본 프리셋(2026-12-13 개편) — 틴트 캔버스 위 흰 카드, 바이올렛 + 민트. */
+  hippo: {
+    label: "\uD788\uD3EC \uBC14\uC774\uC62C\uB81B",
+    swatch: ["#f5f4fa", "#6a3df0", "#0c9d8a"],
+    light: HIPPO_LIGHT,
+    dark: HIPPO_DARK
+  },
   velog: {
     /** id는 내부 식별자(velog 유지) — 표시명은 타사 서비스명을 피해 "미니멀 그린". */
     label: "\uBBF8\uB2C8\uBA40 \uADF8\uB9B0",
@@ -6987,6 +7137,12 @@ var color = {
   surfaceHover: "var(--sb-surface-hover)",
   border: "var(--sb-border)",
   borderStrong: "var(--sb-border-strong)",
+  /*
+   * 본문 카드의 윤곽·그림자 — **프리셋이 둘 중 하나만 켠다**(presets/sharedTokens.ts CARD_OUTLINE).
+   * 직접 쓰지 말고 `cardElevation('base')` 로 받는다.
+   */
+  cardBorder: "var(--sb-card-border)",
+  cardShadow: "var(--sb-card-shadow)",
   text: "var(--sb-text)",
   textSecondary: "var(--sb-text-secondary)",
   textMuted: "var(--sb-text-muted)",
@@ -7188,10 +7344,10 @@ var space = SPACE_SCALE;
 var radius = RADIUS_SCALE;
 var PICK = {
   /**
-   * 공용 `Card`(16~20)보다 **2px 좁다.** 컬러 캡이 카드 머리의 세로를 먹으므로 바디를 그만큼 조여야
+   * 공용 `Card`(16~24)보다 **2px 좁다.** 컬러 캡이 카드 머리의 세로를 먹으므로 바디를 그만큼 조여야
    * 카드 전체 높이가 data 카드와 같은 대역에 남는다(격자에 두 종류가 섞이면 줄 높이가 어긋난다).
    */
-  pad: "clamp(14px, 1.6vw, 18px)",
+  pad: "clamp(14px, 1.8vw, 22px)",
   /**
    * 카드 사이 간격. **`space[3]`(12px 고정)보다 넓다** — 부상 그림자(`elevation[2]`, blur 12px)가
    * 12px 간격에서는 옆 카드에 닿아 "카드가 서로를 더럽히는" 것으로 보인다. 현행 프리셋 보드가
@@ -7218,7 +7374,7 @@ var PICK = {
    */
   railHeight: "6px",
   /** 캡 안 글리프 배지 한 변. 폭 <180px 이라 그 자체로는 면으로 세어지지 않는다. */
-  glyphSize: "40px",
+  glyphSize: "44px",
   /**
    * 큰 글리프 한 변 — **글리프가 아이콘이 아니라 사진일 때**만 쓴다(`cap.glyphSize: 'lg'`).
    *
@@ -7232,8 +7388,10 @@ var PICK = {
   glyphSizeLg: "128px"
 };
 var DATA_SURFACE = {
-  pad: "clamp(16px, 1.8vw, 20px)",
-  radiusAnchor: RADIUS_SCALE.sm
+  /** 2026-12-13 개편: 16~20 → **16~24**(넉넉한 패딩). 공용 Card 의 CARD_PADDING 과 같은 값. */
+  pad: "clamp(16px, 2vw, 24px)",
+  /** 카드 안쪽 컨트롤 반경(12px). 카드 바깥 반경은 더 이상 여기서 역산하지 않는다 — `CARD_RADIUS`. */
+  radiusAnchor: RADIUS_SCALE.md
 };
 var shadow = {
   e1: "var(--sb-shadow-1)",
@@ -7259,6 +7417,7 @@ var motion = {
   /** 사이드 드로어 전용 곡선. 손가락이 놓은 듯 초반이 빠르고 끝이 길게 감속한다. */
   easeDrawer: "cubic-bezier(0.32, 0.72, 0, 1)"
 };
+var CONTROL_HEIGHT = { lg: "48px", md: "40px", sm: "32px" };
 var CHART_SERIES_VARS = Array.from(
   { length: 8 },
   (_, index) => `var(--sb-chart-series-${index})`
@@ -8633,7 +8792,7 @@ var globalStyles = css`
     color-scheme: dark;
   }
 
-  /* 팔레트 프리셋 스코프 — html[data-palette]가 위 기본(velog)을 덮는다 */
+  /* 팔레트 프리셋 스코프 — html[data-palette]가 위 기본(hippo)을 덮는다 */
   ${paletteScopes}
 
   html {
@@ -8658,7 +8817,10 @@ var globalStyles = css`
     background-color: var(--sb-bg);
     color: var(--sb-text);
     font-family: ${font.sans};
+    /* 본문 기본 16px · 줄 간격 1.5 (2026-12-13 개편 — 큰 글씨). 컴포넌트가 크기를 안 적으면 이 값을 받는다. */
+    font-size: ${font.size.base};
     line-height: ${font.leading.normal};
+    letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -8692,11 +8854,11 @@ var globalStyles = css`
   }
 
   /*
-   * 헤딩은 display 서체(원본은 Gmarket Sans / CSS family는 'Snowball Display').
-   * **여기 한 곳에서만** 건다 — 페이지별 styled 파일이 각자
-   * font-family를 박기 시작하면 역할이 흩어져 서체 교체가 불가능해진다.
-   * 굵기는 각 헤딩의 styled가 그대로 정한다(display 페이스가 한 벌이라 굵기 차이는 안 보인다 —
-   * tokens.ts의 font.display 주석 참고. 위계는 크기로 만든다).
+   * 🔴 2026-12-13 개편: 헤딩도 **본문 서체(Wanted Sans) 굵게**로 그린다. 종전의 display 서체
+   * (원본 Gmarket Sans)는 모든 제목을 이벤트 배너처럼 보이게 했다 — 이제 **워드마크 전용**이다
+   * (font.display 를 직접 지정하는 곳: BrandWordmark 계열뿐).
+   * 서체는 **여기 한 곳에서만** 건다. 굵기는 기본 700 이고 각 헤딩의 styled 가 덮어쓸 수 있다
+   * (가변 서체라 600~800 이 실제로 다르게 보인다). 자간은 큰 글자일수록 조인다.
    */
   h1,
   h2,
@@ -8704,7 +8866,9 @@ var globalStyles = css`
   h4,
   h5,
   h6 {
-    font-family: ${font.display};
+    font-family: ${font.sans};
+    font-weight: ${font.weight.bold};
+    letter-spacing: -0.02em;
 
     /*
      * 줄바꿈도 여기서 한 번에 건다(2026-07-30 신설 — 종전 레포 전체에 'text-wrap' 0건).
@@ -8803,7 +8967,10 @@ var globalStyles = css`
 
 // shared/styles/headerSurface.ts
 var APP_HEADER_HEIGHT_VAR = "--sb-app-header-h";
-var appHeaderHeight = `var(${APP_HEADER_HEIGHT_VAR}, 88px)`;
+var appHeaderHeight = `var(${APP_HEADER_HEIGHT_VAR}, 64px)`;
+var APP_HEADER_ROW_HEIGHT = { wide: "64px", narrow: "56px" };
+var BOTTOM_NAV_HEIGHT_VAR = "--sb-bottom-nav-height";
+var bottomNavHeight = `var(${BOTTOM_NAV_HEIGHT_VAR}, 0px)`;
 var headerSolidSurface = `
   background: ${color.surfaceGlassFallback};
   box-shadow: ${shadow.e1};
@@ -8821,64 +8988,20 @@ var headerControlsGrid = `
   display: grid;
   align-items: center;
   min-width: 0;
-  /*
-   * \u{1F534} \uCCAB \uD2B8\uB799\uC740 **\uB85C\uACE0 \uC804\uC6A9**\uC774\uACE0 \uB450 \uC904\uC744 \uD1B5\uC9F8\uB85C \uAC00\uB85C\uC9C0\uB978\uB2E4(2026-08-03 \uC0AC\uC6A9\uC790 \uC9C0\uC2DC:
-   * "\uC717\uC904 \uC544\uB7AB\uC904\uC744 \uBCD1\uD569\uD55C \uD06C\uAE30 \uC2A4\uD398\uC774\uC2A4\uC5D0 \uC571 \uC544\uC774\uCF58\uC744 \uC704\uCE58\uC2DC\uCF1C\uC57C \uD55C\uB2E4").
-   * \uBE0C\uB79C\uB4DC \uAE00\uC790 \uC904 \uC606\uC5D0\uB9CC \uB450\uBA74 \uC544\uC774\uCF58\uC774 \uD5E4\uB354\uC758 \uC704\uCABD \uC808\uBC18\uC5D0\uB9CC \uAC78\uB824 \uC544\uB798 \uBA54\uB274 \uC904\uACFC \uBB34\uAD00\uD574 \uBCF4\uC778\uB2E4 \u2014
-   * \uB450 \uC904\uC744 \uAC00\uB85C\uC9C0\uB974\uBA74 \uB85C\uACE0\uAC00 \uD5E4\uB354 \uC804\uCCB4\uC758 \uC815\uCCB4\uC131 \uD45C\uC2DD\uC774 \uB418\uACE0, \uADF8\uB9CC\uD07C \uD06C\uAC8C \uC4F8 \uC218 \uC788\uB2E4.
-   * \u26A0 auto \uB2E4(\uACE0\uC815\uD3ED \uC544\uB2D8) \u2014 \uB85C\uACE0 \uD06C\uAE30\uB97C \uBC14\uAFB8\uBA74 \uD2B8\uB799\uC774 \uB530\uB77C \uB113\uC5B4\uC838\uC57C \uAE00\uC790\uC640\uC758 \uAC04\uACA9\uC774 \uC720\uC9C0\uB41C\uB2E4.
-   */
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas:
-    'logo brand actions'
-    'logo nav nav';
-  column-gap: ${space[3]};
-  row-gap: ${space[2]};
+  height: ${APP_HEADER_ROW_HEIGHT.wide};
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: 'logo brand nav actions';
+  column-gap: ${space[2]};
 
-  /*
-   * \u{1F534} **\uBAA8\uBC14\uC77C(\u2264640)\uC5D0\uC11C\uB294 \uB85C\uACE0\uAC00 \uB450 \uC904\uC744 \uAC00\uB85C\uC9C0\uB974\uC9C0 \uC54A\uB294\uB2E4**(2026-08-06 \uC0AC\uC6A9\uC790 \uC9C0\uC2DC: \uC378\uB124\uC77C\uC744
-   * \uC6CC\uB4DC\uB9C8\uD06C \uBC14\uB85C \uC67C\uCABD\uC5D0 \uBD99\uC5EC \uBA54\uB274 \uC601\uC5ED\uC744 \uB113\uAC8C \uC368\uB77C).
-   *
-   * \uC65C \uD3ED\uC5D0 \uB530\uB77C \uAC08\uB9AC\uB098: \uB85C\uACE0 \uD2B8\uB799\uC740 auto \uB77C \uADF8\uB9BC \uD3ED\uB9CC\uD07C **\uCCAB \uC5F4\uC744 \uD1B5\uC9F8\uB85C \uBA39\uB294\uB2E4**. \uB113\uC740 \uD654\uBA74\uC5D0\uC11C\uB294
-   * \uB0A8\uB294 \uD3ED\uC774 \uB9CE\uC544 \uADF8 \uB300\uAC00\uAC00 \uBCF4\uC774\uC9C0 \uC54A\uC9C0\uB9CC, 390px \uC5D0\uC11C\uB294 \uBA54\uB274 \uC904\uC774 \uC4F8 \uC218 \uC788\uB294 \uD3ED\uC774 \uADF8\uB9CC\uD07C \uC904\uC5B4
-   * \uBA54\uB274\uAC00 \uAC00\uB85C \uC2A4\uD06C\uB864 \uB4A4\uB85C \uBC00\uB9B0\uB2E4 \u2014 **\uC2A4\uD06C\uB864\uB85C \uC228\uB294 \uBA54\uB274\uB294 \uC0AC\uC6A9\uC790\uC5D0\uAC8C \uC544\uBB34 \uC2E0\uD638\uB97C \uC8FC\uC9C0 \uC54A\uB294\uB2E4**
-   * (\uC704 \uD55C \uC904 \uBAA8\uB4DC\uB97C \uBC84\uB9B0 \uAC83\uACFC \uC815\uD655\uD788 \uAC19\uC740 \uC774\uC720\uB2E4).
-   * \uADF8\uB798\uC11C \uC774 \uAD6C\uAC04\uC5D0\uC11C\uB294 \uB85C\uACE0\uB97C \uBE0C\uB79C\uB4DC \uC904\uC5D0\uB9CC \uB450\uACE0, \uBA54\uB274 \uC904\uC5D0 **\uC804\uD3ED**\uC744 \uC900\uB2E4.
-   *
-   * \u{1F534} \uACBD\uACC4\uAC00 headerStack(1023)\uC774 \uC544\uB2C8\uB77C **mobileWide(640)** \uC778 \uAC83\uC740 \uC758\uB3C4\uB2E4. 640~1023 \uAD6C\uAC04\uC740 \uAC00\uB85C\uAC00
-   * \uB109\uB109\uD574 \uBA54\uB274\uAC00 \uC774\uBBF8 \uB2E4 \uBCF4\uC774\uBBC0\uB85C, \uAC70\uAE30\uC11C \uBC30\uCE58\uB97C \uBC14\uAFB8\uBA74 \uC5BB\uB294 \uAC83 \uC5C6\uC774 \uB85C\uACE0\uB9CC \uC791\uC544\uC9C4\uB2E4.
-   * \u26A0 \uC774 \uBC30\uCE58\uC5D0\uC11C\uB294 \uB85C\uACE0\uAC00 **\uBE0C\uB79C\uB4DC \uC904 \uB192\uC774\uB97C \uADF8\uB300\uB85C \uBC00\uC5B4 \uC62C\uB9B0\uB2E4**(\uAC00\uB85C\uC9C0\uB97C \uB54C\uB294 \uB0A8\uB294 \uC138\uB85C\uB97C \uC4F8
-   *   \uBFD0\uC774\uC5C8\uB2E4). \uADF8\uB798\uC11C BrandHippo \uAC00 \uAC19\uC740 \uAD6C\uAC04\uC5D0\uC11C \uD06C\uAE30\uB97C \uD55C \uB2E8 \uB354 \uC904\uC778\uB2E4 \u2014 \uB458\uC740 \uD55C \uC30D\uC774\uB2E4.
-   *   \uC2E4\uCE21: \uB85C\uACE0 64px \uADF8\uB300\uB85C \uB450\uBA74 390px \uD5E4\uB354\uAC00 120 \u2192 143px \uC774 \uB410\uB2E4(\uACC4\uC57D \uC0C1\uD55C 120px \uCD08\uACFC).
-   */
   ${media.down("headerStack")} {
-    column-gap: ${space[2]};
-  }
-
-  /*
-   * \u{1F534} **\uBA54\uB274 \uBC84\uD2BC\uC5D0 \uC790\uAE30 \uC5F4\uC744 \uC900\uB2E4**(2026-08-09 \uC0AC\uC6A9\uC790 \uC2E0\uACE0: \uC544\uC774\uCF58\uC774 \uB85C\uACE0\uB97C \uAC00\uB9B0\uB2E4).
-   *
-   * \uC885\uC804\uC5D0\uB294 \uC11C\uB78D \uBC84\uD2BC\uC774 logo \uCE78\uC744 \uB85C\uACE0 \uADF8\uB9BC\uACFC **\uD568\uAED8** \uC37C\uB2E4. \uB113\uC740 \uD3ED\uC5D0\uC11C\uB294 \uADF8 \uCE78\uC774 \uB450 \uC904\uC744
-   * \uAC00\uB85C\uC9C8\uB7EC\uC11C \uB85C\uACE0\uB294 \uAC00\uC6B4\uB370\xB7\uBC84\uD2BC\uC740 \uC544\uB798\uB85C \uD3EC\uAC1C\uC84C\uB294\uB370, \uC774 \uAD6C\uAC04\uC5D0\uC11C\uB294 \uB85C\uACE0\uAC00 \uBE0C\uB79C\uB4DC \uC904\uB85C \uB4E4\uC5B4\uC640
-   * **\uD55C \uCE78\uC774 \uB418\uBA74\uC11C \uB458\uC774 \uADF8\uB300\uB85C \uACB9\uCCE4\uB2E4.**
-   *
-   * \u26A0 \uC774 \uC8FC\uC11D\uC5D0 **\uBC31\uD2F1\uC744 \uC4F0\uC9C0 \uB9C8\uB77C.** \uC5EC\uAE30\uB294 Emotion \uD15C\uD50C\uB9BF \uB9AC\uD130\uB7F4 \uC548\uC774\uB77C \uBC31\uD2F1 \uD558\uB098\uAC00 \uBB38\uC790\uC5F4\uC744
-   *   \uB04A\uB294\uB2E4 \u2014 \uC2E4\uC81C\uB85C \uC774 \uD30C\uC77C\uC5D0\uC11C \uADF8\uB807\uAC8C \uAE68\uB728\uB838\uB2E4(2026-08-09).
-   * \u26A0 \uBC84\uD2BC\uC744 \uC544\uB7AB\uC904(nav)\uB85C \uB0B4\uB9AC\uB294 \uAE38\uB3C4 \uC788\uC5C8\uC9C0\uB9CC \uADF8\uB7EC\uBA74 \uD5E4\uB354\uAC00 **65px \u2192 113px** \uC774 \uB41C\uB2E4
-   *   (headerprobe \uC2E4\uCE21, 390px \uAE30\uC900). sticky \uD5E4\uB354\uAC00 \uAC70\uC758 \uB450 \uBC30\uAC00 \uB418\uB294 \uB300\uAC00\uB77C \uC5F4\uC744 \uD558\uB098 \uB298\uB838\uB2E4 \u2014
-   *   \uC774\uCABD\uC740 \uB192\uC774\uAC00 \uADF8\uB300\uB85C\uB2E4.
-   * \u26A0 \uBC84\uD2BC\uC774 \uB85C\uACE0 **\uC67C\uCABD**\uC778 \uAC83\uB3C4 \uC758\uB3C4\uB2E4. \uC11C\uB78D\uC774 \uC67C\uCABD\uC5D0\uC11C \uB098\uC624\uBBC0\uB85C \uBC29\uD5A5\uC774 \uB9DE\uB294\uB2E4.
-   */
-  ${media.down("mobileWide")} {
-    grid-template-columns: auto auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      'menu logo brand actions'
-      'nav nav nav nav';
+    height: ${APP_HEADER_ROW_HEIGHT.narrow};
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'logo brand actions';
   }
 `;
 
 // shared/styles/heroTitleRow.ts
-var heroTitleFontSize = `clamp(${font.size["2xl"]}, calc(0.9rem + 1.8vw), ${font.size["4xl"]})`;
+var heroTitleFontSize = `clamp(${font.size["3xl"]}, calc(1.1rem + 1.2vw), ${font.size["4xl"]})`;
 var sectionTitleFontSize = `clamp(${font.size.lg}, calc(0.86rem + 0.56vw), ${font.size.xl})`;
 var pickTitleFontSize = `clamp(${font.size.lg}, calc(0.8rem + 0.9vw), ${font.size["2xl"]})`;
 var INK_ABOVE_LINE_BOX = {
@@ -8895,21 +9018,45 @@ var iconOpticalAlign = (role, textFontSize) => {
   transform: translateY(calc(${textFontSize} * ${-shift}));
 `;
 };
-var heroIconOpticalAlign = iconOpticalAlign("display", heroTitleFontSize);
+var heroIconOpticalAlign = iconOpticalAlign("sans", heroTitleFontSize);
 
 // shared/styles/inputSurface.ts
+var fieldSurface = `
+  border: 1px solid ${color.border};
+  border-radius: ${radius.md};
+  background-color: ${color.surfaceSunken};
+  color: ${color.text};
+  transition: border-color ${motion.fast} ${motion.ease}, background-color ${motion.fast} ${motion.ease},
+    box-shadow ${motion.fast} ${motion.ease};
+
+  &:hover:not(:disabled):not(:focus) {
+    border-color: ${color.brandBorder};
+  }
+
+  &:focus {
+    border-color: ${color.brand};
+    background-color: ${color.surface};
+  }
+
+  &:disabled {
+    background-color: ${color.surfaceSunken};
+    color: ${color.textMuted};
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: ${color.danger};
+  }
+`;
 var inputSurface = `
   width: 100%;
   min-width: 0;
-  height: 44px;
-  padding: 0 ${space[3]};
-  border: 1px solid ${color.border};
-  border-radius: ${radius.md};
-  background: ${color.surface};
-  color: ${color.text};
+  height: ${CONTROL_HEIGHT.lg};
+  padding: 0 ${space[4]};
+  ${fieldSurface}
   font-family: inherit;
   font-size: ${font.size.base};
-  transition: border-color ${motion.fast} ${motion.ease};
 
   &::placeholder {
     color: ${color.textMuted};
@@ -8930,6 +9077,16 @@ var stackedTableShell = `
   display: block;
   min-width: 0;
 
+  /*
+   * \uD45C\uAC00 block \uC73C\uB85C \uC811\uD788\uBA74 caption \uC740 table-caption \uC73C\uB85C \uB0A8\uC544 \uD3ED\uC774 0 \uC5D0 \uAC00\uAE4C\uC6B4 \uC775\uBA85 \uC0C1\uC790\uC5D0 \uAC07\uD78C\uB2E4 \u2014
+   * \uCEA1\uC158 \uAE00\uC790\uAC00 \uD55C \uC790\uC529 \uC138\uB85C\uB85C \uC313\uC600\uB2E4(2026-12-13 \uD2F0\uCEE4 \uC0C1\uC138 \uC9C0\uAE09 \uC77C\uC815 \uD45C\uC5D0\uC11C \uC2E4\uCE21). \uC811\uD788\uB294 \uC870\uAC74 \uC548\uC5D0\uC11C\uB9CC
+   * \uBE14\uB85D\uC73C\uB85C \uB3CC\uB9B0\uB2E4(\uC774 \uC870\uAC01\uC740 \uC5B8\uC81C\uB098 \uC811\uD798 \uCFFC\uB9AC \uC548\uC5D0 \uB07C\uC6CC\uC9C4\uB2E4). \uC608\uC804\uC5D4 DividendListTable \uACFC \uD2F0\uCEE4 \uC0C1\uC138\uAC00
+   * \uAC01\uC790 \uAC19\uC740 \uADDC\uCE59\uC744 \uB367\uB300\uACE0 \uC788\uC5C8\uB2E4.
+   */
+  caption {
+    display: block;
+  }
+
   thead {
     display: none;
   }
@@ -8937,14 +9094,14 @@ var stackedTableShell = `
   tbody {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: ${space[2]};
+    gap: ${space[3]};
   }
 
   tbody tr {
     display: block;
     border: 1px solid ${color.border};
-    border-radius: ${radius.md};
-    padding: ${space[1]} ${space[3]};
+    border-radius: ${radius.lg};
+    padding: ${space[2]} ${space[4]};
     background: ${color.surfaceMuted};
   }
 
@@ -9029,9 +9186,6 @@ var brandPillLink = `
 `;
 
 // shared/styles/surfaces.ts
-var outerRadius = (inner, pad) => `calc(${inner} + ${pad})`;
-var PICK_RADIUS = outerRadius(radius.lg, PICK.pad);
-var DATA_RADIUS = outerRadius(radius.sm, DATA_SURFACE.pad);
 var pickLift = `
   border-color: transparent;
   box-shadow: ${elevation[2]};

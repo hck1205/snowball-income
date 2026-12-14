@@ -1,8 +1,9 @@
-import { Info, TriangleAlert } from 'lucide-react';
+import { Info, Lightbulb, TriangleAlert } from 'lucide-react';
+import { Button, IconTile, StickySummaryBar } from '@/components/common';
 import { ICON } from '@/shared/styles';
 import { RequirementBreakdown, TargetAmountPicker, TickerRequirementGrid } from '../components';
 import { DIVIDEND_TARGET_COPY } from '../copy';
-import { formatKoreanWon } from '../utils';
+import { TARGET_PICKER_ID, formatKoreanWon, formatManWon } from '../utils';
 import type { DividendTargetViewProps } from './DividendTargetPage.types';
 import {
   AssumptionBlock,
@@ -54,7 +55,12 @@ export default function DividendTargetView({
       />
 
       <NotesCard aria-labelledby="dividend-target-notes-title">
-        <NotesTitle id="dividend-target-notes-title">{COPY.notes.title}</NotesTitle>
+        <NotesTitle id="dividend-target-notes-title">
+          <IconTile tone="accent" size="sm">
+            <Lightbulb />
+          </IconTile>
+          {COPY.notes.title}
+        </NotesTitle>
         <TaxNotice $warn={warn}>
           {warn ? <TriangleAlert {...GLYPH_PROPS} /> : <Info {...GLYPH_PROPS} />}
           <TaxNoticeBody>
@@ -95,6 +101,29 @@ export default function DividendTargetView({
       </FinalCard>
 
       <NotAdvice>{COPY.notes.notAdvice}</NotAdvice>
+
+      {/*
+        모바일·태블릿 하단 고정 요약 바(2026-12-14 개편) — 비교 카드 열두 장을 내려 보는 동안에도 지금 고른 종목의
+        답(필요 원금)이 엄지 자리에 남는다. 숫자는 모델 그대로이고, "금액 바꾸기"는 위 금액 칩으로 돌아간다.
+      */}
+      {selected.requirement ? (
+        <StickySummaryBar
+          ariaLabel={COPY.summaryBar.ariaLabel}
+          label={COPY.summaryBar.label(selected.ticker, formatManWon(monthlyMan))}
+          value={formatKoreanWon(selected.requirement.requiredPrincipal)}
+          action={
+            <Button
+              type="button"
+              variant="primary"
+              size="sm"
+              aria-controls={TARGET_PICKER_ID}
+              onClick={() => document.getElementById(TARGET_PICKER_ID)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            >
+              {COPY.summaryBar.action}
+            </Button>
+          }
+        />
+      ) : null}
     </PageStack>
   );
 }

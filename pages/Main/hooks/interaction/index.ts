@@ -11,4 +11,7 @@ export * from './useShareFlow';
 export * from './usePdfReport';
 export * from './resultCaptureError';
 export * from './useResultCapture';
-export * from './useStickyHeroAction';
+/* 구 `useStickyHeroAction`(스크롤 시 "투자 설정" 버튼을 헤더 아래에 고정)은 2026-12-14 개편에서 지웠다 —
+   PC 는 조건 패널이 왼쪽에 상시 서고, 모바일은 하단 요약 바의 "조건 바꾸기"가 엄지 자리에서 그 역할을 맡는다. */
+export * from './usePublishBottomBarHeight';
+export * from './useSplitLayout';

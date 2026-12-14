@@ -43,9 +43,8 @@ export const CandidateItem = styled.li<{ $inBasket: boolean }>`
   align-items: center;
   gap: ${space[1]} ${space[3]};
   padding: ${space[2]} ${space[2]} ${space[2]} ${space[3]};
-  border: 1px solid ${color.border};
   border-radius: ${radius.md};
-  background: ${({ $inBasket }) => ($inBasket ? color.surfaceSunken : color.surface)};
+  background: ${({ $inBasket }) => ($inBasket ? color.surfaceSunken : color.surfaceMuted)};
   min-width: 0;
 `;
 
@@ -116,12 +115,13 @@ export const ListHead = styled.div`
 /** 필터 칩. 켜짐은 면색 **과** 체크 표식(글자)이 함께 말한다 — 색만으로 말하지 않는다. */
 export const FilterToggle = styled.button`
   flex: none;
-  padding: 3px ${space[3]};
+  min-height: 36px;
+  padding: ${space[1]} ${space[3]};
   border: 1px solid ${color.border};
   border-radius: ${radius.pill};
   background: ${color.surface};
   color: ${color.textSecondary};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.semibold};
   cursor: pointer;
 

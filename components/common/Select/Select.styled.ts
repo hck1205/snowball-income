@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { color, font, motion, radius, space } from '@/shared/styles';
+import { CONTROL_HEIGHT, color, fieldSurface, font, radius, space } from '@/shared/styles';
 import type { SelectSize, SelectWidth } from './Select.types';
 
 /**
@@ -22,24 +22,25 @@ const PADDING_RIGHT: Record<SelectSize, string> = {
 };
 
 const sizeCss: Record<SelectSize, string> = {
+  /* 2026-12-13 개편: 32/36/40 → **36/40/48**. lg 는 입력칸·주 버튼과 같은 높이다. */
   sm: `
-    height: 32px;
+    height: 36px;
     padding: 0 ${PADDING_RIGHT.sm} 0 ${space[2]};
     border-radius: ${radius.sm};
-    font-size: ${font.size.xs};
+    font-size: ${font.size.sm};
     font-weight: ${font.weight.semibold};
   `,
   md: `
-    height: 36px;
+    height: ${CONTROL_HEIGHT.md};
     padding: 0 ${PADDING_RIGHT.md} 0 ${space[3]};
     border-radius: ${radius.md};
     font-size: ${font.size.sm};
     font-weight: ${font.weight.medium};
   `,
   lg: `
-    min-height: 40px;
-    padding: ${space[2]} ${PADDING_RIGHT.lg} ${space[2]} ${space[3]};
-    border-radius: ${radius.sm};
+    min-height: ${CONTROL_HEIGHT.lg};
+    padding: ${space[2]} ${PADDING_RIGHT.lg} ${space[2]} ${space[4]};
+    border-radius: ${radius.md};
     font-size: ${font.size.base};
     font-weight: ${font.weight.regular};
   `
@@ -67,27 +68,15 @@ export const SelectRoot = styled.span<{ widthMode: SelectWidth; minWidthValue?: 
 export const StyledSelect = styled.select<{ sizeVariant: SelectSize }>`
   width: 100%;
   min-width: 0;
-  border: 1px solid ${color.borderStrong};
-  background-color: ${color.surface};
-  color: ${color.text};
+  /* 면·경계·상태는 입력칸과 같은 조각(shared/styles 의 fieldSurface) — 한 줄에 서면 같은 컨트롤로 읽힌다. */
+  ${fieldSurface}
   font-family: inherit;
   line-height: 1.2;
   cursor: pointer;
   /* 브라우저 기본 화살표 제거 → 오른쪽에 공용 chevron을 얹는다. */
   appearance: none;
   -webkit-appearance: none;
-  transition: border-color ${motion.fast} ${motion.ease}, box-shadow ${motion.fast} ${motion.ease};
   ${({ sizeVariant }) => sizeCss[sizeVariant]}
-
-  &:hover:not(:disabled) {
-    border-color: ${color.brandBorder};
-  }
-
-  &:disabled {
-    background-color: ${color.surfaceSunken};
-    color: ${color.textMuted};
-    cursor: not-allowed;
-  }
 
   /* 다크모드 등에서 옵션 팝업 대비를 확실히 한다(브라우저별 기본 대비가 약한 경우 대비). */
   option {
@@ -106,3 +95,4 @@ export const SelectChevron = styled.span<{ sizeVariant: SelectSize }>`
   color: ${color.textMuted};
   pointer-events: none;
 `;
+

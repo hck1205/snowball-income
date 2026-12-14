@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { color, font, media, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, cardElevation, color, font, media, radius, space } from '@/shared/styles';
 import { CARD_RIBBON } from './tokens';
 
 /* -------------------------------------------------------------------------- */
@@ -11,15 +11,14 @@ import { CARD_RIBBON } from './tokens';
  *
  * 종전에는 둥근 상자(테두리 + 반경 20px) 안에 제목·리드·칩·CTA 가 전부 들어 있었다. 그 상자는
  * 아래 카드 30장과 같은 형태 언어라, 화면 맨 위가 "가장 큰 카드"로 읽히고 제목이 카드 제목이 됐다.
- * 여기서는 상자를 걷고 **상단 오로라 줄 + 하단 헤어라인** 사이의 편집면으로 되돌린다 —
- * 신문 매스트헤드의 문법이고, 아래의 카드·표와 형태가 겹치지 않는다.
+ * 여기서는 상자를 걷는다(PageHero 규약: 제목 · 한 줄 설명만). 2026-12-14 개편에서 하단 헤어라인도 걷었다 —
+ * 머리의 끝은 이제 선이 아니라 그 아래 핵심 숫자 카드 넷(`LibrarySpec`)이 말한다.
  */
 export const Masthead = styled.header`
   position: relative;
   display: grid;
   gap: ${space[4]};
-  padding: clamp(28px, 4vw, 52px) 0 clamp(24px, 3vw, 36px);
-  border-bottom: 1px solid ${color.border};
+  padding: clamp(20px, 3vw, 40px) 0 0;
 
   /* 마스코트가 설 자리(오른쪽). 좁은 폭에서는 그림을 그리지 않으므로 여백도 돌려준다. */
   ${media.up('tablet')} {
@@ -71,7 +70,7 @@ export const MastheadMascot = styled.img`
 export const MastheadTitle = styled.h1`
   margin: 0;
   max-width: 20ch;
-  font-size: clamp(${font.size['3xl']}, 5.2vw, ${font.size['6xl']});
+  font-size: clamp(${font.size['3xl']}, 3.4vw, ${font.size['5xl']});
   font-weight: ${font.weight.extrabold};
   letter-spacing: -0.04em;
   line-height: ${font.leading.tight};
@@ -82,54 +81,64 @@ export const MastheadTitle = styled.h1`
 export const MastheadLede = styled.p`
   margin: 0;
   max-width: 54ch;
-  font-size: clamp(${font.size.md}, 1.6vw, ${font.size.lg});
+  font-size: ${font.size.base};
   color: ${color.textSecondary};
   line-height: ${font.leading.snug};
   word-break: keep-all;
 `;
 
 /**
- * 라이브러리 스펙 줄 — **읽는 면**이다.
+ * 라이브러리 핵심 숫자 — **KPI 카드 넷**(2026-12-14 개편).
  *
- * 종전 요약은 "27종 수록 · 6개 카테고리" 한 줄이었다. 그건 목차의 정보이지 고르는 데 쓰는 정보가
- * 아니다. 여기서는 상세 페이지의 참고 지표(`SpecTable`)와 **같은 문법**(라벨 위 · 값 아래 ·
- * 칸 사이 헤어라인)으로 배당률 범위·월배당 종목 수까지 낸다 — 이 라이브러리가 무엇을 담고 있는지가
- * 숫자로 먼저 읽힌다.
+ * 종전에는 상세 페이지의 참고 지표와 같은 문법(라벨 위 · 값 아래 · 칸 사이 헤어라인)의 맨 글줄이었다.
+ * 개편 원칙 "카드가 위계다"(docs/redesign/BRIEF.md §1-5)에 따라 흰 카드 넷으로 세운다 — 색 포인트는
+ * 숫자가 아니라 카드 머리의 아이콘 타일이 진다(숫자에 액센트 금지).
+ * ⚠ 마크업은 여전히 dl/dt/dd 다 — 라벨과 값의 짝을 보조기술이 그대로 읽는다.
  */
 export const LibrarySpec = styled.dl`
-  margin: 0;
+  margin: ${space[2]} 0 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 0;
-  border-top: 1px solid ${color.border};
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: ${space[3]};
 
-  ${media.down('mobileWide')} {
+  ${media.down('layout')} {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: ${space[2]};
   }
 `;
 
 export const LibrarySpecItem = styled.div`
   display: grid;
-  gap: 4px;
-  padding: ${space[3]} ${space[4]} ${space[3]} 0;
-  border-bottom: 1px solid ${color.border};
+  align-content: start;
+  gap: ${space[2]};
   min-width: 0;
+  padding: ${space[4]};
+  border-radius: ${CARD_RADIUS};
+  ${cardElevation('base')}
+
+  ${media.down('mobileWide')} {
+    padding: ${space[3]};
+  }
 `;
 
+/** 라벨 줄 — [아이콘 타일(장식)] 라벨. 타일이 dt 안에 있어 dl 의 내용 모델(dt·dd 만)을 지킨다. */
 export const LibrarySpecLabel = styled.dt`
   margin: 0;
-  font-size: ${font.size['2xs']};
-  font-weight: ${font.weight.bold};
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: ${color.textMuted};
+  display: flex;
+  align-items: center;
+  gap: ${space[2]};
+  min-width: 0;
+  font-size: ${font.size.sm};
+  font-weight: ${font.weight.semibold};
+  color: ${color.textSecondary};
+  white-space: nowrap;
 `;
 
 /**
  * 스펙 값.
  *
  * 🔴 색은 **중립 고정**이다. 손익색(dataPositive/Negative)도 액센트도 여기 오지 않는다 —
- * 배당률 범위는 포지션이 아니라 사실이고, 색은 아래 카드·레일이 이미 충분히 말한다.
+ * 배당률 범위는 포지션이 아니라 사실이고, 색은 카드의 아이콘 타일이 이미 충분히 말한다.
  */
 export const LibrarySpecValue = styled.dd`
   margin: 0;

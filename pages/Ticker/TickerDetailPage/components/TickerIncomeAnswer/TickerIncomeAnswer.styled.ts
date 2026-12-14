@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
-import { color, font, media, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, appHeaderHeight, cardElevation, color, font, media, radius, space } from '@/shared/styles';
 
 /*
  * "N 원을 넣으면 매달 얼마?" 답 상자 — **data 면(읽는 면)** 이다(styled/index.ts 의 면 설계).
@@ -11,16 +11,17 @@ export const AnswerSection = styled.section`
   display: grid;
   gap: ${space[4]};
   padding: clamp(${space[4]}, 3vw, ${space[6]});
-  border: 1px solid ${color.border};
-  border-radius: ${radius.lg};
-  background: ${color.surface};
+  /* 2026-12-13 개편: 테두리 상자 → 공용 카드 면(테두리 없음 + 옅은 그림자). */
+  border-radius: ${CARD_RADIUS};
+  ${cardElevation('base')}
   min-width: 0;
+  scroll-margin-top: calc(${appHeaderHeight} + 72px);
 `;
 
 export const AnswerHeading = styled.h2`
   margin: 0;
-  font-size: clamp(${font.size.lg}, 2.2vw, ${font.size['2xl']});
-  font-weight: ${font.weight.bold};
+  font-size: clamp(${font.size['2xl']}, 2.2vw, ${font.size['3xl']});
+  font-weight: ${font.weight.extrabold};
   letter-spacing: -0.02em;
   line-height: 1.3;
   color: ${color.text};
@@ -39,9 +40,14 @@ export const AnswerLead = styled.dl`
   }
 `;
 
+/** 대표 숫자 타일 — 카드 안이라 카드를 또 세우지 않고 면 차이(surfaceMuted)로 묶는다. */
 export const AnswerLeadItem = styled.div`
   display: grid;
+  align-content: start;
   gap: ${space[1]};
+  padding: ${space[4]};
+  border-radius: ${radius.md};
+  background: ${color.surfaceMuted};
   min-width: 0;
 `;
 

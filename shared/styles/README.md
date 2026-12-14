@@ -19,7 +19,7 @@ padding: ${space[4]};
 ## 1. 브랜드 — "빙하 위의 오로라"
 
 > 팔레트 프리셋 도입 후 이 절의 색 이야기는 **aurora 프리셋**의 정체성이다(§2 프리셋 참고 —
-> 기본 프리셋은 velog). 단, "시그니처는 여섯 곳뿐" 같은 **역할 규칙은 전 프리셋 공통**이다.
+> 기본 프리셋은 **hippo**, 2026-12-13 개편). 단, "시그니처는 여섯 곳뿐" 같은 **역할 규칙은 전 프리셋 공통**이다.
 
 **글레이셔 애저(glacier azure, hue ~200)** + 오로라 리본(glacier→teal→violet).
 
@@ -97,7 +97,8 @@ velog에서 `gradient-aurora`는 "오로라"가 아니라 틸그린 duotone이�
 
 | id | 표시명 | 성격 |
 |---|---|---|
-| `velog`(기본) | 미니멀 그린 | open-color, 플랫·콘텐츠 우선. **라이트 bg 의도적 무틴트**. 다크 on-brand가 **어두운 라벨**(#121212) |
+| `hippo`(**기본**, 2026-12-13) | 히포 바이올렛 | **틴트 캔버스**(`bg #f5f4fa` ≠ `surface #fff`) 위 무테 카드. brand 바이올렛 · accent 민트 · accentAlt 그린 |
+| `velog` | 미니멀 그린 | open-color, 플랫·콘텐츠 우선. **라이트 bg 의도적 무틴트**. 다크 on-brand가 **어두운 라벨**(#121212) |
 | `forest` | 포레스트 | 딥 그린/세이지 + 우디 브라운. 그린 brand ↔ success는 사용처 분리(배너 vs 컨트롤) |
 | `aurora` | 오로라 | 기존 "빙하 위의 오로라" (glacier azure + teal/violet 리본), 라이트 bg 아이스블루 틴트 |
 | `vivid` | 비비드 | 라벤더 화이트 + 일렉트릭 블루 + 민트/퍼플, 컬러 섀도 |
@@ -187,6 +188,12 @@ velog에서 `gradient-aurora`는 "오로라"가 아니라 틸그린 duotone이�
 
 ### 🔴 흰 캔버스 — 격을 말하는 채널 (2026-08-03)
 
+> ⚠ **2026-12-13 개편: 기본 프리셋 `hippo` 는 이 절의 예외다.** 캔버스가 옅은 틴트(`#f5f4fa`)이고 카드가
+> 흰색이라 **면색이 다시 격을 말한다** — 본문 카드는 테두리 없이 면 차이 + 옅은 그림자다. 수단은
+> 프리셋 토큰 `card-border`/`card-shadow` 가 고르고(`cardElevation('base')` 가 읽는다), 아래 순백·경계선
+> 대역 계약은 **나머지 8프리셋에만** 적용된다(`contrast.test.ts` 의 `TINTED_CANVAS_PRESETS`).
+> 캔버스 위에 직접 놓는 틴트는 알파 혼합(`color-mix(… , transparent)`)으로 만든다 — 불투명 subtle 은 안 보인다.
+
 사용자 결정으로 **라이트 `bg` 가 전 프리셋 순백**이 됐다("페이지 전체 배경색이 흰색").
 그 한 줄이 시스템 전체를 바꾼다 — `bg = surface = surface-raised = #ffffff` 라서
 **면색이 더 이상 카드의 격을 말하지 못한다.**
@@ -243,13 +250,13 @@ brand/accent 램프에서 나오고 3~6px 선·작은 버튼에만 앉는다. `g
 | 토큰 | 서체 | 어디에 |
 |---|---|---|
 | `font.sans` | Wanted Sans | 본문·라벨·힌트·버튼·입력 (기본값) |
-| `font.display` | Gmarket Sans | 워드마크, 헤딩 — **`globalStyles`의 `h1~h6` 한 곳에서만** 건다 |
+| `font.display` | Gmarket Sans | **워드마크 전용**(2026-12-13). 헤딩 `h1~h6` 은 `globalStyles` 가 `font.sans` 700 으로 그린다 |
 | `font.heroNumeric` | LINE Seed Sans KR | **화면당 1곳**의 주인공 숫자 (hero StatTile 값, GoalMeter 퍼센트) |
 | `font.dataNumeric` | Inter + `tabular-nums` | 그 외 모든 숫자 (StatTile default, DataTable 값 셀, 차트 축·툴팁) |
 
 > 컴포넌트에서 `font-family` 문자열을 **직접 쓰지 마라**. 색과 같은 규율이다 — 반드시 토큰을 거친다.
-> Gmarket은 이 앱에 Bold 한 벌만 실려 있어 `display`로 그린 글자는 굵기를 바꿔도 같아 보인다.
-> 헤딩 위계는 **크기**로 만든다.
+> 헤딩은 본문 서체라 굵기(700~800)와 크기 둘 다로 위계를 만든다. 지면에서 `font-family: ${font.display}` 를
+> 제목에 직접 걸지 마라(워드마크만 쓴다).
 
 적재 지점: `main.tsx`(Wanted Sans = npm 동적 서브셋) + `shared/styles/selfHostedFonts.css`
 (나머지 3종 = `public/fonts/` 서브셋 — 생성물, `tools/fonts/build.mjs`가 만든다. 출처·라이선스는
@@ -257,15 +264,17 @@ brand/accent 램프에서 나오고 3~6px 선·작은 버튼에만 앉는다. `g
 
 | 단계 | px | 쓰는 곳 |
 |---|---|---|
-| `2xs` | 11 | 칩, 마이크로 라벨 |
-| `xs` | 12 | 캡션, 지표 라벨, 표 |
-| `sm` | 13 | 버튼, 탭, 보조 본문 |
-| `base` | 14 | **본문 기본** |
-| `lg` | 16 | 지표 값(default) |
-| `xl` | 18 | 카드 제목 |
-| `2xl` | 20 | 모달 제목 |
-| `3xl`–`5xl` | 24–38 | hero 지표 |
-| `6xl` | 44 | hero 지표 값의 clamp 상한 |
+| `2xs` | 12 | 배지·조밀한 표 칸에만 (13px 미만은 쓰지 않는다) |
+| `xs` | 13 | 캡션, 지표 라벨 |
+| `sm` | 14 | **보조 본문**, 라벨, 작은 버튼·탭 |
+| `base`(=`md`) | 16 | **본문 기본**, 버튼, 입력값 |
+| `lg` | 17 | 카드 제목 |
+| `xl` | 18 | 강조 본문 |
+| `2xl` | 20 | 섹션 제목, 지표 값(default) |
+| `3xl`–`4xl` | 24–28 | 페이지 제목(모바일 24 · 데스크톱 28) |
+| `5xl`–`6xl` | 36–44 | 대표 숫자(hero 지표) |
+
+(2026-12-13 개편 — 종전 본문 14px 스케일에서 한 단계씩 올렸다.)
 
 weight: `regular 400` / `medium 500` / `semibold 600` / `bold 700` / `extrabold 800`(hero 값 전용)
 
@@ -274,7 +283,9 @@ weight: `regular 400` / `medium 500` / `semibold 600` / `bold 700` / `extrabold 
 ### 간격 · 라운드
 
 4px 베이스라인. `space[1]`=4 … `space[4]`=16 … `space[12]`=48
-라운드: `xs`4 / `sm`8 / `md`12 / `lg`16 / `pill`999 (칩·스위치는 항상 `pill`)
+라운드: `xs`6 / `sm`10 / `md`12(컨트롤) / `lg`16 / `xl`20 / `pill`999 (칩·탭·스위치는 항상 `pill`)
+카드 바깥 반경은 `CARD_RADIUS`(모바일 16 · 데스크톱 20) 한 벌, 컨트롤 높이는 `CONTROL_HEIGHT`(lg 48 / md 40 / sm 32),
+터치 타깃은 `TOUCH_TARGET` 48px, 입력칸 면은 `fieldSurface`(채움형)다.
 
 ---
 
@@ -290,7 +301,13 @@ weight: `regular 400` / `medium 500` / `semibold 600` / `bold 700` / `extrabold 
 | `Card` | `title` `subtitle` `titleRight` `tone: raised \| default \| sunken \| wash` | 카드 |
 | `Banner` | `info` `warning` `danger`, `onDismiss`, `role` | 공지/경고/에러 |
 | `Tabs` | `items` `activeId` `onChange` | 탭 |
-| `Modal` | `title` `actions` `onBackdropClick` | 모달 |
+| `Modal` | `title` `actions` `onBackdropClick` | 모달 (640px 이하에서는 바텀시트) |
+| `IconTile` | `tone` `size: sm \| md \| lg` | 아이콘을 담는 틴트 타일(장식) |
+| `SectionHeader` | `title` `titleAs` `description` `icon` `action` | 카드 묶음 위의 머리 |
+| `StickySummaryBar` | `ariaLabel` `label` `value` `hint` `action` `visibility` | 하단 고정 요약 바(탭바 위) |
+| `CalculatorSplit`/`Aside`/`Main` | — | 계산기 2단(PC 좌 입력 sticky · 우 결과) |
+
+새 조각의 사용 예는 [docs/redesign/FOUNDATION.md](../../docs/redesign/FOUNDATION.md).
 
 ### 지켜야 할 것
 
@@ -319,7 +336,7 @@ weight: `regular 400` / `medium 500` / `semibold 600` / `bold 700` / `extrabold 
 > 그래서 시리즈 구분은 대비비가 아니라 **ΔE(지각적 거리)** 로 잰다.
 
 그 외:
-- 터치 타겟 44×44 — 시각 크기는 유지하고 `::before`로 히트 영역만 넓힌다(밀도 유지).
+- 터치 타겟 48×48(2026-12-13, 종전 44) — 시각 크기는 유지하고 `::before`로 히트 영역만 넓힌다(밀도 유지).
 - 포커스 링은 전역(`globalStyles`)에서 처리한다. 컴포넌트에서 `outline: none` 하지 마라.
 - `prefers-reduced-motion` 존중 — 전역에서 transition/animation을 끈다.
 - 스위치는 **보이는 방식**이지 시맨틱이 아니다. `role="switch"`로 바꾸지 마라 (네이티브 checkbox 유지).

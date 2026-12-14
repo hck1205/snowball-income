@@ -27,11 +27,14 @@ describe('Card', () => {
     expect(boxShadowOf('raised')).toBe('var(--sb-shadow-2)');
   });
 
-  it('본문·부속·장식 카드는 그림자가 없다 (테두리/면색이 위계를 말한다)', () => {
+  it('본문·장식 카드는 주역의 그림자를 빌려 쓰지 않는다 — 수단은 프리셋의 카드 토큰 하나다', () => {
     // 예전에는 셋 다 e1 을 갖고 있었고, 그 그림자가 보이지 않아 카드들이 전부 같은 무게로 보였다.
-    expect(boxShadowOf('default')).toBe('none');
+    // 2026-12-13 개편: 본문 카드의 수단(헤어라인 vs 옅은 그림자)은 프리셋이 고른다 — card-shadow 는
+    // 흰 캔버스 프리셋에서 none 이고, 틴트 캔버스(hippo)에서만 옅은 1단이다(contrast.test.ts 가 잠근다).
+    expect(boxShadowOf('default')).toBe('var(--sb-card-shadow)');
+    expect(boxShadowOf('wash')).toBe('var(--sb-card-shadow)');
+    // 부속(sunken)은 여전히 면색만으로 선다.
     expect(boxShadowOf('sunken')).toBe('none');
-    expect(boxShadowOf('wash')).toBe('none');
   });
 
   it('부속 카드(sunken)는 가라앉은 면색을 쓴다 — 곁가지 가정을 본문 결과로 오해하지 않게', () => {

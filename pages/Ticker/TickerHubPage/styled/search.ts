@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { color, font, iconOpticalAlign, motion, radius, space } from '@/shared/styles';
+import { CONTROL_HEIGHT, color, font, iconOpticalAlign, motion, radius, space } from '@/shared/styles';
 
 /* ── 검색 ─────────────────────────────────────────────────────────────────── */
 
@@ -9,21 +9,29 @@ import { color, font, iconOpticalAlign, motion, radius, space } from '@/shared/s
  * 🔴 이 화면에 종전에 **없던 기능**이다. 검색 유입자는 특정 티커(SCHD·JEPI)를 들고 들어오는데,
  * 종전에는 그 티커가 목록에 있는지 확인할 방법이 30장을 눈으로 훑는 것뿐이었다.
  *
- * 면은 중립(`surfaceMuted`)이다 — 폭이 레일 전체(약 232px)라 채도를 깔면 tintscan 의 3번째 면이 된다.
+ * 면은 공용 입력칸과 같은 **채움형**(`surfaceSunken` + 헤어라인, 포커스 시 브랜드 테두리 + 흰 면)이다.
+ * `fieldSurface` 를 그대로 못 쓰는 이유: 포커스를 받는 것이 이 상자가 아니라 안쪽 input 이라
+ * `:focus` 대신 `:focus-within` 으로 같은 상태를 다시 적는다. 높이는 48px(`CONTROL_HEIGHT.lg`).
  */
 export const SearchField = styled.div`
   position: relative;
   display: flex;
   align-items: center;
   gap: ${space[2]};
-  padding: 0 ${space[2]} 0 ${space[3]};
+  min-height: ${CONTROL_HEIGHT.lg};
+  padding: 0 ${space[2]} 0 ${space[4]};
   border-radius: ${radius.pill};
-  background: ${color.surfaceMuted};
+  background: ${color.surfaceSunken};
   border: 1px solid ${color.border};
-  transition: border-color ${motion.fast} ${motion.ease};
+  transition: border-color ${motion.fast} ${motion.ease}, background-color ${motion.fast} ${motion.ease};
+
+  &:hover:not(:focus-within) {
+    border-color: ${color.brandBorder};
+  }
 
   &:focus-within {
     border-color: ${color.brand};
+    background: ${color.surface};
   }
 `;
 
@@ -44,11 +52,11 @@ export const SearchInput = styled.input`
   flex: 1 1 0;
   width: 0;
   min-width: 0;
-  padding: 9px 0;
+  padding: ${space[2]} 0;
   border: none;
   background: none;
   color: ${color.text};
-  font-size: ${font.size.sm};
+  font-size: ${font.size.base};
   font-weight: ${font.weight.medium};
 
   &::placeholder {
@@ -67,8 +75,8 @@ export const SearchClear = styled.button`
   flex: 0 0 auto;
   display: inline-grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 36px;
+  height: 36px;
   border: none;
   border-radius: ${radius.pill};
   background: none;

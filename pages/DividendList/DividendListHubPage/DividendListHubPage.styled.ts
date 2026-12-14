@@ -1,7 +1,10 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 import {
+  CARD_RADIUS,
   DATA_RADIUS,
+  TOUCH_TARGET,
+  cardElevation,
   color,
   font,
   media,
@@ -58,7 +61,6 @@ export const Section = styled.section`
 
 export const SectionTitle = styled.h2`
   margin: 0;
-  font-family: ${font.display};
   font-size: clamp(${font.size.xl}, 2.4vw, ${font.size['3xl']});
   font-weight: ${font.weight.bold};
   letter-spacing: -0.02em;
@@ -86,14 +88,13 @@ export const ConceptPanel = styled.section`
   display: grid;
   gap: ${space[3]};
   padding: ${BLOCK_PAD};
-  border-radius: ${radius.xl};
-  border: 1px solid ${pageHueMix(40, 'transparent')};
-  background: ${pageHueMix(7)};
+  /* 2026-12-14 개편: 테두리 없이 틴트 면만(카드 반경 공통). */
+  border-radius: ${CARD_RADIUS};
+  background: ${pageHueMix(9)};
 `;
 
 export const ConceptTitle = styled.h2`
   margin: 0;
-  font-family: ${font.display};
   font-size: clamp(${font.size.lg}, 2vw, ${font.size['2xl']});
   font-weight: ${font.weight.bold};
   letter-spacing: -0.02em;
@@ -133,9 +134,9 @@ export const Spotlight = styled.article<{ $flip: boolean }>`
   overflow: hidden;
   gap: clamp(16px, 3vw, 40px);
   padding: ${BLOCK_PAD};
-  border-radius: ${radius.xl};
-  border: 1px solid ${color.border};
-  background: ${color.surface};
+  /* 2026-12-14 개편: 손으로 그린 테두리 카드 → 공용 카드 면(테두리 없음 + 옅은 그림자). */
+  ${cardElevation('base')}
+  border-radius: ${CARD_RADIUS};
 
   /* 그림이 흐름 밖으로 나가면서 이 블록은 어느 폭에서도 **한 열**이다($flip 은 후광 쪽만 쓴다). */
 
@@ -262,7 +263,6 @@ export const SpotlightTitle = styled.h3`
   /* 이름은 줄지 않는다 — 세 글자짜리 고유명이라 여기가 접히면 무엇을 보는지 알 수 없게 된다.
      자리를 양보하는 쪽은 옆의 기준 칩이다(SpotlightBadge 의 flex: 0 1 auto). */
   flex: none;
-  font-family: ${font.display};
   font-size: clamp(${font.size['2xl']}, 3.2vw, ${font.size['4xl']});
   font-weight: ${font.weight.extrabold};
   letter-spacing: -0.03em;
@@ -346,6 +346,7 @@ export const SpotlightCta = styled(Link)`
   display: inline-flex;
   align-items: center;
   gap: ${space[2]};
+  min-height: ${TOUCH_TARGET};
   padding: ${space[2]} ${space[5]};
   border-radius: ${radius.pill};
   background: ${color.brand};
@@ -386,14 +387,13 @@ export const RelationNote = styled.p`
  */
 export const CompareWrap = styled.div`
   overflow-x: auto;
+  ${cardElevation('base')}
   border-radius: ${DATA_RADIUS};
-  border: 1px solid ${color.border};
   /* 생 overflow 만 두면 각진 네이티브 스크롤바가 나온다 — 앱 공통 믹스인으로 모양을 맞춘다. */
   ${subtleScrollbar}
 
   /* 가로 스크롤이 페이지로 번지지 않게 — 표 끝에서 손가락을 계속 밀면 뒤 페이지가 따라 움직인다. */
   overscroll-behavior-x: contain;
-  background: ${color.surface};
 
   /* 끝 흐림은 앱 공통 처방이다 — 판단(폭·색 없음·왼쪽은 안 흐림)은 그 파일이 갖는다. */
   ${scrollFadeRight}

@@ -13,7 +13,7 @@ export const LabelRow = styled.div`
 /** 필드 라벨 — 시트 안의 작은 안내. 값(제목·본문)보다 확실히 약해야 위계가 선다. */
 export const FieldLabel = styled.label`
   color: ${color.textMuted};
-  font-size: ${font.size.xs};
+  font-size: ${font.size.sm};
   font-weight: ${font.weight.bold};
   letter-spacing: 0.06em;
 `;

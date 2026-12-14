@@ -1,6 +1,8 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 import {
+  CARD_RADIUS,
+  cardElevation,
   color,
   font,
   motion,
@@ -22,6 +24,9 @@ import { ACCENT_DERIVATION } from './accent';
  *
  * 끝 흐림은 앱 공통 처방이다(`scrollAffordance`) — 왼쪽은 흐리지 않는다. 그 자리는 아래
  * 고정된 티커 열이 제 면으로 덮는다.
+ *
+ * 2026-12-14 개편: 이 상자는 아래 `TableCard`(흰 카드) **안**에 선다. 끝 흐림(mask)을 카드 자신에
+ * 걸면 카드의 오른쪽 모서리·그림자까지 흐려지므로 카드와 스크롤 상자를 두 겹으로 나눴다.
  */
 export const TableScroll = styled.div`
   min-width: 0;
@@ -29,6 +34,18 @@ export const TableScroll = styled.div`
   overscroll-behavior-x: contain;
   ${subtleScrollbar}
   ${scrollFadeRight}
+`;
+
+/**
+ * 표 카드 — 테두리 없는 흰 카드 + CARD_RADIUS(BRIEF §1-5 "카드가 위계다"). 표가 캔버스 위에 맨 글줄로
+ * 서던 것을 카드 위로 올렸다 — 그래서 고정 열의 면색도 bg 가 아니라 surface 다.
+ * `overflow: hidden` 은 머리 행의 면색이 둥근 모서리 밖으로 새지 않게 한다(가로 스크롤은 안쪽 상자가 진다).
+ */
+export const TableCard = styled.div`
+  min-width: 0;
+  border-radius: ${CARD_RADIUS};
+  ${cardElevation('base')}
+  overflow: hidden;
 `;
 
 /**
@@ -48,20 +65,18 @@ export const TickerTable = styled.table`
 
   caption {
     text-align: left;
-    padding-bottom: ${space[2]};
-    color: ${color.textMuted};
+    padding: ${space[3]} ${space[4]};
+    color: ${color.textSecondary};
     font-size: ${font.size.xs};
   }
 
   thead th {
-    padding: ${space[2]} ${space[3]};
-    border-bottom: 1px solid ${color.borderStrong};
+    padding: ${space[3]};
+    border-bottom: 1px solid ${color.border};
     background: ${color.surfaceMuted};
-    color: ${color.textMuted};
-    font-size: ${font.size['2xs']};
+    color: ${color.textSecondary};
+    font-size: ${font.size.xs};
     font-weight: ${font.weight.bold};
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     text-align: left;
     white-space: nowrap;
   }
@@ -90,8 +105,13 @@ export const TickerTable = styled.table`
     background: ${color.surfaceHover};
   }
 
+  tbody tr:last-of-type td {
+    border-bottom: none;
+  }
+
   tbody td {
     padding: ${space[3]};
+    height: 60px;
     /* ⚠ separate 모드에서는 tr 의 border 가 그려지지 않는다 — 줄 사이 선은 칸이 진다. */
     border-bottom: 1px solid ${color.border};
     color: ${color.text};
@@ -113,12 +133,12 @@ export const TableRow = styled.tr`
  *    좁은 폭에서 열을 지키는 값은 숫자가 아니라 그 행의 이름이다.
  * ⚠ `position: sticky` 가 `relative` 를 대신한다(둘 다 positioned 라 아래 `::before` 귀는
  *   그대로 이 칸을 기준으로 잡는다). 순서를 바꿔 `relative` 를 뒤에 두면 고정이 죽는다.
- * ⚠ 면색은 표 **뒤에 있는 것**(지면 = bg)이다. 이 표는 카드 위가 아니라 지면 위에 선다 —
- *   공용 기본값(surface)을 그대로 쓰면 고정 열만 밝은 띠로 남는다.
+ * ⚠ 면색은 표 **뒤에 있는 것**이다. 2026-12-14 개편으로 표가 흰 카드(`TableScroll`) 안에 서므로
+ *   `surface` 다 — 캔버스색(bg)을 남기면 카드 안에서 고정 열만 틴트 띠로 남는다.
  */
 export const TableTickerCell = styled.td`
   ${stickyColumn('0', true)}
-  background: ${color.bg};
+  background: ${color.surface};
   padding-left: calc(${space[3]} + 7px) !important;
   white-space: nowrap;
 
@@ -167,7 +187,7 @@ export const TableKorean = styled.span`
 export const TableEnglish = styled.span`
   display: block;
   color: ${color.textMuted};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

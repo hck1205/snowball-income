@@ -1,6 +1,7 @@
 import styled from '@emotion/styled';
 import {
   DATA_RADIUS,
+  appHeaderHeight,
   cardElevation,
   color,
   font,
@@ -34,6 +35,8 @@ const cardGeometry = `
 export const SummaryCard = styled.section`
   ${cardGeometry}
   ${cardElevation('raised')}
+  /* 하단 요약 바의 "요약 보기"로 넘어왔을 때 헤더가 카드 머리를 가리지 않게. */
+  scroll-margin-top: calc(${appHeaderHeight} + ${space[3]});
 `;
 
 export const HoldingsCard = styled.section`

@@ -56,6 +56,18 @@ export const RETIREMENT_INCOME_COPY = {
     taxLink: '이 조건으로 세금·건보료 자세히 보기',
     targetLink: '목표 배당에 필요한 금액 계산하기'
   },
+  /** 2026-12-14 개편 — 조건 패널 제목 · 핵심 숫자 카드 · 모바일 하단 고정 요약 바. */
+  conditionsTitle: '은퇴 조건',
+  kpi: {
+    ariaLabel: '핵심 결과',
+    first: (range: string) => `은퇴 직후(${range}) 월 소득`,
+    last: (range: string) => `${range} 월 소득`
+  },
+  summaryBar: {
+    ariaLabel: '계산 결과 요약',
+    label: (range: string) => `${range} 월 소득`,
+    action: '조건 바꾸기'
+  },
   assumptions: [
     '국민연금은 세전 금액입니다. 물가에 맞춰 오르는 부분은 반영하지 않았습니다.',
     '연금저축·IRP는 원리금 균등으로 나눠 받고, 연 수령액 1,500만원 이하면 나이별 연금소득세(70세 미만 5.5% · 70대 4.4% · 80세 이상 3.3%), 넘으면 16.5%로 계산했습니다. 세액공제를 받지 않은 원금의 비과세는 반영하지 않았습니다(보수적).',

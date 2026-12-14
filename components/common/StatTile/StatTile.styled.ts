@@ -41,7 +41,9 @@ export const TileRoot = styled.div<{ emphasis: StatEmphasis; status?: StatStatus
   display: grid;
   gap: ${({ emphasis }) => (isBig(emphasis) ? space[1] : '2px')};
   align-content: start;
-  border: 1px solid ${({ emphasis }) => (emphasis === 'hero' ? color.accentBorder : color.border)};
+  /* 2026-12-13 개편: 타일은 **테두리 없는 면**이다(카드 안 카드 금지 — 안쪽은 면 색 차이로).
+     1px 투명 테두리는 달성(status) 때 색이 켜질 자리이고 기하를 고정한다. */
+  border: 1px solid transparent;
   /* 카드 안에 앉는 면(타일) = 동심 라운드의 '안쪽' 두 조 중 큰 쪽. 컨트롤(8px)과 달리 12px 이다.
      아래 리본·프로그레스의 pill 은 캡슐 형태 자체가 요건이라 이 결정과 무관하다(그대로 둔다). */
   border-radius: ${radius.md};
@@ -50,10 +52,10 @@ export const TileRoot = styled.div<{ emphasis: StatEmphasis; status?: StatStatus
   background: ${color.surfaceMuted};
   padding: ${({ emphasis }) =>
     emphasis === 'hero'
-      ? `${space[4]} ${space[4]} ${space[4]} ${space[5]}`
+      ? `${space[5]} ${space[5]} ${space[5]} ${space[6]}`
       : emphasis === 'lead'
-        ? space[4]
-        : space[3]};
+        ? space[5]
+        : space[4]};
   /*
    * 테두리를 전환 목록에 넣는다 — 상태('status')가 붙는 순간이 **이 타일의 유일한 연출**이라
    * 그 250ms 가 통째로 스냅이면 아무도 못 본다. 250ms 는 UI 전환 상한(300ms) 아래다.
@@ -85,9 +87,9 @@ export const TileRoot = styled.div<{ emphasis: StatEmphasis; status?: StatStatus
     &::before {
       content: '';
       position: absolute;
-      left: 0;
-      top: ${space[3]};
-      bottom: ${space[3]};
+      left: ${space[2]};
+      top: ${space[5]};
+      bottom: ${space[5]};
       width: 4px;
       /*
        * 네 모서리 전부 pill = 폭 4px 의 **캡슐**. 오른쪽 두 곳만 pill 로 두면 안 된다 —
@@ -127,11 +129,7 @@ export const TileRoot = styled.div<{ emphasis: StatEmphasis; status?: StatStatus
       }
     }
   `
-      : `
-    &:hover {
-      border-color: ${color.borderStrong};
-    }
-  `};
+      : ''};
 `;
 
 /**
@@ -229,10 +227,10 @@ export const TileValue = styled.span<{ emphasis: StatEmphasis; tone: StatTone }>
    */
   font-size: ${({ emphasis }) =>
     emphasis === 'hero'
-      ? `clamp(28px, 4vw, ${font.size['6xl']})`
+      ? `clamp(32px, 4.4vw, ${font.size['6xl']})`
       : emphasis === 'lead'
-        ? `clamp(22px, 2.6vw, ${font.size['4xl']})`
-        : font.size.lg};
+        ? `clamp(24px, 2.8vw, 32px)`
+        : font.size['2xl']};
 `;
 
 /**
@@ -245,8 +243,8 @@ export const TileValue = styled.span<{ emphasis: StatEmphasis; tone: StatTone }>
 export const ProgressTrack = styled.span`
   display: block;
   width: 100%;
-  height: 6px;
-  border: 1px solid ${color.border};
+  height: 8px;
+  border: 0;
   border-radius: ${radius.pill};
   background: ${color.progressTrack};
 `;

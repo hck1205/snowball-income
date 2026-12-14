@@ -139,7 +139,6 @@ export const ClosingNote = styled.p`
   min-width: 0;
   /* 페이지의 **마지막 문장**이라 본문이 아니라 제목의 어법으로 선다(섹션 제목과 같은 display 서체).
      상한 20px 은 섹션 제목(18px)보다 한 단 위다 — 여기가 문서의 끝이라는 신호다. */
-  font-family: ${font.display};
   font-size: clamp(${font.size.lg}, calc(0.55rem + 0.9vw), ${font.size['2xl']});
   font-weight: ${font.weight.bold};
   letter-spacing: -0.01em;

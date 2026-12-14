@@ -1,5 +1,15 @@
 import styled from '@emotion/styled';
-import { color, font, media, radius, space } from '@/shared/styles';
+import {
+  CARD_RADIUS,
+  DATA_SURFACE,
+  appHeaderHeight,
+  cardElevation,
+  color,
+  font,
+  media,
+  space,
+  subtleScrollbar
+} from '@/shared/styles';
 
 /**
  * 계산기 지면 공통 골격(2026-11-13 추출) — 세금 계산기(`/dividend/tax`)와 은퇴 후 월 소득(`/retirement/income`)이
@@ -25,16 +35,16 @@ export const CalculatorStack = styled.div`
 export const CalculatorPanel = styled.section`
   display: grid;
   gap: ${space[4]};
-  padding: clamp(${space[4]}, 3vw, ${space[6]});
-  border: 1px solid ${color.border};
-  border-radius: ${radius.lg};
-  background: ${color.surface};
+  padding: ${DATA_SURFACE.pad};
+  ${cardElevation('base')}
+  border-radius: ${CARD_RADIUS};
 `;
 
 export const CalculatorPanelTitle = styled.h2`
   margin: 0;
   font-size: ${font.size.lg};
   font-weight: ${font.weight.bold};
+  letter-spacing: -0.02em;
   color: ${color.text};
 `;
 
@@ -51,7 +61,59 @@ export const CalculatorFormGrid = styled.div`
 
 export const CalculatorNote = styled.p`
   margin: 0;
-  font-size: ${font.size.md};
+  font-size: ${font.size.sm};
   line-height: ${font.leading.normal};
   color: ${color.textSecondary};
+`;
+
+/**
+ * **계산기 2단 배치**(2026-12-13 개편 — docs/redesign/BRIEF.md §1-2 "입력이 곧 결과").
+ *
+ * PC(981px 이상)는 **좌 입력 · 우 결과** 2단이고 입력 패널은 스크롤해도 헤더 아래에 붙어 있다.
+ * 모바일·태블릿은 1단 — 입력이 위, 결과가 아래로 흐른다(결과 요약은 `StickySummaryBar` 로 아래에 고정).
+ *
+ * ```tsx
+ * <CalculatorSplit>
+ *   <CalculatorAside>…입력 패널…</CalculatorAside>
+ *   <CalculatorMain>…결과 카드들…</CalculatorMain>
+ * </CalculatorSplit>
+ * ```
+ * `CalculatorStack`(max-width 960) 안이 아니라 **페이지 폭(1200)** 에 직접 놓는다.
+ */
+export const CalculatorSplit = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 24px);
+  align-items: start;
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+
+  ${media.up('layout')} {
+    grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+  }
+`;
+
+/** 2단의 왼쪽(입력). PC 에서 헤더 아래에 붙고, 화면보다 길면 자기 안에서 스크롤한다. */
+export const CalculatorAside = styled.aside`
+  display: grid;
+  gap: ${space[4]};
+  min-width: 0;
+
+  ${media.up('layout')} {
+    position: sticky;
+    top: calc(${appHeaderHeight} + ${space[4]});
+    max-height: calc(100dvh - ${appHeaderHeight} - ${space[8]});
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    ${subtleScrollbar}
+  }
+`;
+
+/** 2단의 오른쪽(결과). 카드들을 세로로 쌓는다. */
+export const CalculatorMain = styled.div`
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+  align-content: start;
+  min-width: 0;
 `;

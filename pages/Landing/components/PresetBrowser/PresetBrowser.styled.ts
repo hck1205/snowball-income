@@ -107,7 +107,6 @@ export const GroupTitle = styled.h3`
   margin: 0;
   flex: 1 1 auto;
   min-width: 0;
-  font-family: ${font.display};
   /* 랜딩 h3 한 크기(20px) — ConceptTitle·ChecklistTitle 과 같은 단이다. */
   font-size: ${font.size['2xl']};
   font-weight: ${font.weight.bold};

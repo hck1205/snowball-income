@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
-import { DATA_RADIUS, color, font, media, motion, radius, space } from '@/shared/styles';
+import { DATA_RADIUS, cardElevation, color, font, media, motion, radius, space } from '@/shared/styles';
 
 /* --------------------------------------------------------------------------
  * 랜딩의 **시작 경로** — 처음 온 사람이 밟는 다섯 걸음.
@@ -36,10 +36,10 @@ export const StepLink = styled(Link)`
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: ${space[3]};
+  min-height: 64px;
   padding: ${space[4]};
-  border: 1px solid ${color.border};
   border-radius: ${DATA_RADIUS};
-  background: ${color.surface};
+  ${cardElevation('base')}
   color: ${color.text};
   text-decoration: none;
   transition:

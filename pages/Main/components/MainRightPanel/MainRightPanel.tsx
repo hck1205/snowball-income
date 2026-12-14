@@ -1,10 +1,10 @@
-import { memo, useCallback, useMemo, useState } from 'react';
+import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { ANALYTICS_EVENT, trackEvent } from '@/shared/lib/analytics';
 import { useInRouterContext } from 'react-router-dom';
 import { getTickerDisplayName } from '@/shared/utils';
 import { createPortal } from 'react-dom';
-import { ResponsiveEChart } from '@/components/common';
+import { Button, ResponsiveEChart, StickySummaryBar } from '@/components/common';
 import { useOptionalCommunityAuth } from '@/components/community/CommunityAuthProvider';
 import { DISPLAY_CURRENCY_COPY, resolveDefaultDividendTaxRatePercent, SIMULATOR_COPY } from '@/shared/constants';
 import { buildPostInvestmentChartTitle, focusTargetMonthlyDividendInput } from './MainRightPanel.utils';
@@ -55,7 +55,7 @@ import {
   useTickerProfilesAtomValue,
   useVisibleYearlySeriesAtomValue
 } from '@/jotai';
-import { useMainComputed, useSnowballForm, useTickerActions } from '@/pages/Main/hooks';
+import { useMainComputed, usePublishBottomBarHeight, useSnowballForm, useTickerActions } from '@/pages/Main/hooks';
 // 형제 폴더 직접 참조 — 상위 배럴(@/pages/Main/components)은 이 파일 자신도 재수출해 import 순환이 된다.
 import { ChartPanel } from '../ChartPanel';
 import FxSensitivityNote from '../FxSensitivityNote';
@@ -80,7 +80,7 @@ import {
 } from './hooks';
 import type { MainRightPanelProps } from './MainRightPanel.types';
 
-function MainRightPanelComponent({ configDrawerId }: MainRightPanelProps) {
+function MainRightPanelComponent({ configDrawerId, isSettingsVisible, isSplitLayout = false }: MainRightPanelProps) {
   const modalRoot = typeof document !== 'undefined' ? document.body : null;
   /*
    * 라우터 컨텍스트 유무. 값이 컴포넌트 수명 동안 바뀌지 않는 컨텍스트라 추가 리렌더를 만들지 않는다
@@ -127,9 +127,11 @@ function MainRightPanelComponent({ configDrawerId }: MainRightPanelProps) {
   const isYearlyAreaFillOn = useIsYearlyAreaFillOnAtomValue();
   const setIsYearlyAreaFillOn = useSetIsYearlyAreaFillOnWrite();
   const visibleYearlySeries = useVisibleYearlySeriesAtomValue();
-  /* 드로어 열림 여부는 "조건 수정" 버튼의 `aria-expanded`/눌린 상태에만 쓴다 — 열닫기에만 바뀌는
-     불리언이라 폼 타건으로는 이 구독이 리렌더를 늘리지 않는다. */
+  /* 설정이 지금 보이는지(PC 왼쪽 패널 = 늘 참, 1단 = 드로어 열림)는 부모(Main.view)가 정해 내려 준다 —
+     "조건 수정"·"조건 바꾸기" 버튼의 `aria-expanded` 에만 쓴다. 부모가 안 주면(격리 렌더) 드로어 열림 그대로다.
+     열닫기에만 바뀌는 불리언이라 타건 리렌더가 없다. */
   const isConfigDrawerOpen = useIsConfigDrawerOpenAtomValue();
+  const settingsVisible = isSettingsVisible ?? isConfigDrawerOpen;
   const setIsConfigDrawerOpen = useSetIsConfigDrawerOpenWrite();
   const { values, validation, setField } = useSnowballForm();
   /*
@@ -167,7 +169,8 @@ function MainRightPanelComponent({ configDrawerId }: MainRightPanelProps) {
      이 자리에는 아무것도 그려지지 않는다(훅 머리말). */
   const goalOutcome = useActiveGoalOutcome(tableRows);
 
-  const { setTickerShares, setTickerWeight, toggleTickerFixed, clearAllFixed, removeIncludedTicker } = useTickerActions();
+  const { setTickerShares, setTickerWeight, toggleTickerFixed, clearAllFixed, removeIncludedTicker, openTickerModal } =
+    useTickerActions();
   /*
    * 비중 배분을 "몇 주 · 얼마 · 월 얼마"로 되읽은 것. 저장되는 값은 여전히 (초기 투자금, 비중) 한 쌍이고
    * 이건 그 쌍의 다른 표현이라, 두 입력(슬라이더·수량)이 같은 상태를 가리킨다.
@@ -372,6 +375,11 @@ function MainRightPanelComponent({ configDrawerId }: MainRightPanelProps) {
    */
   const boardPresetId = appliedPrefillPresetId ?? appliedPresetId;
 
+  /* 하단 요약 바(1단 + 결과 있음)가 서 있는 동안 그 높이를 문서에 알린다 — 공용 "맨 위로" 버튼이 바 위로 비켜 선다. */
+  const isSummaryBarShown = Boolean(simulation) && !isSplitLayout;
+  const summaryBarHostRef = useRef<HTMLDivElement>(null);
+  usePublishBottomBarHeight(summaryBarHostRef, isSummaryBarShown);
+
   useResultViewAnalytics({
     simulation,
     includedTickerCount: includedProfiles.length,
@@ -470,7 +478,7 @@ function MainRightPanelComponent({ configDrawerId }: MainRightPanelProps) {
                   <SettingsEntryButton
                     variant="inline"
                     drawerId={configDrawerId}
-                    isOpen={isConfigDrawerOpen}
+                    isOpen={settingsVisible}
                     onOpen={openConfigDrawer}
                   />
                 }
@@ -574,7 +582,15 @@ function MainRightPanelComponent({ configDrawerId }: MainRightPanelProps) {
         ) : (
           <MainResultGrid
             emptyState={
-              <PortfolioPresetBoard isPortfolioEmpty={includedProfiles.length === 0} onPresetSelect={requestApply} />
+              <PortfolioPresetBoard
+                isPortfolioEmpty={includedProfiles.length === 0}
+                onPresetSelect={requestApply}
+                /* 빈 상태 3단계 빠른 시작의 ②·③ 행동(2026-12-14 개편). ③은 PC 에서 왼쪽 패널 안내 문구로 바뀐다. */
+                onAddTicker={openTickerModal}
+                onOpenSettings={openConfigDrawer}
+                isSplitLayout={isSplitLayout}
+                settingsTargetId={configDrawerId}
+              />
             }
           />
         )}
@@ -596,6 +612,54 @@ function MainRightPanelComponent({ configDrawerId }: MainRightPanelProps) {
           onPresetSelect={requestApply}
         />
       ) : null}
+
+      {/*
+        🔴 모바일·태블릿(980px 이하) 하단 고정 요약 바(2026-12-14 개편 — docs/redesign/BRIEF.md §1-2).
+        결과의 **대표 숫자 하나**(N년 뒤 월 배당)와 "조건 바꾸기"를 엄지 자리에 둔다 — 조건을 바꾸고 닫으면
+        이 숫자가 곧바로 따라온다. 하단 탭바 **위**에 스스로 선다(StickySummaryBar 가 bottomNavHeight 를 더한다).
+        - `document.body` 끝에 포털한다: 바가 가리는 만큼 본문을 밀어 주는 자리지킴이가 **페이지 맨 끝**(푸터 아래)
+          에 서야 마지막 줄이 바 밑에 깔리지 않는다. 이 패널 안에 두면 자리지킴이가 푸터보다 위에 선다.
+        - PC 는 결과와 조건이 나란히 보이므로 그리지 않는다. 폭 판정은 부모의 JS 판정(`isSplitLayout`)을 따른다 —
+          CSS 만으로 숨기면 테스트 환경에서 이 바를 볼 수 없다(그래서 visibility 는 'always').
+        - 결과가 없을 때(빈 상태·입력 오류)는 그리지 않는다. 그때 조건 진입점은 히어로의 "투자 설정"이다.
+      */}
+      {simulation && isSummaryBarShown && modalRoot
+        ? createPortal(
+            /* 높이 실측용 껍데기 — display: contents 라 배치에 끼어들지 않는다. */
+            <div ref={summaryBarHostRef} style={{ display: 'contents' }}>
+            <StickySummaryBar
+              visibility="always"
+              ariaLabel={SIMULATOR_COPY.summaryBar.ariaLabel}
+              label={SIMULATOR_COPY.summaryBar.label(values.durationYears)}
+              value={formatResultAmount(
+                showQuickEstimate
+                  ? simulation.quickEstimate.monthlyDividendApprox
+                  : simulation.summary.finalMonthlyAverageDividend,
+                true
+              )}
+              hint={SIMULATOR_COPY.summaryBar.hint(
+                formatResultAmount(
+                  showQuickEstimate ? simulation.quickEstimate.endValue : simulation.summary.finalAssetValue,
+                  true
+                )
+              )}
+              action={
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="sm"
+                  aria-controls={configDrawerId}
+                  aria-expanded={settingsVisible}
+                  onClick={openConfigDrawer}
+                >
+                  {SIMULATOR_COPY.summaryBar.action}
+                </Button>
+              }
+            />
+            </div>,
+            modalRoot
+          )
+        : null}
 
       {pendingPreset && modalRoot ? (
         <PresetApplyModal

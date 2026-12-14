@@ -26,7 +26,7 @@ export const FiltersPanel = styled.div`
   flex-direction: column;
   gap: ${space[3]};
   padding: ${space[3]} ${space[4]};
-  border: 1px solid ${color.border};
+  /* 카드 안 부속 면 — 테두리 없이 면 차이로(2026-12-14 개편). */
   border-radius: ${radius.lg};
   background: ${color.surfaceSunken};
   min-width: 0;

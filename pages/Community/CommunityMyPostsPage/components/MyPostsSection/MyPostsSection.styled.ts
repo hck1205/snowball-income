@@ -2,9 +2,9 @@ import { keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 import {
-  DATA_RADIUS,
   PICK,
   PICK_RADIUS,
+  cardElevation,
   color,
   font,
   media,
@@ -89,10 +89,8 @@ export const FilterCount = styled.span`
 export const Section = styled.section`
   display: grid;
   gap: ${space[4]};
-  padding: clamp(${space[4]}, 2.2vw, ${space[6]});
-  border-radius: ${DATA_RADIUS};
-  border: 1px solid ${color.border};
-  background: ${color.surface};
+  /* 2026-12-14 개편: 목록을 감싸던 테두리 상자를 걷었다 — 글 하나하나가 카드라 그것을 또 카드에 담으면
+     카드 안 카드가 된다(BRIEF 원칙 5). 머리·안내·목록이 캔버스 위에 바로 선다. */
   min-width: 0;
 `;
 
@@ -147,8 +145,7 @@ export const ItemLink = styled(Link, {
   padding: ${PICK.pad};
   padding-left: calc(${PICK.pad} + 4px);
   border-radius: ${PICK_RADIUS};
-  border: 1px solid ${color.border};
-  background: ${color.surface};
+  ${cardElevation('base')}
   color: inherit;
   text-decoration: none;
   overflow: hidden;
@@ -197,10 +194,9 @@ export const KindChip = styled.span`
   gap: 4px;
   padding: 2px ${space[2]};
   border-radius: ${radius.pill};
-  border: 1px solid ${color.border};
   background: ${color.surfaceSunken};
   color: ${color.textSecondary};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.semibold};
   white-space: nowrap;
 `;
@@ -215,10 +211,10 @@ export const VisibilityBadge = styled.span<{ isPublic: boolean }>`
   gap: 4px;
   padding: 2px ${space[2]};
   border-radius: ${radius.pill};
-  background: ${({ isPublic }) => (isPublic ? color.accentAltSubtle : color.surface)};
-  border: 1px solid ${({ isPublic }) => (isPublic ? color.accentAltBorder : color.borderStrong)};
+  background: ${({ isPublic }) =>
+    isPublic ? `color-mix(in srgb, ${color.accentAlt} 14%, transparent)` : color.surfaceSunken};
   color: ${({ isPublic }) => (isPublic ? color.accentAltText : color.textSecondary)};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
   white-space: nowrap;
 `;
@@ -234,7 +230,6 @@ export const ItemTitle = styled.strong`
   overflow: hidden;
   min-width: 0;
   color: ${color.text};
-  font-family: ${font.display};
   font-size: ${pickTitleFontSize};
   font-weight: ${font.weight.bold};
   line-height: ${font.leading.tight};
@@ -311,8 +306,7 @@ export const SkeletonCard = styled.div`
   padding: ${PICK.pad};
   padding-left: calc(${PICK.pad} + 4px);
   border-radius: ${PICK_RADIUS};
-  border: 1px solid ${color.border};
-  background: ${color.surface};
+  ${cardElevation('base')}
   animation: ${pulse} 1.4s ${motion.ease} infinite;
 
   @media (prefers-reduced-motion: reduce) {
@@ -354,8 +348,8 @@ export const EmptyRoot = styled.div`
   padding: clamp(${space[8]}, 7vw, ${space[16]}) ${space[5]};
   text-align: center;
   border-radius: ${PICK_RADIUS};
-  border: 1px dashed ${color.borderStrong};
-  background: ${color.surfaceMuted};
+  /* 2026-12-14: 점선 상자 대신 들어간 면(목록 카드 안이라 카드 안 카드 금지). */
+  background: ${color.surfaceSunken};
 `;
 
 /**
@@ -372,7 +366,6 @@ export const EmptyGlyph = styled.span`
 export const EmptyTitle = styled.p`
   margin: 0;
   color: ${color.text};
-  font-family: ${font.display};
   font-size: ${font.size['2xl']};
   font-weight: ${font.weight.bold};
   letter-spacing: -0.02em;

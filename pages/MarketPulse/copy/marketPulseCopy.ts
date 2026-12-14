@@ -64,6 +64,17 @@ export const MARKET_PULSE_COPY = {
     breadth: '오름세가 시장 전체에 퍼져 있는지'
   },
 
+  /**
+   * 맨 위 구간 요약(2026-12-14 개편) — 받은 지표를 네 구간별로 **센 수**만 보여 준다.
+   * ⚠ 종합 점수나 결론을 만들지 않는다. 세기만 하고, 읽는 법은 아래 범례가 말한다.
+   */
+  zoneSummary: {
+    title: '지금 지표 구간',
+    description: (total: number) => `받은 지표 ${total}개를 각자의 과거와 견준 결과입니다.`,
+    unit: '개',
+    legendLink: '구간 읽는 법 보기'
+  },
+
   /** 구간 뜻풀이 — 범례에 쓴다. */
   zoneLegendTitle: '구간 읽는 법',
   zoneLegendBody:

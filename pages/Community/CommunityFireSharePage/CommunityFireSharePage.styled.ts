@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { DATA_RADIUS, cardElevation, color, font, media, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, CONTROL_HEIGHT, cardElevation, color, fieldSurface, font, media, radius, space } from '@/shared/styles';
 
 /* --------------------------------------------------------------------------
  * 링크 공유 화면 — **주소 한 칸에서 시작한다.**
@@ -9,11 +9,39 @@ import { DATA_RADIUS, cardElevation, color, font, media, radius, space } from '@
  * 다른 행동을 부른다.
  * -------------------------------------------------------------------------- */
 
+/** 화면 이름 — 페이지 제목 24px(넓은 화면 28px), 본문 서체 800(BRIEF §2). 맨 h1 이 브라우저 기본값으로 그려지던 자리다. */
+export const PageHeading = styled.h1`
+  margin: ${space[2]} 0 0;
+  color: ${color.text};
+  font-size: ${font.size['3xl']};
+  font-weight: ${font.weight.extrabold};
+  line-height: ${font.leading.tight};
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+
+  ${media.up('headerStack')} {
+    font-size: ${font.size['4xl']};
+  }
+`;
+
+export const PageLead = styled.p`
+  margin: ${space[2]} 0 0;
+  max-width: 60ch;
+  color: ${color.textSecondary};
+  font-size: ${font.size.base};
+  line-height: ${font.leading.relaxed};
+  word-break: keep-all;
+`;
+
 export const Form = styled.form`
   display: grid;
   gap: ${space[5]};
   max-width: 720px;
   margin-top: ${space[5]};
+  /* 2026-12-14 개편: 캔버스 위에 맨 입력칸이 흩어져 있던 것을 한 장의 흰 카드로 묶는다(카드가 위계다). */
+  ${cardElevation('base')}
+  border-radius: ${CARD_RADIUS};
+  padding: clamp(${space[5]}, 3vw, ${space[8]});
 `;
 
 export const Field = styled.label`
@@ -38,29 +66,23 @@ export const UrlRow = styled.div`
   }
 `;
 
+/* 2026-12-14 개편: 흰 면 + 테두리 입력칸 → 공용 채움형 면(fieldSurface). 값 16px, 한 줄 입력은 48px. */
 const inputSurface = `
   width: 100%;
-  padding: ${space[3]};
-  border: 1px solid ${color.border};
-  border-radius: ${radius.md};
-  background: ${color.surface};
-  color: ${color.text};
+  min-width: 0;
+  padding: ${space[3]} ${space[4]};
+  ${fieldSurface}
   font-family: inherit;
-  font-size: ${font.size.sm};
+  font-size: ${font.size.base};
 
   &::placeholder {
     color: ${color.textMuted};
-  }
-
-  &:focus-visible {
-    outline: 2px solid ${color.focusRing};
-    outline-offset: 1px;
-    border-color: ${color.brandBorder};
   }
 `;
 
 export const TextInput = styled.input`
   ${inputSurface}
+  min-height: ${CONTROL_HEIGHT.lg};
 `;
 
 export const TextArea = styled.textarea`
@@ -99,9 +121,10 @@ export const Preview = styled.div`
   grid-template-columns: 132px minmax(0, 1fr);
   gap: ${space[4]};
   padding: ${space[4]};
-  border-radius: ${DATA_RADIUS};
+  border-radius: ${radius.lg};
   overflow: hidden;
-  ${cardElevation('base')}
+  /* 폼 카드 안이라 카드 안 카드 금지 — 들어간 면으로 가른다. */
+  background: ${color.surfaceSunken};
 
   ${media.down('mobileWide')} {
     grid-template-columns: minmax(0, 1fr);
@@ -125,7 +148,7 @@ export const PreviewBody = styled.div`
 
 export const PreviewSource = styled.span`
   color: ${color.textMuted};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
 `;
 

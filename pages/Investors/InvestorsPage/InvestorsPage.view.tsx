@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
-import { AlertTriangle, Users } from 'lucide-react';
-import { BrandGlyph, PageFooter, PageHero, TickerSelectorBar } from '@/components/common';
+import { AlertTriangle, UserRound, Users, UsersRound } from 'lucide-react';
+import { BrandGlyph, IconTile, PageFooter, PageHero, SectionHeader, TickerSelectorBar } from '@/components/common';
 import { useCompareSelection } from '@/pages/Ticker/hooks';
 import { assignSeries } from '@/shared/lib/tickerSeries';
 import { CHART_SERIES_VARS, ICON } from '@/shared/styles';
@@ -31,11 +31,8 @@ import {
   LimitsLede,
   LimitsList,
   PersonsSection,
+  SectionHeadRow,
   ReadFirstBand,
-  SectionHead,
-  SectionHeading,
-  SectionSubtitle,
-  SectionTitle,
   Stack
 } from './styled';
 
@@ -145,13 +142,18 @@ export default function InvestorsView({ viewModel }: InvestorsViewProps) {
             먼저 보는 것이 이 화면의 첫 질문이고, 그 답에서 인물 카드로 건너뛸 수 있어야 한다.
           */}
           <ConsensusSection aria-labelledby="investor-aggregate">
-            <SectionHead>
-              <SectionHeading $axis="accentAlt">
-                <SectionTitle id="investor-aggregate">{copy.aggregate.title}</SectionTitle>
-                {/* 🔴 "주식만 세었다"는 사실을 제목 바로 밑에 둔다 — 각주로 내리면 아무도 안 읽는다. */}
-                <SectionSubtitle>{copy.aggregate.subtitle}</SectionSubtitle>
-              </SectionHeading>
-
+            <SectionHeadRow>
+              {/* 🔴 "주식만 세었다"는 사실을 제목 바로 밑(설명 줄)에 둔다 — 각주로 내리면 아무도 안 읽는다. */}
+              <SectionHeader
+                title={copy.aggregate.title}
+                titleId="investor-aggregate"
+                description={copy.aggregate.subtitle}
+                icon={
+                  <IconTile tone="accentAlt" size="sm">
+                    <UsersRound size={ICON.sm} strokeWidth={ICON.stroke} />
+                  </IconTile>
+                }
+              />
               {/* 두 기준은 **다른 이야기**를 한다 — 하나를 다른 하나의 근사로 읽지 않게 이름을 그대로 쓴다. */}
               <AggregateToggle role="group" aria-label={copy.aggregate.sortLabel}>
                 <AggregateToggleButton
@@ -171,7 +173,7 @@ export default function InvestorsView({ viewModel }: InvestorsViewProps) {
                   {copy.aggregate.sortValue}
                 </AggregateToggleButton>
               </AggregateToggle>
-            </SectionHead>
+            </SectionHeadRow>
 
             <ConsensusBoard
               rows={aggregated}
@@ -182,12 +184,16 @@ export default function InvestorsView({ viewModel }: InvestorsViewProps) {
           </ConsensusSection>
 
           <PersonsSection aria-labelledby="investor-persons">
-            <SectionHead>
-              <SectionHeading $axis="brand">
-                <SectionTitle id="investor-persons">{copy.persons.title}</SectionTitle>
-                <SectionSubtitle>{copy.persons.subtitle}</SectionSubtitle>
-              </SectionHeading>
-            </SectionHead>
+            <SectionHeader
+              title={copy.persons.title}
+              titleId="investor-persons"
+              description={copy.persons.subtitle}
+              icon={
+                <IconTile tone="brand" size="sm">
+                  <UserRound size={ICON.sm} strokeWidth={ICON.stroke} />
+                </IconTile>
+              }
+            />
 
             <CardGrid>
               {viewModel.cards.map((card, index) => (

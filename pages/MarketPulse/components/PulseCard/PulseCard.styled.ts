@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { color, font, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, cardElevation, color, font, radius, space } from '@/shared/styles';
 import type { ZoneVisual } from '../../utils';
 
 /**
@@ -35,13 +35,19 @@ export const PulseItem = styled.div`
   min-width: 0;
 `;
 
+/**
+ * 2026-12-14 개편: 테두리 카드 → 본문 카드 면(cardElevation). 구간을 말하던 테두리 굵기(`$weight` 2)는
+ * **아주 옅은 구간색 면**으로 옮겼다 — 주의·경계 카드만 흰 면에 구간색 5% 를 섞는다.
+ * 🔴 구간의 정본은 여전히 제목 옆 배지의 **글자**다(색 단독 채널 금지).
+ */
 export const CardRoot = styled.article<{ $tone: ZoneVisual['tone']; $weight: number }>`
+  ${cardElevation('base')};
   display: grid;
-  gap: ${space[2]};
-  padding: ${space[4]};
-  border: ${(props) => props.$weight}px solid ${(props) => toneBorder(props.$tone)};
-  border-radius: ${radius.lg};
-  background: ${color.surface};
+  gap: ${space[3]};
+  padding: clamp(${space[4]}, 2.4vw, ${space[6]});
+  border-radius: ${CARD_RADIUS};
+  ${(props) =>
+    props.$weight > 1 ? `background: color-mix(in srgb, ${toneBorder(props.$tone)} 5%, ${color.surface});` : ''}
   min-width: 0;
 `;
 
@@ -52,21 +58,22 @@ export const CardHead = styled.header`
   gap: ${space[2]};
 `;
 
+/** 카드 제목 17px(BRIEF 위계) — 종전 14px 보조색은 숫자보다 한참 약해 무슨 카드인지 늦게 읽혔다. */
 export const CardLabel = styled.h3`
   margin: 0;
-  font-size: ${font.size.sm};
-  font-weight: ${font.weight.semibold};
-  color: ${color.textSecondary};
+  font-size: ${font.size.lg};
+  font-weight: ${font.weight.bold};
+  color: ${color.text};
 `;
 
 /** 🔴 구간을 **글자로** 말한다 — 색은 거들 뿐이다(색 단독 채널 금지). */
 export const ZoneTag = styled.span<{ $tone: ZoneVisual['tone'] }>`
   flex: none;
-  padding: 2px ${space[2]};
+  padding: 2px ${space[3]};
   border: 1px solid ${(props) => toneBorder(props.$tone)};
   border-radius: ${radius.pill};
   background: ${(props) => toneSurface(props.$tone)};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
   color: ${color.text};
   white-space: nowrap;
@@ -91,13 +98,13 @@ export const CardValue = styled.strong`
 
 export const CardNote = styled.p`
   margin: 0;
-  font-size: ${font.size.xs};
+  font-size: ${font.size.sm};
   color: ${color.textSecondary};
 `;
 
 export const CardMeaning = styled.p`
   margin: 0;
-  font-size: ${font.size.xs};
+  font-size: ${font.size.sm};
   color: ${color.textMuted};
   line-height: 1.6;
 `;
@@ -107,7 +114,7 @@ export const CardFoot = styled.footer`
   display: flex;
   flex-wrap: wrap;
   gap: ${space[1]} ${space[3]};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   color: ${color.textMuted};
 `;
 
@@ -130,10 +137,13 @@ export const ChartSlot = styled.div<{ $height: number }>`
  *   그 삼각형이 "펼칠 수 있다"를 말하는 가장 익숙한 신호이고, 열림/닫힘에 따라 자동으로 돈다.
  */
 export const ExplainDetails = styled.details`
-  padding: ${space[3]} ${space[4]};
-  border: 1px solid ${color.border};
-  border-radius: ${radius.lg};
-  background: ${color.surfaceMuted};
+  padding: 0 ${space[4]};
+  border-radius: ${radius.md};
+  background: ${color.surfaceSunken};
+
+  &[open] {
+    padding-bottom: ${space[3]};
+  }
 `;
 
 /**
@@ -157,7 +167,7 @@ export const CompareItem = styled.div`
 `;
 
 export const CompareLabel = styled.span`
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   color: ${color.textMuted};
 `;
 
@@ -169,9 +179,12 @@ export const CompareValue = styled.strong`
   font-variant-numeric: tabular-nums;
 `;
 
+/** 접힌 줄 자체가 누를 곳이다 — 위아래 여백 12px + 줄높이 24px = 터치 타깃 48px. 기본 삼각형은 그대로 둔다. */
 export const ExplainSummary = styled.summary`
+  padding-block: ${space[3]};
+  line-height: 24px;
   cursor: pointer;
-  font-size: ${font.size.xs};
+  font-size: ${font.size.sm};
   font-weight: ${font.weight.semibold};
   color: ${color.accentText};
   list-style-position: inside;
@@ -186,7 +199,7 @@ export const ExplainSummary = styled.summary`
 export const ExplainBody = styled.dl`
   display: grid;
   gap: ${space[3]};
-  margin: ${space[3]} 0 0;
+  margin: ${space[1]} 0 0;
 `;
 
 export const ExplainRow = styled.div`
@@ -195,14 +208,14 @@ export const ExplainRow = styled.div`
 
   p {
     margin: 0;
-    font-size: ${font.size.xs};
+    font-size: ${font.size.sm};
     line-height: 1.7;
     color: ${color.textSecondary};
   }
 `;
 
 export const ExplainTerm = styled.dt`
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
   letter-spacing: 0.02em;
   color: ${color.textMuted};

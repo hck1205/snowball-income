@@ -1,6 +1,6 @@
 import { BOARD_FILTER_CATEGORY_IDS, COMMUNITY_COPY } from '@/shared/constants/community';
 import type { BoardCategoryFilterProps } from './BoardCategoryFilter.types';
-import { FilterChip, FilterRow } from './BoardCategoryFilter.styled';
+import { FilterChip, FilterDot, FilterRow, FilterScroller } from './BoardCategoryFilter.styled';
 
 const b = COMMUNITY_COPY.board;
 
@@ -24,24 +24,29 @@ export function BoardCategoryFilter({ categories, onToggle, onSelectAll }: Board
   const isAll = categories.length === 0;
 
   return (
-    <FilterRow role="group" aria-label={b.categoryFilterLabel}>
-      <FilterChip type="button" $selected={isAll} aria-pressed={isAll} onClick={onSelectAll}>
-        {b.categoryAll}
-      </FilterChip>
-      {BOARD_FILTER_CATEGORY_IDS.map((id) => {
-        const selected = categories.includes(id);
-        return (
-          <FilterChip
-            key={id}
-            type="button"
-            $selected={selected}
-            aria-pressed={selected}
-            onClick={() => onToggle(id)}
-          >
-            {COMMUNITY_COPY.write.categoryLabels[id]}
-          </FilterChip>
-        );
-      })}
-    </FilterRow>
+    /* 좁은 폭에서는 칩이 두 줄로 접히지 않고 한 줄로 가로 스크롤된다(목록 시작선이 내려가지 않게). */
+    <FilterScroller>
+      <FilterRow role="group" aria-label={b.categoryFilterLabel}>
+        <FilterChip type="button" $selected={isAll} aria-pressed={isAll} onClick={onSelectAll}>
+          {b.categoryAll}
+        </FilterChip>
+        {BOARD_FILTER_CATEGORY_IDS.map((id) => {
+          const selected = categories.includes(id);
+          return (
+            <FilterChip
+              key={id}
+              type="button"
+              $selected={selected}
+              aria-pressed={selected}
+              onClick={() => onToggle(id)}
+            >
+              {/* 분류 색 점 — 목록 행 배지와 같은 색(CategoryTone). 장식이라 낱말이 이름을 진다. */}
+              <FilterDot $category={id} aria-hidden="true" />
+              {COMMUNITY_COPY.write.categoryLabels[id]}
+            </FilterChip>
+          );
+        })}
+      </FilterRow>
+    </FilterScroller>
   );
 }

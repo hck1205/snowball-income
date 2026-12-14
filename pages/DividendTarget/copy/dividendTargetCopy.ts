@@ -118,6 +118,12 @@ export const DIVIDEND_TARGET_COPY = {
     ],
     notAdvice: '투자 권유가 아닙니다. 배당은 줄거나 멈출 수 있고, 원금은 보장되지 않습니다.'
   },
+  /** 2026-12-14 개편 — 모바일 하단 고정 요약 바(고른 종목의 필요 원금 + 금액 바꾸기). */
+  summaryBar: {
+    ariaLabel: '필요 원금 요약',
+    label: (ticker: string, monthly: string) => `${ticker}로 세후 월 ${monthly}`,
+    action: '금액 바꾸기'
+  },
   finalCta: {
     title: '한 번에 다 모을 필요는 없습니다',
     body: '매달 조금씩 넣고 배당을 다시 투자하면 언제 목표에 닿는지, 시뮬레이터가 연도별로 계산해 드립니다.',

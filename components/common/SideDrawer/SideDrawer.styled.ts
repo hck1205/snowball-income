@@ -42,10 +42,10 @@ import type { SideDrawerBodyLayout, SideDrawerDimScope, SideDrawerSide } from '.
  */
 const stackedEnter = (side: SideDrawerSide) => keyframes`
   from {
-    transform: translateX(${side === 'left' ? '-100%' : '100%'});
+    transform: var(--sb-drawer-closed, translateX(${side === 'left' ? '-100%' : '100%'}));
   }
   to {
-    transform: translateX(0);
+    transform: none;
   }
 `;
 
@@ -128,11 +128,15 @@ export const SideDrawerPanel = styled.aside<{
   width: ${({ $width }) => $width};
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  background: ${color.surface};
-  ${({ $side }) =>
-    $side === 'left' ? `border-right: 1px solid ${color.border};` : `border-left: 1px solid ${color.border};`}
+  background: ${color.surfaceRaised};
   box-shadow: ${shadow.e3};
-  transform: translateX(${({ $open, $side }) => ($open ? '0' : $side === 'left' ? '-100%' : '100%')});
+  /*
+   * 닫힌 자리는 변수로 둔다 — 넓은 폭은 옆(±100%), 모바일은 아래(100%)다(아래 분기).
+   * 겹친 층의 진입 키프레임(stackedEnter)도 같은 변수를 읽는다.
+   */
+  --sb-drawer-closed: translateX(${({ $side }) => ($side === 'left' ? '-100%' : '100%')});
+  /* 값을 변수로 넘기지 않고 직접 적는다 — 닫힌 자리(화면 밖)가 선언에 그대로 보여야 가드가 읽는다. */
+  transform: ${({ $open, $side }) => ($open ? 'none' : `translateX(${$side === 'left' ? '-100%' : '100%'})`)};
   visibility: ${({ $open }) => ($open ? 'visible' : 'hidden')};
   /*
    * 열기·닫기가 **같은 전환 한 벌**을 공유한다 — 패널이 항상 마운트돼 있어서 닫힘도 애니메이션이다
@@ -151,37 +155,63 @@ export const SideDrawerPanel = styled.aside<{
         `
       : ''}
 
+  /*
+   * 🔴 2026-12-13 개편(docs/redesign/BRIEF.md §1-3): 모바일에서는 **아래에서 올라오는 시트**다.
+   * 엄지가 닿는 자리에서 열리고 닫힌다. 내용만큼만 자라되 화면의 92% 를 넘지 않고(위에 원래 화면이
+   * 조금 보여야 "잠깐 올라온 면"으로 읽힌다), 본문(SideDrawerBody)이 그 안에서 스크롤한다.
+   * 동작·포커스·닫기 규칙은 그대로다 — 바뀐 것은 놓이는 자리와 들어오는 방향뿐이다.
+   */
+  ${media.down('mobileWide')} {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: ${radius.xl} ${radius.xl} 0 0;
+    --sb-drawer-closed: translateY(100%);
+    transform: ${({ $open }) => ($open ? 'none' : 'translateY(100%)')};
+  }
+
   @media (prefers-reduced-motion: reduce) {
     transition: none;
     animation: none;
   }
 `;
 
-/** 상단 그라디언트 한 줄 — 히어로·피커 드로어와 같은 시그니처로 "같은 제품의 표면"임을 잇는다. */
+/** 드로어 머리 — 제목과 닫기 버튼. (구 상단 그라디언트 한 줄·색 면은 2026-12-13 개편에서 걷었다.) */
 export const SideDrawerHead = styled.header`
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: ${space[3]};
-  padding: ${space[4]} ${space[4]} ${space[3]};
-  border-bottom: 1px solid ${color.border};
-  background: ${color.brandSubtle};
+  padding: ${space[5]} ${space[5]} ${space[3]};
+  /* 2026-12-13 개편: 머리의 색 면·상단 리본·밑줄을 걷었다 — 제목과 닫기 버튼만 남는다. */
 
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
-    background: ${color.gradientAurora};
+  /* 시트(모바일)의 손잡이 — 장식 표시다. 끌어서 닫는 동작은 없다(닫기는 버튼·딤·Escape). */
+  ${media.down('mobileWide')} {
+    padding-top: ${space[6]};
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: ${space[2]};
+      left: 50%;
+      width: 40px;
+      height: 4px;
+      margin-left: -20px;
+      border-radius: ${radius.pill};
+      background: ${color.border};
+    }
   }
 `;
 
 export const SideDrawerTitle = styled.h2`
   margin: 0;
   min-width: 0;
-  font-family: ${font.display};
-  font-size: ${font.size.lg};
+  font-family: ${font.sans};
+  font-size: ${font.size['2xl']};
   font-weight: ${font.weight.extrabold};
   letter-spacing: -0.02em;
   color: ${color.text};
@@ -207,11 +237,11 @@ export const SideDrawerCloseButton = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border: 0;
-  border-radius: ${radius.sm};
-  background: none;
+  border-radius: ${radius.pill};
+  background: ${color.surfaceSunken};
   color: ${color.textSecondary};
   cursor: pointer;
   transition: color ${motion.fast} ${motion.ease};
@@ -221,7 +251,7 @@ export const SideDrawerCloseButton = styled.button`
    * align-items: center 인데도 X 가 제목 한가운데보다 2.0px 아래에 앉아 있었다(2026-07-30 실측).
    * 보정 기준은 X 자신이 아니라 **제목 글자 크기**다.
    */
-  ${iconOpticalAlign('display', font.size.lg)}
+  ${iconOpticalAlign('sans', font.size['2xl'])}
 
   ${hitAreaWithin(space[3])}
 
@@ -262,7 +292,7 @@ export const SideDrawerBody = styled.div<{ $layout: SideDrawerBodyLayout }>`
   ${subtleScrollbar}
   min-height: 0;
   gap: ${space[4]};
-  padding: ${space[4]};
+  padding: ${space[2]} ${space[5]} ${space[5]};
   padding-bottom: calc(${space[5]} + env(safe-area-inset-bottom, 0px));
 
   ${({ $layout }) =>

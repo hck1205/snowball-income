@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { DATA_RADIUS, color, font, media, pageHueMix, radius, space, surface } from '@/shared/styles';
+import { DATA_RADIUS, cardElevation, color, font, media, pageHueMix, radius, space, surface } from '@/shared/styles';
 import { VERDICT_PAD } from './constants';
 
 /* ── 결론 블록 (지급월 커버리지) ───────────────────────────────────────────── */
@@ -14,10 +14,10 @@ export const Verdict = styled.section`
   position: relative;
   overflow: hidden;
   ${surface(DATA_RADIUS, VERDICT_PAD)}
+  /* 2026-12-14 개편: 이 화면의 주역 카드라 raised(테두리 없이 그림자로 뜬다) — 화면당 하나. */
+  ${cardElevation('raised')}
   display: grid;
   gap: ${space[4]};
-  border: 1px solid ${color.border};
-  background: ${color.surfaceSunken};
   min-width: 0;
 
   &::before {
@@ -55,9 +55,9 @@ export const VerdictLede = styled.div`
 export const VerdictEyebrow = styled.h2`
   margin: 0;
   color: ${color.textMuted};
-  font-size: ${font.size['2xs']};
-  font-weight: ${font.weight.semibold};
-  letter-spacing: 0.12em;
+  font-size: ${font.size.sm};
+  font-weight: ${font.weight.bold};
+  letter-spacing: 0.02em;
 `;
 
 /**
@@ -129,7 +129,7 @@ export const MonthCol = styled.li<{ $paid: boolean }>`
   padding: ${space[2]} 2px;
   border: 1px ${({ $paid }) => ($paid ? 'solid' : 'dashed')} ${color.border};
   border-radius: ${radius.sm};
-  background: ${({ $paid }) => ($paid ? color.surface : 'transparent')};
+  background: ${({ $paid }) => ($paid ? color.surfaceMuted : 'transparent')};
   min-width: 0;
 `;
 

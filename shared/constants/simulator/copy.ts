@@ -39,6 +39,41 @@ export const SIMULATOR_COPY = {
   heroTitle: '배당 시뮬레이터',
   heroLede: '포트폴리오와 투자 조건을 넣으면 장기 배당 현금흐름을 계산합니다.',
   /**
+   * PC 2단의 왼쪽 조건 패널(2026-12-14 개편). 드로어 제목(`settingsTitle` "투자 설정")을 그대로 쓰지 않는 이유:
+   * 패널 안 첫 카드들 중 하나가 이미 "투자 설정" 카드라 같은 말이 위아래로 두 번 선다.
+   */
+  settingsAsideTitle: '내 투자 조건',
+  settingsAsideLede: '바꾸면 결과가 바로 다시 계산됩니다.',
+  /**
+   * 모바일·태블릿(980px 이하) 하단 고정 요약 바. 결과의 **대표 숫자 하나**와 조건을 여는 행동을 엄지 자리에 둔다.
+   * 숫자는 이 화면이 답하는 질문("N년 뒤 월 배당이 얼마?")의 답이다.
+   */
+  summaryBar: {
+    ariaLabel: '계산 결과 요약',
+    label: (years: number): string => `${years}년 뒤 월 배당`,
+    hint: (finalAsset: string): string => `최종 자산 ${finalAsset}`,
+    action: '조건 바꾸기'
+  },
+  /**
+   * 빈 상태(처음 온 사람)의 3단계 빠른 시작. 긴 프리셋 목록 대신 "무엇을 하면 결과가 나오는지"를 먼저 말한다.
+   * 단계 3의 문구는 폭에 따라 갈린다 — PC 는 조건 패널이 왼쪽에 이미 있고, 모바일은 버튼으로 연다.
+   */
+  quickStart: {
+    ariaLabel: '빠른 시작 3단계',
+    pickTitle: '추천 포트폴리오 고르기',
+    pickBody: '아래에서 하나를 고르면 종목·비중·조건이 한 번에 채워집니다.',
+    addTitle: '또는 종목 직접 추가',
+    addBody: 'SCHD 같은 종목을 골라 내 구성으로 시작합니다.',
+    addAction: '종목 직접 추가',
+    conditionTitle: '조건은 언제든 바꾸기',
+    conditionBodySplit: '내 투자 조건 패널에서 월 투자금·기간을 바꾸면 결과가 바로 따라옵니다.',
+    conditionBodyCompact: '월 투자금·기간·목표는 투자 설정에서 언제든 바꿉니다.',
+    conditionAction: '투자 조건 열기',
+    featuredLead: '추천 포트폴리오',
+    showAll: (count: number): string => `전체 보기 (${count}개)`,
+    collapse: '대표만 보기'
+  },
+  /**
    * 환율 민감도 안내 (2026-08-14 신설).
    *
    * 🔴 **환율을 입력받지 않는 대신 성질을 말한다.** 엔진은 가격 단위에 척도 불변이라 환율 하나를

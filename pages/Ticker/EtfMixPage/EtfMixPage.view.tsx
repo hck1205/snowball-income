@@ -1,12 +1,21 @@
 import { Layers } from 'lucide-react';
-import { PageFooter, PageHero } from '@/components/common';
+import { Button, PageFooter, PageHero, StickySummaryBar } from '@/components/common';
 import { assignSeries } from '@/shared/lib/tickerSeries';
 import { ETF_MIX_COPY } from '../copy';
+import { formatPercent } from '../utils';
 import { OverlapBasket, OverlapMatrix, OverlapPicker, OverlapSimulate, OverlapStocks, OverlapVerdict } from './components';
 import { PickerColumn, ResultColumn, Stack, Workbench } from './styled';
 import type { EtfMixViewProps } from './EtfMixPage.types';
 
 const copy = ETF_MIX_COPY;
+
+/** 결과 칸 id — 하단 요약 바의 "결과 보기"가 스크롤할 목적지. */
+const RESULT_ID = 'etf-mix-result';
+
+const scrollToResult = () => {
+  const target = document.getElementById(RESULT_ID);
+  if (target && typeof target.scrollIntoView === 'function') target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
 
 /**
  * `/ticker/overlap` 의 뷰 — 섹션을 **배치만** 한다. 각 섹션의 그림은 `components/` 에 있다.
@@ -72,7 +81,7 @@ export default function EtfMixView({
             onRemove={onRemove}
           />
         </PickerColumn>
-        <ResultColumn>
+        <ResultColumn id={RESULT_ID}>
           <OverlapBasket
             slots={slots}
             seriesOf={seriesOf}
@@ -102,6 +111,22 @@ export default function EtfMixView({
           copy.footnote.truncated,
           copy.footnote.disclaimer
         ]}
+      />
+
+      {/*
+        좁은 폭(980px 이하)에서는 고르기가 위, 결과가 아래라 담는 동안 중복률이 화면 밖에 있다.
+        결론 카드와 **같은 값**(analysis.overlapRate)을 바에 올려 담을 때마다 바로 보이게 한다. PC 는 2단이라 그리지 않는다.
+      */}
+      <StickySummaryBar
+        ariaLabel={copy.summaryBar.ariaLabel}
+        label={copy.verdict.eyebrow}
+        value={`${formatPercent(analysis.overlapRate)}${copy.verdict.unit}`}
+        hint={`${copy.basket.title} ${copy.basket.count(slots.length)}`}
+        action={
+          <Button variant="primary" size="sm" onClick={scrollToResult}>
+            {copy.summaryBar.action}
+          </Button>
+        }
       />
     </Stack>
   );

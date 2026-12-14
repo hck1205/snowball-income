@@ -36,33 +36,33 @@ export const ValueReadout = styled.span`
 /** 썸이 트랙 밖으로 넘치지 않도록 여백을 준 상호작용 영역(터치 타깃 확보). */
 export const TrackArea = styled.div`
   position: relative;
-  height: 28px;
+  height: 36px;
   display: flex;
   align-items: center;
-  padding: 0 9px;
+  padding: 0 12px;
   touch-action: none;
 `;
 
 /** 회색 베이스 레일. */
 export const Track = styled.div`
   position: absolute;
-  left: 9px;
-  right: 9px;
-  height: 4px;
+  left: 12px;
+  right: 12px;
+  height: 6px;
   border-radius: ${radius.pill};
-  background: ${color.borderStrong};
+  background: ${color.progressTrack};
 `;
 
 /** 두 썸 사이 채움. left/right 를 비율로 잡아 두 썸 위치를 그대로 반영한다. */
 export const Fill = styled.div<{ ratioLeft: number; ratioRight: number }>`
   position: absolute;
   top: 50%;
-  height: 4px;
+  height: 6px;
   border-radius: ${radius.pill};
   background: ${color.brand};
   transform: translateY(-50%);
-  left: calc(9px + (100% - 18px) * ${({ ratioLeft }) => ratioLeft});
-  right: calc(9px + (100% - 18px) * ${({ ratioRight }) => 1 - ratioRight});
+  left: calc(12px + (100% - 24px) * ${({ ratioLeft }) => ratioLeft});
+  right: calc(12px + (100% - 24px) * ${({ ratioRight }) => 1 - ratioRight});
 `;
 
 /**
@@ -72,15 +72,15 @@ export const Fill = styled.div<{ ratioLeft: number; ratioRight: number }>`
 export const Thumb = styled.button<{ ratio: number; upper: boolean }>`
   position: absolute;
   top: 50%;
-  left: calc(9px + (100% - 18px) * ${({ ratio }) => ratio});
-  width: 18px;
-  height: 18px;
+  left: calc(12px + (100% - 24px) * ${({ ratio }) => ratio});
+  width: 24px;
+  height: 24px;
   margin: 0;
   padding: 0;
   border-radius: ${radius.pill};
   border: 2px solid ${color.brand};
   background: ${color.surface};
-  box-shadow: ${shadow.e1};
+  box-shadow: ${shadow.e2};
   transform: translate(-50%, -50%);
   cursor: grab;
   z-index: ${({ upper }) => (upper ? 2 : 1)};
@@ -113,16 +113,17 @@ export const FieldShell = styled.div`
   display: inline-flex;
   align-items: center;
   gap: ${space[1]};
-  height: 34px;
+  height: 44px;
   padding: 0 ${space[3]};
   border-radius: ${radius.md};
-  border: 1px solid ${color.borderStrong};
-  background: ${color.surface};
+  border: 1px solid ${color.border};
+  background: ${color.surfaceSunken};
   min-width: 0;
   flex: 1 1 0;
   transition: border-color ${motion.fast} ${motion.ease}, box-shadow ${motion.fast} ${motion.ease};
 
   &:focus-within {
+    background: ${color.surface};
     border-color: ${color.focusRing};
     box-shadow: 0 0 0 3px ${color.focusShadow};
   }
@@ -149,7 +150,7 @@ export const NumberInput = styled.input`
   width: 100%;
   color: ${color.text};
   font-family: inherit;
-  font-size: ${font.size.sm};
+  font-size: ${font.size.base};
   ${font.numeric}
 
   &:focus,

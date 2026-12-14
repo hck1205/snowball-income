@@ -24,8 +24,9 @@ const leadPanel = `
   width: 100%;
   padding: clamp(14px, 1.6vw, 20px) clamp(16px, 1.8vw, 22px);
   padding-left: clamp(20px, 2.2vw, 28px);
-  border: 1px solid ${color.border};
-  border-radius: ${radius.lg};
+  /* 카드 안 부속 면 — 테두리 없이 면 차이로(2026-12-14 개편, 카드 안 카드 금지). */
+  border: 1px solid transparent;
+  border-radius: ${radius.md};
   background: ${color.surfaceSunken};
   font-family: inherit;
   text-align: left;

@@ -19,10 +19,10 @@ export const AttachSectionHeader = styled.div`
 
 export const AttachSectionTitle = styled.h2`
   margin: 0;
-  color: ${color.textSecondary};
-  font-size: ${font.size.xs};
+  color: ${color.text};
+  font-size: ${font.size.base};
   font-weight: ${font.weight.bold};
-  letter-spacing: 0.06em;
+  letter-spacing: -0.01em;
 `;
 
 /* 첨부 상태 — 프리뷰(ready/empty)와 첨부 카드가 이 컨테이너 안에서 교체된다.
@@ -44,8 +44,7 @@ export const AttachEmpty = styled.div`
   gap: ${space[3]};
   padding: ${space[6]} ${space[4]};
   border-radius: ${radius.lg};
-  border: 1px dashed ${color.borderStrong};
-  background: ${color.surface};
+  background: ${color.surfaceSunken};
   color: ${color.textSecondary};
   font-size: ${font.size.sm};
   text-align: center;
@@ -121,12 +120,12 @@ export const AttachEmptyCtaLink = styled(Link)`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 34px;
-  padding: 0 ${space[4]};
+  height: 44px;
+  padding: 0 ${space[5]};
   border-radius: ${radius.pill};
-  border: 1px solid ${color.borderStrong};
-  background: ${color.surface};
-  color: ${color.text};
+  border: 0;
+  background: color-mix(in srgb, ${color.brand} 12%, transparent);
+  color: ${color.brandText};
   font-size: ${font.size.sm};
   font-weight: ${font.weight.semibold};
   text-decoration: none;

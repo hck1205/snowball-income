@@ -13,6 +13,7 @@ import {
   HoldingsTable,
   MonthlyRecap
 } from '../';
+import { PORTFOLIO_SUMMARY_ID } from './PortfolioWorkbench.utils';
 import {
   ActionHint,
   ActionRow,
@@ -152,7 +153,7 @@ export default function PortfolioWorkbench({
       </MainColumn>
 
       <RailColumn>
-        <SummaryCard aria-labelledby={summaryTitleId} aria-busy={viewModel.isLoading || undefined}>
+        <SummaryCard id={PORTFOLIO_SUMMARY_ID} tabIndex={-1} aria-labelledby={summaryTitleId} aria-busy={viewModel.isLoading || undefined}>
           <CardHeadPlain>
             <CardTitle id={summaryTitleId}>
               <CardTitleBadge aria-hidden>

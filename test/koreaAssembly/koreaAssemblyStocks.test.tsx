@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import {
   KOREA_ASSEMBLY_STOCKS,
@@ -117,6 +117,10 @@ describe('화면', () => {
   it('명의(본인·배우자)를 표에 그대로 드러낸다', () => {
     /* 🔴 가족 명의를 감추면 "의원이 샀다"로 읽힌다 — 이 자료에서 가장 흔한 오해다. */
     renderView();
+    /* 의원 표는 처음에 앞부분만 보인다(2026-12-14 개편) — 전부 펼친 뒤 모든 줄의 명의를 확인한다. */
+    const members = buildKoreaAssemblyViewModel(snapshot).members;
+    const showAll = screen.queryByRole('button', { name: KOREA_ASSEMBLY_COPY.members.showAll(members.length) });
+    if (showAll) fireEvent.click(showAll);
     const relations = new Set(buildKoreaAssemblyViewModel(snapshot).members.flatMap((row) => [...row.relations]));
     for (const relation of relations) {
       expect(screen.getAllByText(relation).length).toBeGreaterThan(0);

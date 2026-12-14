@@ -40,9 +40,9 @@ export const KpiTile = styled.div`
   gap: ${space[1]};
   min-width: 0;
   padding: ${space[4]};
-  border: 1px solid ${color.border};
+  /* "한눈에 보기" 카드 안의 타일이다 — 카드가 아니라 안쪽 면(카드 안 카드 금지). */
   border-radius: ${radius.md};
-  background: ${color.surface};
+  background: ${color.surfaceMuted};
 `;
 
 export const KpiLabel = styled.span`

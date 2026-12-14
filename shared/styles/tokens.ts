@@ -117,7 +117,7 @@ export const container = {
  *  | 역할          | 서체                | 어디에                                        |
  *  |---------------|--------------------|-----------------------------------------------|
  *  | `sans`        | Wanted Sans        | 본문·라벨·힌트·버튼·입력 (기본값)               |
- *  | `display`     | Snowball Display   | 워드마크, 헤딩(h1~h6) — 원본은 Gmarket Sans      |
+ *  | `display`     | Snowball Display   | 워드마크 전용(헤딩은 2026-12-13 부터 sans) — 원본은 Gmarket Sans |
  *  | `heroNumeric` | LINE Seed Sans KR  | **화면당 1곳** — hero StatTile 값                |
  *  | `dataNumeric` | Snowball Numeric   | 그 외 모든 숫자 — StatTile default, DataTable, 칩, 차트 축·툴팁 (원본은 Inter + tabular) |
  *
@@ -197,10 +197,10 @@ export const radius = RADIUS_SCALE;
  */
 export const PICK = {
   /**
-   * 공용 `Card`(16~20)보다 **2px 좁다.** 컬러 캡이 카드 머리의 세로를 먹으므로 바디를 그만큼 조여야
+   * 공용 `Card`(16~24)보다 **2px 좁다.** 컬러 캡이 카드 머리의 세로를 먹으므로 바디를 그만큼 조여야
    * 카드 전체 높이가 data 카드와 같은 대역에 남는다(격자에 두 종류가 섞이면 줄 높이가 어긋난다).
    */
-  pad: 'clamp(14px, 1.6vw, 18px)',
+  pad: 'clamp(14px, 1.8vw, 22px)',
   /**
    * 카드 사이 간격. **`space[3]`(12px 고정)보다 넓다** — 부상 그림자(`elevation[2]`, blur 12px)가
    * 12px 간격에서는 옆 카드에 닿아 "카드가 서로를 더럽히는" 것으로 보인다. 현행 프리셋 보드가
@@ -227,7 +227,7 @@ export const PICK = {
    */
   railHeight: '6px',
   /** 캡 안 글리프 배지 한 변. 폭 <180px 이라 그 자체로는 면으로 세어지지 않는다. */
-  glyphSize: '40px',
+  glyphSize: '44px',
   /**
    * 큰 글리프 한 변 — **글리프가 아이콘이 아니라 사진일 때**만 쓴다(`cap.glyphSize: 'lg'`).
    *
@@ -251,9 +251,21 @@ export const PICK = {
  * 이 상수는 **공용 Card 를 쓰지 않는 새 data 면**이 같은 대역에 앉게 하려고 있다.
  */
 export const DATA_SURFACE = {
-  pad: 'clamp(16px, 1.8vw, 20px)',
-  radiusAnchor: RADIUS_SCALE.sm
+  /** 2026-12-13 개편: 16~20 → **16~24**(넉넉한 패딩). 공용 Card 의 CARD_PADDING 과 같은 값. */
+  pad: 'clamp(16px, 2vw, 24px)',
+  /** 카드 안쪽 컨트롤 반경(12px). 카드 바깥 반경은 더 이상 여기서 역산하지 않는다 — `CARD_RADIUS`. */
+  radiusAnchor: RADIUS_SCALE.md
 } as const;
+
+/**
+ * **카드 바깥 반경 — 모바일 16px · 데스크톱 20px**(docs/redesign/BRIEF.md §2).
+ *
+ * 구 값은 "안쪽 컨트롤 + 패딩"으로 역산한 24~34px 였다(동심 라운드). 그 규칙을 따르면 패딩을
+ * 넉넉히 줄수록 카드가 알약처럼 둥글어져 금융 앱의 정돈된 인상과 멀어진다. 개편은 **카드 반경을
+ * 고정 대역**으로 두고(토스·뱅크샐러드와 같은 16~20), 안쪽은 12px 컨트롤로 받는다.
+ * brand 면(고르는 카드)과 data 면(읽는 카드)이 **같은 반경**을 쓴다 — 두 면의 차이는 캡·부상이 말한다.
+ */
+export const CARD_RADIUS = 'clamp(16px, 2.4vw, 20px)';
 
 /** `elevation`의 별칭. 기존 호출부가 `shadow.e1`로 쓰고 있어 유지한다. */
 export const shadow = {
@@ -297,8 +309,14 @@ export const motion = {
   easeDrawer: 'cubic-bezier(0.32, 0.72, 0, 1)'
 } as const;
 
-/** 터치 타겟 최소 44x44 (WCAG 2.5.5 / iOS HIG). */
-export const TOUCH_TARGET = '44px';
+/** 터치 타겟 48x48 (Material 권장 · WCAG 2.5.5 AAA 44 이상). 2026-12-13 개편에서 44 → 48. */
+export const TOUCH_TARGET = '48px';
+
+/**
+ * 컨트롤 높이 두 단(2026-12-13 개편). 입력칸·셀렉트·주 버튼은 `lg`(48), 보조·촘촘한 자리는 `md`(40).
+ * 숫자를 컴포넌트마다 다시 적지 말고 여기서 받는다 — 한 줄에 놓인 입력칸과 버튼의 높이가 맞아야 한다.
+ */
+export const CONTROL_HEIGHT = { lg: '48px', md: '40px', sm: '32px' } as const;
 
 /**
  * 층위 스케일 — 낮은 층부터: 콘텐츠 지역 층(시나리오 탭 1~2) < `dropdown`(헤더 팝오버) <

@@ -35,7 +35,7 @@
  */
 
 import { color, elevation } from './semantic';
-import { DATA_SURFACE, PICK, TOUCH_TARGET, radius } from './tokens';
+import { CARD_RADIUS, TOUCH_TARGET, radius } from './tokens';
 
 /* -------------------------------------------------------------------------- */
 /* 동심 라운드                                                                  */
@@ -73,7 +73,11 @@ export const outerRadius = (inner: string, pad: string): string => `calc(${inner
 export const surface = (outer: string, pad: string): string => `
   padding: ${pad};
   border-radius: ${outer};
-  --sb-inner-radius: ${innerRadius(outer, pad)};
+  /*
+   * 2026-12-13 개편: 카드 반경이 16~20px 고정 대역이 되면서 (반경 - 패딩)이 0 이하로 떨어진다.
+   * 안쪽 조각이 직각이 되지 않게 작은 컨트롤 반경(10px)을 바닥으로 둔다.
+   */
+  --sb-inner-radius: max(${radius.sm}, calc(${outer} - ${pad}));
 `;
 
 /* -------------------------------------------------------------------------- */
@@ -110,7 +114,8 @@ export type SurfaceKind = 'brand' | 'data';
  * 상수 30px 이 아니라 `calc()` 인 이유는 위 `innerRadius` 주석과 같다 — 패딩이 `clamp()` 라
  * 고정값은 한 뷰포트 폭에서만 동심이다.
  */
-export const PICK_RADIUS = outerRadius(radius.lg, PICK.pad);
+/* 🔴 2026-12-13 개편: 위 역산식(30~34px)을 버리고 카드 공통 반경(16~20px)을 쓴다 — tokens.ts CARD_RADIUS. */
+export const PICK_RADIUS = CARD_RADIUS;
 
 /**
  * **data 면의 바깥 반경** = 안쪽 컨트롤(`radius.sm` 8px) + `DATA_SURFACE.pad`. 24~28px.
@@ -119,7 +124,8 @@ export const PICK_RADIUS = outerRadius(radius.lg, PICK.pad);
  * 값이 갈리지 않는지는 `shared/styles/geometry.test.ts` 가 소스로 대조한다 — 이 상수는
  * **새 data 면**(공용 Card 를 쓰지 않는 표면)이 같은 대역에 앉게 하려고 있다.
  */
-export const DATA_RADIUS = outerRadius(radius.sm, DATA_SURFACE.pad);
+/* 🔴 2026-12-13 개편: 위 역산식(24~28px)을 버리고 카드 공통 반경(16~20px)을 쓴다 — tokens.ts CARD_RADIUS. */
+export const DATA_RADIUS = CARD_RADIUS;
 
 /**
  * 표면 안쪽 자식의 라운드.
@@ -168,10 +174,16 @@ export const cardElevation = (tier: SurfaceTier): string =>
   border: none;
   box-shadow: ${elevation[2]};
 `,
+    /*
+     * 🔴 2026-12-13 개편: 본문 카드의 수단을 **프리셋이 고른다**. 두 토큰 중 하나만 켜져 있다 —
+     * 틴트 캔버스(hippo)는 테두리 투명 + 옅은 그림자(면 차이가 주역), 흰 캔버스(기존 8종)는
+     * 헤어라인 + 그림자 없음. "한 면이 테두리와 그림자를 동시에 갖지 않는다"는 규칙은 그대로이고
+     * contrast.test.ts 가 전 테마에서 잠근다. 테두리는 투명일 때도 1px 을 유지해 기하가 같다.
+     */
     base: `
   background: ${color.surface};
-  border: 1px solid ${color.border};
-  box-shadow: none;
+  border: 1px solid ${color.cardBorder};
+  box-shadow: ${color.cardShadow};
 `,
     sunken: `
   background: ${color.surfaceSunken};
@@ -190,8 +202,8 @@ export const cardElevation = (tier: SurfaceTier): string =>
      */
     pick: `
   background: ${color.surface};
-  border: 1px solid ${color.border};
-  box-shadow: none;
+  border: 1px solid ${color.cardBorder};
+  box-shadow: ${color.cardShadow};
 `
   })[tier];
 

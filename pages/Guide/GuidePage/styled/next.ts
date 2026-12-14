@@ -46,7 +46,6 @@ export const CtaPanel = styled.div`
 
 export const CtaTitle = styled.p`
   margin: 0;
-  font-family: ${font.display};
   font-size: clamp(${font.size.lg}, 1.6vw, ${font.size['2xl']});
   font-weight: ${font.weight.bold};
   letter-spacing: -0.02em;

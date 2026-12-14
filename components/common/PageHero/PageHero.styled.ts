@@ -9,8 +9,7 @@ import {
   pageHue,
   pageHueMix,
   radius,
-  space,
-  topRail
+  space
 } from '@/shared/styles';
 import type { PageHeroMascotSize, PageHeroTone } from './PageHero.types';
 
@@ -27,10 +26,14 @@ import type { PageHeroMascotSize, PageHeroTone } from './PageHero.types';
  * 흰 면으로 바뀌면서 "여기가 도입부다"를 말하던 채널 하나가 사라졌다 — 그 몫을 **여백**이 받는다.
  * 40px 상한은 이 레포에서 이미 검증된 최대 카드 패딩(티커 허브 `clamp(24px, 3vw, 40px)`)과 같다.
  */
-const HERO_PADDING = 'clamp(24px, 3.4vw, 40px)';
-
-/** 상단 페이지-hue 리본 두께. 4px 은 구 로컬 히어로의 오로라 리본과 같다(면 하한 8px 미만 = 선). */
-const HERO_RAIL_HEIGHT = '4px';
+/*
+ * 🔴 2026-12-13 개편(docs/redesign/BRIEF.md §3): **히어로는 더 이상 상자가 아니다.**
+ * 테두리·상단 리본·면 배경을 걷고 캔버스 위에 제목·한 줄 설명·행동 버튼만 둔다 — 위 문단들의
+ * "카드 여백" 이야기는 역사다. 가로 여백은 0(본문 카드들과 왼쪽 선이 맞는다), 세로만 조금 준다.
+ * 절대 배치 좌표(HeroTitleAction·HeroMascot)는 여전히 이 값에서 파생한다.
+ */
+const HERO_PADDING = '0px';
+const HERO_PADDING_BLOCK = 'clamp(4px, 1vw, 12px)';
 
 /**
  * 페이지 첫 화면. 전 페이지가 **같은 자리에서 같은 것**(무엇을 하는 화면인가 → 근거 → 액션)을 말하게 해
@@ -85,16 +88,9 @@ export const HeroRoot = styled.header<{
   gap: ${space[3]};
   /* 좁은 폭에서 titleAction 이 흐름에서 빠져 제목 줄 오른쪽에 붙는다 — 그 좌표 기준. */
   position: relative;
-  /*
-   * 🔴 **상단 리본이 둥근 모서리를 넘지 않게 자르는 유일한 장치다. 지우지 마라.**
-   * 리본은 직사각형이고 이 카드는 radius.xl 이라, 이 한 줄이 없으면 모서리에서 4px 띠가
-   * 카드 밖으로 직진한다. 리본에 반경을 주는 처방은 4px 높이에서 **작동하지 않는다**
-   * (반경 축소 규칙 때문에 오히려 틈이 생긴다 — 근거는 shared/styles 의 topRail 주석).
-   * position:fixed 자손(스티키 액션)은 transform 조상이 없으므로 이 클리핑에 걸리지 않는다
-   * (2026-07-31 실측으로 확인).
-   */
+  /* 마스코트가 히어로보다 커지지 않게 자른다(리본은 2026-12-13 개편에서 걷었다). */
   overflow: hidden;
-  padding: ${HERO_PADDING};
+  padding: ${HERO_PADDING_BLOCK} ${HERO_PADDING};
   /*
    * 테두리도 리본·배지와 **같은 축**(페이지 hue)이다. 예전에는 accent 고정이라 어느 화면에서나
    * 같은 색이었고, 그래서 "탭을 옮겨도 같은 화면"으로 읽혔다. 경계는 텍스트가 아니므로
@@ -103,19 +99,14 @@ export const HeroRoot = styled.header<{
    * 🔴 38% → 48%(2026-08-03). 히어로 배경이 파스텔에서 흰 면으로 바뀌면서 이 1px 이 카드와
    * 캔버스를 가르는 **유일한** 선이 됐다 — 38% 는 흰 면 위에서 중립 border 보다도 옅었다.
    */
-  border: 1px solid ${pageHueMix(48, 'transparent')};
-  border-radius: ${radius.xl};
-  background: ${({ $tone }) => ($tone === 'gradient' ? color.gradientHero : color.surface)};
-  min-width: 0;
-
   /*
-   * 페이지 얼굴색을 가장 크게 말하는 자리. 반경은 주지 않는다 — 위 overflow 가 자른다.
-   * 선언은 topRail() 이 소유한다(레포 전체가 같은 처방을 쓰도록).
+   * 🔴 2026-12-13 개편: 테두리·면·상단 리본 없음. 히어로는 캔버스 위의 **글줄**이다.
+   * 페이지 얼굴색(hue)은 아이콘 타일 한 곳이 말한다. tone prop 은 호출부 호환을 위해 남아 있고
+   * 두 값 모두 같은 모양이다(면이 없으니 gradient/plain 의 차이가 없다).
    */
-  &::before {
-    ${topRail(HERO_RAIL_HEIGHT)}
-    background: ${pageHue};
-  }
+  border: 0;
+  background: transparent;
+  min-width: 0;
 
   /* 마스코트가 설 자리를 오른쪽에 비운다(그림은 아래 HeroMascot 이 절대배치로 그 안에 선다).
      ⚠ 좁은 폭에서는 그림 자체를 그리지 않으므로 여백도 돌려준다 — 안 그러면 글자만 좁아진다. */
@@ -219,7 +210,7 @@ export const HeroTitleAction = styled.div`
    * 제목 줄에 같이 서므로 배지와 **같은 잉크 보정**을 받는다. 안 그러면 배지만 올라가고 이 슬롯은
    * 라인박스 중심에 남아, 제목 옆에서 3.1px 낮게 앉는다(2026-07-30 실측 @1280).
    */
-  ${iconOpticalAlign('display', heroTitleFontSize)}
+  ${iconOpticalAlign('sans', heroTitleFontSize)}
 
   /*
    * 좁은 폭에서 HeroTitleRow 가 column 이 되면 이 슬롯도 아래로 떨어진다 — 그러면 "제목 줄에
@@ -250,12 +241,19 @@ export const HeroIconBadge = styled.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  /* 아이콘 타일 44px — 둥근 사각 틴트 면 + hue 글리프(BRIEF §2). 테두리 없음. */
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
   border-radius: ${radius.md};
-  background: ${pageHueMix(14)};
-  border: 1px solid ${pageHueMix(38, 'transparent')};
+  background: ${pageHueMix(14, 'transparent')};
   color: ${pageHue};
+
+  svg {
+    width: 22px;
+    height: 22px;
+  }
+
   ${heroIconOpticalAlign}
 `;
 
@@ -269,7 +267,8 @@ export const HeroIconBadge = styled.span`
 export const HeroTitle = styled.h2`
   margin: 0;
   min-width: 0;
-  font-family: ${font.display};
+  /* 2026-12-13 개편: 제목도 본문 서체(Wanted Sans) 800. display 서체는 워드마크 전용이다. */
+  font-family: ${font.sans};
   font-size: ${heroTitleFontSize};
   font-weight: ${font.weight.extrabold};
   line-height: ${font.leading.tight};
@@ -300,7 +299,7 @@ export const HeroActions = styled.div`
    * 컨테이닝 블록만 사라진다.
    */
   > * {
-    ${iconOpticalAlign('display', heroTitleFontSize)}
+    ${iconOpticalAlign('sans', heroTitleFontSize)}
   }
 
   ${media.down('mobileWide')} {
@@ -318,8 +317,9 @@ export const HeroActions = styled.div`
 export const HeroLede = styled.p`
   margin: 0;
   font-family: ${font.sans};
-  font-size: clamp(${font.size.base}, 2vw, ${font.size.lg});
-  line-height: ${font.leading.snug};
+  max-width: 68ch;
+  font-size: ${font.size.base};
+  line-height: ${font.leading.normal};
   color: ${color.textSecondary};
 `;
 
@@ -359,8 +359,6 @@ export const HeroMeta = styled.div`
   margin: 0;
   justify-self: start;
   max-width: 100%;
-  padding-bottom: ${space[1]};
-  border-bottom: 2px solid ${pageHueMix(55, 'transparent')};
   font-family: ${font.dataNumeric};
   font-size: ${font.size.xs};
     /*

@@ -140,7 +140,6 @@ export const SectionBadge = styled.span<{ $tone: LandingSectionTone }>`
 export const SectionTitle = styled.h2`
   margin: 0;
   min-width: 0;
-  font-family: ${font.display};
   font-size: clamp(${font.size['2xl']}, calc(0.7rem + 1.4vw), ${font.size['4xl']});
   font-weight: ${font.weight.bold};
   line-height: ${font.leading.tight};

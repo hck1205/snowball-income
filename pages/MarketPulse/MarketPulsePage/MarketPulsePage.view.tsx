@@ -1,6 +1,8 @@
-import { ArrowRight, Thermometer } from 'lucide-react';
-import { Button, PageHero } from '@/components/common';
-import { PULSE_AXIS_LABEL, type PulseAxis } from '@/shared/lib/marketPulse';
+import { Activity, ArrowRight, BarChart3, Gauge, Globe2, Info, Landmark, LineChart, Scale, Smile, Thermometer } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { Button, IconTile, PageHero, SectionHeader } from '@/components/common';
+import type { IconTileTone } from '@/components/common';
+import { PULSE_AXIS_LABEL, ZONE_LABEL, type PulseAxis, type PulseIndicator } from '@/shared/lib/marketPulse';
 import { SIMULATOR_PATH } from '@/shared/constants/routes';
 import { ANALYTICS_EVENT, track } from '@/shared/lib/analytics';
 import { ICON } from '@/shared/styles';
@@ -8,10 +10,7 @@ import { PulseCard } from '../components';
 import { MARKET_PULSE_COPY as copy } from '../copy';
 import { AXIS_ORDER } from '../utils';
 import {
-  AxisHead,
-  AxisNote,
   AxisSection,
-  AxisTitle,
   CardGrid,
   Disclaimer,
   LegendBody,
@@ -27,12 +26,33 @@ import {
   NudgeText,
   NudgeTitle,
   PageBody,
-  StatusBox
+  StatusBox,
+  SummaryCard,
+  SummaryCount,
+  SummaryGrid,
+  SummaryLegendLink,
+  SummaryTile
 } from './MarketPulsePage.styled';
 import type { MarketPulseViewProps } from './MarketPulsePage.types';
 
 /** 범례 칩의 색 — `ZONE_VISUAL` 과 같은 순서(안정→보통→주의→경계)를 쓴다. */
 const LEGEND_TONES = ['accent', 'neutral', 'warning', 'danger'] as const;
+
+/** 요약에서 세는 네 구간 — 범례와 같은 순서. `참고`·`받지 못함` 은 척도 밖이라 세지 않는다. */
+const SUMMARY_ZONES = ['calm', 'normal', 'elevated', 'stressed'] as const;
+
+/**
+ * 축 머리의 아이콘 타일(장식 — 축 이름이 글자로 옆에 선다).
+ * ⚠ 타일 색에 accent·warning·danger 를 쓰지 않는다 — 이 화면에서 그 색들은 지표 **구간**을 뜻한다.
+ */
+const AXIS_ICON: Record<PulseAxis, { tone: IconTileTone; glyph: ReactNode }> = {
+  volatility: { tone: 'brand', glyph: <Activity size={ICON.md} strokeWidth={ICON.stroke} /> },
+  credit: { tone: 'identity', glyph: <Landmark size={ICON.md} strokeWidth={ICON.stroke} /> },
+  sentiment: { tone: 'accentAlt', glyph: <Smile size={ICON.md} strokeWidth={ICON.stroke} /> },
+  macro: { tone: 'brand', glyph: <Globe2 size={ICON.md} strokeWidth={ICON.stroke} /> },
+  valuation: { tone: 'identity', glyph: <Scale size={ICON.md} strokeWidth={ICON.stroke} /> },
+  breadth: { tone: 'accentAlt', glyph: <BarChart3 size={ICON.md} strokeWidth={ICON.stroke} /> }
+};
 
 /** `2026-08-09T06:08:15.000Z` → `8월 9일 15:08`. 표시 전용이라 로컬 시각으로 읽어도 된다. */
 const formatFetchedAt = (iso: string): string => {
@@ -43,7 +63,14 @@ const formatFetchedAt = (iso: string): string => {
   ).padStart(2, '0')}`;
 };
 
+/** 구간별 지표 수. 척도 밖(참고·받지 못함)은 세지 않는다. */
+const countZones = (indicators: readonly PulseIndicator[]) =>
+  SUMMARY_ZONES.map((zone) => ({ zone, count: indicators.filter((indicator) => indicator.zone === zone).length }));
+
 export function MarketPulseView({ state, onReload }: MarketPulseViewProps) {
+  const zoneCounts = state.status === 'ready' ? countZones(state.snapshot.indicators) : [];
+  const countedTotal = zoneCounts.reduce((sum, item) => sum + item.count, 0);
+
   return (
     <PageBody>
       <PageHero
@@ -59,7 +86,10 @@ export function MarketPulseView({ state, onReload }: MarketPulseViewProps) {
       />
 
       {/* 🔴 지표보다 먼저 읽혀야 한다 — 이 화면이 무엇이고 무엇이 아닌지를 정하는 문장이다. */}
-      <Disclaimer role="note">{copy.disclaimer}</Disclaimer>
+      <Disclaimer role="note">
+        <Info size={ICON.md} strokeWidth={ICON.stroke} aria-hidden focusable={false} />
+        <span>{copy.disclaimer}</span>
+      </Disclaimer>
 
       {state.status === 'loading' ? <StatusBox>{copy.loading}</StatusBox> : null}
 
@@ -74,18 +104,58 @@ export function MarketPulseView({ state, onReload }: MarketPulseViewProps) {
         </StatusBox>
       ) : null}
 
+      {/*
+        맨 위 요약(2026-12-14 개편) — 화면에 들어와 처음 보는 답. 구간별 **센 수**만 말하고 결론은 내리지 않는다.
+        🔴 구간은 칩의 **글자**가 말한다(색은 거들 뿐). 숫자는 본문색이다.
+      */}
+      {state.status === 'ready' && countedTotal > 0 ? (
+        <AxisSection aria-labelledby="pulse-summary">
+          <SectionHeader
+            title={copy.zoneSummary.title}
+            titleId="pulse-summary"
+            description={copy.zoneSummary.description(countedTotal)}
+            icon={
+              <IconTile tone="brand" size="sm">
+                <Gauge size={ICON.sm} strokeWidth={ICON.stroke} />
+              </IconTile>
+            }
+          />
+          <SummaryCard>
+            <SummaryGrid>
+              {zoneCounts.map(({ zone, count }, index) => (
+                <SummaryTile key={zone} $muted={count === 0}>
+                  <LegendChip $tone={LEGEND_TONES[index]}>{ZONE_LABEL[zone]}</LegendChip>
+                  <SummaryCount>
+                    {count}
+                    <small>{copy.zoneSummary.unit}</small>
+                  </SummaryCount>
+                </SummaryTile>
+              ))}
+            </SummaryGrid>
+            <SummaryLegendLink href="#pulse-legend">{copy.zoneSummary.legendLink}</SummaryLegendLink>
+          </SummaryCard>
+        </AxisSection>
+      ) : null}
+
       {state.status === 'ready'
         ? AXIS_ORDER.map((axis) => {
             const indicators = state.snapshot.indicators.filter((indicator) => indicator.axis === axis);
             /* 그 축에 지표가 하나도 없으면 빈 제목만 남기지 않는다. */
             if (indicators.length === 0) return null;
+            const axisIcon = AXIS_ICON[axis as PulseAxis];
 
             return (
               <AxisSection key={axis} aria-labelledby={`axis-${axis}`}>
-                <AxisHead>
-                  <AxisTitle id={`axis-${axis}`}>{PULSE_AXIS_LABEL[axis as PulseAxis]}</AxisTitle>
-                  <AxisNote>{copy.axisNote[axis as PulseAxis]}</AxisNote>
-                </AxisHead>
+                <SectionHeader
+                  title={PULSE_AXIS_LABEL[axis as PulseAxis]}
+                  titleId={`axis-${axis}`}
+                  description={copy.axisNote[axis as PulseAxis]}
+                  icon={
+                    <IconTile tone={axisIcon.tone} size="sm">
+                      {axisIcon.glyph}
+                    </IconTile>
+                  }
+                />
                 <CardGrid>
                   {indicators.map((indicator) => (
                     <PulseCard key={indicator.id} indicator={indicator} />
@@ -119,6 +189,9 @@ export function MarketPulseView({ state, onReload }: MarketPulseViewProps) {
         🔴 클릭을 계측한다(도착이 아니라) — 시뮬레이터 도착은 URL 에 표식이 없어 셀 수 없다.
       */}
       <NudgeBox aria-labelledby="pulse-nudge">
+        <IconTile tone="accentAlt">
+          <LineChart size={ICON.xl} strokeWidth={ICON.stroke} />
+        </IconTile>
         <NudgeText>
           <NudgeTitle id="pulse-nudge">{copy.simulatorNudge.title}</NudgeTitle>
           <NudgeBody>{copy.simulatorNudge.body}</NudgeBody>

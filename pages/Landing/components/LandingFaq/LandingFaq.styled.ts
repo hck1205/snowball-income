@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { color, font, media, motion, space } from '@/shared/styles';
+import { CARD_RADIUS, cardElevation, color, font, media, motion, space } from '@/shared/styles';
 
 /**
  * S8 자주 묻는 질문.
@@ -29,11 +29,16 @@ export const FaqList = styled.div`
   display: grid;
   gap: 0;
   min-width: 0;
-  border-top: 1px solid ${color.border};
+  /* 2026-12-14 개편: 질문 목록 전체가 흰 카드 한 장이다. 줄 사이는 헤어라인으로만 나눈다. */
+  padding: ${space[1]} clamp(16px, 2.4vw, 28px);
+  border-radius: ${CARD_RADIUS};
+  ${cardElevation('base')}
 `;
 
 export const FaqItem = styled.details`
-  border-bottom: 1px solid ${color.border};
+  & + & {
+    border-top: 1px solid ${color.border};
+  }
 `;
 
 export const FaqSummary = styled.summary`
@@ -46,7 +51,6 @@ export const FaqSummary = styled.summary`
   min-height: 60px;
   list-style: none;
   cursor: pointer;
-  font-family: ${font.display};
   /* 질문이 이 목록의 1급 정보다 — 답변(13px)과 두 단 벌린다. */
   font-size: ${font.size.xl};
   font-weight: ${font.weight.bold};
