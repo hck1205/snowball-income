@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
-import { DATA_RADIUS, color, font, media, motion, space } from '@/shared/styles';
+import { DATA_RADIUS, cardElevation, color, font, media, motion, space } from '@/shared/styles';
 
 /* --------------------------------------------------------------------------
  * 랜딩 히어로의 **수준 4갈래** — 이 지면의 첫 갈림길.
@@ -53,10 +53,9 @@ export const PickerCard = styled(Link)`
   flex-direction: column;
   gap: ${space[1]};
   height: 100%;
-  padding: ${space[3]};
-  border: 1px solid ${color.border};
+  padding: ${space[4]};
   border-radius: ${DATA_RADIUS};
-  background: ${color.surface};
+  ${cardElevation('base')}
   color: ${color.text};
   text-decoration: none;
   transition: border-color ${motion.ease}, background ${motion.ease};

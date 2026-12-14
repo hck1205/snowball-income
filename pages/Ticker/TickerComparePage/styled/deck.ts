@@ -93,9 +93,8 @@ export const Slot = styled.li<{ $series: string }>`
   gap: ${space[2]};
   overflow: hidden;
   padding: ${space[2]} ${space[2]} ${space[2]} ${space[3]};
-  border: 1px solid ${color.border};
   border-radius: ${radius.md};
-  background: ${color.surface};
+  background: ${color.surfaceMuted};
   min-width: 0;
 
   &::before {
@@ -124,8 +123,8 @@ export const SlotTicker = styled.span`
 `;
 
 export const SlotName = styled.span`
-  color: ${color.textMuted};
-  font-size: ${font.size['2xs']};
+  color: ${color.textSecondary};
+  font-size: ${font.size.xs};
   line-height: ${font.leading.tight};
   overflow: hidden;
   text-overflow: ellipsis;

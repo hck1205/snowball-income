@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BarChart3, Heart, Lightbulb, MessageCircleQuestion, MessageSquare, PlayCircle } from 'lucide-react';
+import { SectionHeader } from '@/components/common';
 import { AiReporterBadge } from '@/components/community';
 import { ICON } from '@/shared/styles';
 import {
@@ -10,9 +11,7 @@ import {
   Meta,
   MetaStat,
   Section,
-  SectionHead,
   SectionMore,
-  SectionTitle,
   SlotLabel,
   Stat,
   Thumb
@@ -52,10 +51,11 @@ export default function CommunityHighlights({ onSelect }: CommunityHighlightsPro
 
   return (
     <Section aria-labelledby="home-community-title">
-      <SectionHead>
-        <SectionTitle id="home-community-title">커뮤니티에서는 지금</SectionTitle>
-        <SectionMore to="/community/board">전체 보기</SectionMore>
-      </SectionHead>
+      <SectionHeader
+        title="커뮤니티에서는 지금"
+        titleId="home-community-title"
+        action={<SectionMore to="/community/board">전체 보기</SectionMore>}
+      />
       <Grid>
         {cards.map((card) => {
           const Icon = SLOT_ICON[card.slot];
@@ -90,11 +90,11 @@ export default function CommunityHighlights({ onSelect }: CommunityHighlightsPro
                   <span>{card.authorName}</span>
                   <AiReporterBadge authorId={card.authorId} />
                   <MetaStat aria-label={`좋아요 ${card.likes}`}>
-                    <Heart size={12} strokeWidth={ICON.stroke} aria-hidden focusable={false} />
+                    <Heart size={ICON.xs} strokeWidth={ICON.stroke} aria-hidden focusable={false} />
                     {card.likes}
                   </MetaStat>
                   <MetaStat aria-label={`댓글 ${card.comments}`}>
-                    <MessageSquare size={12} strokeWidth={ICON.stroke} aria-hidden focusable={false} />
+                    <MessageSquare size={ICON.xs} strokeWidth={ICON.stroke} aria-hidden focusable={false} />
                     {card.comments}
                   </MetaStat>
                 </Meta>

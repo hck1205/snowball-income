@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
-import { color, font, media, motion, space } from '@/shared/styles';
+import { CARD_RADIUS, cardElevation, color, font, media, motion, radius, space } from '@/shared/styles';
 
 /**
  * S4 "배당을 다시 넣으면 무엇이 달라지나".
@@ -27,10 +27,14 @@ import { color, font, media, motion, space } from '@/shared/styles';
  * 본문 밭의 폭은 컨테이너 폭이 아니다(1280 실측 밭 폭 약 800px). 밭 안에서 2단이 되려면 더 이른
  * 경계가 필요하다.
  */
+/* 2026-12-14 개편: 설명 한 덩이가 흰 카드 한 장이다. 오른쪽 "네 가지"는 카드 안의 안쪽 면이다. */
 export const ExplainerBody = styled.div`
   display: grid;
   gap: clamp(20px, 2.4vw, 32px);
   min-width: 0;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: ${CARD_RADIUS};
+  ${cardElevation('base')}
 
   ${media.up('tablet')} {
     grid-template-columns: minmax(0, 1fr) minmax(200px, 260px);
@@ -64,7 +68,7 @@ export const ExplainerLead = styled.p`
 export const ExplainerParagraph = styled.p`
   margin: 0;
   font-family: ${font.sans};
-  font-size: ${font.size.sm};
+  font-size: ${font.size.base};
   line-height: ${font.leading.relaxed};
   color: ${color.textSecondary};
   word-break: keep-all;
@@ -79,13 +83,13 @@ export const FactorCard = styled.div`
   gap: ${space[3]};
   align-content: start;
   min-width: 0;
-  padding-left: clamp(14px, 1.6vw, 20px);
-  border-left: 2px solid ${color.identityBorder};
+  padding: clamp(14px, 1.6vw, 20px);
+  border-radius: ${radius.lg};
+  background: ${color.surfaceMuted};
 `;
 
 export const FactorTitle = styled.h3`
   margin: 0;
-  font-family: ${font.display};
   font-size: ${font.size.lg};
   font-weight: ${font.weight.bold};
   letter-spacing: -0.01em;

@@ -1,7 +1,9 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 import {
+  CARD_RADIUS,
   appHeaderHeight,
+  cardElevation,
   color,
   font,
   media,
@@ -106,10 +108,17 @@ export const Article = styled.div`
   max-width: 880px;
 `;
 
+/*
+ * 2026-12-14 개편: 조항 묶음 전체가 **흰 문서 카드 한 장**이다. 캔버스 위에 맨 글줄로 서 있던
+ * 본문이 어디서 시작해 어디서 끝나는지 카드가 말한다. 법적 문구는 그대로이고 틀만 바뀌었다.
+ */
 export const Clauses = styled.div`
   display: grid;
   gap: clamp(32px, 5vw, 56px);
   min-width: 0;
+  padding: clamp(20px, 4vw, 44px);
+  border-radius: ${CARD_RADIUS};
+  ${cardElevation('base')}
 `;
 
 /**
@@ -137,10 +146,11 @@ export const HeroCrossLink = styled(Link)`
   display: inline-flex;
   align-items: center;
   gap: ${space[2]};
+  min-height: 48px;
   padding: ${space[2]} ${space[4]};
-  border: 1px solid ${color.border};
+  border: 1px solid transparent;
   border-radius: ${radius.pill};
-  background: ${color.surface};
+  background: color-mix(in srgb, ${color.brand} 10%, transparent);
   text-decoration: none;
   font-size: ${font.size.sm};
   font-weight: ${font.weight.semibold};
@@ -149,6 +159,6 @@ export const HeroCrossLink = styled(Link)`
   transition: border-color ${motion.fast} ${motion.ease};
 
   &:hover {
-    border-color: ${color.borderStrong};
+    border-color: ${color.brandBorder};
   }
 `;

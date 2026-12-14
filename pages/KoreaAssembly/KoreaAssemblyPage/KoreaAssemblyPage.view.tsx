@@ -1,16 +1,20 @@
-import { Landmark } from 'lucide-react';
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import { BarChart3, FileText, Landmark, ScanSearch, Users } from 'lucide-react';
 import {
-  DataSection,
   DataTable,
+  IconTile,
   NoteList,
   OverflowTooltip,
   PageHero,
+  SectionHeader,
   SectionLink,
   SectionMeta,
   SectionStack,
   StatTile,
   SummaryGrid
 } from '@/components/common';
+import type { IconTileTone } from '@/components/common';
 import { ICON } from '@/shared/styles';
 import { TICKER_PAGE_INDEX } from '@/shared/constants/tickerPages';
 import { formatShares } from '@/shared/constants/koreaAssemblyStocks';
@@ -19,12 +23,15 @@ import { KOREA_ASSEMBLY_COPY } from '../copy';
 import { formatKoreanDate, formatMemberSample } from '../utils';
 import type { KoreaAssemblyViewProps } from './KoreaAssemblyPage.types';
 import {
+  Block,
+  BlockCard,
   BridgeBody,
   BridgeLink,
   Issuer,
   IssuerCellRoot,
   IssuerLink,
   MemberSample,
+  MoreButton,
   Num,
   PersonName,
   Position,
@@ -41,6 +48,24 @@ const copy = KOREA_ASSEMBLY_COPY;
  * 🔴 656종이 나오는 자료라 무조건 `/ticker/…` 를 붙이면 대부분이 죽은 링크가 된다.
  * ⚠ 한국 종목은 애초에 `ticker` 가 `null` 이라 여기 걸리지 않는다 — 이 앱은 미국 종목만 다룬다.
  */
+/** 두 표가 처음에 보여 주는 줄 수(2026-12-14). 나머지는 "모두 보기"로 그 자리에서 펼친다. */
+const PREVIEW_ROWS = 10;
+
+const HEAD_GLYPH = { size: ICON.sm, strokeWidth: ICON.stroke } as const;
+
+/** 섹션 머리 — 아이콘 타일(장식) + 제목(h2) + 한 줄 설명. */
+const blockHead = (title: string, icon: ReactNode, tone: IconTileTone, subtitle?: string) => (
+  <SectionHeader
+    title={title}
+    description={subtitle}
+    icon={
+      <IconTile tone={tone} size="sm">
+        {icon}
+      </IconTile>
+    }
+  />
+);
+
 const SLUG_BY_SYMBOL = new Map<string, string>(
   TICKER_PAGE_INDEX.map((entry) => [entry.symbol, entry.slug])
 );
@@ -134,6 +159,10 @@ export default function KoreaAssemblyView({ viewModel }: KoreaAssemblyViewProps)
   const { snapshot, issuers, members, excludedStaff } = viewModel;
   const { coverage } = snapshot;
   const asOfLabel = formatKoreanDate(snapshot.asOfDate);
+  const [showAllIssuers, setShowAllIssuers] = useState(false);
+  const [showAllMembers, setShowAllMembers] = useState(false);
+  const visibleIssuers = showAllIssuers ? issuers : issuers.slice(0, PREVIEW_ROWS);
+  const visibleMembers = showAllMembers ? members : members.slice(0, PREVIEW_ROWS);
 
   return (
     <>
@@ -147,7 +176,8 @@ export default function KoreaAssemblyView({ viewModel }: KoreaAssemblyViewProps)
       />
 
       <SectionStack>
-        <DataSection title={copy.summary.heading}>
+        <Block>
+          {blockHead(copy.summary.heading, <ScanSearch {...HEAD_GLYPH} />, 'brand')}
           <SummaryGrid>
             {/*
               🔴 **국민연금 "이 분기 요약"과 같은 위계**다(2026-08-09 사용자 요청).
@@ -178,22 +208,35 @@ export default function KoreaAssemblyView({ viewModel }: KoreaAssemblyViewProps)
               emphasis="lead"
             />
           </SummaryGrid>
-        </DataSection>
+        </Block>
 
         {/* 🔴 표보다 **먼저** 온다. 숫자를 읽기 전에 그 숫자가 무엇인지 알아야 한다. */}
         <NoteList title={copy.limits.heading} items={copy.limits.items} />
 
-        <DataSection
-          title={copy.issuers.heading}
-          subtitle={copy.issuers.subtitle}
-          meta={`${issuers.length}종 · ${copy.summary.asOfLabel} ${asOfLabel}`}
-        >
-          <DataTable columns={ISSUER_COLUMNS} rows={[...issuers]} />
-        </DataSection>
+        <Block>
+          {blockHead(copy.issuers.heading, <BarChart3 {...HEAD_GLYPH} />, 'accent', copy.issuers.subtitle)}
+          <SectionMeta>{`${issuers.length}종 · ${copy.summary.asOfLabel} ${asOfLabel}`}</SectionMeta>
+          <BlockCard>
+            <DataTable columns={ISSUER_COLUMNS} rows={[...visibleIssuers]} />
+            {issuers.length > PREVIEW_ROWS ? (
+              <MoreButton type="button" aria-expanded={showAllIssuers} onClick={() => setShowAllIssuers((prev) => !prev)}>
+                {showAllIssuers ? copy.issuers.showLess : copy.issuers.showAll(issuers.length)}
+              </MoreButton>
+            ) : null}
+          </BlockCard>
+        </Block>
 
-        <DataSection title={copy.members.heading} subtitle={copy.members.subtitle}>
-          <DataTable columns={MEMBER_COLUMNS} rows={[...members]} />
-        </DataSection>
+        <Block>
+          {blockHead(copy.members.heading, <Users {...HEAD_GLYPH} />, 'identity', copy.members.subtitle)}
+          <BlockCard>
+            <DataTable columns={MEMBER_COLUMNS} rows={[...visibleMembers]} />
+            {members.length > PREVIEW_ROWS ? (
+              <MoreButton type="button" aria-expanded={showAllMembers} onClick={() => setShowAllMembers((prev) => !prev)}>
+                {showAllMembers ? copy.members.showLess : copy.members.showAll(members.length)}
+              </MoreButton>
+            ) : null}
+          </BlockCard>
+        </Block>
 
         <NoteList
           tone="brand"
@@ -203,17 +246,20 @@ export default function KoreaAssemblyView({ viewModel }: KoreaAssemblyViewProps)
           footer={<BridgeLink to={copy.usa.linkTo}>{copy.usa.linkLabel}</BridgeLink>}
         />
 
-        <DataSection title={copy.source.heading}>
-          <SectionMeta>
-            <span>{`${copy.source.issueLabel} ${snapshot.issueTitle}`}</span>
-            <span>{`${copy.summary.publishedLabel} ${formatKoreanDate(snapshot.publishedAt)}`}</span>
-            <span>{`${copy.source.asOf} ${snapshot.generatedAt}`}</span>
-            <span>{copy.source.legal}</span>
-            <SectionLink href={snapshot.sourceUrl} target="_blank" rel="noreferrer noopener">
-              {copy.source.linkLabel}
-            </SectionLink>
-          </SectionMeta>
-        </DataSection>
+        <Block>
+          {blockHead(copy.source.heading, <FileText {...HEAD_GLYPH} />, 'neutral')}
+          <BlockCard>
+            <SectionMeta>
+              <span>{`${copy.source.issueLabel} ${snapshot.issueTitle}`}</span>
+              <span>{`${copy.summary.publishedLabel} ${formatKoreanDate(snapshot.publishedAt)}`}</span>
+              <span>{`${copy.source.asOf} ${snapshot.generatedAt}`}</span>
+              <span>{copy.source.legal}</span>
+              <SectionLink href={snapshot.sourceUrl} target="_blank" rel="noreferrer noopener">
+                {copy.source.linkLabel}
+              </SectionLink>
+            </SectionMeta>
+          </BlockCard>
+        </Block>
       </SectionStack>
     </>
   );

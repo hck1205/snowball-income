@@ -1,18 +1,22 @@
 import {
   ArrowRight,
+  BarChart3,
   Building2,
+  CircleHelp,
   Coins,
+  Compass,
   Globe,
   Landmark,
   Layers,
   LayoutGrid,
   LineChart,
+  PieChart,
   TrendingUp,
   type LucideIcon
 } from 'lucide-react';
-import { Fragment, useCallback, useMemo, type CSSProperties } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, type CSSProperties, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
-import { PageFooter, PickCardGrid } from '@/components/common';
+import { IconTile, PageFooter, PickCardGrid, StickySummaryBar } from '@/components/common';
 import { SIMULATOR_PATH } from '@/shared/constants/routes';
 import { ANALYTICS_EVENT, trackEvent } from '@/shared/lib/analytics';
 import { listingVersusLinksFor } from '@/shared/lib/listingVersus';
@@ -20,7 +24,7 @@ import { useScrollSpy } from '@/shared/hooks';
 import { ICON } from '@/shared/styles';
 import type { ResolvedRelatedTicker, ResolvedSection, TickerDetailViewProps } from './TickerDetailPage.types';
 import { TickerIncomeAnswer, TickerPaySchedule } from './components';
-import { useInView } from './hooks';
+import { useInView, usePublishBottomBarHeight } from './hooks';
 import { prefersReducedMotion } from './TickerDetailPage.utils';
 import {
   AccentScope,
@@ -28,6 +32,7 @@ import {
   AppendixHead,
   AppendixHeading,
   AppendixNote,
+  AppendixTitleRow,
   AsOfNote,
   Breadcrumb,
   BulletList,
@@ -98,6 +103,7 @@ import {
   StatBandCaption,
   StatBandLabel,
   StatBandValue,
+  StickyCta,
   TickerBadge,
   TickerEnglishName,
   TickerNames,
@@ -198,6 +204,28 @@ function DetailSection({ section, index }: { section: ResolvedSection; index: st
   );
 }
 
+/**
+ * 모바일 섹션 탭(한 줄 가로 스크롤)에서 **활성 탭을 보이는 자리로** 끌어온다.
+ * 🔴 scrollIntoView 를 쓰지 않는다 — 세로로 페이지까지 움직여 스크롤 스파이와 싸운다. 목록의 scrollLeft 만 바꾼다.
+ * 데스크톱 세로 레일에서는 목록이 넘치지 않으므로(scrollWidth == clientWidth) 아무 일도 하지 않는다.
+ */
+function useActiveTabIntoView(listRef: RefObject<HTMLUListElement>, activeId: string | null | undefined) {
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list || !activeId || list.scrollWidth <= list.clientWidth) return;
+    const button = list.querySelector<HTMLElement>(`[data-toc-id="${activeId}"]`);
+    if (!button) return;
+    const listBox = list.getBoundingClientRect();
+    const buttonBox = button.getBoundingClientRect();
+    const target = list.scrollLeft + (buttonBox.left - listBox.left) - (list.clientWidth - buttonBox.width) / 2;
+    if (typeof list.scrollTo === 'function') {
+      list.scrollTo({ left: Math.max(0, target), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    } else {
+      list.scrollLeft = Math.max(0, target);
+    }
+  }, [listRef, activeId]);
+}
+
 export default function TickerDetailView({ viewModel }: TickerDetailViewProps) {
   /*
    * 🔴 useMemo 가 필요하다 — 이 배열이 매 렌더 새 참조면 useScrollSpy 의 effect 가 매 렌더
@@ -205,6 +233,10 @@ export default function TickerDetailView({ viewModel }: TickerDetailViewProps) {
    */
   const tocIds = useMemo(() => viewModel.toc.map((item) => item.id), [viewModel.toc]);
   const activeId = useScrollSpy(tocIds);
+  const tocListRef = useRef<HTMLUListElement>(null);
+  useActiveTabIntoView(tocListRef, activeId);
+  const stickyHostRef = useRef<HTMLDivElement>(null);
+  usePublishBottomBarHeight(stickyHostRef);
 
   /**
    * 🔴 **이 지면이 검색 유입의 착지점이다.** 2026-08-30 감사 전까지 여기 두 CTA 에는 계측이
@@ -215,7 +247,8 @@ export default function TickerDetailView({ viewModel }: TickerDetailViewProps) {
    *   (중복 파라미터는 값공간만 넓힌다). 가르는 것은 **지면 안 위치**(slot)뿐이고, 그 차이가
    *   "본문을 읽고 눌렀나(hero), 훑다가 눌렀나(toc)"다.
    */
-  const trackToSimulator = useCallback((slot: 'hero' | 'toc') => {
+  /* slot = hero | toc | sticky — sticky 는 2026-12-13 개편의 모바일 하단 고정 요약 바(좁은 폭에서 toc 레일 CTA 를 대신한다). */
+  const trackToSimulator = useCallback((slot: 'hero' | 'toc' | 'sticky') => {
     trackEvent(ANALYTICS_EVENT.CONTENT_TO_SIMULATOR, { surface: 'ticker', slot });
   }, []);
 
@@ -315,7 +348,7 @@ export default function TickerDetailView({ viewModel }: TickerDetailViewProps) {
             목차
             <TocCount>{viewModel.sections.length}장</TocCount>
           </TocHead>
-          <TocList>
+          <TocList ref={tocListRef}>
             {viewModel.toc.map((item, order) => {
               const active = activeId === item.id;
               const previous = viewModel.toc[order - 1];
@@ -329,6 +362,7 @@ export default function TickerDetailView({ viewModel }: TickerDetailViewProps) {
                       type="button"
                       $active={active}
                       aria-current={active ? 'true' : undefined}
+                      data-toc-id={item.id}
                       onClick={() => onNavClick(item.id)}
                     >
                       {/* 🔴 번호는 aria-hidden 이다 — 접근 가능한 이름은 라벨 하나여야 한다
@@ -380,7 +414,12 @@ export default function TickerDetailView({ viewModel }: TickerDetailViewProps) {
           {topHoldings ? (
             <Appendix id="top-holdings" tabIndex={-1} aria-labelledby="top-holdings-heading">
               <AppendixHead>
-                <AppendixHeading id="top-holdings-heading">상위 보유 종목</AppendixHeading>
+                <AppendixTitleRow>
+                  <IconTile tone="accent">
+                    <PieChart size={ICON.md} strokeWidth={ICON.stroke} />
+                  </IconTile>
+                  <AppendixHeading id="top-holdings-heading">상위 보유 종목</AppendixHeading>
+                </AppendixTitleRow>
                 <AppendixNote>
                   비중이 큰 상위 {topHoldings.count}종입니다. 이 {topHoldings.count}종을 모두 더한 비중은{' '}
                   {topHoldings.coveredWeightDisplay}이며, 나머지 보유 종목은 이 표에 들어 있지 않습니다.
@@ -437,7 +476,12 @@ export default function TickerDetailView({ viewModel }: TickerDetailViewProps) {
           {hasReferencePanel ? (
             <Appendix id="reference" tabIndex={-1} aria-labelledby="reference-heading">
               <AppendixHead>
-                <AppendixHeading id="reference-heading">참고 지표</AppendixHeading>
+                <AppendixTitleRow>
+                  <IconTile tone="brand">
+                    <BarChart3 size={ICON.md} strokeWidth={ICON.stroke} />
+                  </IconTile>
+                  <AppendixHeading id="reference-heading">참고 지표</AppendixHeading>
+                </AppendixTitleRow>
               </AppendixHead>
 
               {viewModel.referenceFacts.length > 0 ? (
@@ -472,7 +516,12 @@ export default function TickerDetailView({ viewModel }: TickerDetailViewProps) {
           {viewModel.faqs.length > 0 ? (
             <Appendix id="faq" tabIndex={-1} aria-labelledby="faq-heading">
               <AppendixHead>
-                <AppendixHeading id="faq-heading">자주 묻는 질문</AppendixHeading>
+                <AppendixTitleRow>
+                  <IconTile tone="accentAlt">
+                    <CircleHelp size={ICON.md} strokeWidth={ICON.stroke} />
+                  </IconTile>
+                  <AppendixHeading id="faq-heading">자주 묻는 질문</AppendixHeading>
+                </AppendixTitleRow>
               </AppendixHead>
               <FaqList>
                 {viewModel.faqs.map((faq, order) => (
@@ -489,9 +538,14 @@ export default function TickerDetailView({ viewModel }: TickerDetailViewProps) {
           ) : null}
 
           {/* 관련 티커 블록은 **항상** 선다 — 목록이 비면 허브로 돌아가는 목적지 카드가 그 자리를 대신한다. */}
-          <Appendix id="related" tabIndex={-1} aria-labelledby="related-heading">
+          <Appendix id="related" $plain tabIndex={-1} aria-labelledby="related-heading">
             <AppendixHead>
-              <AppendixHeading id="related-heading">다음에 볼 티커</AppendixHeading>
+              <AppendixTitleRow>
+                <IconTile tone="identity">
+                  <Compass size={ICON.md} strokeWidth={ICON.stroke} />
+                </IconTile>
+                <AppendixHeading id="related-heading">다음에 볼 티커</AppendixHeading>
+              </AppendixTitleRow>
               <AppendixNote>같은 조건을 다른 방식으로 푸는 티커들입니다. 비교하면 선택 기준이 또렷해집니다.</AppendixNote>
             </AppendixHead>
             {/* 미국 상장 vs 국내 상장 비교 지면(크롤러 HTML 의 `renderVersusLinks` 와 같은 링크). */}
@@ -561,6 +615,28 @@ export default function TickerDetailView({ viewModel }: TickerDetailViewProps) {
       {/* 다른 화면과 같은 자리·같은 모양의 공용 푸터 — 법무 2링크는 이 지면의 유일한 상시 진입점이다.
           ⚠ 크롤러가 읽는 HTML 은 server/handlers/TickerHtml 이 따로 만든다(이 컴포넌트와 무관). */}
       <PageFooter />
+
+      {/*
+        좁은 폭(980px 이하) 하단 고정 "이 종목으로 계산"(BRIEF §4). 데스크톱은 목차 레일 CTA 가 같은 일을 하므로
+        바는 compact 에서만 선다. 탭바 위에 스스로 서고 가려지는 만큼 자리지킴이를 그리므로 맨 끝에 둔다.
+        🔴 대표 숫자는 히어로 주역 지표 그대로(새 숫자를 만들지 않는다), 색은 본문색.
+      */}
+      <div ref={stickyHostRef}>
+        {primaryStat ? (
+          <StickySummaryBar
+            ariaLabel={`${viewModel.ticker} 계산 바로가기`}
+            label={`${viewModel.ticker} ${primaryStat.label}`}
+            value={primaryStat.value}
+            hint={viewModel.koreanName}
+            action={
+              <StickyCta to={SIMULATOR_PATH} onClick={() => trackToSimulator('sticky')}>
+                이 종목으로 계산
+                <ArrowRight size={ICON.sm} strokeWidth={ICON.stroke} aria-hidden />
+              </StickyCta>
+            }
+          />
+        ) : null}
+      </div>
     </AccentScope>
   );
 }

@@ -37,20 +37,21 @@ import type { BannerTone } from './Banner.types';
  * 틴트를 뺀 뒤에는 테두리가 톤을 말하는 **유일한 면 신호**라, 장식 경계의 플로어(1.25)로는 사라진다.
  */
 const TONE: Record<BannerTone, { border: string; bg: string; accent: string; hover: string }> = {
+  /* 2026-12-13 개편: 배너는 **테두리 없는 틴트 면**이다(톤은 면색 + 아이콘 + 제목이 말한다). */
   info: {
-    border: color.accent,
-    bg: color.surface,
+    border: 'transparent',
+    bg: color.accentSubtle,
     accent: color.accent,
     hover: color.surfaceHover
   },
   warning: {
-    border: color.warning,
+    border: 'transparent',
     bg: color.warningSurface,
     accent: color.warning,
     hover: color.surfaceHover
   },
   danger: {
-    border: color.dangerBorder,
+    border: 'transparent',
     bg: color.dangerSurface,
     accent: color.danger,
     hover: color.surfaceHover
@@ -62,9 +63,9 @@ export const BannerRoot = styled.section<{ tone: BannerTone; align: 'start' | 'c
   grid-template-columns: minmax(0, 1fr) auto;
   gap: ${space[3]};
   align-items: ${({ align }) => align};
-  padding: ${space[4]};
+  padding: ${space[4]} ${space[5]};
   border: 1px solid ${({ tone }) => TONE[tone].border};
-  border-radius: ${radius.md};
+  border-radius: ${radius.lg};
   background: ${({ tone }) => TONE[tone].bg};
   color: ${color.text};
   overflow: hidden;
@@ -82,7 +83,7 @@ export const BannerRoot = styled.section<{ tone: BannerTone; align: 'start' | 'c
   }
 
   ${media.down('mobileWide')} {
-    padding: ${space[3]};
+    padding: ${space[4]};
     gap: ${space[2]};
   }
 `;
@@ -96,8 +97,8 @@ export const BannerContent = styled.div`
 export const BannerTitle = styled.h2`
   margin: 0;
   color: ${color.text};
-  font-size: ${font.size.md};
-  font-weight: ${font.weight.semibold};
+  font-size: ${font.size.base};
+  font-weight: ${font.weight.bold};
   line-height: ${font.leading.tight};
 `;
 

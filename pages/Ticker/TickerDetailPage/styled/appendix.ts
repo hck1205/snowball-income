@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { color, font, media, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, appHeaderHeight, cardElevation, color, font, media, space } from '@/shared/styles';
 import { MEASURE } from './metrics';
 
 /* -------------------------------------------------------------------------- */
@@ -9,26 +9,31 @@ import { MEASURE } from './metrics';
 /**
  * 부록 블록.
  *
- * 🔴 **카드(떠 있는 패널)를 걷어냈다.** 종전에는 셋 다 `surfaceRaised` + 그림자 패널이라
- * "화면에 raised 는 하나뿐"이라는 위계 규칙을 셋이 동시에 어기고 있었고, 본문(카드 없음)과
- * 부록(카드 셋)이 다른 문서처럼 보였다. 이제 부록도 본문과 같은 지면 위에 서고, 상단 헤어라인과
- * 라벨이 구획을 만든다 — 문서가 한 장의 종이로 읽힌다.
+ * 2026-12-13 개편: 본문 장과 같은 **흰 카드**다(문서 전체가 같은 카드 문법으로 읽힌다).
+ * 🔴 `$plain` 은 안에 카드 격자(관련 티커 PickCard)를 품는 블록용이다 — 카드 안 카드 금지라
+ * 그 블록만 캔버스 위에 머리 + 격자로 선다.
  */
-export const Appendix = styled.section`
-  scroll-margin-top: 96px;
+export const Appendix = styled.section<{ $plain?: boolean }>`
+  scroll-margin-top: calc(${appHeaderHeight} + ${space[4]});
   display: grid;
   gap: ${space[5]};
-  padding-top: clamp(20px, 3vw, 28px);
-  border-top: 2px solid ${color.borderStrong};
+  min-width: 0;
+  ${({ $plain }) =>
+    $plain
+      ? ''
+      : `
+    padding: clamp(20px, 3vw, 36px);
+    border-radius: ${CARD_RADIUS};
+    ${cardElevation('base')}
+  `}
 
   &:focus-visible {
     outline: 2px solid ${color.focusRing};
-    outline-offset: 8px;
-    border-radius: ${radius.sm};
+    outline-offset: 4px;
   }
 
   ${media.down('layout')} {
-    scroll-margin-top: 120px;
+    scroll-margin-top: calc(${appHeaderHeight} + 72px);
   }
 `;
 
@@ -38,10 +43,19 @@ export const AppendixHead = styled.div`
   min-width: 0;
 `;
 
+/** 제목 줄 — [아이콘 타일] 제목. 타일은 장식이라(aria-hidden) 제목 글자가 항상 옆에 선다. */
+export const AppendixTitleRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${space[3]};
+  min-width: 0;
+`;
+
 export const AppendixHeading = styled.h2`
   margin: 0;
-  font-size: clamp(${font.size['2xl']}, 2.2vw, ${font.size['4xl']});
-  font-weight: ${font.weight.bold};
+  min-width: 0;
+  font-size: clamp(${font.size['2xl']}, 2.2vw, ${font.size['3xl']});
+  font-weight: ${font.weight.extrabold};
   letter-spacing: -0.03em;
   line-height: ${font.leading.tight};
   color: ${color.text};
@@ -53,6 +67,11 @@ export const AppendixNote = styled.p`
   margin: 0;
   max-width: ${MEASURE};
   font-size: ${font.size.base};
-  line-height: ${font.leading.snug};
-  color: ${color.textMuted};
+  line-height: ${font.leading.normal};
+  color: ${color.textSecondary};
+
+  a {
+    color: ${color.brandText};
+    font-weight: ${font.weight.semibold};
+  }
 `;

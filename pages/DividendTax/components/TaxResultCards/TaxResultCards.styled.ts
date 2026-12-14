@@ -1,49 +1,46 @@
 import styled from '@emotion/styled';
-import { BREAKPOINT, color, font, media, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, cardElevation, color, font, radius, space } from '@/shared/styles';
 
+/**
+ * 결과 카드 격자 — 칸 폭이 220px 이상 나오면 나란히, 아니면 세로로 쌓는다. 화면 폭이 아니라 **칸 폭**으로 정해서
+ * PC 2단의 오른쪽(약 780px)에서도, 태블릿 1단(약 720px)에서도 3열로 선다.
+ */
 export const ResultGrid = styled.div`
   display: grid;
-  gap: ${space[3]};
-
-  ${media.up('headerStack')} {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: clamp(12px, 1.6vw, 16px);
 `;
 
+/* 테두리 없는 흰 카드(2026-12-14 개편 — 카드가 위계다). */
 export const ResultCard = styled.section`
   display: grid;
   grid-template-rows: auto auto auto 1fr;
   align-content: start;
   gap: ${space[2]};
-  padding: ${space[4]} ${space[5]};
-  border: 1px solid ${color.border};
-  border-radius: ${radius.lg};
-  background: ${color.surface};
+  padding: clamp(16px, 2vw, 20px);
+  ${cardElevation('base')}
+  border-radius: ${CARD_RADIUS};
   min-width: 0;
+`;
 
-  /* 태블릿(mobileWide 초과 ~ headerStack): 한 줄에 한 장이라 폭이 남는다 — 왼쪽(제목·값·배지) | 오른쪽(설명) 가로 배치. */
-  @media (min-width: ${BREAKPOINT.mobileWide + 1}px) and (max-width: ${BREAKPOINT.headerStack}px) {
-    grid-template-columns: minmax(200px, 2fr) 3fr;
-    grid-template-rows: auto auto 1fr;
-    column-gap: ${space[5]};
-    align-items: start;
-
-    > :last-child {
-      grid-column: 2;
-      grid-row: 1 / span 3;
-      align-self: center;
-    }
-  }
+export const CardHead = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${space[2]};
+  min-width: 0;
 `;
 
 export const Eyebrow = styled.span`
-  font-size: ${font.size.base};
+  min-width: 0;
+  font-size: ${font.size.sm};
   font-weight: ${font.weight.semibold};
+  line-height: ${font.leading.snug};
   color: ${color.textSecondary};
 `;
 
 export const BigValue = styled.strong`
-  font-size: clamp(${font.size['2xl']}, 3vw, ${font.size['3xl']});
+  margin-top: ${space[1]};
+  font-size: clamp(${font.size['2xl']}, 2.6vw, ${font.size['4xl']});
   font-weight: ${font.weight.extrabold};
   letter-spacing: -0.02em;
   line-height: 1.15;
@@ -55,12 +52,14 @@ export const StatusBadge = styled('span', { shouldForwardProp: (prop) => prop !=
   justify-self: start;
   display: inline-flex;
   align-items: center;
-  padding: 2px ${space[2]};
+  min-height: 26px;
+  padding: 2px ${space[3]};
   border-radius: ${radius.pill};
-  font-size: ${font.size.sm};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
-  /* 주의(warn)는 브랜드(초록)와 갈리는 액센트 계열 — 둘이 비슷한 초록이면 "괜찮다/주의"가 안 읽힌다. */
-  border: 1px solid ${({ tone }) => (tone === 'warn' ? color.accentBorder : tone === 'ok' ? color.brandBorder : color.border)};
-  background: ${({ tone }) => (tone === 'warn' ? color.accentSubtle : tone === 'ok' ? color.brandSubtle : color.surfaceSunken)};
-  color: ${({ tone }) => (tone === 'warn' ? color.accentText : tone === 'ok' ? color.brandText : color.textSecondary)};
+  /* 주의(warn)는 danger 틴트 면 + 본문색 — hippo 의 액센트(민트)는 "괜찮다/성장"으로 읽혀 주의를 말하지 못한다.
+     상태 이름은 글자가 함께 말한다(색 단독 채널 금지). */
+  background: ${({ tone }) =>
+    tone === 'warn' ? color.dangerSurface : tone === 'ok' ? `color-mix(in srgb, ${color.brand} 12%, transparent)` : color.surfaceSunken};
+  color: ${({ tone }) => (tone === 'warn' ? color.text : tone === 'ok' ? color.brandText : color.textSecondary)};
 `;

@@ -31,42 +31,27 @@ export const TabButton = styled.button<{ active?: boolean }>`
   align-items: center;
   gap: ${space[1]};
   /* 비활성도 은은한 배경+테두리로 '조각'처럼. 활성은 브랜드 틴트로 확실히 구분. */
-  border: 1px solid ${({ active }) => (active ? color.brandBorder : color.border)};
-  background: ${({ active }) => (active ? color.brandSubtle : color.surfaceMuted)};
-  color: ${({ active }) => (active ? color.brandText : color.textSecondary)};
-  border-radius: ${radius.sm};
-  padding: ${space[2]} ${space[4]};
+  /*
+   * 2026-12-13 개편: **pill 탭.** 활성 = 브랜드 채움 + 흰 라벨(면 + 굵기 두 채널), 비활성 = 면 없음.
+   * 종전의 테두리 상자 + 밑줄 인디케이터를 걷었다 — 선이 겹쳐 "상자 안의 상자"로 읽혔다.
+   */
+  border: 0;
+  background: ${({ active }) => (active ? color.brand : 'transparent')};
+  color: ${({ active }) => (active ? color.onBrand : color.textSecondary)};
+  border-radius: ${radius.pill};
+  padding: 0 ${space[4]};
   min-height: 40px;
   font-family: inherit;
   font-size: ${font.size.sm};
-  font-weight: ${({ active }) => (active ? font.weight.bold : font.weight.medium)};
+  font-weight: ${({ active }) => (active ? font.weight.bold : font.weight.semibold)};
   white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;
-  transition: color ${motion.fast} ${motion.ease}, border-color ${motion.fast} ${motion.ease},
-    background-color ${motion.fast} ${motion.ease};
-
-  /* 활성 탭에만 하단 오로라 리본(표시용 gradient-aurora — brand-subtle 위 stop 최저 대비 3.40:1). */
-  ${({ active }) =>
-    active
-      ? `
-    &::after {
-      content: '';
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 5px;
-      height: 2px;
-      border-radius: ${radius.pill};
-      background: ${color.gradientAurora};
-    }
-  `
-      : ''}
+  transition: color ${motion.fast} ${motion.ease}, background-color ${motion.fast} ${motion.ease};
 
   &:hover:not(:disabled) {
-    border-color: ${color.brandBorder};
-    background: ${({ active }) => (active ? color.brandSubtleHover : color.surfaceHover)};
-    color: ${({ active }) => (active ? color.brandText : color.text)};
+    background: ${({ active }) => (active ? color.brandHover : color.surfaceHover)};
+    color: ${({ active }) => (active ? color.onBrand : color.text)};
   }
 
   &:disabled {

@@ -14,7 +14,6 @@ export const PreviewCard = styled.div`
   padding: ${space[3]} ${space[4]};
   border-radius: ${radius.md};
   background: ${color.surfaceSunken};
-  border: 1px dashed ${color.border};
   min-width: 0;
 `;
 

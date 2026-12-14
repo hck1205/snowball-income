@@ -51,7 +51,7 @@ const n = COMMUNITY_COPY.nav;
 type NavGroupMenuProps = { column: NavColumn };
 
 function NavGroupMenu({ column }: NavGroupMenuProps) {
-  const { label, Icon: TriggerIcon, items } = column;
+  const { label, items } = column;
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState<{ top: number; left: number } | null>(null);
@@ -74,7 +74,7 @@ function NavGroupMenu({ column }: NavGroupMenuProps) {
     if (!rect) return;
     const menuWidth = menuRef.current?.offsetWidth ?? 0;
     const maxLeft = Math.max(8, window.innerWidth - menuWidth - 8);
-    setPosition({ top: rect.bottom + 4, left: Math.min(rect.left, maxLeft) });
+    setPosition({ top: rect.bottom + 8, left: Math.min(rect.left, maxLeft) });
   }, []);
 
   const setMenuNode = useCallback(
@@ -145,7 +145,9 @@ function NavGroupMenu({ column }: NavGroupMenuProps) {
         aria-controls={open ? menuId : undefined}
         onClick={() => setOpen((prev) => !prev)}
       >
-        <TriggerIcon size={16} strokeWidth={1.8} aria-hidden focusable={false} />
+        {/* 🔴 칸에는 아이콘을 두지 않는다(2026-12-13 한 줄 헤더). 7칸이 로고·컨트롤과 한 줄을 나눠
+            쓰므로 칸마다 16px 아이콘을 세우면 1024px 에서 넘친다. 묶음 아이콘(column.Icon)은
+            전체 메뉴 시트·사이트맵이 쓴다 — 트리에서 지우지 마라. */}
         <NavLabel>{label}</NavLabel>
         <NavMenuChevron $open={open}>
           <ChevronDown size={14} strokeWidth={1.8} aria-hidden focusable={false} />

@@ -108,7 +108,10 @@ export const MARKET_CALENDAR_COPY = {
       unknown: '미정'
     },
     sessionHint: '개장 전은 한국시간 밤, 마감 후는 다음 날 새벽입니다.',
-    empty: '수집한 구간에 실적 발표 일정이 없습니다.'
+    empty: '수집한 구간에 실적 발표 일정이 없습니다.',
+    /** 2026-12-14 개편: 표가 길어 처음에는 앞부분만 보이고, 이 버튼으로 전부 펼친다. */
+    showAll: (count: number) => `실적 발표 ${count}건 모두 보기`,
+    showLess: '앞부분만 보기'
   },
 
   holidays: {

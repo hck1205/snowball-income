@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { DATA_RADIUS, color, font, media, motion, radius, space } from '@/shared/styles';
+import { DATA_RADIUS, cardElevation, color, font, media, motion, radius, space } from '@/shared/styles';
 
 /* ── 위험 영역 ─────────────────────────────────────────────────────────────── */
 
@@ -9,7 +9,7 @@ export const DangerLabelRow = styled.div`
   align-items: center;
   gap: ${space[3]};
   color: ${color.danger};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -36,8 +36,8 @@ export const DangerZone = styled.section`
  */
 export const DangerAccordion = styled.div`
   border-radius: ${DATA_RADIUS};
-  border: 1px solid ${color.dangerBorder};
-  background: ${color.surface};
+  /* 2026-12-14: 빨간 테두리 상자 → 공용 카드 면. 위험임은 위험 틴트 머리·위험 글리프·문구가 말한다. */
+  ${cardElevation('base')}
   overflow: hidden;
 `;
 
@@ -71,7 +71,6 @@ export const DangerGlyph = styled.span`
   height: 36px;
   border-radius: ${radius.md};
   color: ${color.danger};
-  border: 1px solid ${color.dangerBorder};
   background: ${color.surface};
 `;
 
@@ -85,7 +84,6 @@ export const DangerHeaderText = styled.span`
 /** 아코디언 헤더 제목 — heading 이 아니라 span(button 안에 heading 금지). */
 export const DangerTitle = styled.span`
   color: ${color.danger};
-  font-family: ${font.display};
   font-size: ${font.size.lg};
   font-weight: ${font.weight.bold};
   letter-spacing: -0.01em;

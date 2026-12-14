@@ -11,6 +11,13 @@ export const SOURCE_COLOR = {
   dividend: CHART_SERIES_VARS[2]
 } as const;
 
+export const TitleRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${space[3]};
+  min-width: 0;
+`;
+
 export const Legend = styled.ul`
   display: flex;
   flex-wrap: wrap;
@@ -18,7 +25,7 @@ export const Legend = styled.ul`
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: ${font.size.md};
+  font-size: ${font.size.sm};
   color: ${color.textSecondary};
 `;
 
@@ -51,9 +58,9 @@ export const StageRow = styled.li`
   align-items: center;
   gap: ${space[3]} ${space[4]};
   padding: ${space[3]} ${space[4]};
-  border: 1px solid ${color.border};
+  /* 카드 안 카드 금지 — 구간 줄은 테두리 대신 면 타일(2026-12-14 개편). */
   border-radius: ${radius.md};
-  background: ${color.surface};
+  background: ${color.surfaceMuted};
 
   /* 좁은 폭: 윗줄 = 나이 · 합계, 아랫줄 = 막대(전체 폭). 칸은 이름으로 고른다 — 순서 선택자(nth-of-type)는
      요소 종류별로 세서 엉뚱한 칸을 옮겼다(2026-11-13 실물 확인). */
@@ -87,7 +94,7 @@ export const Bar = styled.div`
   display: flex;
   height: 14px;
   border-radius: ${radius.pill};
-  background: ${color.surfaceSunken};
+  background: ${color.surface};
   overflow: visible;
 `;
 
@@ -111,7 +118,7 @@ export const TargetLine = styled.span<{ at: number }>`
 
 export const Breakdown = styled.p`
   margin: 0;
-  font-size: ${font.size.md};
+  font-size: ${font.size.sm};
   line-height: ${font.leading.normal};
   color: ${color.textSecondary};
   ${font.numeric};
@@ -136,12 +143,16 @@ export const StageTotal = styled.strong`
 export const GapText = styled.span<{ tone: 'short' | 'ok' }>`
   font-size: ${font.size.base};
   font-weight: ${font.weight.semibold};
-  color: ${({ tone }) => (tone === 'short' ? color.accentText : color.brandText)};
+  /* 모자람은 본문색(민트 액센트는 "성장"으로 읽혀 부족을 말하지 못한다) — 내용은 글자가 말한다. */
+  color: ${({ tone }) => (tone === 'short' ? color.text : color.brandText)};
   white-space: nowrap;
 `;
 
 export const Warning = styled.p`
   margin: 0;
+  padding: ${space[3]} ${space[4]};
+  border-radius: ${radius.md};
+  background: ${color.dangerSurface};
   font-size: ${font.size.base};
   font-weight: ${font.weight.semibold};
   color: ${color.text};

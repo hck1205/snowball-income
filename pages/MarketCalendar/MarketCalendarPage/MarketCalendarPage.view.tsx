@@ -1,16 +1,31 @@
 import { useId, useMemo, useState } from 'react';
-import { CalendarDays, CalendarRange, Crown, Landmark, LineChart, Sun, Thermometer } from 'lucide-react';
+import type { ReactNode } from 'react';
 import {
-  DataSection,
+  BarChart3,
+  CalendarClock,
+  CalendarDays,
+  CalendarRange,
+  Clock,
+  Compass,
+  Crown,
+  FileText,
+  Landmark,
+  LineChart,
+  Sun,
+  Thermometer
+} from 'lucide-react';
+import {
   DataTable,
+  IconTile,
   NoteList,
   PageHero,
+  SectionHeader,
   SectionLink,
   SectionMeta,
   SectionStack,
-  StatTile,
-  SummaryGrid
+  StatTile
 } from '@/components/common';
+import type { IconTileTone } from '@/components/common';
 import { ICON } from '@/shared/styles';
 import type { MarketEarlyClose, MarketHoliday } from '@/shared/constants/marketCalendar';
 import { COMMUNITY_COPY } from '@/shared/constants/community';
@@ -42,12 +57,34 @@ import {
 } from '../utils';
 import type { UpcomingItem } from '../utils';
 import type { MarketCalendarViewProps } from './MarketCalendarPage.types';
-import { EarningsTicker, MonthNote, YearHeading } from './styled';
+import { Block, BlockCard, EarningsTicker, MonthNote, MoreButton, TodayGrid, YearHeading } from './styled';
 
 const copy = MARKET_CALENDAR_COPY;
 
 /** 다가오는 일정에 몇 줄까지 보일지. 더 필요하면 달력에서 그 달로 옮긴다. */
 const UPCOMING_ROWS = 18;
+
+/**
+ * 실적 표가 처음에 보여 주는 줄 수(2026-12-14 개편). 40줄이 넘으면 휴대폰에서 표가 카드로 접혀
+ * 화면 길이의 절반을 차지했다(390px 실측 약 17,000px) — 그 아래 휴장일 표에 아무도 닿지 못했다.
+ * 나머지는 "모두 보기"로 그 자리에서 펼친다(자료를 덜어 내지 않는다).
+ */
+const EARNINGS_PREVIEW_ROWS = 10;
+
+/** 섹션 머리 — 아이콘 타일(장식) + 제목 + 한 줄 설명. 제목은 h2 그대로라 문서 구조가 바뀌지 않는다. */
+const blockHead = (title: string, icon: ReactNode, tone: IconTileTone, subtitle?: string) => (
+  <SectionHeader
+    title={title}
+    description={subtitle}
+    icon={
+      <IconTile tone={tone} size="sm">
+        {icon}
+      </IconTile>
+    }
+  />
+);
+
+const HEAD_GLYPH = { size: ICON.sm, strokeWidth: ICON.stroke } as const;
 
 /**
  * "함께 보면 좋은 화면" — 제목은 내비 이름 그대로, 아이콘도 내비와 같은 그림이다(PrimaryNav.utils).
@@ -150,6 +187,8 @@ export default function MarketCalendarView({ viewModel, onRelatedNavigate }: Mar
    */
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const dayDrawerId = useId();
+  const [showAllEarnings, setShowAllEarnings] = useState(false);
+  const visibleEarnings = showAllEarnings ? earnings : earnings.slice(0, EARNINGS_PREVIEW_ROWS);
 
   const month = useMemo(() => buildMarketMonth({ ...cursor, today }), [cursor, today]);
   const upcoming = useMemo(() => buildUpcoming(today, UPCOMING_ROWS), [today]);
@@ -200,8 +239,9 @@ export default function MarketCalendarView({ viewModel, onRelatedNavigate }: Mar
       />
 
       <SectionStack>
-        <DataSection title={copy.today.heading}>
-          <SummaryGrid>
+        <Block>
+          {blockHead(copy.today.heading, <Clock {...HEAD_GLYPH} />, 'brand')}
+          <TodayGrid>
             <StatTile
               label={copy.today.todayLabel}
               value={status.today ? TRADING_STATUS_KO[status.today.status] : '자료 없음'}
@@ -234,123 +274,141 @@ export default function MarketCalendarView({ viewModel, onRelatedNavigate }: Mar
               }
             />
             <StatTile label={copy.today.dstLabel} value={formatDaylightSaving(status.next ?? status.today)} />
-          </SummaryGrid>
-        </DataSection>
+          </TodayGrid>
+        </Block>
 
         {/* 🔴 달력보다 **먼저** 온다 — 빈칸이 "일정 없음"이 아니라는 것을 보기 전에 알아야 한다. */}
         <NoteList title={copy.limits.heading} items={copy.limits.items} />
 
-        <DataSection title={copy.month.heading} subtitle={copy.month.subtitle}>
-          <MonthGrid
-            month={month}
-            onShift={(delta) => setCursor((prev) => shiftMonth(prev.year, prev.month, delta))}
-            onReset={() => setCursor({ year: today.getFullYear(), month: today.getMonth() + 1 })}
-            canReset={!isThisMonth}
-            onSelectDay={setSelectedDate}
-            selectedDate={selectedDate}
-          />
-          {/* 칸이 눌린다는 사실을 격자 아래에서 한 번만 말한다(칸마다 적으면 42번 반복된다). */}
-          <MonthNote>{copy.month.dayHint}</MonthNote>
-          <MonthNote>
-            {month.curated ? copy.month.summary(month.holidayCount, month.earlyCloseCount) : copy.month.notCurated}
-          </MonthNote>
-          {/* 수집 구간을 넘어선 달을 보고 있으면, 빈칸의 뜻을 그 자리에서 말해 준다. */}
-          {`${month.year}-${String(month.month).padStart(2, '0')}-01` > snapshot.rangeEnd ? (
-            <MonthNote>{copy.month.beyondRange}</MonthNote>
-          ) : null}
-          {/* 하루치 상세 — 달력 칸이 접은 것(+N건 더)을 펴 보는 자리. 달력 바로 아래에 산다. */}
-          <DayDrawer
-            id={dayDrawerId}
-            isOpen={selectedCell !== null}
-            cell={selectedCell}
-            onClose={() => setSelectedDate(null)}
-          />
-        </DataSection>
+        <Block>
+          {blockHead(copy.month.heading, <CalendarDays {...HEAD_GLYPH} />, 'accent', copy.month.subtitle)}
+          <BlockCard>
+            <MonthGrid
+              month={month}
+              onShift={(delta) => setCursor((prev) => shiftMonth(prev.year, prev.month, delta))}
+              onReset={() => setCursor({ year: today.getFullYear(), month: today.getMonth() + 1 })}
+              canReset={!isThisMonth}
+              onSelectDay={setSelectedDate}
+              selectedDate={selectedDate}
+            />
+            {/* 칸이 눌린다는 사실을 격자 아래에서 한 번만 말한다(칸마다 적으면 42번 반복된다). */}
+            <MonthNote>{copy.month.dayHint}</MonthNote>
+            <MonthNote>
+              {month.curated ? copy.month.summary(month.holidayCount, month.earlyCloseCount) : copy.month.notCurated}
+            </MonthNote>
+            {/* 수집 구간을 넘어선 달을 보고 있으면, 빈칸의 뜻을 그 자리에서 말해 준다. */}
+            {`${month.year}-${String(month.month).padStart(2, '0')}-01` > snapshot.rangeEnd ? (
+              <MonthNote>{copy.month.beyondRange}</MonthNote>
+            ) : null}
+            {/* 하루치 상세 — 달력 칸이 접은 것(+N건 더)을 펴 보는 자리. 달력 바로 아래에 산다. */}
+            <DayDrawer
+              id={dayDrawerId}
+              isOpen={selectedCell !== null}
+              cell={selectedCell}
+              onClose={() => setSelectedDate(null)}
+            />
+          </BlockCard>
+        </Block>
 
-        <DataSection title={copy.upcoming.heading} subtitle={copy.upcoming.subtitle}>
-          {upcoming.length > 0 ? (
-            <DataTable columns={UPCOMING_COLUMNS} rows={upcoming} />
-          ) : (
-            <MonthNote>{copy.upcoming.empty}</MonthNote>
-          )}
-        </DataSection>
+        <Block>
+          {blockHead(copy.upcoming.heading, <CalendarClock {...HEAD_GLYPH} />, 'identity', copy.upcoming.subtitle)}
+          <BlockCard>
+            {upcoming.length > 0 ? (
+              <DataTable columns={UPCOMING_COLUMNS} rows={upcoming} />
+            ) : (
+              <MonthNote>{copy.upcoming.empty}</MonthNote>
+            )}
+          </BlockCard>
+        </Block>
 
         {/* 다가오는 일정 **바로 뒤** — 휴장일을 확인하고 떠나는 사람(세션당 1.9페이지)이 내려오는 곳이다.
             맨 끝(출처 뒤)에 두면 모바일에서 거의 아무도 닿지 않는다. */}
-        <DataSection title={copy.related.heading} subtitle={copy.related.subtitle}>
+        <Block>
+          {blockHead(copy.related.heading, <Compass {...HEAD_GLYPH} />, 'accentAlt', copy.related.subtitle)}
           <RelatedLinks label={copy.related.heading} items={RELATED_LINKS} onNavigate={onRelatedNavigate} />
-        </DataSection>
+        </Block>
 
-        <DataSection
-          title={copy.earnings.heading}
-          subtitle={copy.earnings.subtitle}
-          meta={copy.earnings.sessionHint}
-        >
-          {earnings.length > 0 ? (
-            <DataTable
-              columns={[
-                {
-                  key: 'date',
-                  header: copy.earnings.columnDate,
-                  render: (row: (typeof earnings)[number]) =>
-                    `${formatMonthDay(row.date)} (${formatWeekday(row.date)})`,
-                  /*
-                   * 🔴 실적 표야말로 병합이 필요한 자리다 — 하루에 수십 건이 몰려서, 합치기 전에는
-                   * 같은 날짜가 스무 줄 넘게 되풀이됐다(2026-08-06 사용자 지시로 확대 적용).
-                   * ⚠ 병합은 **연속한 것만** 합치므로 행이 날짜순이어야 한다. 이 배열은 컨테이너가
-                   *   날짜·세션 순으로 정렬해 넘긴다.
-                   */
-                  mergeKey: (row: (typeof earnings)[number]) => row.date
-                },
-                {
-                  key: 'ticker',
-                  header: copy.earnings.columnTicker,
-                  render: (row: (typeof earnings)[number]) =>
-                    row.hasTickerPage ? (
-                      <EarningsTicker to={`/ticker/${row.ticker.toLowerCase()}`}>{row.ticker}</EarningsTicker>
-                    ) : (
-                      <span>{row.ticker}</span>
-                    )
-                },
-                {
-                  key: 'name',
-                  header: copy.earnings.columnName,
-                  render: (row: (typeof earnings)[number]) => row.nameEn
-                },
-                {
-                  key: 'session',
-                  header: copy.earnings.columnSession,
-                  render: (row: (typeof earnings)[number]) => copy.earnings.session[row.session]
-                }
-              ]}
-              rows={[...earnings]}
-            />
-          ) : (
-            <MonthNote>{copy.earnings.empty}</MonthNote>
-          )}
-        </DataSection>
+        <Block>
+          {blockHead(copy.earnings.heading, <BarChart3 {...HEAD_GLYPH} />, 'brand', copy.earnings.subtitle)}
+          <SectionMeta>{copy.earnings.sessionHint}</SectionMeta>
+          <BlockCard>
+            {earnings.length > 0 ? (
+              <DataTable
+                columns={[
+                  {
+                    key: 'date',
+                    header: copy.earnings.columnDate,
+                    render: (row: (typeof earnings)[number]) =>
+                      `${formatMonthDay(row.date)} (${formatWeekday(row.date)})`,
+                    /*
+                     * 🔴 실적 표야말로 병합이 필요한 자리다 — 하루에 수십 건이 몰려서, 합치기 전에는
+                     * 같은 날짜가 스무 줄 넘게 되풀이됐다(2026-08-06 사용자 지시로 확대 적용).
+                     * ⚠ 병합은 **연속한 것만** 합치므로 행이 날짜순이어야 한다. 이 배열은 컨테이너가
+                     *   날짜·세션 순으로 정렬해 넘긴다.
+                     */
+                    mergeKey: (row: (typeof earnings)[number]) => row.date
+                  },
+                  {
+                    key: 'ticker',
+                    header: copy.earnings.columnTicker,
+                    render: (row: (typeof earnings)[number]) =>
+                      row.hasTickerPage ? (
+                        <EarningsTicker to={`/ticker/${row.ticker.toLowerCase()}`}>{row.ticker}</EarningsTicker>
+                      ) : (
+                        <span>{row.ticker}</span>
+                      )
+                  },
+                  {
+                    key: 'name',
+                    header: copy.earnings.columnName,
+                    render: (row: (typeof earnings)[number]) => row.nameEn
+                  },
+                  {
+                    key: 'session',
+                    header: copy.earnings.columnSession,
+                    render: (row: (typeof earnings)[number]) => copy.earnings.session[row.session]
+                  }
+                ]}
+                rows={[...visibleEarnings]}
+              />
+            ) : (
+              <MonthNote>{copy.earnings.empty}</MonthNote>
+            )}
+            {earnings.length > EARNINGS_PREVIEW_ROWS ? (
+              <MoreButton type="button" aria-expanded={showAllEarnings} onClick={() => setShowAllEarnings((prev) => !prev)}>
+                {showAllEarnings ? copy.earnings.showLess : copy.earnings.showAll(earnings.length)}
+              </MoreButton>
+            ) : null}
+          </BlockCard>
+        </Block>
 
-        <DataSection title={copy.holidays.heading} subtitle={copy.holidays.subtitle}>
-          <YearHeading>{copy.holidays.yearLabel(thisYear)}</YearHeading>
-          <DataTable columns={holidayColumns} rows={[...closures]} />
-        </DataSection>
+        <Block>
+          {blockHead(copy.holidays.heading, <Sun {...HEAD_GLYPH} />, 'accent', copy.holidays.subtitle)}
+          <BlockCard>
+            <YearHeading>{copy.holidays.yearLabel(thisYear)}</YearHeading>
+            <DataTable columns={holidayColumns} rows={[...closures]} />
+          </BlockCard>
+        </Block>
 
-        <DataSection title={copy.source.heading}>
-          <SectionMeta>
-            <span>{copy.source.holidaysLabel}</span>
-            <SectionLink href={copy.source.holidaysUrl} target="_blank" rel="noreferrer noopener">
-              {copy.source.holidaysName}
-            </SectionLink>
-            <span>{copy.source.fomcLabel}</span>
-            <SectionLink href={copy.source.fomcUrl} target="_blank" rel="noreferrer noopener">
-              {copy.source.fomcName}
-            </SectionLink>
-          </SectionMeta>
-          <SectionMeta>
-            <span>{`${copy.source.collectedLabel} ${snapshot.generatedAt}`}</span>
-            <span>{`${copy.source.rangeLabel} ${snapshot.rangeStart} ~ ${snapshot.rangeEnd}`}</span>
-          </SectionMeta>
-        </DataSection>
+        <Block>
+          {blockHead(copy.source.heading, <FileText {...HEAD_GLYPH} />, 'neutral')}
+          <BlockCard>
+            <SectionMeta>
+              <span>{copy.source.holidaysLabel}</span>
+              <SectionLink href={copy.source.holidaysUrl} target="_blank" rel="noreferrer noopener">
+                {copy.source.holidaysName}
+              </SectionLink>
+              <span>{copy.source.fomcLabel}</span>
+              <SectionLink href={copy.source.fomcUrl} target="_blank" rel="noreferrer noopener">
+                {copy.source.fomcName}
+              </SectionLink>
+            </SectionMeta>
+            <SectionMeta>
+              <span>{`${copy.source.collectedLabel} ${snapshot.generatedAt}`}</span>
+              <span>{`${copy.source.rangeLabel} ${snapshot.rangeStart} ~ ${snapshot.rangeEnd}`}</span>
+            </SectionMeta>
+          </BlockCard>
+        </Block>
       </SectionStack>
     </>
   );

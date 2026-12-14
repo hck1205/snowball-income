@@ -1,28 +1,32 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 import {
-  DATA_RADIUS,
+  CARD_RADIUS,
+  CONTROL_HEIGHT,
   appHeaderHeight,
   cardElevation,
   color,
   font,
+  hiddenScrollbar,
   media,
   motion,
   radius,
+  scrollFadeRight,
   space
 } from '@/shared/styles';
+import { SHELL_GUTTER } from './metrics';
 import { scrollRail } from './motion';
 
 /* -------------------------------------------------------------------------- */
-/* 리더 레일(목차) — 데스크톱 사이드바 / 모바일 sticky 가로바                       */
+/* 리더 레일(목차) — 데스크톱 사이드 카드 / 모바일 고정 섹션 탭                     */
 /* -------------------------------------------------------------------------- */
 
 /**
- * 리더 레일 — 종전 "목차"의 자리지만 하는 일이 다르다.
+ * 목차 — 본문 장 + 부록까지 담고, 장에는 번호가 붙고, 데스크톱은 맨 아래에 상시 CTA 가 붙는다.
  *
- * 종전 목차는 **본문 장만** 담아 문서의 앞 60%만 가리켰다(참고 지표·FAQ·관련 티커로 내려가면
- * 활성 표시가 마지막 장에 멈춰 있었다). 이제 부록까지 담고, 장에는 번호가 붙고, 맨 아래에
- * 상시 CTA 가 붙어 긴 문서 어디에서도 다음 행동이 한 화면 안에 있다.
+ * 2026-12-13 개편(BRIEF §4 "섹션 탭 고정"): 좁은 폭에서는 헤더 바로 아래 붙는 **한 줄 pill 탭**이다.
+ * 종전에는 줄바꿈 칩이라 390px 에서 두세 줄을 영구히 차지했다 — 한 줄 가로 스크롤로 바꾸고
+ * 활성 탭은 뷰가 스스로 보이는 자리로 끌어온다(TickerDetailPage.view 의 useActiveTabIntoView).
  */
 export const TocAside = styled.nav`
   position: sticky;
@@ -33,13 +37,14 @@ export const TocAside = styled.nav`
 
   ${media.down('layout')} {
     position: sticky;
-    /* ⚠ 앱 헤더 높이에 정확히 맞물린다 — 하드코딩(구 57px·88px)은 헤더 줄 수가 바뀔 때마다 어긋나
-       헤더와 이 목차 바 사이에 빈 띠(갭)를 만들었다. 이제 실측값이라 항상 딱 붙는다. */
+    /* ⚠ 앱 헤더 실측 높이에 정확히 맞물린다 — 숫자로 적으면 64 ↔ 56 전환에서 빈 띠가 생긴다. */
     top: ${appHeaderHeight};
     z-index: 5;
+    /* 캔버스와 같은 면으로 페이지 가장자리까지 깔아 본문이 탭 뒤로 비치지 않게 한다. */
+    margin: 0 calc(-1 * ${SHELL_GUTTER});
     padding: ${space[2]} 0;
-    background: ${color.surfaceGlassFallback};
-    border-bottom: 1px solid ${color.border};
+    background: ${color.bg};
+    box-shadow: 0 1px 0 ${color.border};
   }
 
   ${media.up('layout')} {
@@ -47,7 +52,7 @@ export const TocAside = styled.nav`
     display: grid;
     gap: ${space[3]};
     padding: ${space[4]};
-    border-radius: ${DATA_RADIUS};
+    border-radius: ${CARD_RADIUS};
     ${cardElevation('base')}
     overflow: hidden;
 
@@ -74,18 +79,16 @@ export const TocAside = styled.nav`
   }
 `;
 
-/** 레일 머리 — "목차" 라벨 + 장 수. 모바일 가로바에서는 자리를 먹으므로 숨긴다. */
+/** 레일 머리 — "목차" 라벨 + 장 수. 모바일 탭 줄에서는 자리를 먹으므로 숨긴다. */
 export const TocHead = styled.p`
   margin: 0;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: ${space[2]};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.sm};
   font-weight: ${font.weight.bold};
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: ${color.textMuted};
+  color: ${color.text};
 
   ${media.down('layout')} {
     display: none;
@@ -93,9 +96,9 @@ export const TocHead = styled.p`
 `;
 
 export const TocCount = styled.span`
-  letter-spacing: 0;
-  text-transform: none;
-  color: ${color.textSecondary};
+  font-size: ${font.size.xs};
+  font-weight: ${font.weight.semibold};
+  color: ${color.textMuted};
   ${font.numeric};
 `;
 
@@ -104,13 +107,23 @@ export const TocList = styled.ul`
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 1px;
+  gap: 2px;
 
   ${media.down('layout')} {
-    /* 가로 스크롤 대신 줄바꿈 — 좁은 화면에서 목차 칩이 여러 줄로 접혀 전부 보인다(사용자 요청). */
     display: flex;
-    flex-wrap: wrap;
-    gap: ${space[1]};
+    flex-wrap: nowrap;
+    gap: ${space[2]};
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: ${SHELL_GUTTER};
+    padding: 0 ${SHELL_GUTTER};
+    ${hiddenScrollbar}
+    /* 스크롤바를 감춘 대신 오른쪽 끝을 흐려 "옆으로 더 있다"를 말한다. */
+    ${scrollFadeRight}
+
+    & > li {
+      flex: 0 0 auto;
+    }
   }
 `;
 
@@ -128,20 +141,21 @@ export const TocDivider = styled.li`
 /**
  * 목차 항목.
  *
- * 데스크톱은 **번호 + 라벨 2열**이고, 활성 항목만 액센트 면을 입는다(폭 <180px 라 면으로 세어지지
- * 않는다). 모바일은 같은 요소가 줄바꿈 칩이 된다 — 형태가 둘이라 각자의 규칙이 있다.
+ * 데스크톱은 **번호 + 라벨 2열** 행이고, 활성 항목만 티커 틴트 면을 입는다. 모바일은 같은 요소가
+ * pill 탭이 된다. 🔴 활성 표시는 면 + 굵기 + `aria-current` 셋이 함께 말한다(색 단독 채널 금지).
  */
 export const TocButton = styled.button<{ $active: boolean }>`
   width: 100%;
+  min-height: ${CONTROL_HEIGHT.md};
   display: grid;
   grid-template-columns: 22px minmax(0, 1fr);
-  align-items: baseline;
+  align-items: center;
   gap: ${space[2]};
   text-align: left;
   border: none;
   cursor: pointer;
-  padding: 7px ${space[2]};
-  border-radius: ${radius.sm};
+  padding: ${space[1]} ${space[2]};
+  border-radius: ${radius.md};
   background: ${({ $active }) => ($active ? 'var(--tk-active-bg)' : 'transparent')};
   color: ${({ $active }) => ($active ? 'var(--tk-text)' : color.textSecondary)};
   font-size: ${font.size.sm};
@@ -155,29 +169,23 @@ export const TocButton = styled.button<{ $active: boolean }>`
   }
 
   ${media.down('layout')} {
-    /* 줄바꿈 칩 — 내용 폭으로 줄어 한 줄에 여러 개가 들어가고 넘치면 다음 줄로 접힌다.
-       (base의 width:100%를 auto로 풀지 않으면 flex 자식이 줄을 통째로 차지해 세로로만 쌓인다.)
-
-       ⚠ 이 바는 **sticky** 다 — 줄이 늘면 늘어난 만큼 화면이 영구히 좁아진다. 부록 4항목이
-       목차에 들어오면서 390px 에서 3줄이 됐고, 그만큼 본문이 밀렸다. 그래서 모바일 칩만
-       한 단 작게(12px·좁은 패딩) 잡아 두 줄 대역으로 되돌린다. */
+    /* pill 탭 — 내용 폭으로 줄어 한 줄에 선다. 높이 40px + 바 위아래 여백 8px = 터치 영역 48px. */
     width: auto;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     white-space: nowrap;
-    padding: 3px ${space[2]};
-    font-size: ${font.size.xs};
+    padding: 0 ${space[4]};
+    font-size: ${font.size.sm};
     border-radius: ${radius.pill};
-    border: 1px solid ${({ $active }) => ($active ? 'var(--tk-solid)' : color.border)};
+    background: ${({ $active }) => ($active ? 'var(--tk-active-bg)' : color.surface)};
   }
 `;
 
 /** 장 번호. 등폭 숫자라 세로로 줄이 선다 — 번호가 곧 문서의 뼈대다. */
 export const TocIndex = styled.span<{ $active: boolean }>`
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
-  letter-spacing: 0;
   color: ${({ $active }) => ($active ? 'var(--tk-text)' : color.textMuted)};
   ${font.numeric};
 `;
@@ -203,25 +211,25 @@ export const TocLabel = styled.span`
 
 /**
  * 레일 바닥의 상시 CTA — 긴 문서 어디에서도 다음 행동이 한 화면 안에 있다.
- * 🔴 데스크톱 전용이다. 모바일에서 sticky 가로바에 버튼을 더하면 헤더 아래 띠가 두 줄이 된다.
+ * 🔴 데스크톱 전용이다. 좁은 폭에서는 하단 고정 요약 바(StickySummaryBar)가 같은 일을 한다.
  */
 export const TocCta = styled(Link)`
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: ${space[2]} ${space[3]};
-  border-radius: ${radius.sm};
-  border: 1px solid var(--tk-border);
-  background: transparent;
-  color: var(--tk-text);
+  min-height: ${CONTROL_HEIGHT.lg};
+  padding: 0 ${space[3]};
+  border-radius: ${radius.md};
+  background: ${color.brand};
+  color: ${color.onBrand};
   font-size: ${font.size.sm};
   font-weight: ${font.weight.bold};
   text-decoration: none;
   transition: background ${motion.fast} ${motion.ease};
 
   &:hover {
-    background: var(--tk-soft);
+    background: ${color.brandHover};
   }
 
   ${media.down('layout')} {

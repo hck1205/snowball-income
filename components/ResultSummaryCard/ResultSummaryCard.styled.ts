@@ -42,19 +42,27 @@ export const SummaryCardShell = styled.div`
 `;
 
 /**
- * 결과 카드의 지표 그리드.
+ * **핵심 지표 4칸**(2026-12-14 개편 — docs/redesign/BRIEF.md §4 "결과 맨 위 핵심 지표 3~4개 큰 숫자").
  *
- * hero 타일(최종 자산 가치)은 **한 줄을 통째로 차지**한다(`grid-column: 1 / -1`).
- * 나머지 지표는 그 아래에 작게 깔린다. 이렇게 해야 "이 앱을 켠 이유"가 첫눈에 들어온다.
+ * 넷은 서로 대등한 질문의 답이라(월 배당 · 목표 · 최종 자산 · 누적 배당) 같은 크기(lead)로 2×2 에 선다.
+ * 순서가 위계다 — 이 화면의 질문("매달 얼마 받나")의 답인 월 배당이 왼쪽 위다.
+ *
+ * 🔴 열 최소폭 260px — 정밀 표기 금액("₩512,345,678", 12자)이 lead 크기(24~32px)에서 **잘리지 않는** 폭이다.
+ *    4칸 한 줄(칸당 ~170px)로 두면 1280px 에서도 최종 자산이 말줄임으로 잘렸다. 좁은 폭에서는 1열로 쌓인다.
  */
-export const SummaryGrid = styled.div`
+export const KpiGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: ${space[2]};
 `;
 
-/** hero 지표는 그리드 한 줄 전체를 쓴다. */
-export const HeroSlot = styled.div`
-  grid-column: 1 / -1;
-  min-width: 0;
+/**
+ * 보조 지표(최근 실지급 · 누적 세금 · ISA 정산세). 핵심 4칸 **아래**에 작게(default) 깔린다 —
+ * 지우지 않고 물러나게 한다(spec 02 §5.4 의 타일은 전부 그대로다).
+ */
+export const DetailGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: ${space[2]};
+  margin-top: ${space[2]};
 `;

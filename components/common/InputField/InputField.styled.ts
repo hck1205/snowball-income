@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { color, font, hitAreaWithin, motion, radius, space } from '@/shared/styles';
+import { CONTROL_HEIGHT, color, fieldSurface, font, hitAreaWithin, motion, radius, space } from '@/shared/styles';
 
 /**
  * 필드 한 칸(라벨 줄 + 컨트롤). `<label>` 이 아니라 `<div>` 인 이유:
@@ -13,8 +13,9 @@ export const FieldWrapper = styled.div`
 `;
 
 export const FieldLabel = styled.label`
-  font-size: ${font.size.base};
-  font-weight: ${font.weight.medium};
+  /* 라벨은 입력칸 **위**에, 보조 본문 크기(14px) 굵게 — 값(16px)보다 한 단 조용하다. */
+  font-size: ${font.size.sm};
+  font-weight: ${font.weight.semibold};
   color: ${color.textSecondary};
 `;
 
@@ -34,12 +35,12 @@ export const HelpButton = styled.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid ${color.borderStrong};
-  background: ${color.surfaceMuted};
+  border: 0;
+  background: ${color.surfaceSunken};
   color: ${color.textSecondary};
   border-radius: ${radius.pill};
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   line-height: 1;
   padding: 0;
   font-size: ${font.size.xs};
@@ -60,34 +61,22 @@ export const HelpButton = styled.button`
 
   &:hover {
     background: ${color.brandSubtle};
-    border-color: ${color.brandBorder};
     color: ${color.brandText};
   }
 `;
 
+/*
+ * 입력칸 면 — 큰 입력칸 48px · 반경 12px · 채움형(shared/styles 의 fieldSurface).
+ * 버튼(md 48px)·셀렉트(lg 48px)와 같은 줄에 서면 높이가 맞는다. 글자 16px 은 iOS 의 포커스 자동
+ * 확대(16px 미만에서 발동)도 막는다.
+ */
 const controlBase = `
   width: 100%;
   min-width: 0;
-  min-height: 40px;
-  border: 1px solid ${color.borderStrong};
-  /* 버튼과 같은 조(카드 안 컨트롤) = 동심 라운드의 '안쪽'. Card.styled.ts 의 CARD_RADIUS 가 이
-     값에서 역산되므로 버튼과 반드시 같은 값이어야 한다. */
-  border-radius: ${radius.sm};
-  background-color: ${color.surface};
-  color: ${color.text};
+  min-height: ${CONTROL_HEIGHT.lg};
+  ${fieldSurface}
   font-size: ${font.size.base};
   font-family: inherit;
-  transition: border-color ${motion.fast} ${motion.ease}, box-shadow ${motion.fast} ${motion.ease};
-
-  &:hover:not(:disabled) {
-    border-color: ${color.brandBorder};
-  }
-
-  &:disabled {
-    background: ${color.surfaceSunken};
-    color: ${color.textMuted};
-    cursor: not-allowed;
-  }
 `;
 
 export const BaseInput = styled.input`
@@ -133,7 +122,7 @@ export const InputAdornmentWrap = styled.div`
 /** 입력값 앞/뒤의 단위 기호. 클릭이 입력으로 통과하도록 pointer-events 를 끈다. */
 export const Adornment = styled.span<{ side: 'prefix' | 'suffix' }>`
   position: absolute;
-  ${({ side }) => (side === 'prefix' ? 'left' : 'right')}: ${space[3]};
+  ${({ side }) => (side === 'prefix' ? 'left' : 'right')}: ${space[4]};
   color: ${color.textMuted};
   font-size: ${font.size.base};
   line-height: 1;

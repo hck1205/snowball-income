@@ -1,7 +1,8 @@
-import { CalendarDays, CalendarRange, Landmark, Sun } from 'lucide-react';
-import { PickCard, PickCardGrid } from '@/components/common';
+import { CalendarDays, CalendarRange, Compass, Landmark, Sun } from 'lucide-react';
+import { IconTile, PickCard, PickCardGrid, SectionHeader } from '@/components/common';
+import { ICON } from '@/shared/styles';
 import { MARKET_GUIDE_COPY } from '../../copy';
-import { RelatedSection, SectionTitle } from './RelatedGuides.styled';
+import { RelatedSection } from './RelatedGuides.styled';
 import { relatedGuidesFor, type RelatedGuideIcon } from './RelatedGuides.utils';
 
 const GLYPH: Record<RelatedGuideIcon, JSX.Element> = {
@@ -20,7 +21,15 @@ export type RelatedGuidesProps = {
 export default function RelatedGuides({ currentPath }: RelatedGuidesProps) {
   return (
     <RelatedSection aria-labelledby="market-guide-related">
-      <SectionTitle id="market-guide-related">{MARKET_GUIDE_COPY.related}</SectionTitle>
+      <SectionHeader
+        title={MARKET_GUIDE_COPY.related}
+        titleId="market-guide-related"
+        icon={
+          <IconTile tone="accent" size="sm">
+            <Compass size={ICON.sm} strokeWidth={ICON.stroke} />
+          </IconTile>
+        }
+      />
       <PickCardGrid as="ul" minColumnWidth="240px">
         {relatedGuidesFor(currentPath).map((item) => (
           <PickCard

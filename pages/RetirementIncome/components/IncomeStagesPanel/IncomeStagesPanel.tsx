@@ -1,4 +1,5 @@
-import { CalculatorNote, CalculatorPanel, CalculatorPanelTitle } from '@/components/common';
+import { ChartNoAxesColumn } from 'lucide-react';
+import { CalculatorNote, CalculatorPanel, CalculatorPanelTitle, IconTile } from '@/components/common';
 import type { RetirementIncomeResult } from '@/shared/lib/retirementIncome';
 import { formatKoreanWon } from '@/shared/utils';
 import { RETIREMENT_INCOME_COPY } from '../../copy';
@@ -17,6 +18,7 @@ import {
   StageSide,
   StageTotal,
   Swatch,
+  TitleRow,
   TargetLine,
   Warning
 } from './IncomeStagesPanel.styled';
@@ -37,7 +39,12 @@ export default function IncomeStagesPanel({ result, target }: IncomeStagesPanelP
   const hasIncome = result.stages.some((stage) => stage.total > 0);
   return (
     <CalculatorPanel aria-labelledby="stages-title" aria-live="polite">
-      <CalculatorPanelTitle id="stages-title">{copy.heading}</CalculatorPanelTitle>
+      <TitleRow>
+        <IconTile tone="accent" size="sm">
+          <ChartNoAxesColumn />
+        </IconTile>
+        <CalculatorPanelTitle id="stages-title">{copy.heading}</CalculatorPanelTitle>
+      </TitleRow>
       <Legend>
         {LEGEND.map((source) => (
           <LegendItem key={source}>

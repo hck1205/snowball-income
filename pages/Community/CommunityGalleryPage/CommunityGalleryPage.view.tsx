@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
+import { BarChart3 } from 'lucide-react';
+import { ICON } from '@/shared/styles';
 import { COMMUNITY_COPY } from '@/shared/constants/community';
 import { parseScenarioSimSummary } from '@/shared/lib/snowball';
 import { Button, PickCardGrid, Tabs } from '@/components/common';
@@ -98,6 +100,7 @@ export default function CommunityGalleryView({ viewModel }: CommunityGalleryView
         eyebrow={MASTHEAD.eyebrow}
         title={MASTHEAD.title}
         lead={MASTHEAD.lead}
+        icon={<BarChart3 size={ICON.xl} strokeWidth={2} aria-hidden focusable={false} />}
         actionLabel={COMMUNITY_COPY.nav.write}
         actionIcon={<PencilIcon size={16} strokeWidth={1.8} />}
         onAction={onWrite}

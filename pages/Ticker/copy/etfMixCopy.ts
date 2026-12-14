@@ -133,5 +133,11 @@ export const ETF_MIX_COPY = {
     asOf: (items: string) => `기준일 — ${items}`,
     truncated: 'ETF마다 비중이 큰 순으로 최대 500종목까지만 계산에 썼습니다. 그 밖의 아주 작은 비중은 결과를 거의 바꾸지 않습니다.',
     disclaimer: '겹침은 과거 공시를 옮긴 사실이며, 투자 권유나 자문이 아닙니다.'
+  },
+
+  /** 좁은 폭 하단 고정 요약 바(2026-12-14 개편) — 고르는 동안에도 중복률이 보이게 한다. */
+  summaryBar: {
+    ariaLabel: '중복률 요약',
+    action: '결과 보기'
   }
 } as const;

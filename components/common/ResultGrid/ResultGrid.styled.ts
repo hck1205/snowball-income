@@ -11,7 +11,7 @@ import { media } from '@/shared/styles';
 export const ResultGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(12px, 1.8vw, 20px);
+  gap: clamp(16px, 2vw, 24px);
   min-width: 0;
   contain: layout style;
 

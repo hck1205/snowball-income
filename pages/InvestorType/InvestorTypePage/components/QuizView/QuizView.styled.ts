@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { DATA_RADIUS, color, font, media, motion, pageHue, pageHueMix, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, DATA_RADIUS, cardElevation, color, font, media, motion, pageHue, pageHueMix, radius, space } from '@/shared/styles';
 
 /* --------------------------------------------------------------------------
  * 투자 성향 테스트 — **문항 화면**의 스타일.
@@ -93,8 +93,10 @@ export const OptionButton = styled.button`
   align-items: center;
   gap: ${space[3]};
   width: 100%;
+  min-height: 56px;
   padding: ${space[3]};
-  border: 1px solid ${color.border};
+  /* 카드 안의 안쪽 면이다 — 테두리는 투명으로 두고(기하 유지) 호버에서만 색을 입힌다. */
+  border: 1px solid transparent;
   border-radius: ${DATA_RADIUS};
   background: ${color.surfaceMuted};
   color: ${color.text};
@@ -271,10 +273,9 @@ export const ProgressTrack = styled.div`
 export const QuestionCard = styled.section`
   display: grid;
   gap: ${space[3]};
-  padding: ${space[4]};
-  border: 1px solid ${color.border};
-  border-radius: ${radius.lg};
-  background: ${color.surface};
+  padding: ${space[5]} ${space[4]};
+  border-radius: ${CARD_RADIUS};
+  ${cardElevation('base')}
 
   ${media.up('mobileWide')} {
     gap: ${space[4]};

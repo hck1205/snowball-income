@@ -52,10 +52,10 @@ export const ComboList = styled.ul<{ 'data-rows': number }>`
   overscroll-behavior: contain;
   /* 🔴 공용 믹스인 — 생 overflow 만 두면 각진 네이티브 스크롤바가 나온다. */
   ${subtleScrollbar}
-  border: 1px solid ${color.border};
-  border-radius: ${radius.md};
-  background: ${color.surface};
-  box-shadow: ${elevation[2]};
+  border: 0;
+  border-radius: ${radius.lg};
+  background: ${color.surfaceRaised};
+  box-shadow: ${elevation[3]};
 `;
 
 /**
@@ -67,7 +67,7 @@ export const ComboList = styled.ul<{ 'data-rows': number }>`
  */
 export const ComboOption = styled.li<{ 'data-active'?: boolean }>`
   display: block;
-  padding: ${space[2]} ${space[2]};
+  padding: ${space[3]} ${space[3]};
   border-radius: ${radius.sm};
   font-size: ${font.size.base};
   font-weight: ${(props) => (props['data-active'] ? font.weight.semibold : font.weight.regular)};

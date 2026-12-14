@@ -36,9 +36,8 @@ export const Slot = styled.li<{ $series: string }>`
   gap: ${space[1]};
   overflow: hidden;
   padding: ${space[2]} ${space[1]} ${space[2]} ${space[3]};
-  border: 1px solid ${color.border};
   border-radius: ${radius.md};
-  background: ${color.surface};
+  background: ${color.surfaceMuted};
   min-width: 0;
   animation: overlap-slot-in ${motion.base} ${motion.ease};
 

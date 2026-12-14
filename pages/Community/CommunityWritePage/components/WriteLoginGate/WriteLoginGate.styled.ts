@@ -1,17 +1,15 @@
 import styled from '@emotion/styled';
 import {
   PICK_RADIUS,
-  brandPanel,
   cardElevation,
   color,
   font,
-  heroTitleFontSize,
   radius,
   space
 } from '@/shared/styles';
 
 /**
- * 비로그인 게이트 — **반전 헤드 + 흰 바디의 한 장짜리 카드.**
+ * 비로그인 게이트 — **브랜드 틴트 헤드 + 흰 바디의 한 장짜리 카드.**
  *
  * 🔴 이 조판은 프로필(`/community/profile`)·내가 쓴 글(`/community/my-posts`) 게이트와 **같은 벌**이다.
  * 세 화면 다 "로그인해야 이 화면을 쓸 수 있다"는 같은 말을 하는데 모양이 서로 다르면, 사용자는 같은
@@ -22,8 +20,8 @@ import {
  * ⚠ 페이지 폴더 간 styled import 는 레포 관례상 금지라 같은 조판을 여기서 다시 선언한다
  * (`.cursor/rules` §2·§8 — 외부에서는 폴더 경로로만 import). 세 벌이 더 굳으면 공용으로 올린다.
  *
- * ⚠ 금색(`onPanelGold`)은 `brandPanel()` 이 깐 네이비 면 위에서만 합법이다 — 아래 헤드 안쪽이 그 자리다.
- * ⚠ 색면 예산: 이 화면의 유일한 면이 파스텔 상자에서 이 네이비 헤드로 **자리를 옮겼을 뿐**이다(1 → 1).
+ * 2026-12-14 개편: 네이비 반전 헤드와 금색 글리프 링을 걷었다(BRIEF 노랑·골드 금지, 상자 대신 틴트).
+ * ⚠ 색면 예산: 이 화면의 유일한 면이 파스텔 상자에서 이 틴트 헤드로 **자리를 옮겼을 뿐**이다(1 → 1).
  */
 export const GateWrap = styled.div`
   max-width: 460px;
@@ -44,7 +42,7 @@ export const GateCard = styled.div`
 `;
 
 export const GateHead = styled.div`
-  ${brandPanel()}
+  background: color-mix(in srgb, ${color.brand} 9%, ${color.surface});
   display: grid;
   justify-items: center;
   gap: ${space[3]};
@@ -59,16 +57,14 @@ export const GateGlyph = styled.span`
   width: 64px;
   height: 64px;
   border-radius: ${radius.pill};
-  color: ${color.onPanelGold};
-  border: 1px solid color-mix(in srgb, ${color.onPanelGold} 34%, transparent);
-  background: color-mix(in srgb, ${color.onPanelGold} 10%, transparent);
+  color: ${color.brandText};
+  background: color-mix(in srgb, ${color.brand} 12%, transparent);
 `;
 
 export const GateTitle = styled.h1`
   margin: 0;
-  color: ${color.onPanel};
-  font-family: ${font.display};
-  font-size: ${heroTitleFontSize};
+  color: ${color.text};
+  font-size: ${font.size['3xl']};
   font-weight: ${font.weight.bold};
   line-height: ${font.leading.tight};
   letter-spacing: -0.02em;
@@ -78,7 +74,7 @@ export const GateTitle = styled.h1`
 export const GateSubtitle = styled.p`
   margin: 0;
   max-width: 34ch;
-  color: ${color.onPanelMuted};
+  color: ${color.textSecondary};
   font-size: ${font.size.sm};
   line-height: ${font.leading.relaxed};
   word-break: keep-all;
@@ -93,7 +89,7 @@ export const GateBody = styled.div`
 export const GateBodyLabel = styled.p`
   margin: 0;
   color: ${color.textMuted};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
   letter-spacing: 0.12em;
   text-transform: uppercase;

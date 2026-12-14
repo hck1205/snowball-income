@@ -1,15 +1,12 @@
 import styled from '@emotion/styled';
 import {
-  DATA_RADIUS,
-  cardElevation,
   color,
   font,
-  pageHue,
+  radius,
   space,
-  subtleScrollbar,
-  topRail
+  subtleScrollbar
 } from '@/shared/styles';
-import { MEASURE, RAIL } from './metrics';
+import { MEASURE } from './metrics';
 
 /* -------------------------------------------------------------------------- */
 /* 표 — 문단 사이에 서는 **카드**                                                */
@@ -32,15 +29,11 @@ export const TableCard = styled.figure`
   display: grid;
   gap: ${space[3]};
   max-width: ${MEASURE};
-  padding: clamp(16px, 2vw, 22px);
-  border-radius: ${DATA_RADIUS};
+  padding: clamp(14px, 2vw, 20px);
+  border-radius: ${radius.lg};
   overflow: hidden;
-  ${cardElevation('base')}
-
-  &::before {
-    ${topRail(RAIL)}
-    background: ${pageHue};
-  }
+  /* 장(章) 카드 안에 서므로 카드가 아니라 안쪽 면이다(카드 안 카드 금지). */
+  background: ${color.surfaceMuted};
 `;
 
 /**

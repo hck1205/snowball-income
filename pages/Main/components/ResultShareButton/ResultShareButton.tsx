@@ -40,12 +40,15 @@ function ResultShareButtonComponent({ className }: ResultShareButtonProps) {
         /* 캡처 버튼과 같은 secondary·md(높이 40) — 한 줄에 나란히 선다. 라벨을 붙여 아이콘만인 캡처보다 먼저 읽힌다. */
         variant="secondary"
         size="md"
+        /* 2026-12-14 개편: 캡처와 같은 **아이콘 버튼**으로 히어로 오른쪽에 나란히 선다. 접근 이름("결과 공유")은
+           aria-label 로 그대로 남고, 마우스 사용자는 title 툴팁으로 같은 이름을 본다. */
+        iconOnly
+        aria-label={LABEL}
+        title={LABEL}
         loading={flow.isSharing}
         startIcon={<Share2 size={ICON_SIZE} strokeWidth={1.8} aria-hidden focusable={false} />}
         onClick={handleClick}
-      >
-        {LABEL}
-      </Button>
+      />
       {flow.failureMessage ? <ShareFailureNote role="alert">{flow.failureMessage}</ShareFailureNote> : null}
       <ShareFlowLayer flow={flow} />
     </ShareSlot>

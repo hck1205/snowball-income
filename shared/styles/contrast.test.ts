@@ -336,6 +336,10 @@ const WORDMARK_SOLIDS = ['wordmark-snow-solid', 'wordmark-income-solid'] as cons
 /** 테마 이름 `${presetId}/${mode}` 에서 모드만. */
 const modeOf = (themeName: string): 'light' | 'dark' => (themeName.endsWith('/dark') ? 'dark' : 'light');
 
+/** 캔버스(bg)가 카드(surface)와 다른 프리셋 — 지금은 기본 프리셋 `hippo` 하나다(2026-12-13 개편). */
+const TINTED_CANVAS_PRESETS: readonly string[] = ['hippo'];
+const isTintedCanvas = (themeName: string): boolean => TINTED_CANVAS_PRESETS.includes(themeName.split('/')[0]);
+
 /* -------------------------------------------------------------------------- */
 /* 게이트 헬퍼 자체 검증 (vacuity 방지)                                          */
 /* -------------------------------------------------------------------------- */
@@ -422,7 +426,78 @@ describe('디자인 토큰 대비 (WCAG AA)', () => {
      * ⚠ 다크는 대상이 아니다. 어두운 캔버스에서 위계를 만드는 것은 여전히 면 밝기이고
      *   (bg < sunken < surface < raised), "흰 배경"은 라이트 모드의 개념이다.
      */
-    if (modeOf(themeName) === 'light') {
+    /**
+     * 🔴 **틴트 캔버스 계약**(2026-12-13 UI/UX 개편 — docs/redesign/BRIEF.md §1-5·§2).
+     *
+     * 기본 프리셋 `hippo` 는 위 흰 캔버스 계약의 **명시적 예외**다: 옅은 라벤더 그레이 캔버스 위에
+     * 흰 카드가 뜬다. 그래서 이 프리셋에서 카드를 세우는 채널은 헤어라인이 아니라 **면 차이**다.
+     * 지키는 것 셋 — ① 카드는 순백 ② 캔버스는 카드와 실제로 갈린다(1.05:1 이상) ③ 그래도 캔버스가
+     * 본문 대비를 깎을 만큼 어둡지 않다(1.15:1 이하 — text-muted·손익색이 캔버스 위에서도 AA).
+     * 나머지 8프리셋은 흰 캔버스 계약 그대로다.
+     */
+    if (modeOf(themeName) === 'light' && isTintedCanvas(themeName)) {
+      it('틴트 캔버스: 카드는 순백이고 캔버스는 카드와 면으로 갈린다', () => {
+        const ratio = roundRatio(contrastRatio(theme.bg, theme.surface));
+
+        expect(theme.surface, `surface(${theme.surface})`).toBe('#ffffff');
+        expect(ratio, `bg(${theme.bg}) vs surface(${theme.surface}) = ${ratio}:1`).toBeGreaterThanOrEqual(1.05);
+        expect(ratio, `bg(${theme.bg}) vs surface(${theme.surface}) = ${ratio}:1`).toBeLessThanOrEqual(1.15);
+      });
+
+      it.each([['text-muted'], ['data-negative'], ['brand-text'], ['accent-text'], ['accent-alt-text']])(
+        '틴트 캔버스: %s 는 캔버스(bg) 위에서도 4.5:1 이다',
+        (fg) => {
+          const ratio = roundRatio(contrastRatio(theme[fg], theme.bg));
+
+          expect(ratio, `${fg}(${theme[fg]}) on bg(${theme.bg}) = ${ratio}:1`).toBeGreaterThanOrEqual(AA_TEXT);
+        }
+      );
+
+      /**
+       * ⚠ 공통 상승색(`data-positive` #d92d20)은 캔버스 위에서 **4.41:1** 이다 — 본문 AA(4.5)에 조금 못 미친다.
+       * 그 색은 전 프리셋 공통이라 못 바꾸고, 캔버스를 더 밝히면 카드와 면으로 갈리지 않는다.
+       * 그래서 계약은 이렇다: **부호 있는 작은 숫자는 캔버스가 아니라 카드(surface) 위에 둔다**
+       * (BRIEF §1-5 "카드가 위계다"). 캔버스 위에서는 큰 글자 기준(3:1)만 보장한다.
+       */
+      it('틴트 캔버스: 상승색은 캔버스 위에서 큰 글자 기준(3:1)을 지킨다 — 작은 숫자는 카드 위에', () => {
+        const ratio = roundRatio(contrastRatio(theme['data-positive'], theme.bg));
+
+        expect(ratio, `data-positive on bg = ${ratio}:1`).toBeGreaterThanOrEqual(AA_LARGE_TEXT);
+      });
+
+      /** 이 프리셋에서 경계선은 주역이 아니라 **구분선**이다 — 보이되(1.15) 카드 윤곽처럼 무겁지 않게(1.35 미만). */
+      it('틴트 캔버스: 경계선은 옅은 구분선이다 (1.15~1.35:1)', () => {
+        const ratio = roundRatio(contrastRatio(theme.border, theme.surface));
+
+        expect(ratio, `border(${theme.border}) on surface(${theme.surface}) = ${ratio}:1`).toBeGreaterThanOrEqual(1.15);
+        expect(ratio, `border(${theme.border}) on surface(${theme.surface}) = ${ratio}:1`).toBeLessThan(
+          LIGHT_BORDER_BAND.min
+        );
+      });
+
+      it('틴트 캔버스: 페이지 글로우는 캔버스와 같은 단색이다', () => {
+        expect(theme['bg-glow'], `bg-glow(${theme['bg-glow']})`).toBe(theme.bg);
+      });
+    }
+
+    /**
+     * 🔴 **본문 카드는 테두리와 그림자 중 하나로만 선다**(전 테마). 어느 쪽인지는 프리셋이 고른다 —
+     * 흰 캔버스는 헤어라인, 틴트 캔버스는 (라이트) 옅은 그림자 / (다크) 면 밝기.
+     */
+    it('본문 카드는 테두리와 그림자를 동시에 켜지 않는다', () => {
+      const hasBorder = theme['card-border'] !== 'transparent';
+      const hasShadow = theme['card-shadow'] !== 'none';
+
+      expect(hasBorder && hasShadow, `card-border(${theme['card-border']}) + card-shadow(${theme['card-shadow']})`).toBe(
+        false
+      );
+      /* 테두리도 그림자도 없으면 면 차이가 대신해야 한다 — bg 와 surface 가 실제로 달라야 한다. */
+      if (!hasBorder && !hasShadow) {
+        expect(roundRatio(contrastRatio(theme.bg, theme.surface))).toBeGreaterThanOrEqual(1.05);
+      }
+    });
+
+    if (modeOf(themeName) === 'light' && !isTintedCanvas(themeName)) {
       it('라이트 캔버스는 순백이다', () => {
         expect(theme.bg, `bg(${theme.bg})`).toBe('#ffffff');
       });

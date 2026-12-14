@@ -59,7 +59,6 @@ export const ExitGlyph = styled.span`
 export const ExitHeading = styled.h2`
   margin: 0;
   min-width: 0;
-  font-family: ${font.display};
   font-size: clamp(${font.size.lg}, 2vw, ${font.size['2xl']});
   font-weight: ${font.weight.bold};
   letter-spacing: -0.02em;
@@ -134,7 +133,6 @@ export const ExitTileKicker = styled.span`
 `;
 
 export const ExitTileTitle = styled.span`
-  font-family: ${font.display};
   font-size: ${font.size.lg};
   font-weight: ${font.weight.bold};
   color: ${color.onPanel};

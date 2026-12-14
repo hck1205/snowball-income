@@ -119,7 +119,16 @@ export { ResponsiveEChart } from './ResponsiveEChart';
 export type { ResponsiveEChartProps } from './ResponsiveEChart';
 
 export { ResultGrid, ResultGridCell } from './ResultGrid';
-export { CalculatorFormGrid, CalculatorNote, CalculatorPanel, CalculatorPanelTitle, CalculatorStack } from './CalculatorLayout';
+export {
+  CalculatorAside,
+  CalculatorFormGrid,
+  CalculatorMain,
+  CalculatorNote,
+  CalculatorPanel,
+  CalculatorPanelTitle,
+  CalculatorSplit,
+  CalculatorStack
+} from './CalculatorLayout';
 
 /**
  * 🔴 2026-08-04 승격 — 원래 `pages/Community/CommunityDetailPage/components/` 에 있었다.
@@ -198,3 +207,18 @@ export { default as ToggleField } from './ToggleField';
 /* 긴 목록을 가로 한 줄로 접는 장치 — 장식이 아니라 **밀도 조절**이다(Carousel.tsx 머리말). */
 export { Carousel } from './Carousel';
 export type { CarouselProps } from './Carousel';
+
+/*
+ * 2026-12-13 UI/UX 개편에서 신설한 공용 조각(사용법: docs/redesign/FOUNDATION.md).
+ *  - IconTile         : 둥근 사각 틴트 면 + 아이콘(도구·카테고리 표식, 장식)
+ *  - SectionHeader    : 카드 묶음에 이름을 붙이는 섹션 머리(제목 20px · 설명 · 오른쪽 행동)
+ *  - StickySummaryBar : 모바일 하단 고정 요약 바(대표 숫자 하나 + 주 행동)
+ */
+export { default as IconTile } from './IconTile';
+export type { IconTileProps, IconTileSize, IconTileTone } from './IconTile';
+
+export { default as SectionHeader } from './SectionHeader';
+export type { SectionHeaderProps } from './SectionHeader';
+
+export { default as StickySummaryBar } from './StickySummaryBar';
+export type { StickySummaryBarProps, StickySummaryBarVisibility } from './StickySummaryBar';

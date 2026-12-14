@@ -1,19 +1,27 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
-import { color, font, radius, space } from '@/shared/styles';
+import { TOUCH_TARGET, color, font, motion, radius, space } from '@/shared/styles';
+
+export const TitleRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${space[3]};
+  min-width: 0;
+`;
 
 /** 은퇴 후 건강보험 — 피부양자 판정 배지 · 다음 계산기로 가는 링크. */
 export const StatusBadge = styled('span', { shouldForwardProp: (prop) => prop !== 'tone' })<{ tone: 'ok' | 'warn' }>`
   justify-self: start;
   display: inline-flex;
   align-items: center;
-  padding: 2px ${space[2]};
+  min-height: 28px;
+  padding: 2px ${space[3]};
   border-radius: ${radius.pill};
   font-size: ${font.size.sm};
   font-weight: ${font.weight.bold};
-  border: 1px solid ${({ tone }) => (tone === 'warn' ? color.accentBorder : color.brandBorder)};
-  background: ${({ tone }) => (tone === 'warn' ? color.accentSubtle : color.brandSubtle)};
-  color: ${({ tone }) => (tone === 'warn' ? color.accentText : color.brandText)};
+  /* 주의는 danger 틴트 면 + 본문색(hippo 의 민트 액센트는 "괜찮다"로 읽힌다). */
+  background: ${({ tone }) => (tone === 'warn' ? color.dangerSurface : `color-mix(in srgb, ${color.brand} 12%, transparent)`)};
+  color: ${({ tone }) => (tone === 'warn' ? color.text : color.brandText)};
 `;
 
 export const LinkRow = styled.div`
@@ -25,17 +33,18 @@ export const LinkRow = styled.div`
 export const SecondaryLink = styled(Link)`
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 ${space[4]};
-  border: 1px solid ${color.border};
-  border-radius: ${radius.pill};
-  color: ${color.text};
+  min-height: ${TOUCH_TARGET};
+  padding: 0 ${space[5]};
+  border-radius: ${radius.md};
+  background: color-mix(in srgb, ${color.brand} 10%, transparent);
+  color: ${color.brandText};
   font-size: ${font.size.sm};
-  font-weight: ${font.weight.semibold};
+  font-weight: ${font.weight.bold};
   text-decoration: none;
+  transition: background-color ${motion.fast} ${motion.ease};
 
   &:hover {
-    border-color: ${color.borderStrong};
+    background: color-mix(in srgb, ${color.brand} 16%, transparent);
   }
 `;
 

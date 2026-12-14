@@ -1,10 +1,10 @@
 import styled from '@emotion/styled';
 import {
   PICK,
+  CARD_RADIUS,
   PICK_RADIUS,
   cardElevation,
   color,
-  colorCap,
   font,
   media,
   motion,
@@ -96,11 +96,9 @@ export const SkeletonCard = styled.li<{ $delay: number }>`
 `;
 
 /** 6px 레일 — 실제 카드의 컬러 캡 자리. 스켈레톤에서는 색이 아니라 중립 블록이다. */
+/* 2026-12-14: 실제 카드(PickCard)의 위쪽 색 띠가 사라졌으므로 자리 표시자에서도 띠를 그리지 않는다. */
 export const SkeletonRail = styled.span`
-  ${colorCap(PICK_RADIUS, PICK.pad)}
-  display: block;
-  height: ${PICK.railHeight};
-  background: ${color.border};
+  display: none;
 `;
 
 export const SkeletonGlyph = styled.span`
@@ -211,10 +209,11 @@ export const EmptyRoot = styled.div`
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: clamp(${space[5]}, 3vw, ${space[10]});
-  border: 1px dashed ${color.borderStrong};
-  border-radius: ${PICK_RADIUS};
+  /* 2026-12-14 개편: 점선 테두리 상자를 걷고 같은 카드 형태에 브랜드 알파 틴트만 깐다(홈 커뮤니티 안내 카드와 같은 언어). */
+  ${cardElevation('base')}
+  border-radius: ${CARD_RADIUS};
   padding: clamp(${space[8]}, 5vw, ${space[12]}) clamp(${space[5]}, 4vw, ${space[10]});
-  background: ${color.surfaceMuted};
+  background: color-mix(in srgb, ${color.brand} 6%, ${color.surface});
 
   ${media.down('tabletSm')} {
     grid-template-columns: minmax(0, 1fr);
@@ -291,10 +290,10 @@ export const ErrorPanel = styled.div`
   gap: ${space[4]};
   width: 100%;
   max-width: 520px;
-  border: 1px solid ${color.dangerBorder};
-  border-radius: ${PICK_RADIUS};
+  /* 카드 형태(테두리 없음). 오류임은 왼쪽 위험 타일(아이콘)과 제목 글자가 말한다. */
+  ${cardElevation('base')}
+  border-radius: ${CARD_RADIUS};
   padding: clamp(${space[5]}, 3vw, ${space[7]});
-  background: ${color.surface};
 `;
 
 export const ErrorMark = styled.span`
@@ -368,7 +367,6 @@ export const TailEndLabel = styled.span`
   flex: 0 0 auto;
   padding: ${space[1]} ${space[4]};
   border-radius: ${radius.pill};
-  border: 1px solid ${color.border};
   background: ${color.surface};
   color: ${color.textMuted};
   font-size: ${font.size.xs};

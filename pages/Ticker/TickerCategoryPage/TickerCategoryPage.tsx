@@ -53,6 +53,7 @@ export default function TickerCategoryPage() {
   return (
     <TickerPageShell>
       <TickerCategoryView
+        categoryId={normalized}
         label={TICKER_CATEGORY_LABEL[normalized]}
         meta={meta}
         entries={entries}

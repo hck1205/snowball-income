@@ -6,6 +6,7 @@ import {
   type LandingGoal
 } from '@/shared/constants/landingGoals';
 import { formatMonths, monthsToReachAmount, principalForMonthlyDividend } from '@/shared/lib/goalPlan';
+import { formatEok, formatManwon, formatPercent } from '../../utils';
 import type { GoalCardModel, GoalPreview } from './GoalPicker.types';
 
 /**
@@ -80,18 +81,6 @@ const buildGoalPreview = (goal: LandingGoal): GoalPreview | null => {
   return { lead: '필요한 원금', value: `약 ${formatEok(principal)}` };
 };
 
-/** 만 원 단위. `1_000_000` → `월 100만원`. ⚠ `만 원` 을 띄우지 않는다 — 한 글자가 줄바꿈을 부른다. */
-const formatManwon = (won: number): string => `월 ${Math.round(won / 10_000).toLocaleString('ko-KR')}만원`;
-
-/**
- * 억 단위 한 자리. `355_000_000` → `3.6억 원`.
- * ⚠ 반올림해서 `.0` 이 되면 소수점을 떼어 낸다(`3.0억` 은 사람이 쓰지 않는 표기다).
- */
-const formatEok = (won: number): string => {
-  const eok = Math.round((won / 100_000_000) * 10) / 10;
-  return `${Number.isInteger(eok) ? eok : eok.toFixed(1)}억 원`;
-};
-
 /**
  * 카드 아래 **가정 셋**.
  *
@@ -109,6 +98,3 @@ export const buildGoalAssumptions = (): ReadonlyArray<{ label: string; value: st
     { label: '배당소득세', value: formatPercent(taxRate) }
   ];
 };
-
-/** `0.154` → `15.4%`. 소수 한 자리까지, 딱 떨어지면 소수점을 떼어 낸다. */
-const formatPercent = (rate: number): string => `${Math.round(rate * 1000) / 10}%`;

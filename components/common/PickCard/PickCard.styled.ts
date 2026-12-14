@@ -48,7 +48,8 @@ export const PickCardRoot = styled.article<{
   min-width: 0;
   border-radius: ${PICK_RADIUS};
   padding: ${PICK.pad};
-  --sb-inner-radius: ${innerRadius(PICK_RADIUS, PICK.pad)};
+  /* 카드 반경이 16~20px 고정 대역이라 (반경 - 패딩)이 0 이하다 — 안쪽 조각은 작은 컨트롤 반경을 바닥으로 받는다. */
+  --sb-inner-radius: max(${radius.sm}, ${innerRadius(PICK_RADIUS, PICK.pad)});
   color: ${color.text};
   /* 캡이 3변으로 비어져 나가므로 모서리에서 잘라 준다. */
   overflow: hidden;
@@ -82,8 +83,8 @@ export const PickCardRoot = styled.article<{
   ${({ $selected }) =>
     $selected
       ? `
-  border-color: ${color.brandBorder};
-  box-shadow: inset 0 0 0 1px ${color.brandBorder};
+  border-color: ${color.brand};
+  box-shadow: inset 0 0 0 1px ${color.brand};
 `
       : ''}
 
@@ -125,10 +126,17 @@ export const PickCardRoot = styled.article<{
  * 🔴 높이를 `PICK.railHeight` 밖의 값으로 적지 마라. 8px 이 되는 순간 `tintscan` 이 이 줄을
  * **면**으로 세기 시작해 그 라우트의 예산(화면당 2면)이 조용히 터진다.
  */
+/*
+ * 🔴 2026-12-13 개편: **카드 위쪽 색 띠를 걷었다**(BRIEF "현재 상태 진단" — 모든 카드 머리의 띠가
+ * 화면을 이벤트 배너처럼 보이게 했다). 카테고리 색은 바로 아래 글리프 타일(틴트 면 + 색 아이콘)이
+ * 이어받는다 — 레일 캡은 항상 글리프와 함께 그려지므로 색 신호가 사라지는 카드는 없다.
+ * 요소 자체는 남긴다: 인라인 캡 배치가 자식 순서(nth-child)에 기대고, `cap.kind='rail'` 계약도 그대로다.
+ */
 export const PickCardRail = styled.div<{ $rail: string }>`
-  ${CAP_BLEED}
-  height: ${PICK.railHeight};
-  background: ${({ $rail }) => $rail};
+  height: 0;
+  margin: 0;
+  /* 색은 변수로만 남긴다(페이지가 필요하면 읽을 수 있게) — 면으로 그리지 않는다. */
+  --sb-pick-rail: ${({ $rail }) => $rail};
 `;
 
 const CAP_HEIGHT: Record<PickCapHeight, string> = {
@@ -184,7 +192,7 @@ export const PickCardGlyphBadge = styled.span<{
   border-radius: ${({ $size, $shape }) =>
     $shape === 'circle' ? radius.pill : $size === 'lg' ? radius.lg : radius.md};
   color: ${({ $ink }) => $ink};
-  background: color-mix(in srgb, ${({ $ink }) => $ink} 12%, ${color.surface});
+  background: color-mix(in srgb, ${({ $ink }) => $ink} 13%, transparent);
 `;
 
 /** 틴트 캡 안의 글리프 — 이미 색면 위라 배지를 두 겹 쌓지 않는다. */
@@ -236,8 +244,8 @@ export const PickCardTitle = styled.h3`
 export const PickCardSubtitle = styled.p`
   margin: 0;
   color: ${color.textMuted};
-  font-size: ${font.size.xs};
-  font-weight: ${font.weight.medium};
+  font-size: ${font.size.sm};
+  font-weight: ${font.weight.regular};
   line-height: ${font.leading.snug};
 `;
 

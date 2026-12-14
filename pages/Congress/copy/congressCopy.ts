@@ -89,7 +89,10 @@ export const CONGRESS_COPY = {
     columnMember: '의원',
     columnTicker: '종목',
     columnAction: '구분',
-    columnAmount: '신고 금액'
+    columnAmount: '신고 금액',
+    /** 2026-12-14 개편: 처음에는 앞부분만 — 휴대폰에서 30건 카드가 화면을 다 차지했다. */
+    showAll: (count: number) => `최근 거래 ${count}건 모두 보기`,
+    showLess: '앞부분만 보기'
   },
 
   action: {

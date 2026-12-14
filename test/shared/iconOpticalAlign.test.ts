@@ -1,5 +1,5 @@
 // @vitest-environment node — 문자열을 만드는 순수 유틸이라 DOM 이 필요 없다 (기준: vitest.config.ts)
-import { heroIconOpticalAlign, iconFirstLineAlign, iconOpticalAlign } from '@/shared/styles';
+import { heroIconOpticalAlign, heroTitleFontSize, iconFirstLineAlign, iconOpticalAlign } from '@/shared/styles';
 
 /**
  * **아이콘 ↔ 글자 세로 정렬 상수의 계약.**
@@ -32,8 +32,14 @@ describe('iconOpticalAlign — 서체 역할별 잉크 보정', () => {
   });
 
   it('히어로 배지는 같은 유틸을 히어로 제목 크기로 적용한 것이다 (복제본이 아니다)', () => {
-    expect(heroIconOpticalAlign).toContain('* -0.1))');
-    expect(heroIconOpticalAlign).toContain('clamp(');
+    /*
+     * 2026-12-13 개편: 히어로 제목이 헤딩 서체(display)에서 본문 서체(sans)로 옮겨 갔다. 위 실측 표대로
+     * sans 는 보정이 필요 없으므로 배지는 올리지 않는다. 지키는 계약은 그대로다 — 배지 정렬은 손으로
+     * 적은 복제본이 아니라 **같은 유틸에 히어로 제목 크기를 넣은 결과**이고, 그 크기는 clamp 스케일이다.
+     */
+    expect(heroIconOpticalAlign).toBe(iconOpticalAlign('sans', heroTitleFontSize));
+    expect(heroIconOpticalAlign).not.toContain('translateY');
+    expect(heroTitleFontSize).toContain('clamp(');
   });
 
   /*

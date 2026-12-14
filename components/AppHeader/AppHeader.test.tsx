@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { COMMUNITY_COPY } from '@/shared/constants/community';
@@ -185,5 +185,54 @@ describe('AppHeader — 전 페이지 공통 계약', () => {
     expect(
       within(banner).getByRole('button', { name: new RegExp(`^${COMMUNITY_COPY.nav.calendarGroup}`) })
     ).toBeInTheDocument();
+  });
+
+  /**
+   * 2026-12-13 전면 개편 — 좁은 폭의 내비는 **하단 탭바 + 전체 메뉴 시트**다(종전 햄버거 → 왼쪽 서랍).
+   * 탭바·시트를 그리는 것이 이 헤더라서, 헤더를 쓰는 모든 화면이 같은 틀을 갖는다는 계약을 여기서 잠근다.
+   * (어느 폭에서 보이는지는 CSS 몫이라 jsdom 으로는 잡히지 않는다 — 여기서는 DOM·동작 계약만 본다.)
+   */
+  it('하단 탭바를 함께 그린다 — banner 밖의 별도 nav 랜드마크다', () => {
+    communityEnabled = false;
+    renderHeader();
+
+    const tabBar = screen.getByRole('navigation', { name: '바로가기 메뉴' });
+    expect(screen.getByRole('banner')).not.toContainElement(tabBar);
+    expect(within(tabBar).getByRole('link', { name: '계산기' })).toHaveAttribute('href', '/simulator');
+  });
+
+  it('탭바의 "전체"가 전체 메뉴 시트를 열고, Esc 로 닫으면 그 버튼으로 돌아온다', async () => {
+    communityEnabled = false;
+    const user = userEvent.setup();
+    renderHeader();
+
+    const all = screen.getByRole('button', { name: '전체' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    await user.click(all);
+
+    const sheet = screen.getByRole('dialog', { name: COMMUNITY_COPY.nav.drawerTitle });
+    expect(all).toHaveAttribute('aria-expanded', 'true');
+    expect(all).toHaveAttribute('aria-controls', sheet.id);
+    // 시트 맨 위에 밝기 전환이 있다 — 좁은 폭 상단 바에서 빠진 기능이 여기서 닿는다.
+    expect(within(sheet).getByRole('button', { name: '다크 모드' })).toBeInTheDocument();
+    // 내용은 내비 트리 그대로다(소제목 = 칸).
+    expect(within(sheet).getByRole('heading', { name: COMMUNITY_COPY.nav.personalGroup })).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(all).toHaveFocus();
+  });
+
+  it('커뮤니티가 켜진 배포에선 시트 맨 위에 로그인이 선다', async () => {
+    communityEnabled = true;
+    const user = userEvent.setup();
+    renderHeader();
+
+    await user.click(screen.getByRole('button', { name: '전체' }));
+
+    const sheet = screen.getByRole('dialog', { name: COMMUNITY_COPY.nav.drawerTitle });
+    expect(await within(sheet).findByRole('button', { name: COMMUNITY_COPY.nav.login })).toBeInTheDocument();
   });
 });

@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { appHeaderHeight, cardElevation, color, font, media, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, appHeaderHeight, cardElevation, color, font, media, radius, space } from '@/shared/styles';
 
 /**
  * `/ledger` 의 로컬 스타일.
@@ -142,10 +142,9 @@ export const ScopePanel = styled.section`
   grid-template-columns: minmax(0, 1fr);
   gap: ${space[3]};
   min-width: 0;
-  padding: ${space[3]};
-  border: 1px solid ${color.border};
-  border-radius: ${radius.lg};
-  background: ${color.surface};
+  padding: ${space[4]};
+  border-radius: ${CARD_RADIUS};
+  ${cardElevation('base')}
 `;
 
 /* ── §4.3 월 요약(주역 카드) ─────────────────────────────────────────────────── */

@@ -1,9 +1,21 @@
-import { CalculatorNote, CalculatorPanel, CalculatorPanelTitle } from '@/components/common';
+import { PiggyBank } from 'lucide-react';
+import { CalculatorNote, CalculatorPanel, CalculatorPanelTitle, IconTile } from '@/components/common';
 import type { DividendTaxResult, PensionAgeBand } from '@/shared/lib/dividendTax';
 import { formatKoreanWon } from '@/shared/utils';
 import { DIVIDEND_TAX_COPY } from '../../copy';
 import { SegmentedChoice } from '../SegmentedChoice';
-import { Compare, CompareItem, CompareLabel, CompareValue, Highlight, PanelHead, ToggleChip } from './AccountComparePanel.styled';
+import {
+  BestMark,
+  Compare,
+  CompareItem,
+  CompareLabel,
+  CompareValue,
+  Highlight,
+  Notes,
+  PanelHead,
+  PanelTitleRow,
+  ToggleChip
+} from './AccountComparePanel.styled';
 import { buildAccountComparison } from './AccountComparePanel.utils';
 
 const copy = DIVIDEND_TAX_COPY;
@@ -20,7 +32,7 @@ export type AccountComparePanelProps = {
 };
 
 /**
- * 계좌별 세금 — 일반계좌 · ISA · 연금저축(IRP)(2026-11-13). 좁은 폭은 세로 3줄, mobileWide 이상 3열.
+ * 계좌별 세금 — 일반계좌 · ISA · 연금저축(IRP)(2026-11-13). 좁은 폭은 세로 3줄, mobileWide 이상 3열(2026-12-14 개편: 안쪽 칸은 테두리 대신 면 타일).
  * 일반계좌보다 싼 계좌가 있으면 강조하고, 연금계좌가 피하는 부담(건보료 증가 등)을 이름으로 짚는다.
  */
 export default function AccountComparePanel({
@@ -35,7 +47,12 @@ export default function AccountComparePanel({
   return (
     <CalculatorPanel aria-labelledby="isa-title">
       <PanelHead>
-        <CalculatorPanelTitle id="isa-title">{copy.results.isaHeading}</CalculatorPanelTitle>
+        <PanelTitleRow>
+          <IconTile tone="accentAlt" size="sm">
+            <PiggyBank />
+          </IconTile>
+          <CalculatorPanelTitle id="isa-title">{copy.results.isaHeading}</CalculatorPanelTitle>
+        </PanelTitleRow>
         <ToggleChip type="button" active={isaSeomin} aria-pressed={isaSeomin} onClick={onToggleIsaSeomin}>
           {copy.inputs.isaSeomin}
         </ToggleChip>
@@ -49,6 +66,8 @@ export default function AccountComparePanel({
       <Compare>
         {comparison.rows.map((row) => (
           <CompareItem key={row.id} best={comparison.best?.id === row.id}>
+            {/* 가장 싼 계좌는 면 색만이 아니라 글자 표식으로도 말한다(색 단독 채널 금지). */}
+            {comparison.best?.id === row.id ? <BestMark>{copy.results.bestLabel}</BestMark> : null}
             <CompareLabel>{row.label}</CompareLabel>
             <CompareValue>연 {formatKoreanWon(row.tax)}</CompareValue>
           </CompareItem>
@@ -62,11 +81,13 @@ export default function AccountComparePanel({
       {comparison.pensionAvoids.length > 0 ? (
         <Highlight>{copy.results.pensionAvoids(comparison.pensionAvoids.join(' · '))}</Highlight>
       ) : null}
-      <CalculatorNote>
-        세전 배당 연 {formatKoreanWon(usAnnual)} 기준. {copy.results.isaNote}
-      </CalculatorNote>
-      <CalculatorNote>{copy.results.pensionNote}</CalculatorNote>
-      <CalculatorNote>{copy.results.foreignTaxNote}</CalculatorNote>
+      <Notes>
+        <CalculatorNote>
+          세전 배당 연 {formatKoreanWon(usAnnual)} 기준. {copy.results.isaNote}
+        </CalculatorNote>
+        <CalculatorNote>{copy.results.pensionNote}</CalculatorNote>
+        <CalculatorNote>{copy.results.foreignTaxNote}</CalculatorNote>
+      </Notes>
     </CalculatorPanel>
   );
 }

@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { DATA_RADIUS, color, font, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, cardElevation, color, font, radius, space } from '@/shared/styles';
 
 /**
  * 표 **안**의 조각들. 표 자체는 공용 `DataTable` 이, 섹션 조판은 `DataSection` 이 그린다 —
@@ -99,9 +99,9 @@ export const MoveColumn = styled.section`
   align-content: start;
   min-width: 0;
   padding: clamp(16px, 2vw, 24px);
-  border: 1px solid ${color.border};
-  border-radius: ${DATA_RADIUS};
-  background: ${color.surface};
+  /* 2026-12-14 개편: 테두리 상자 → 본문 카드 면. */
+  ${cardElevation('base')};
+  border-radius: ${CARD_RADIUS};
 `;
 
 /** 카드 머리줄 — 제목 + 건수 배지가 양 끝으로 벌어진다. */

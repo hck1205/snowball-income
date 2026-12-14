@@ -1,13 +1,11 @@
 import styled from '@emotion/styled';
-import { DATA_RADIUS, color, elevation, font, radius, space } from '@/shared/styles';
+import { color, elevation, font, radius, space } from '@/shared/styles';
 
 export const Frame = styled.section`
   display: grid;
   gap: ${space[3]};
-  padding: ${space[4]};
-  border: 1px solid ${color.border};
-  border-radius: ${DATA_RADIUS};
-  background: ${color.surface};
+  /* 2026-12-14 개편: 상세의 흰 종이 카드 안에 앉으므로 테두리 상자를 걷었다(카드 안 카드 금지). */
+  padding: 0;
   min-width: 0;
 `;
 
@@ -103,10 +101,11 @@ export const GoLink = styled.a`
   display: inline-flex;
   align-items: center;
   gap: ${space[2]};
-  padding: ${space[2]} ${space[4]};
-  border: 1px solid ${color.accentBorder};
+  min-height: 44px;
+  padding: ${space[2]} ${space[5]};
+  border: 0;
   border-radius: ${radius.pill};
-  background: ${color.accentSubtle};
+  background: color-mix(in srgb, ${color.accent} 14%, transparent);
   text-decoration: none;
   font-size: ${font.size.sm};
   font-weight: ${font.weight.semibold};

@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { DATA_RADIUS, DATA_SURFACE, color, font, space, surface } from '@/shared/styles';
+import { DATA_RADIUS, DATA_SURFACE, cardElevation, color, font, space, surface } from '@/shared/styles';
 
 /* OverlapSimulate 의 스타일 — 읽는 면(data)이다. 채도 면을 깔지 않는다(한 화면 틴트 면 상한 2 — DESIGN.md 색 규칙 6). */
 
@@ -7,8 +7,8 @@ export const SimulateSection = styled.section`
   ${surface(DATA_RADIUS, DATA_SURFACE.pad)}
   display: grid;
   gap: ${space[3]};
-  border: 1px solid ${color.border};
-  background: ${color.surface};
+  /* 2026-12-14 개편: 손으로 그린 테두리 상자 → 본문 카드. */
+  ${cardElevation('base')}
   min-width: 0;
 `;
 

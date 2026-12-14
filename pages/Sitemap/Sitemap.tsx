@@ -1,12 +1,14 @@
 import { BookOpen, Map, Shield, ScrollText } from 'lucide-react';
-import { PageFooter, PageHero } from '@/components/common';
+import { IconTile, PageFooter, PageHero } from '@/components/common';
+import type { IconTileTone } from '@/components/common';
 import { buildNavTree } from '@/components/PrimaryNav';
 import type { NavGroup } from '@/components/PrimaryNav';
+import type { LucideIcon } from 'lucide-react';
 import { TickerPageShell } from '@/pages/Ticker/components';
 import { useDocumentMeta } from '@/pages/Ticker/hooks';
 import { ICON } from '@/shared/styles';
 import { ABOUT_PATH } from '@/shared/constants/routes';
-import { PageStack, Section, SectionTitle, SitemapGrid, SitemapLink, SitemapLinkList } from './Sitemap.styled';
+import { PageStack, Section, SectionHead, SectionTitle, SitemapGrid, SitemapLink, SitemapLinkList } from './Sitemap.styled';
 
 /**
  * `/sitemap` — 사람이 훑는 사이트 색인.
@@ -39,19 +41,29 @@ const COPY = {
   aboutLabel: '배당 알아보기'
 } as const;
 
+/** 사이트맵 카드 한 장 — nav 칸(`NavColumn`)과 같은 모양이다. 카드 머리 아이콘 타일이 칸의 아이콘을 쓴다. */
+type SitemapSection = NavGroup & { Icon: LucideIcon };
+
+/**
+ * 카드 머리 타일의 색 — 순서대로 돌린다. 장식이고(라벨이 항상 글자로 선다) 색 단독 채널이 아니다.
+ */
+const SECTION_TONES: readonly IconTileTone[] = ['brand', 'accent', 'accentAlt', 'identity'];
+
 /**
  * 안내문(`/about`)도 nav 에 없다 — 헤더 메뉴는 "무엇을 하는 화면"으로 묶여 있는데 이것은 읽는
  * 지면이라 어느 칸에도 자연스럽게 앉지 않는다. 다만 이 페이지의 일은 "모든 화면을 한곳에" 이므로
  * 빠지면 안 된다(2026-08-27 에 `/` 에서 갈라져 나왔다).
  */
-const ABOUT_SECTION: NavGroup = {
+const ABOUT_SECTION: SitemapSection = {
   label: COPY.aboutTitle,
+  Icon: BookOpen,
   items: [{ to: ABOUT_PATH, label: COPY.aboutLabel, Icon: BookOpen }]
 };
 
 /** 정책 두 장은 nav 에 없다 — 이 페이지에만 있는 꼬리다. */
-const POLICY_SECTION: NavGroup = {
+const POLICY_SECTION: SitemapSection = {
   label: COPY.policiesTitle,
+  Icon: Shield,
   items: [
     { to: '/privacy', label: '개인정보처리방침', Icon: Shield },
     { to: '/terms', label: '이용약관', Icon: ScrollText }
@@ -62,7 +74,7 @@ export default function SitemapPage() {
   useDocumentMeta({ title: COPY.meta.title, description: COPY.meta.description, pathname: '/sitemap' });
 
   /* 🔴 렌더 안에서 부른다 — env 플래그를 호출 시점에 읽어야 꺼진 배포의 동작이 테스트로 잡힌다. */
-  const sections: readonly NavGroup[] = [...buildNavTree(), ABOUT_SECTION, POLICY_SECTION];
+  const sections: readonly SitemapSection[] = [...buildNavTree(), ABOUT_SECTION, POLICY_SECTION];
 
   return (
     <TickerPageShell>
@@ -77,14 +89,19 @@ export default function SitemapPage() {
         <SitemapGrid>
           {sections.map((section, index) => (
             <Section key={section.label} aria-labelledby={`sitemap-section-${index}`}>
-              <SectionTitle id={`sitemap-section-${index}`}>{section.label}</SectionTitle>
+              <SectionHead>
+                <IconTile tone={SECTION_TONES[index % SECTION_TONES.length]} size="sm">
+                  <section.Icon size={18} strokeWidth={ICON.stroke} aria-hidden focusable={false} />
+                </IconTile>
+                <SectionTitle id={`sitemap-section-${index}`}>{section.label}</SectionTitle>
+              </SectionHead>
               <SitemapLinkList>
                 {section.items.map((item) => {
                   const Icon = item.Icon;
                   return (
                     <li key={item.to}>
                       <SitemapLink to={item.to}>
-                        <Icon size={16} strokeWidth={ICON.stroke} aria-hidden focusable={false} />
+                        <Icon size={18} strokeWidth={ICON.stroke} aria-hidden focusable={false} />
                         {item.label}
                       </SitemapLink>
                     </li>

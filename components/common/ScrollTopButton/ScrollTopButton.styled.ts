@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { TOUCH_TARGET, color, motion, pressable, pressTransition, radius, shadow, space, zIndex } from '@/shared/styles';
+import { TOUCH_TARGET, bottomNavHeight, color, motion, pressable, pressTransition, radius, shadow, space, zIndex } from '@/shared/styles';
 
 /**
  * 화면 오른쪽 아래에 뜨는 원형 버튼.
@@ -10,9 +10,10 @@ import { TOUCH_TARGET, color, motion, pressable, pressTransition, radius, shadow
  * 아래 구석은 비어 있다(1280·390 실측). 오른쪽을 고른 이유는 스킵 링크가 왼쪽 위에서 내려오고,
  * 이 앱의 주요 액션(공유·좋아요·댓글 등록·랜딩 CTA)이 전부 카드 안 흐름에 있어 겹칠 대상이 없기 때문이다.
  *
- * `env(safe-area-inset-bottom)` 은 iOS 홈바 대비다. 지금 `index.html` 의 뷰포트 메타에
- * `viewport-fit=cover` 가 없어 실제 값은 0 이지만, 기본 여백(16~24px)이 있어 오늘도 홈바에 닿지
- * 않고 커버 모드로 바뀌면 자동으로 따라간다(`SideDrawer.styled.ts:214` 와 같은 방어).
+ * 🔴 `bottom` 에 **하단 탭바 높이(`bottomNavHeight`)를 더한다**(2026-12-14, docs/redesign/SHELL.md 규약 1).
+ * 1023px 이하에서는 탭바(56px + safe-area)가 화면 아래를 차지한다 — 더하지 않으면 390px 실측에서
+ * 버튼이 탭바 밑에 깔려 8px 만 보였다. 그 변수는 **safe-area 를 이미 포함**하므로 예전 식의
+ * `env(safe-area-inset-bottom)` 항은 뺐다(두 번 더하면 홈바 위로 붕 뜬다). 탭바가 없는 폭에서는 0px 이다.
  *
  * ## 층위
  * `stickyAction`(10) — 본문 카드(자체 층위 없음) 위에 서고, 헤더(30)·드로어(55/60)·모달보다 낮다.
@@ -25,7 +26,8 @@ import { TOUCH_TARGET, color, motion, pressable, pressTransition, radius, shadow
 export const FloatingButton = styled.button`
   position: fixed;
   right: clamp(${space[4]}, 4vw, ${space[6]});
-  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(${space[4]}, 4vw, ${space[6]}));
+  /* 지면이 하단 고정 바를 세우면 그 높이(--sb-page-bottom-bar-height, 시뮬레이터 요약 바가 발행)만큼 더 올라간다. */
+  bottom: calc(${bottomNavHeight} + var(--sb-page-bottom-bar-height, 0px) + clamp(${space[4]}, 4vw, ${space[6]}));
   z-index: ${zIndex.stickyAction};
 
   display: inline-flex;
@@ -34,8 +36,8 @@ export const FloatingButton = styled.button`
   width: ${TOUCH_TARGET};
   height: ${TOUCH_TARGET};
   border-radius: ${radius.pill};
-  border: 1px solid ${color.borderStrong};
-  background: ${color.surface};
+  border: 1px solid ${color.border};
+  background: ${color.surfaceRaised};
   color: ${color.textSecondary};
   box-shadow: ${shadow.e2};
   cursor: pointer;

@@ -1,5 +1,6 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
+import type { PostCategory } from '@/shared/lib/supabase';
 import {
   PICK,
   PICK_RADIUS,
@@ -14,6 +15,7 @@ import {
   radius,
   space
 } from '@/shared/styles';
+import { CATEGORY_TONE, categoryTint } from '../CategoryTone';
 
 /**
  * 목록 행 — 게시판 본문과 갤러리 "목록 보기"가 같은 행을 쓴다.
@@ -100,7 +102,7 @@ export const RowKickerMeta = styled.span`
   gap: ${space[1]};
   min-width: 0;
   color: ${color.textMuted};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   ${font.numeric}
 
   b {
@@ -122,19 +124,19 @@ export const RowKickerDot = styled.span`
 
 /**
  * 분류 배지(게시판, 기본값 '자유' 제외). 라벨 텍스트를 반드시 동반해 색 단독 채널을 피한다.
- * 공지(emphasis)만 브랜드 틴트로 한 단계 올린다. 폭이 180px 을 넘지 않아 색면 예산 밖이다.
+ * 2026-12-14 개편: 색은 분류 칩과 같은 표(CategoryTone)에서 온다 — 칩에서 본 색이 행에서 그대로 보인다.
+ * 테두리 없이 알파 틴트 면 + 대비 검증된 *Text 글자색. 공지(emphasis)는 한 단 진한 틴트로 올린다.
  */
-export const RowCategoryBadge = styled.span<{ $emphasis?: boolean }>`
+export const RowCategoryBadge = styled.span<{ $category: PostCategory; $emphasis?: boolean }>`
   display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
   padding: 2px ${space[2]};
   border-radius: ${radius.pill};
-  background: ${({ $emphasis }) => ($emphasis ? color.brandSubtle : color.accentAltSubtle)};
-  border: 1px solid ${({ $emphasis }) => ($emphasis ? color.brandBorder : color.accentAltBorder)};
-  color: ${({ $emphasis }) => ($emphasis ? color.brandText : color.accentAltText)};
-  font-size: ${font.size['2xs']};
-  font-weight: ${font.weight.semibold};
+  background: ${({ $category, $emphasis }) => categoryTint($category, $emphasis ? 18 : 12)};
+  color: ${({ $category }) => CATEGORY_TONE[$category].text};
+  font-size: ${font.size.xs};
+  font-weight: ${font.weight.bold};
   white-space: nowrap;
 `;
 

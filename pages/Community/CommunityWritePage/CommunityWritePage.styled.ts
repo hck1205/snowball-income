@@ -1,5 +1,18 @@
 import styled from '@emotion/styled';
-import { appHeaderHeight, color, font, media, radius, shadow, space, zIndex } from '@/shared/styles';
+import {
+  CARD_RADIUS,
+  CONTROL_HEIGHT,
+  appHeaderHeight,
+  bottomNavHeight,
+  cardElevation,
+  color,
+  font,
+  media,
+  radius,
+  shadow,
+  space,
+  zIndex
+} from '@/shared/styles';
 
 /**
  * ── 글쓰기 (2026-08-03 리워크) ──────────────────────────────────────────────
@@ -32,6 +45,11 @@ export const WriteShell = styled.div`
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: ${space[4]};
+
+  /* 하단 고정 등록 바(ActionBar) 높이만큼 — 버튼 48px + 위아래 패딩 12px×2. */
+  ${media.down('headerStack')} {
+    padding-bottom: calc(${CONTROL_HEIGHT.lg} + ${space[6]});
+  }
 `;
 
 /**
@@ -86,6 +104,18 @@ export const CommandBar = styled.div`
   border-radius: ${radius.lg};
   background: ${color.surfaceRaised};
   box-shadow: ${shadow.e2};
+
+  /*
+   * 2026-12-14 개편 — 1023px 이하에서는 제목만 남는 평범한 줄이 되고, [취소][등록]은 아래 ActionBar 가
+   * **화면 아래(탭바 바로 위)에 고정**된다(BRIEF 원칙 3: 주 행동은 엄지 자리). 위에 붙어 있던 커맨드 바는
+   * 모바일에서 화면 세로를 56px 넘게 계속 먹었다.
+   */
+  ${media.down('headerStack')} {
+    position: static;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
 `;
 
 /** 접근성 h1 — 커맨드 바의 왼쪽 라벨. 지금 무엇을 하는 중인지가 스크롤 내내 남는다. */
@@ -104,6 +134,28 @@ export const ActionBar = styled.div`
   align-items: center;
   gap: ${space[2]};
   margin-left: auto;
+
+  /*
+   * 모바일 하단 고정 등록 바. 🔴 bottom 에 bottomNavHeight 를 더한다(SHELL.md 1번 — 안 더하면 탭바 밑에 깔린다).
+   * 탭바 변수가 safe-area 를 이미 품고 있어 여기서 env() 를 또 더하지 않는다.
+   * 여전히 form 의 자손이라 [등록]의 type=submit 과 Enter 제출이 그대로 산다(fixed 는 위치만 바꾼다).
+   * 본문이 이 바에 가리지 않게 WriteShell 이 같은 높이만큼 아래 여백을 더한다(SHELL.md 2번).
+   */
+  ${media.down('headerStack')} {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: ${bottomNavHeight};
+    z-index: ${zIndex.stickyAction};
+    margin: 0;
+    padding: ${space[3]} ${space[4]};
+    background: ${color.surfaceRaised};
+    box-shadow: ${shadow.e3};
+
+    > * {
+      flex: 1 1 0;
+    }
+  }
 `;
 
 /**
@@ -116,9 +168,9 @@ export const Sheet = styled.div`
   gap: ${space[5]};
   min-width: 0;
   padding: clamp(${space[4]}, 3vw, ${space[8]});
-  border: 1px solid ${color.border};
-  border-radius: ${radius.lg};
-  background: ${color.surface};
+  /* 2026-12-14 개편: 손으로 그린 테두리 카드 → 공용 카드 면(테두리 없음, 틴트 캔버스와 면 차이). */
+  ${cardElevation('base')}
+  border-radius: ${CARD_RADIUS};
 `;
 
 /**
@@ -138,25 +190,26 @@ export const InspectorSection = styled.div`
   gap: ${space[3]};
   min-width: 0;
   padding: clamp(${space[4]}, 2vw, ${space[5]});
-  border-radius: ${radius.lg};
-  background: ${color.surfaceSunken};
+  /* 2026-12-14: 캔버스 위 가라앉은 면은 틴트 캔버스와 거의 같아 사라진다 — 흰 카드로 올린다. */
+  ${cardElevation('base')}
+  border-radius: ${CARD_RADIUS};
 `;
 
 /** 인스펙터 타일의 머리 — 제목 한 줄. 시트 쪽 라벨보다 작고 자간이 넓다(성격이 다른 지면). */
 export const InspectorTitle = styled.h2`
   margin: 0;
-  color: ${color.textSecondary};
-  font-size: ${font.size.xs};
+  color: ${color.text};
+  font-size: ${font.size.base};
   font-weight: ${font.weight.bold};
-  letter-spacing: 0.06em;
+  letter-spacing: -0.01em;
 `;
 
 /** 인스펙터 타일의 머리가 **컨트롤의 라벨**을 겸할 때(글 종류). 시각은 InspectorTitle 과 같다. */
 export const InspectorLabel = styled.label`
-  color: ${color.textSecondary};
-  font-size: ${font.size.xs};
+  color: ${color.text};
+  font-size: ${font.size.base};
   font-weight: ${font.weight.bold};
-  letter-spacing: 0.06em;
+  letter-spacing: -0.01em;
 `;
 
 export const FieldBlock = styled.div`

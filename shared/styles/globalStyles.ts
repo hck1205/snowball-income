@@ -10,7 +10,7 @@ import { font, motion } from './tokens';
  * → 토큰의 진실 공급원이 하나뿐이라, 대비 검증 테스트가 실제로 화면에 쓰이는 값을 검사한다.
  *
  * 팔레트 프리셋: `html[data-palette='<id>']`가 프리셋을 정한다. **속성이 없으면 기본
- * 프리셋(velog)** — no-JS 폴백. 프리셋 전환 = `dataset.palette` 변경 한 번(jotai
+ * 프리셋(hippo)** — no-JS 폴백. 프리셋 전환 = `dataset.palette` 변경 한 번(jotai
  * `useApplyPalettePreset` 배선), 리렌더 없이 CSS 변수만 갈린다(캔버스 차트만 리빌드 필요 —
  * chartTheme.ts 참고).
  *
@@ -22,7 +22,7 @@ import { font, motion } from './tokens';
 
 /**
  * 프리셋별 변수 스코프 3블록(라이트 / OS 다크 / 강제 다크).
- * 기본 프리셋(velog)도 명시 블록을 둔다 — `data-palette='velog'`가 유효한 상태값이 되도록.
+ * 기본 프리셋(hippo)도 명시 블록을 둔다 — `data-palette='hippo'`가 유효한 상태값이 되도록.
  * 다크 블록(:root[data-palette][…] = 0,3,0)이 라이트 블록(0,2,0)보다 우선해 안전하다.
  */
 const paletteScopes = PALETTE_PRESET_IDS.map((id) => {
@@ -70,7 +70,7 @@ export const globalStyles = css`
     color-scheme: dark;
   }
 
-  /* 팔레트 프리셋 스코프 — html[data-palette]가 위 기본(velog)을 덮는다 */
+  /* 팔레트 프리셋 스코프 — html[data-palette]가 위 기본(hippo)을 덮는다 */
   ${paletteScopes}
 
   html {
@@ -95,7 +95,10 @@ export const globalStyles = css`
     background-color: var(--sb-bg);
     color: var(--sb-text);
     font-family: ${font.sans};
+    /* 본문 기본 16px · 줄 간격 1.5 (2026-12-13 개편 — 큰 글씨). 컴포넌트가 크기를 안 적으면 이 값을 받는다. */
+    font-size: ${font.size.base};
     line-height: ${font.leading.normal};
+    letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -129,11 +132,11 @@ export const globalStyles = css`
   }
 
   /*
-   * 헤딩은 display 서체(원본은 Gmarket Sans / CSS family는 'Snowball Display').
-   * **여기 한 곳에서만** 건다 — 페이지별 styled 파일이 각자
-   * font-family를 박기 시작하면 역할이 흩어져 서체 교체가 불가능해진다.
-   * 굵기는 각 헤딩의 styled가 그대로 정한다(display 페이스가 한 벌이라 굵기 차이는 안 보인다 —
-   * tokens.ts의 font.display 주석 참고. 위계는 크기로 만든다).
+   * 🔴 2026-12-13 개편: 헤딩도 **본문 서체(Wanted Sans) 굵게**로 그린다. 종전의 display 서체
+   * (원본 Gmarket Sans)는 모든 제목을 이벤트 배너처럼 보이게 했다 — 이제 **워드마크 전용**이다
+   * (font.display 를 직접 지정하는 곳: BrandWordmark 계열뿐).
+   * 서체는 **여기 한 곳에서만** 건다. 굵기는 기본 700 이고 각 헤딩의 styled 가 덮어쓸 수 있다
+   * (가변 서체라 600~800 이 실제로 다르게 보인다). 자간은 큰 글자일수록 조인다.
    */
   h1,
   h2,
@@ -141,7 +144,9 @@ export const globalStyles = css`
   h4,
   h5,
   h6 {
-    font-family: ${font.display};
+    font-family: ${font.sans};
+    font-weight: ${font.weight.bold};
+    letter-spacing: -0.02em;
 
     /*
      * 줄바꿈도 여기서 한 번에 건다(2026-07-30 신설 — 종전 레포 전체에 'text-wrap' 0건).

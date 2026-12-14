@@ -2,10 +2,9 @@ import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 import {
   PICK_RADIUS,
-  brandPanel,
+  cardElevation,
   color,
   font,
-  heroTitleFontSize,
   media,
   motion,
   radius,
@@ -34,32 +33,31 @@ export const TopBarSlot = styled.div`
   }
 `;
 
-/* ── 아이덴티티 레일 (brand 면 · 이 화면의 유일한 반전 면) ─────────────────── */
+/* ── 아이덴티티 레일 (흰 카드 · 2026-12-14 개편으로 네이비 반전 면을 걷었다) ─────────────────── */
 
 export const IdentityRail = styled.aside`
-  ${brandPanel()}
+  ${cardElevation('base')}
   border-radius: ${PICK_RADIUS};
   padding: clamp(${space[5]}, 2.4vw, ${space[7]});
   display: grid;
   gap: ${space[4]};
 `;
 
-/** 하마 글리프 자리. 금색은 이 네이비 면 위에서만 합법이다(밝은 면 위 1.83:1). */
+/** 하마 글리프 자리 — 브랜드 알파 틴트 타일. 노랑·골드 금지(BRIEF 5장)로 옛 금색 링을 걷었다. */
 export const RailGlyph = styled.span`
   display: inline-grid;
   place-items: center;
   width: 56px;
   height: 56px;
   border-radius: ${radius.lg};
-  color: ${color.onPanelGold};
-  border: 1px solid color-mix(in srgb, ${color.onPanelGold} 34%, transparent);
-  background: color-mix(in srgb, ${color.onPanelGold} 10%, transparent);
+  color: ${color.brandText};
+  background: color-mix(in srgb, ${color.brand} 12%, transparent);
 `;
 
 export const RailEyebrow = styled.p`
   margin: 0;
-  color: ${color.onPanelGold};
-  font-size: ${font.size['2xs']};
+  color: ${color.brandText};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -68,9 +66,8 @@ export const RailEyebrow = styled.p`
 /** 화면 이름 = h1. 레일이 제목을 진다 — 작업 영역은 곧바로 내용으로 시작한다. */
 export const RailTitle = styled.h1`
   margin: ${space[1]} 0 0;
-  color: ${color.onPanel};
-  font-family: ${font.display};
-  font-size: ${heroTitleFontSize};
+  color: ${color.text};
+  font-size: ${font.size['3xl']};
   font-weight: ${font.weight.bold};
   line-height: ${font.leading.tight};
   letter-spacing: -0.02em;
@@ -79,18 +76,18 @@ export const RailTitle = styled.h1`
 
 export const RailLead = styled.p`
   margin: ${space[2]} 0 0;
-  color: ${color.onPanelMuted};
+  color: ${color.textSecondary};
   font-size: ${font.size.sm};
   line-height: ${font.leading.relaxed};
   word-break: keep-all;
 `;
 
-/** 금색 헤어라인 — 이 면 위에서만 존재할 수 있는 구분선. */
+/** 레일 안 구분선(헤어라인). */
 export const RailDivider = styled.hr`
   height: 1px;
   margin: 0;
   border: 0;
-  background: color-mix(in srgb, ${color.onPanelGold} 32%, transparent);
+  background: ${color.border};
 `;
 
 export const RailNav = styled.nav`
@@ -100,7 +97,7 @@ export const RailNav = styled.nav`
 
 /**
  * 두 자매 화면(프로필 설정 ↔ 내가 쓴 글)의 전환. 현재 화면은 aria-current 로 말하고,
- * 시각적으로도 금색 좌측 표식 + 굵기로 말한다(색 단독 채널 금지).
+ * 시각적으로도 브랜드 좌측 표식 + 틴트 면 + 굵기로 말한다(색 단독 채널 금지).
  */
 export const RailNavLink = styled(Link)`
   display: flex;
@@ -110,7 +107,7 @@ export const RailNavLink = styled(Link)`
   padding: 0 ${space[3]};
   border-radius: ${radius.md};
   border-left: 3px solid transparent;
-  color: ${color.onPanelMuted};
+  color: ${color.textSecondary};
   font-size: ${font.size.sm};
   font-weight: ${font.weight.semibold};
   text-decoration: none;
@@ -119,19 +116,19 @@ export const RailNavLink = styled(Link)`
     color ${motion.fast} ${motion.ease};
 
   &:hover {
-    background: color-mix(in srgb, ${color.onPanel} 10%, transparent);
-    color: ${color.onPanel};
+    background: ${color.surfaceHover};
+    color: ${color.text};
   }
 
   &:focus-visible {
-    outline: 2px solid ${color.onPanelGold};
+    outline: 2px solid ${color.focusRing};
     outline-offset: 2px;
   }
 
   &[aria-current='page'] {
-    background: color-mix(in srgb, ${color.onPanel} 14%, transparent);
-    border-left-color: ${color.onPanelGold};
-    color: ${color.onPanel};
+    background: color-mix(in srgb, ${color.brand} 10%, transparent);
+    border-left-color: ${color.brand};
+    color: ${color.text};
     font-weight: ${font.weight.bold};
   }
 `;

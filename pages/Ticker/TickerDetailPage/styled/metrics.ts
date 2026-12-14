@@ -10,3 +10,9 @@ export const RAIL_COLUMN = '248px';
 
 /** 본문 문단의 읽기 폭. 68ch 를 넘기면 줄 끝에서 다음 줄 시작을 놓친다. */
 export const MEASURE = '68ch';
+
+/**
+ * TickerPageShell(ShellMain) 의 좌우 패딩과 **같은 값**. 모바일 섹션 탭이 이만큼 음수 여백으로 페이지 가장자리까지
+ * 면을 깐다 — 셸 값이 바뀌면 여기도 같이 바꾼다(다르면 390px 에서 가로 넘침이 생긴다).
+ */
+export const SHELL_GUTTER = 'clamp(12px, 2vw, 20px)';

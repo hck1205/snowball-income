@@ -141,6 +141,20 @@ const BRAND_PANEL: ThemeTokens = {
 };
 
 /**
+ * **본문 카드(`cardElevation('base'|'pick')`)를 세우는 수단** — 프리셋이 고른다(2026-12-13).
+ *
+ * 규칙은 그대로다: **한 면이 테두리와 그림자를 동시에 갖지 않는다.** 달라진 것은 "어느 쪽이냐"를
+ * 컴포넌트가 아니라 프리셋이 정한다는 점이다.
+ *  - 흰 캔버스 프리셋(기존 8종): 헤어라인(`card-border` = border) · 그림자 없음 — 여기 기본값.
+ *  - 틴트 캔버스 프리셋(hippo): 테두리 투명 · 옅은 그림자 — 면 차이가 카드를 세운다(presets/hippo.ts 가 덮는다).
+ * `contrast.test.ts` 의 "본문 카드는 테두리와 그림자 중 하나로만 선다" 가 전 테마에서 잠근다.
+ */
+const CARD_OUTLINE: ThemeTokens = {
+  'card-border': 'var(--sb-border)',
+  'card-shadow': 'none'
+};
+
+/**
  * up/down(상승 적색/하락 청색)·success/warning/danger는 **전 프리셋 공통 동일값**이다.
  * 숫자 옆의 색은 학습된 반사신경이라 프리셋이 바꾸면 오독을 유발한다.
  *
@@ -161,6 +175,7 @@ export const COMMON_LIGHT: ThemeTokens = {
   'danger-surface': danger.soft,
   'danger-border': danger.softBorder,
 
+  ...CARD_OUTLINE,
   ...IDENTITY_LIGHT,
   ...WORDMARK_LIGHT,
   ...BRAND_PANEL
@@ -179,6 +194,7 @@ export const COMMON_DARK: ThemeTokens = {
   'danger-surface': danger.softDark,
   'danger-border': danger.softDarkBorder,
 
+  ...CARD_OUTLINE,
   ...IDENTITY_DARK,
   ...WORDMARK_DARK,
   /* 패널은 라이트/다크 같은 값이다 — 스스로 어두운 면이라 모드에 따라 뒤집을 것이 없다. */

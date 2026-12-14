@@ -13,6 +13,8 @@ import {
   FieldLabel,
   Form,
   Notice,
+  PageHeading,
+  PageLead,
   Preview,
   PreviewBody,
   PreviewSource,
@@ -83,8 +85,8 @@ export default function CommunityFireSharePage() {
     <>
       <CommunityTopBar />
 
-      <h1>{copy.composeTitle}</h1>
-      <p>{copy.composeLead}</p>
+      <PageHeading>{copy.composeTitle}</PageHeading>
+      <PageLead>{copy.composeLead}</PageLead>
 
       <Form onSubmit={onSubmit}>
         <Field>

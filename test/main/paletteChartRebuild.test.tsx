@@ -127,11 +127,11 @@ describe('프리셋 전환 → 차트 옵션 리빌드', () => {
     window.localStorage.removeItem(PALETTE_STORAGE_KEY);
     document.documentElement.removeAttribute('data-palette');
 
-    // globalStyles의 프리셋 스코프 축약판 — 속성 없음(no-JS 폴백) = 기본 프리셋(velog).
+    // globalStyles의 프리셋 스코프 축약판 — 속성 없음(no-JS 폴백) = 기본 프리셋(hippo).
     styleEl = document.createElement('style');
     styleEl.textContent = [
       /* 배정 슬롯이 0 이 아닐 수 있으므로 **8개 전부** 정의한다 — 하나만 두면 슬롯이 바뀔 때 조용히 빈다. */
-      `:root { ${slotVars('velog')} }`,
+      `:root { ${slotVars('hippo')} }`,
       ...PALETTE_PRESET_IDS.map((id) => `:root[data-palette='${id}'] { ${slotVars(id)} }`)
     ].join('\n');
     document.head.appendChild(styleEl);
@@ -171,9 +171,9 @@ describe('프리셋 전환 → 차트 옵션 리빌드', () => {
       { wrapper }
     );
 
-    // 초기: 기본 프리셋(velog)의 시리즈 색.
-    expect(document.documentElement.getAttribute('data-palette')).toBe('velog');
-    expect(sliceZeroColor(result.current.allocationPieOption)).toBe(seriesColor('velog'));
+    // 초기: 기본 프리셋(hippo)의 시리즈 색.
+    expect(document.documentElement.getAttribute('data-palette')).toBe('hippo');
+    expect(sliceZeroColor(result.current.allocationPieOption)).toBe(seriesColor('hippo'));
 
     // 사용자 행동: 스위처가 하는 일 = palettePresetAtom 쓰기 (DOM 조작 없음 — ThemePresetSwitcher 참고).
     act(() => {

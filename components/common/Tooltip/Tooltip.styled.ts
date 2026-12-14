@@ -29,9 +29,9 @@ export const TooltipBubble = styled.span`
    */
   max-width: min(320px, calc(100vw - 16px));
   text-align: center;
-  padding: ${space[1]} ${space[2]};
+  padding: ${space[2]} ${space[3]};
   border-radius: ${radius.sm};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.medium};
   line-height: 1.5;
   color: ${color.textInverse};

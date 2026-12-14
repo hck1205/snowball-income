@@ -1,8 +1,5 @@
 import styled from '@emotion/styled';
-import {
-  media,
-  space
-} from '@/shared/styles';
+import { appHeaderHeight, media, space } from '@/shared/styles';
 
 /* 화면 골격 — 세로 리듬과 고르기 ↔ 결과 두 단. */
 
@@ -31,13 +28,16 @@ export const Workbench = styled.div`
 export const PickerColumn = styled.div`
   min-width: 0;
 
+  /* 헤더(실측 높이) 아래에 붙는다 — 종전 top 16px 은 고정 헤더 밑으로 검색창이 숨어 들어갔다. */
   ${media.up('layout')} {
     position: sticky;
-    top: ${space[4]};
+    top: calc(${appHeaderHeight} + ${space[4]});
   }
 `;
 
 export const ResultColumn = styled.div`
+  /* 하단 요약 바의 "결과 보기"가 여기로 스크롤한다 — 헤더 밑에 가리지 않게 여백을 둔다. */
+  scroll-margin-top: calc(${appHeaderHeight} + ${space[4]});
   display: grid;
   gap: clamp(16px, 2.4vw, 24px);
   min-width: 0;

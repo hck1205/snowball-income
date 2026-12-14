@@ -53,6 +53,14 @@ export const DIVIDEND_TAX_COPY = {
     foreignTaxNote:
       '국내 상장 해외 ETF가 미국에서 떼이는 15%가 ISA·연금계좌에서 어떻게 정산되는지는 2025년 제도 변경 뒤 논란이 있어 확인하지 못했습니다. 그래서 세 계좌 모두 국내 세금만 비교했습니다(추정).'
   },
+  /** 2026-12-14 개편 — 조건 패널 제목과 모바일 하단 고정 요약 바. */
+  conditionsTitle: '계산 조건',
+  summaryBar: {
+    ariaLabel: '계산 결과 요약',
+    label: '원천징수 뒤 월 배당',
+    hint: (comprehensive: string, health: string) => `종합과세 ${comprehensive} · 건강보험 ${health}`,
+    action: '조건 바꾸기'
+  },
   share: {
     button: '이 결과 공유하기',
     hint: '입력한 조건 그대로 열리는 링크입니다. 금액 말고 개인 정보는 담기지 않습니다.',

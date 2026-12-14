@@ -36,8 +36,8 @@ export const SectionHint = styled.p`
 export const CoverBadge = styled.span`
   display: inline-block;
   padding: 2px ${space[2]};
-  border: 1px solid ${color.border};
   border-radius: ${radius.pill};
+  background: ${color.surfaceMuted};
   color: ${color.textSecondary};
   font-family: ${font.dataNumeric};
   font-size: ${font.size['2xs']};

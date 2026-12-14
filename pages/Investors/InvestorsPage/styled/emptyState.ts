@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { DATA_RADIUS, DATA_SURFACE, color, font, space } from '@/shared/styles';
+import { CARD_RADIUS, DATA_SURFACE, color, font, space } from '@/shared/styles';
 
 /* ── ⑤ 빈 상태 · 각주 ──────────────────────────────────────────────────────── */
 
@@ -15,8 +15,7 @@ export const EmptyPanel = styled.section`
   justify-items: center;
   gap: ${space[3]};
   padding: clamp(32px, 6vw, 64px) ${DATA_SURFACE.pad};
-  border: 1px dashed ${color.border};
-  border-radius: ${DATA_RADIUS};
+  border-radius: ${CARD_RADIUS};
   background: ${color.surfaceSunken};
   text-align: center;
   color: ${color.identity};
@@ -30,7 +29,6 @@ export const EmptyPanel = styled.section`
 export const EmptyTitle = styled.h2`
   margin: 0;
   color: ${color.text};
-  font-family: ${font.display};
   font-size: clamp(${font.size['2xl']}, 2.6vw, ${font.size['4xl']});
   font-weight: ${font.weight.bold};
   letter-spacing: -0.02em;

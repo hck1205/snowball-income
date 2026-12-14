@@ -1,21 +1,22 @@
 import styled from '@emotion/styled';
-import { color, font, media, motion, radius, space } from '@/shared/styles';
+import { CONTROL_HEIGHT, TOUCH_TARGET, appHeaderHeight, cardElevation, color, font, media, motion, radius, space } from '@/shared/styles';
 
 /* --------------------------------------------------------------------------
  * 히어로 — 질문 문장 안에 **고른 금액이 박혀 있다.**
  *
  * 금액을 문장 밖 칩에만 두면 "무엇을 묻는 화면인가"와 "지금 무엇을 골랐나"가 두 군데로 갈린다.
  * 제목 한 줄이 둘을 동시에 말하게 한다: "매달 250만원 받으려면, 얼마가 있어야 할까?"
+ *
+ * 2026-12-14 개편(docs/redesign/BRIEF.md §3 PageHero): 틴트 테두리 상자를 없앴다 — 히어로는 캔버스 위에
+ * 제목 · 한 줄 설명 · 고르는 칩만 선다. 칩과 직접 입력은 흰 면(테두리 없음)이고 고른 칩은 브랜드 채움이다.
  * -------------------------------------------------------------------------- */
 
 export const PickerRoot = styled.section`
   display: flex;
   flex-direction: column;
-  gap: ${space[4]};
-  padding: clamp(20px, 3vw, 36px);
-  border: 1px solid ${color.identityBorder};
-  border-radius: ${radius.xl};
-  background: ${color.identitySubtle};
+  gap: ${space[3]};
+  padding: ${space[2]} 0 0;
+  scroll-margin-top: calc(${appHeaderHeight} + ${space[4]});
 `;
 
 export const Eyebrow = styled.p`
@@ -28,8 +29,9 @@ export const Eyebrow = styled.p`
 
 export const Title = styled.h1`
   margin: 0;
-  font-family: ${font.display};
-  font-size: clamp(26px, 4.2vw, 40px);
+  font-size: clamp(${font.size['3xl']}, 3.4vw, 36px);
+  font-weight: ${font.weight.extrabold};
+  letter-spacing: -0.02em;
   line-height: ${font.leading.tight};
   color: ${color.text};
   word-break: keep-all;
@@ -46,14 +48,14 @@ export const TitleAmount = styled.span`
 export const Lede = styled.p`
   margin: 0;
   max-width: 62ch;
-  font-size: ${font.size.md};
+  font-size: ${font.size.base};
   line-height: ${font.leading.relaxed};
   color: ${color.textSecondary};
   word-break: keep-all;
 `;
 
 export const ChoiceLabel = styled.p`
-  margin: 0;
+  margin: ${space[2]} 0 0;
   font-size: ${font.size.sm};
   font-weight: ${font.weight.semibold};
   color: ${color.textSecondary};
@@ -67,20 +69,19 @@ export const ChipRow = styled.div`
 
 export const AmountChip = styled.button`
   ${font.numeric}
-  min-height: 44px;
-  padding: 0 ${space[4]};
-  border: 1px solid ${color.border};
+  min-height: ${TOUCH_TARGET};
+  padding: 0 ${space[5]};
+  ${cardElevation('base')}
   border-radius: ${radius.pill};
-  background: ${color.surface};
   color: ${color.text};
-  font-size: ${font.size.md};
+  font-size: ${font.size.base};
   font-weight: ${font.weight.bold};
   cursor: pointer;
-  transition: background ${motion.fast} ${motion.ease}, border-color ${motion.fast} ${motion.ease},
+  transition: background-color ${motion.fast} ${motion.ease}, border-color ${motion.fast} ${motion.ease},
     transform ${motion.fast} ${motion.ease};
 
   &:hover {
-    border-color: ${color.brand};
+    border-color: ${color.brandBorder};
   }
 
   &:active {
@@ -105,11 +106,10 @@ export const CustomField = styled.label`
   display: inline-flex;
   align-items: center;
   gap: ${space[2]};
-  min-height: 44px;
-  padding: 0 ${space[3]};
-  border: 1px solid ${color.border};
+  min-height: ${TOUCH_TARGET};
+  padding: 0 ${space[4]};
+  ${cardElevation('base')}
   border-radius: ${radius.pill};
-  background: ${color.surface};
   color: ${color.textSecondary};
   font-size: ${font.size.sm};
 
@@ -132,23 +132,24 @@ export const CustomField = styled.label`
 `;
 
 export const CustomApply = styled.button`
-  min-height: 44px;
-  padding: 0 ${space[4]};
-  border: 1px solid ${color.borderStrong};
+  min-height: ${CONTROL_HEIGHT.lg};
+  padding: 0 ${space[5]};
+  border: 0;
   border-radius: ${radius.pill};
-  background: ${color.surface};
-  color: ${color.text};
+  background: color-mix(in srgb, ${color.brand} 12%, transparent);
+  color: ${color.brandText};
   font-size: ${font.size.sm};
-  font-weight: ${font.weight.semibold};
+  font-weight: ${font.weight.bold};
   cursor: pointer;
+  transition: background-color ${motion.fast} ${motion.ease};
 
   &:hover {
-    border-color: ${color.brand};
+    background: color-mix(in srgb, ${color.brand} 18%, transparent);
   }
 `;
 
 export const CustomHint = styled.span<{ $invalid: boolean }>`
-  font-size: ${font.size.xs};
+  font-size: ${font.size.sm};
   color: ${({ $invalid }) => ($invalid ? color.danger : color.textMuted)};
 
   ${media.down('mobile')} {

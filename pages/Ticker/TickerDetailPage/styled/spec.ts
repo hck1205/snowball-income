@@ -70,10 +70,11 @@ export const SectorRankItem = styled.li`
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px ${space[3]} 5px ${space[2]};
+  min-height: 36px;
+  padding: 0 ${space[3]} 0 ${space[2]};
   border-radius: ${radius.pill};
-  border: 1px solid ${color.border};
-  background: ${color.surface};
+  /* 카드 안 조각 — 테두리 대신 면 차이. */
+  background: ${color.surfaceMuted};
   font-size: ${font.size.sm};
   font-weight: ${font.weight.semibold};
   color: ${color.text};
@@ -83,11 +84,11 @@ export const SectorRankNumber = styled.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 18px;
-  height: 18px;
+  min-width: 22px;
+  height: 22px;
   border-radius: ${radius.pill};
-  background: ${color.surfaceMuted};
-  color: ${color.textMuted};
+  background: ${color.surface};
+  color: ${color.textSecondary};
   font-size: ${font.size['2xs']};
   font-weight: ${font.weight.bold};
   ${font.numeric};

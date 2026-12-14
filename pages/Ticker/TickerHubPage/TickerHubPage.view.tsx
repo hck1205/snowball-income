@@ -1,12 +1,14 @@
 import {
   ArrowRight,
   Building2,
+  CalendarDays,
   Coins,
   Globe,
   Landmark,
   Layers,
   LayoutGrid,
   LineChart,
+  Percent,
   Rows3,
   Scale,
   Search,
@@ -15,7 +17,15 @@ import {
   type LucideIcon
 } from 'lucide-react';
 import { useId, useMemo, useState, type CSSProperties } from 'react';
-import { BrandGlyph, PageFooter, PickCardGrid, TickerSelectorBar, TickerSelectorCheckbox } from '@/components/common';
+import {
+  BrandGlyph,
+  IconTile,
+  PageFooter,
+  PickCardGrid,
+  TickerSelectorBar,
+  TickerSelectorCheckbox,
+  type IconTileTone
+} from '@/components/common';
 import { ICON } from '@/shared/styles';
 import { useCompareSelection } from '../hooks';
 import type { CompareSelection } from '../hooks';
@@ -37,6 +47,8 @@ import {
 } from './TickerHubPage.utils';
 import {
   CARD_MIN_WIDTH,
+  CAT_GROUP_1,
+  CAT_GROUP_2,
   CapLabel,
   CardBody,
   CardMetric,
@@ -95,7 +107,6 @@ import {
   SectionCount,
   SectionEmpty,
   SectionEyebrow,
-  SectionGlyph,
   SectionHead,
   SectionHeading,
   SortSelect,
@@ -110,6 +121,7 @@ import {
   SimulatorOnlySortButton,
   SimulatorOnlySortGlyph,
   SimulatorOnlyTable,
+  TableCard,
   TableScroll,
   TableSelectCell,
   TableTickerCell,
@@ -140,6 +152,16 @@ const CATEGORY_GLYPH: Record<string, LucideIcon> = {
 };
 
 const glyphFor = (categoryId: string): LucideIcon => CATEGORY_GLYPH[categoryId] ?? LayoutGrid;
+
+/**
+ * 섹션 아이콘 타일의 색 — 색인 레일·머리말이 쓰는 카테고리 3색 순환(`styled/tokens.ts`)과 **같은 표**를
+ * 읽는다. 모양(글리프)과 글자(제목)가 늘 함께 서므로 색은 단독 채널이 아니다.
+ */
+const toneFor = (categoryId: string): IconTileTone => {
+  if ((CAT_GROUP_1 as readonly string[]).includes(categoryId)) return 'accent';
+  if ((CAT_GROUP_2 as readonly string[]).includes(categoryId)) return 'accentAlt';
+  return 'brand';
+};
 
 /** 색인·섹션이 함께 쓰는 두 자리 번호. 문서의 뼈대를 숫자로 세운다. */
 const indexOf = (order: number): string => String(order + 1).padStart(2, '0');
@@ -203,7 +225,7 @@ export default function TickerHubView({
 
   return (
     <>
-      {/* ── 매스트헤드: 카드가 아니라 편집면. 상단 오로라 줄 ~ 하단 헤어라인 사이가 지면 머리다. ── */}
+      {/* ── 매스트헤드: 상자 없는 지면 머리(제목 · 한 줄 설명) + 핵심 숫자 카드 넷. ── */}
       <Masthead>
         {/* 🔴 "ETF 라이브러리" 아이브로우를 걷었다(2026-08-06 사용자 지시). 바로 아래 제목이
             "배당 ETF·종목 티커 정리"라 같은 말을 두 번 하고 있었고, 브랜드 글리프는 헤더 워드마크와
@@ -217,27 +239,47 @@ export default function TickerHubView({
           시뮬레이터에서 내 조건으로 계산해 보세요.
         </MastheadLede>
 
-        {/* 스펙 줄 — 상세 페이지의 참고 지표와 같은 문법(라벨 위·값 아래·칸 사이 헤어라인). */}
+        {/* 핵심 숫자 카드 넷 — 라벨(아이콘 타일 + 글자) 위 · 값 아래. 숫자는 중립색이다. */}
         <LibrarySpec>
           <LibrarySpecItem>
-            <LibrarySpecLabel>수록 종목</LibrarySpecLabel>
+            <LibrarySpecLabel>
+              <IconTile tone="brand" size="sm">
+                <Rows3 />
+              </IconTile>
+              수록 종목
+            </LibrarySpecLabel>
             <LibrarySpecValue>{viewModel.totalCount}종</LibrarySpecValue>
           </LibrarySpecItem>
           <LibrarySpecItem>
-            <LibrarySpecLabel>카테고리</LibrarySpecLabel>
+            <LibrarySpecLabel>
+              <IconTile tone="accent" size="sm">
+                <LayoutGrid />
+              </IconTile>
+              카테고리
+            </LibrarySpecLabel>
             <LibrarySpecValue>{stats.categoryCount}개</LibrarySpecValue>
           </LibrarySpecItem>
           {/* 값이 없으면(수록 0종) 칸 자체를 뺀다 — 빈 범위를 '-' 로 채우지 않는다. */}
           {stats.yieldMinDisplay && stats.yieldMaxDisplay ? (
             <LibrarySpecItem>
-              <LibrarySpecLabel>배당률 범위</LibrarySpecLabel>
+              <LibrarySpecLabel>
+                <IconTile tone="accentAlt" size="sm">
+                  <Percent />
+                </IconTile>
+                배당률 범위
+              </LibrarySpecLabel>
               <LibrarySpecValue>
                 {stats.yieldMinDisplay} ~ {stats.yieldMaxDisplay}
               </LibrarySpecValue>
             </LibrarySpecItem>
           ) : null}
           <LibrarySpecItem>
-            <LibrarySpecLabel>매월 지급</LibrarySpecLabel>
+            <LibrarySpecLabel>
+              <IconTile tone="identity" size="sm">
+                <CalendarDays />
+              </IconTile>
+              매월 지급
+            </LibrarySpecLabel>
             <LibrarySpecValue>{stats.monthlyCount}종</LibrarySpecValue>
           </LibrarySpecItem>
         </LibrarySpec>
@@ -515,49 +557,51 @@ function SimulatorOnlyBlock({ rows }: { rows: SimulatorOnlyRow[] }) {
       <SimulatorOnlyNote>
         {`소개 글은 아직 없지만 시뮬레이터 프리셋에 들어 있어, 종목을 담으면 주가·배당률이 자동으로 채워집니다. ${rows.length}종이며 숫자는 매월 갱신됩니다. 열 머리를 누르면 그 기준으로 정렬됩니다.`}
       </SimulatorOnlyNote>
-      <TableScroll>
-        <SimulatorOnlyTable>
-          <thead>
-            <tr>
-              {SIMULATOR_ONLY_COLUMNS.map((column) => {
-                const active = sort.key === column.key;
-                const directionLabel = sort.direction === 'asc' ? '오름차순' : '내림차순';
+      <TableCard>
+        <TableScroll>
+          <SimulatorOnlyTable>
+            <thead>
+              <tr>
+                {SIMULATOR_ONLY_COLUMNS.map((column) => {
+                  const active = sort.key === column.key;
+                  const directionLabel = sort.direction === 'asc' ? '오름차순' : '내림차순';
 
-                return (
-                  <th
-                    key={column.key}
-                    scope="col"
-                    aria-sort={active ? (sort.direction === 'asc' ? 'ascending' : 'descending') : undefined}
-                  >
-                    <SimulatorOnlySortButton
-                      type="button"
-                      $active={active}
-                      onClick={() => setSort((prev) => nextSimulatorOnlySort(prev, column.key))}
-                      /* 버튼 이름에 현재 방향을 담는다 — 화살표 글리프는 aria-hidden 이라 이름에 안 들어온다. */
-                      aria-label={active ? `${column.label} (${directionLabel})` : column.label}
+                  return (
+                    <th
+                      key={column.key}
+                      scope="col"
+                      aria-sort={active ? (sort.direction === 'asc' ? 'ascending' : 'descending') : undefined}
                     >
-                      {column.label}
-                      <SimulatorOnlySortGlyph $active={active} aria-hidden>
-                        {active ? (sort.direction === 'asc' ? '▲' : '▼') : '▾'}
-                      </SimulatorOnlySortGlyph>
-                    </SimulatorOnlySortButton>
-                  </th>
-                );
-              })}
-            </tr>
-          </thead>
-          <tbody>
-            {sorted.map((row) => (
-              <tr key={row.ticker}>
-                <td>{row.ticker}</td>
-                <td>{row.name}</td>
-                <td>{`${row.dividendYield.toFixed(2)}%`}</td>
-                <td>{row.frequencyLabel}</td>
+                      <SimulatorOnlySortButton
+                        type="button"
+                        $active={active}
+                        onClick={() => setSort((prev) => nextSimulatorOnlySort(prev, column.key))}
+                        /* 버튼 이름에 현재 방향을 담는다 — 화살표 글리프는 aria-hidden 이라 이름에 안 들어온다. */
+                        aria-label={active ? `${column.label} (${directionLabel})` : column.label}
+                      >
+                        {column.label}
+                        <SimulatorOnlySortGlyph $active={active} aria-hidden>
+                          {active ? (sort.direction === 'asc' ? '▲' : '▼') : '▾'}
+                        </SimulatorOnlySortGlyph>
+                      </SimulatorOnlySortButton>
+                    </th>
+                  );
+                })}
               </tr>
-            ))}
-          </tbody>
-        </SimulatorOnlyTable>
-      </TableScroll>
+            </thead>
+            <tbody>
+              {sorted.map((row) => (
+                <tr key={row.ticker}>
+                  <td>{row.ticker}</td>
+                  <td>{row.name}</td>
+                  <td>{`${row.dividendYield.toFixed(2)}%`}</td>
+                  <td>{row.frequencyLabel}</td>
+                </tr>
+              ))}
+            </tbody>
+          </SimulatorOnlyTable>
+        </TableScroll>
+      </TableCard>
     </SimulatorOnlySection>
   );
 }
@@ -582,16 +626,17 @@ function CategorySectionView({
   return (
     <CategorySection id={category.id} aria-labelledby={`${category.id}-heading`}>
       <SectionHead>
-        {/* 번호 + (필터 중일 때만) 일치 비율 + 헤어라인. 종목 수는 아래 제목의 칩이 말하므로
+        {/* 카테고리를 모양으로도 말하는 타일(장식, aria-hidden) — 제목 글자가 늘 옆에 선다. */}
+        <IconTile tone={toneFor(category.id)}>
+          <Glyph />
+        </IconTile>
+        {/* 번호 + (필터 중일 때만) 일치 비율. 종목 수는 아래 제목의 칩이 말하므로
             평상시에는 되풀이하지 않는다 — 같은 숫자를 두 번 쓰면 둘 다 안 읽힌다. */}
         <SectionEyebrow>
           <span>{indexOf(order)}</span>
           {filtered ? <span>{category.tickers.length}종 중 {category.matched.length}종 일치</span> : null}
         </SectionEyebrow>
         <SectionHeading id={`${category.id}-heading`}>
-          <SectionGlyph aria-hidden>
-            <Glyph size={ICON.xl} strokeWidth={ICON.stroke} />
-          </SectionGlyph>
           {category.label}
           <SectionCount>{category.matched.length}종</SectionCount>
         </SectionHeading>
@@ -679,57 +724,59 @@ function CategorySectionView({
  */
 function CategoryTable({ category, compare }: { category: HubResultCategory; compare: CompareSelection }) {
   return (
-    <TableScroll>
-      <TickerTable>
-        {/* 🔴 캡션이 배당성장의 **성격**을 말한다 — 과거 실적이 아니라 시뮬레이터 계산 프리셋의
-            가정치다(상세 히어로의 "연 배당성장률(계산 가정)"과 같은 값). 숫자 옆에 근거 없는
-            퍼센트를 세우지 않는다는 이 레포의 규율이 이 한 줄로 지켜진다. */}
-        <caption>
-          {category.label} {category.matched.length}종 — 배당률·배당성장(계산 가정)·운용보수·지급 주기
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">티커</th>
-            <th scope="col">종목명</th>
-            <th scope="col">배당률</th>
-            {/* 🔴 배당률 **바로 옆**이다 — 둘은 같은 단위(%)의 짝이고, "지금 얼마"와 "얼마나 빨리 느나"를
-                나란히 놓는 것이 이 표를 읽는 이유다. 값의 성격(가정치)은 표 아래 각주가 말한다. */}
-            <th scope="col">배당성장</th>
-            <th scope="col">운용보수</th>
-            <th scope="col">지급</th>
-            {/* 🔴 맨 끝이다 — 첫 열이 좌측 고정이라 앞에 끼우면 그 오프셋이 어긋난다(styled/table.ts). */}
-            <th scope="col">비교</th>
-          </tr>
-        </thead>
-        <tbody>
-          {category.matched.map((ticker) => (
-            <TableRow key={ticker.ticker} style={accentVars(ticker)}>
-              <TableTickerCell>
-                <TableTickerLink to={`/ticker/${ticker.slug}`}>{ticker.ticker}</TableTickerLink>
-              </TableTickerCell>
-              <TableNameCell>
-                <TableKorean>{ticker.koreanName}</TableKorean>
-                <TableEnglish>{ticker.englishName}</TableEnglish>
-              </TableNameCell>
-              <TableNumberCell>{ticker.dividendYield}</TableNumberCell>
-              <TableNumberCell>{ticker.dividendGrowth}</TableNumberCell>
-              <TableNumberCell>
-                {ticker.expenseRatio ?? <TableMuted>미공시</TableMuted>}
-              </TableNumberCell>
-              <TableNumberCell>{ticker.frequencyLabel}</TableNumberCell>
-              <TableSelectCell>
-                <TickerSelectorCheckbox
-                  ticker={ticker.ticker}
-                  checked={compare.isSelected(ticker.ticker)}
-                  disabled={compare.isDisabled(ticker.ticker)}
-                  disabledReason="비교 표에 자료가 없는 종목입니다"
-                  onToggle={compare.toggle}
-                />
-              </TableSelectCell>
-            </TableRow>
-          ))}
-        </tbody>
-      </TickerTable>
-    </TableScroll>
+    <TableCard>
+      <TableScroll>
+        <TickerTable>
+          {/* 🔴 캡션이 배당성장의 **성격**을 말한다 — 과거 실적이 아니라 시뮬레이터 계산 프리셋의
+              가정치다(상세 히어로의 "연 배당성장률(계산 가정)"과 같은 값). 숫자 옆에 근거 없는
+              퍼센트를 세우지 않는다는 이 레포의 규율이 이 한 줄로 지켜진다. */}
+          <caption>
+            {category.label} {category.matched.length}종 — 배당률·배당성장(계산 가정)·운용보수·지급 주기
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">티커</th>
+              <th scope="col">종목명</th>
+              <th scope="col">배당률</th>
+              {/* 🔴 배당률 **바로 옆**이다 — 둘은 같은 단위(%)의 짝이고, "지금 얼마"와 "얼마나 빨리 느나"를
+                  나란히 놓는 것이 이 표를 읽는 이유다. 값의 성격(가정치)은 표 아래 각주가 말한다. */}
+              <th scope="col">배당성장</th>
+              <th scope="col">운용보수</th>
+              <th scope="col">지급</th>
+              {/* 🔴 맨 끝이다 — 첫 열이 좌측 고정이라 앞에 끼우면 그 오프셋이 어긋난다(styled/table.ts). */}
+              <th scope="col">비교</th>
+            </tr>
+          </thead>
+          <tbody>
+            {category.matched.map((ticker) => (
+              <TableRow key={ticker.ticker} style={accentVars(ticker)}>
+                <TableTickerCell>
+                  <TableTickerLink to={`/ticker/${ticker.slug}`}>{ticker.ticker}</TableTickerLink>
+                </TableTickerCell>
+                <TableNameCell>
+                  <TableKorean>{ticker.koreanName}</TableKorean>
+                  <TableEnglish>{ticker.englishName}</TableEnglish>
+                </TableNameCell>
+                <TableNumberCell>{ticker.dividendYield}</TableNumberCell>
+                <TableNumberCell>{ticker.dividendGrowth}</TableNumberCell>
+                <TableNumberCell>
+                  {ticker.expenseRatio ?? <TableMuted>미공시</TableMuted>}
+                </TableNumberCell>
+                <TableNumberCell>{ticker.frequencyLabel}</TableNumberCell>
+                <TableSelectCell>
+                  <TickerSelectorCheckbox
+                    ticker={ticker.ticker}
+                    checked={compare.isSelected(ticker.ticker)}
+                    disabled={compare.isDisabled(ticker.ticker)}
+                    disabledReason="비교 표에 자료가 없는 종목입니다"
+                    onToggle={compare.toggle}
+                  />
+                </TableSelectCell>
+              </TableRow>
+            ))}
+          </tbody>
+        </TickerTable>
+      </TableScroll>
+    </TableCard>
   );
 }

@@ -10,4 +10,4 @@ export {
   TagRow,
   TickerBadge
 } from './cells';
-export { BridgeBody, BridgeLink } from './layout';
+export { Block, BlockCard, BridgeBody, BridgeLink, MoreButton } from './layout';

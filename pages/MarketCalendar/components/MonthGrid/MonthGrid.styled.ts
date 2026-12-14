@@ -31,9 +31,9 @@ export const Toolbar = styled.div`
 export const MonthTitle = styled.h3`
   margin: 0;
   color: ${color.text};
-  font-family: ${font.display};
+  /* 제목은 본문 서체 굵게(2026-12-14 — display 서체는 워드마크 전용). */
   font-size: ${font.size.xl};
-  font-weight: ${font.weight.bold};
+  font-weight: ${font.weight.extrabold};
   letter-spacing: -0.02em;
 `;
 

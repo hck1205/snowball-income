@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { DATA_RADIUS, cardElevation, color, font, media, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, appHeaderHeight, cardElevation, color, font, media, radius, space } from '@/shared/styles';
 import { MEASURE, RAIL } from './metrics';
 import { REVEAL_EASE, revealIn } from './motion';
 
@@ -7,10 +7,18 @@ import { REVEAL_EASE, revealIn } from './motion';
 /* 섹션 — 번호 붙은 장                                                          */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * 2026-12-13 개편: 장 하나가 **흰 카드 한 장**이다(카드가 위계 — BRIEF §1-5). 테두리 없이 면 차이 + 옅은 그림자.
+ * 스크롤 기준점은 헤더 + 모바일 섹션 탭 높이를 비켜 선다.
+ */
 export const Section = styled.section<{ $revealed: boolean }>`
-  scroll-margin-top: 96px;
+  scroll-margin-top: calc(${appHeaderHeight} + ${space[4]});
   display: grid;
   gap: ${space[4]};
+  padding: clamp(20px, 3vw, 36px);
+  border-radius: ${CARD_RADIUS};
+  ${cardElevation('base')}
+  min-width: 0;
 
   /*
    * ── 폴백: scroll-driven 미지원 브라우저(구형 Safari 등)용 IntersectionObserver one-shot 리빌 ──
@@ -26,8 +34,7 @@ export const Section = styled.section<{ $revealed: boolean }>`
   /* 프로그램적 포커스 타깃(목차 점프 시 focus) — 얇은 링을 남긴다(outline:none 금지 규칙 취지). */
   &:focus-visible {
     outline: 2px solid ${color.focusRing};
-    outline-offset: 8px;
-    border-radius: ${radius.sm};
+    outline-offset: 4px;
   }
 
   /*
@@ -54,7 +61,7 @@ export const Section = styled.section<{ $revealed: boolean }>`
   }
 
   ${media.down('layout')} {
-    scroll-margin-top: 120px;
+    scroll-margin-top: calc(${appHeaderHeight} + 72px);
   }
 `;
 
@@ -70,35 +77,30 @@ export const SectionHead = styled.div`
   min-width: 0;
 `;
 
+/** 장 번호 + 라벨 — 티커 틴트 pill(목차 활성 표시와 같은 면·잉크 쌍이라 대비가 이미 잠겨 있다). */
 export const SectionEyebrow = styled.p`
   margin: 0;
-  display: flex;
+  justify-self: start;
+  display: inline-flex;
   align-items: center;
-  gap: ${space[3]};
-  font-size: ${font.size['2xs']};
+  gap: ${space[2]};
+  padding: ${space[1]} ${space[3]};
+  border-radius: ${radius.pill};
+  background: var(--tk-active-bg);
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--tk-text);
   ${font.numeric};
-
-  /* 번호 뒤로 뻗는 헤어라인 — 장의 시작을 가로선으로도 말한다. */
-  &::after {
-    content: '';
-    flex: 1 1 auto;
-    height: 1px;
-    background: ${color.border};
-  }
 `;
 
 export const SectionHeading = styled.h2`
   margin: 0;
-  font-size: clamp(${font.size['3xl']}, 3.2vw, ${font.size['5xl']});
-  font-weight: ${font.weight.bold};
-  letter-spacing: -0.035em;
+  font-size: clamp(${font.size['2xl']}, 2.2vw, ${font.size['3xl']});
+  font-weight: ${font.weight.extrabold};
+  letter-spacing: -0.03em;
   line-height: ${font.leading.tight};
   color: ${color.text};
-  max-width: 22ch;
+  max-width: 30ch;
   word-break: keep-all;
   overflow-wrap: anywhere;
 `;
@@ -111,17 +113,22 @@ export const SectionHeading = styled.h2`
 export const Lead = styled.p`
   margin: 0;
   max-width: ${MEASURE};
-  font-size: clamp(${font.size.lg}, 1.3vw, ${font.size.xl});
+  font-size: ${font.size.lg};
+  font-weight: ${font.weight.medium};
   line-height: ${font.leading.relaxed};
   color: ${color.text};
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 `;
 
 export const Paragraph = styled.p`
   margin: 0;
   max-width: ${MEASURE};
-  font-size: ${font.size.lg};
+  font-size: ${font.size.base};
   line-height: ${font.leading.relaxed};
   color: ${color.textSecondary};
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 `;
 
 /**
@@ -140,8 +147,10 @@ export const BulletList = styled.ul`
     position: relative;
     padding-left: ${space[5]};
     color: ${color.textSecondary};
-    font-size: ${font.size.lg};
+    font-size: ${font.size.base};
     line-height: ${font.leading.relaxed};
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
   li::before {
@@ -149,7 +158,7 @@ export const BulletList = styled.ul`
     position: absolute;
     left: 0;
     /* 첫 줄 잉크 중심에 맞춘 값 — 폰트 크기 × 줄간의 절반에서 마커 절반을 뺀다. */
-    top: calc(${font.size.lg} * ${font.leading.relaxed} / 2 - 3px);
+    top: calc(${font.size.base} * ${font.leading.relaxed} / 2 - 3px);
     width: 6px;
     height: 6px;
     border-radius: 2px;
@@ -171,8 +180,9 @@ export const StatBand = styled.figure`
   align-items: center;
   gap: clamp(16px, 2.4vw, 32px);
   padding: clamp(16px, 2vw, 24px) clamp(18px, 2.4vw, 28px);
-  border-radius: ${DATA_RADIUS};
-  ${cardElevation('base')}
+  /* 카드(장) 안이라 카드를 또 세우지 않는다 — 안쪽 조각은 면 차이(surfaceMuted)로(카드 안 카드 금지). */
+  border-radius: ${radius.md};
+  background: ${color.surfaceMuted};
   border-left: ${RAIL} solid var(--tk-solid);
   max-width: ${MEASURE};
 

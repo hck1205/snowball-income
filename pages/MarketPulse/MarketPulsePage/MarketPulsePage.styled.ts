@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
-import { TOUCH_TARGET, color, font, motion, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, TOUCH_TARGET, appHeaderHeight, cardElevation, color, font, media, motion, radius, space } from '@/shared/styles';
 
 export const PageBody = styled.div`
   display: grid;
@@ -8,42 +8,34 @@ export const PageBody = styled.div`
   padding-block: ${space[6]} ${space[10]};
 `;
 
-/** 🔴 화면 성격을 규정하는 고지. 히어로 바로 아래, 어느 지표보다 먼저 읽힌다. */
+/**
+ * 🔴 화면 성격을 규정하는 고지. 히어로 바로 아래, 어느 지표보다 먼저 읽힌다.
+ * 2026-12-14 개편: 테두리 상자 → 가라앉은 면 + 안내 아이콘(장식). 글자가 뜻을 진다.
+ */
 export const Disclaimer = styled.p`
+  display: flex;
+  align-items: flex-start;
+  gap: ${space[2]};
   margin: 0;
-  padding: ${space[3]} ${space[4]};
-  border: 1px solid ${color.border};
-  border-radius: ${radius.md};
-  background: ${color.surfaceMuted};
+  padding: ${space[4]};
+  border-radius: ${radius.lg};
+  background: ${color.surfaceSunken};
   font-size: ${font.size.sm};
   line-height: 1.7;
   color: ${color.textSecondary};
+
+  svg {
+    flex: none;
+    margin-top: 0.3em;
+    color: ${color.textMuted};
+  }
 `;
 
+/** 축 묶음 — 머리는 공용 SectionHeader(아이콘 타일 + 축 이름 + 한 줄 설명)가 그린다. */
 export const AxisSection = styled.section`
   display: grid;
-  gap: ${space[3]};
+  gap: ${space[4]};
   min-width: 0;
-`;
-
-export const AxisHead = styled.header`
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: ${space[1]} ${space[3]};
-`;
-
-export const AxisTitle = styled.h2`
-  margin: 0;
-  font-size: ${font.size.lg};
-  font-weight: ${font.weight.bold};
-  color: ${color.text};
-`;
-
-export const AxisNote = styled.p`
-  margin: 0;
-  font-size: ${font.size.sm};
-  color: ${color.textMuted};
 `;
 
 /**
@@ -61,18 +53,19 @@ export const CardGrid = styled.div`
   grid-template-columns: 1fr;
 `;
 
+/* 범례도 카드다(2026-12-14) — 테두리 대신 본문 카드 면. 요약의 "구간 읽는 법 보기"가 여기로 건너온다. */
 export const LegendBox = styled.section`
+  ${cardElevation('base')};
   display: grid;
-  gap: ${space[2]};
-  padding: ${space[4]};
-  border: 1px solid ${color.border};
-  border-radius: ${radius.lg};
-  background: ${color.surfaceMuted};
+  gap: ${space[3]};
+  padding: clamp(${space[4]}, 2.4vw, ${space[6]});
+  border-radius: ${CARD_RADIUS};
+  scroll-margin-top: calc(${appHeaderHeight} + ${space[4]});
 `;
 
 export const LegendTitle = styled.h2`
   margin: 0;
-  font-size: ${font.size.sm};
+  font-size: ${font.size.lg};
   font-weight: ${font.weight.bold};
   color: ${color.text};
 `;
@@ -89,8 +82,8 @@ export const StatusBox = styled.div`
   gap: ${space[3]};
   justify-items: center;
   padding: ${space[10]} ${space[4]};
-  border: 1px dashed ${color.border};
-  border-radius: ${radius.lg};
+  ${cardElevation('base')};
+  border-radius: ${CARD_RADIUS};
   text-align: center;
   color: ${color.textSecondary};
 `;
@@ -108,14 +101,15 @@ export const LegendLevel = styled.li`
   display: flex;
   align-items: baseline;
   gap: ${space[3]};
-  font-size: ${font.size.sm};
+  font-size: ${font.size.base};
+  line-height: ${font.leading.normal};
   color: ${color.textSecondary};
 `;
 
 export const LegendChip = styled.span<{ $tone: 'accent' | 'neutral' | 'warning' | 'danger' }>`
   flex: none;
-  min-width: 44px;
-  padding: 2px ${space[2]};
+  min-width: 48px;
+  padding: 2px ${space[3]};
   border: 1px solid
     ${(props) =>
       props.$tone === 'accent'
@@ -134,7 +128,7 @@ export const LegendChip = styled.span<{ $tone: 'accent' | 'neutral' | 'warning' 
         : props.$tone === 'danger'
           ? color.dangerSurface
           : color.surface};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
   color: ${color.text};
   text-align: center;
@@ -154,16 +148,22 @@ export const LegendCaution = styled.p`
  * 시장 온도를 본 사용자를 시뮬레이터로 잇는다(기획서 연결⑤).
  *
  * ⚠ 카드처럼 채도 면을 크게 깔지 않는다 — 이 화면의 색은 지표 구간(안정·주의·경계)을 뜻하고,
- *   넛지가 브랜드색 면을 넓게 쓰면 그 척도와 섞여 읽힌다. 테두리 + 버튼 하나로만 존재를 알린다.
+ *   넛지가 브랜드색 면을 넓게 쓰면 그 척도와 섞여 읽힌다. 흰 카드 + 아이콘 타일 + 버튼 하나로 존재를 알린다.
+ * 넓은 폭(760+)에서는 [타일 · 글 · 버튼] 한 줄, 좁은 폭에서는 위에서 아래로 쌓인다.
  */
 export const NudgeBox = styled.section`
+  ${cardElevation('base')};
   display: grid;
   gap: ${space[3]};
   justify-items: start;
-  padding: ${space[5]};
-  border: 1px solid ${color.border};
-  border-radius: ${radius.lg};
-  background: ${color.surface};
+  padding: clamp(${space[4]}, 2.4vw, ${space[6]});
+  border-radius: ${CARD_RADIUS};
+
+  ${media.up('tabletSm')} {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: ${space[5]};
+  }
 `;
 
 export const NudgeText = styled.div`
@@ -173,14 +173,14 @@ export const NudgeText = styled.div`
 
 export const NudgeTitle = styled.h2`
   margin: 0;
-  font-size: ${font.size.md};
+  font-size: ${font.size.lg};
   font-weight: ${font.weight.bold};
   color: ${color.text};
 `;
 
 export const NudgeBody = styled.p`
   margin: 0;
-  font-size: ${font.size.sm};
+  font-size: ${font.size.base};
   line-height: 1.7;
   color: ${color.textSecondary};
 `;
@@ -190,11 +190,11 @@ export const NudgeCta = styled(Link)`
   align-items: center;
   gap: ${space[1]};
   min-height: ${TOUCH_TARGET};
-  padding: 0 ${space[4]};
+  padding: 0 ${space[5]};
   border-radius: ${radius.md};
   background: ${color.brand};
   color: ${color.onBrand};
-  font-size: ${font.size.sm};
+  font-size: ${font.size.base};
   font-weight: ${font.weight.bold};
   text-decoration: none;
   white-space: nowrap;
@@ -207,5 +207,75 @@ export const NudgeCta = styled(Link)`
   &:focus-visible {
     outline: 2px solid ${color.focusRing};
     outline-offset: 2px;
+  }
+`;
+
+/* ── 맨 위 구간 요약(2026-12-14 개편) ────────────────────────────────────────── */
+
+/** 화면의 주역 카드(raised — 화면당 하나). 네 칸 = 네 구간. */
+export const SummaryCard = styled.div`
+  ${cardElevation('raised')};
+  display: grid;
+  gap: ${space[3]};
+  padding: clamp(${space[4]}, 2.4vw, ${space[6]});
+  border-radius: ${CARD_RADIUS};
+`;
+
+/** 좁은 폭 2열, 760 이상 4열. */
+export const SummaryGrid = styled.ul`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: ${space[2]};
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  ${media.up('tabletSm')} {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: ${space[3]};
+  }
+`;
+
+/** 카드 안 칸 — 카드 안 카드 금지라 면 색 차이로만 가른다. 0개 칸은 한 단 흐리게(글자 0 이 함께 말한다). */
+export const SummaryTile = styled.li<{ $muted: boolean }>`
+  display: grid;
+  justify-items: start;
+  gap: ${space[2]};
+  padding: ${space[3]} ${space[4]};
+  border-radius: ${radius.md};
+  background: ${color.surfaceMuted};
+  opacity: ${(props) => (props.$muted ? 0.6 : 1)};
+`;
+
+/** 센 수 — 숫자 서체, 본문색(숫자에 액센트 금지). */
+export const SummaryCount = styled.strong`
+  font-family: ${font.dataNumeric};
+  font-size: ${font.size['4xl']};
+  font-weight: ${font.weight.bold};
+  line-height: 1.1;
+  color: ${color.text};
+  font-variant-numeric: tabular-nums;
+
+  small {
+    margin-left: 2px;
+    font-family: ${font.sans};
+    font-size: ${font.size.base};
+    font-weight: ${font.weight.semibold};
+    color: ${color.textSecondary};
+  }
+`;
+
+export const SummaryLegendLink = styled.a`
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: ${TOUCH_TARGET};
+  font-size: ${font.size.sm};
+  font-weight: ${font.weight.semibold};
+  color: ${color.brandText};
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
   }
 `;

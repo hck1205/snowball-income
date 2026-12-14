@@ -4,6 +4,7 @@ import {
   memo,
   Suspense,
   useCallback,
+  useEffect,
   useId,
   useRef,
   useState,
@@ -13,7 +14,11 @@ import {
   MainContent,
   SkipLink,
 } from "@/pages/Main/Main.shared.styled";
-import { PageFooterSlotProvider } from "@/components/common";
+import {
+  CalculatorMain,
+  CalculatorSplit,
+  PageFooterSlotProvider,
+} from "@/components/common";
 import AppHeader from "@/components/AppHeader";
 import TourGuide from "@/components/TourGuide";
 import MarketIndexStrip from "@/components/MarketIndexStrip";
@@ -31,9 +36,11 @@ import {
   MainOverflowMenu,
   MainRightPanel,
   MarketDataAsOf,
+  SettingsAside,
   SettingsDrawer,
   SimulatorHero,
 } from "./components";
+import { useSplitLayout } from "./hooks";
 import { globalStyle } from "./Main.styled";
 import type { MainViewProps } from "./Main.types";
 
@@ -78,6 +85,45 @@ function MainViewComponent({ viewModel }: MainViewProps) {
    * 서로 다른 서브트리에 살기 때문에 두 곳의 공통 조상인 여기서 만들어 `aria-controls` ↔ `id`를 맺어 준다.
    */
   const configDrawerId = useId();
+  const settingsAsideId = useId();
+
+  /**
+   * 🔴 2026-12-14 개편 — **PC(981px 이상)는 좌 조건 · 우 결과 2단**(docs/redesign/BRIEF.md §4).
+   * 조건 패널(`SettingsAside`)이 결과 옆에 상시 서고, 드로어 본문이었던 `MainLeftPanel` 이 그 안으로
+   * **자리만 옮긴다**(`SettingsDrawer` 의 `inlineTarget` — 본문은 언제나 한 벌이다, 그 파일 머리말).
+   * 980px 이하는 예전처럼 결과가 본문이고 조건은 드로어(바텀시트)로 연다.
+   */
+  const isSplitLayout = useSplitLayout();
+  const [asideBody, setAsideBody] = useState<HTMLDivElement | null>(null);
+  const asidePanelRef = useRef<HTMLElement | null>(null);
+  const setAsidePanel = useCallback((element: HTMLElement | null) => {
+    asidePanelRef.current = element;
+  }, []);
+
+  /*
+   * PC 에서 "설정을 열어 달라"는 요청 = **왼쪽 패널로 포커스를 옮겨 달라**는 뜻이다.
+   * 드로어를 여는 곳은 여럿이다(조건 스트립 "조건 수정" · 빈 상태 "투자 조건 열기" · 목표 입력 포커스 요청).
+   * 그 호출부를 하나하나 폭으로 가르지 않고 **여기 한 곳**에서 받는다 — 2단에서는 열림 신호를 곧바로 내리고
+   * (드로어 결과 스트립이 왼쪽 패널에 사본으로 서지 않게) 패널에 포커스를 준다.
+   * ⚠ 포커스는 한 프레임 미룬다. 목표 입력 포커스 요청은 자기 rAF 로 입력칸에 먼저 포커스를 주는데,
+   *   그 입력칸이 이미 패널 안이면 여기서 덮어쓰지 않는다. 정리 함수로 rAF 를 취소하지 않는 이유:
+   *   열림 신호를 내리는 순간 이 이펙트가 다시 돌아 정리가 먼저 실행된다 — 취소하면 포커스가 영영 안 온다.
+   */
+  useEffect(() => {
+    if (!isSplitLayout || !isConfigDrawerOpen) return;
+    setIsConfigDrawerOpen(false);
+    const focusPanel = () => {
+      const panel = asidePanelRef.current;
+      if (!panel || panel.contains(document.activeElement)) return;
+      panel.focus({ preventScroll: true });
+    };
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(focusPanel);
+    else focusPanel();
+  }, [isConfigDrawerOpen, isSplitLayout, setIsConfigDrawerOpen]);
+
+  /* 설정을 여는 버튼들이 가리키는 패널 — PC 는 늘 펼쳐져 있는 왼쪽 패널, 그 밖은 드로어. */
+  const settingsTargetId = isSplitLayout ? settingsAsideId : configDrawerId;
+  const isSettingsVisible = isSplitLayout || isConfigDrawerOpen;
 
   /**
    * IndexedDB 하이드레이션 게이트. 좌패널(MainLeftPanel)이 하이드레이션 트리거를 소유하므로
@@ -135,9 +181,9 @@ function MainViewComponent({ viewModel }: MainViewProps) {
           좌우 끝선은 AppHeader의 HeaderInner가 같은 max-width/여백을 써서 맞춘다.
           로그인(AuthControl)·더보기·라우트 메뉴는 AppHeader가 직접 그린다(여기서 조립하지 않는다).
 
-          🔴 설정 드로어를 여는 버튼은 **헤더에 없다**(2026-07-29 사용자 결정) — 히어로의 "투자 설정"
-          버튼과 역할이 겹쳤다. 그 버튼이 sticky라 스크롤 어디서든 닿으므로 진입 경로는 유지된다
-          (`SimulatorHero`의 SettingsDock 주석 참고). 헤더로 되돌리지 말 것. */}
+          🔴 설정 드로어를 여는 버튼은 **헤더에 없다**(2026-07-29 사용자 결정). PC 는 조건 패널이 왼쪽에
+          상시 서고, 모바일은 히어로의 "투자 설정"과 하단 요약 바의 "조건 바꾸기"(엄지 자리, 스크롤 어디서든
+          닿는다)가 진입점이다(2026-12-14 개편). 헤더로 되돌리지 말 것. */}
       {/*
         🔴 푸터 착지점. 시뮬레이터는 자체 셸(FeatureLayout)을 쓰지만 **푸터 배치 규약은 공용**이다 —
         `TickerPageShell` 과 같은 Provider 를 써서 푸터가 `FeatureLayout`(max-width 1200) **밖**,
@@ -165,11 +211,9 @@ function MainViewComponent({ viewModel }: MainViewProps) {
           actions={<TourGuide />}
         />
         {/*
-          🔴 `data-page-column` — 이 화면의 **끝선을 정의하는 박스**라는 표식이다(2026-08-17 신설).
-          `useStickyHeroAction` 이 이것으로 고정된 설정 버튼의 우측 좌표를 잡는다: 그 버튼은 붙는 순간
-          히어로 카드를 떠나 시나리오 탭 바와 같은 띠에 서므로, 정렬 기준도 히어로 **안쪽** 패딩이 아니라
-          이 컬럼의 끝선이어야 한다(실측 @1280: 히어로 안쪽 1172 · 컬럼 1213 — 41px 어긋났다).
-          ⚠ 지우면 그 훅이 슬롯 기준으로 조용히 되돌아간다(버튼이 41px 안쪽으로 들어온다).
+          `data-page-column` — 이 화면의 **끝선을 정의하는 박스**라는 표식이다(2026-08-17 신설).
+          종전 소비자(고정 설정 버튼의 우측 좌표를 잡던 useStickyHeroAction)는 2026-12-14 개편에서 지웠다.
+          표식은 개발 도구(tools/dev)가 화면 끝선을 집는 데 쓸 수 있어 남겨 둔다.
         */}
         <FeatureLayout data-page-column>
           <MainContent id="main-content">
@@ -181,10 +225,42 @@ function MainViewComponent({ viewModel }: MainViewProps) {
               drawerId={configDrawerId}
               isSettingsOpen={isConfigDrawerOpen}
               onOpenSettings={openConfigDrawer}
+              /* PC 는 조건 패널이 왼쪽에 상시 있어 "투자 설정" 버튼이 할 일이 없다 — 1단에서만 그린다. */
+              showSettingsEntry={!isSplitLayout}
             />
 
+            {/*
+              🔴 좌 조건 · 우 결과 2단(PC). 1단(980px 이하)에서는 왼쪽 칸을 아예 만들지 않고 결과만 흐른다.
+              격자 경계(CalculatorSplit 의 media.up('layout'))와 JS 판정(useSplitLayout)은 같은 토큰에서 나온다.
+            */}
+            <CalculatorSplit>
+              {isSplitLayout ? (
+                <SettingsAside
+                  id={settingsAsideId}
+                  onBodyElement={setAsideBody}
+                  onPanelElement={setAsidePanel}
+                />
+              ) : null}
+              <CalculatorMain>
+                {isPortfolioHydrated ? (
+                  <MainRightPanel
+                    configDrawerId={settingsTargetId}
+                    isSettingsVisible={isSettingsVisible}
+                    isSplitLayout={isSplitLayout}
+                  />
+                ) : (
+                  <MainContentLoader
+                    label="결과를 불러오는 중…"
+                    minHeight="480px"
+                    variant="result"
+                  />
+                )}
+              </CalculatorMain>
+            </CalculatorSplit>
+
             {/* 🔴 조건부 마운트로 바꾸지 마라 — 좌패널이 하이드레이션 트리거와 ref 배선 3종을 소유한다
-              (자세한 이유는 SettingsDrawer 주석). 드로어 패널은 항상 마운트되고 열림은 CSS가 정한다. */}
+              (자세한 이유는 SettingsDrawer 주석). 드로어 패널은 항상 마운트되고 열림은 CSS가 정한다.
+              PC 에서는 같은 본문이 왼쪽 패널(inlineTarget)로 자리만 옮기고 드로어는 열리지 않는다. */}
             <SettingsDrawer
               drawerId={configDrawerId}
               isOpen={isConfigDrawerOpen}
@@ -192,17 +268,8 @@ function MainViewComponent({ viewModel }: MainViewProps) {
               onHydratedChange={setIsPortfolioHydrated}
               onRegisterRetryCloudSave={registerRetryCloudSave}
               onRegisterResumeConflict={registerResumeConflict}
+              inlineTarget={isSplitLayout ? asideBody : null}
             />
-
-            {isPortfolioHydrated ? (
-              <MainRightPanel configDrawerId={configDrawerId} />
-            ) : (
-              <MainContentLoader
-                label="결과를 불러오는 중…"
-                minHeight="480px"
-                variant="result"
-              />
-            )}
 
             <Suspense fallback={null}>
               {isTickerModalOpen && (

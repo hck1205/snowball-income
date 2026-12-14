@@ -13,8 +13,7 @@ import { MEASURE } from './metrics';
 export const Disclaimer = styled.section`
   display: grid;
   gap: ${space[2]};
-  padding-top: ${space[5]};
-  border-top: 1px solid ${color.border};
+  padding: ${space[2]} ${space[1]} 0;
 `;
 
 export const DisclaimerText = styled.p`

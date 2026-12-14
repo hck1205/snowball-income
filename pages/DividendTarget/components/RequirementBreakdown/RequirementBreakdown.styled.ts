@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
-import { color, font, media, motion, radius, shadow, space } from '@/shared/styles';
+import { CARD_RADIUS, TOUCH_TARGET, appHeaderHeight, cardElevation, color, font, media, motion, radius, space } from '@/shared/styles';
 
 /* --------------------------------------------------------------------------
  * 자세히 보기 — 이 화면의 주인공 카드.
@@ -19,12 +19,11 @@ import { color, font, media, motion, radius, shadow, space } from '@/shared/styl
 export const BreakdownCard = styled.section`
   display: grid;
   gap: 0;
-  border: 1px solid var(--tone-border);
-  border-radius: ${radius.xl};
-  background: ${color.surface};
-  box-shadow: ${shadow.e2};
+  /* 화면의 주역 카드 — raised 한 장(2026-12-14 개편: 묶음색 테두리 대신 그림자). */
+  ${cardElevation('raised')}
+  border-radius: ${CARD_RADIUS};
   overflow: hidden;
-  scroll-margin-top: 96px;
+  scroll-margin-top: calc(${appHeaderHeight} + 16px);
 `;
 
 export const BreakdownTop = styled.div`
@@ -54,8 +53,9 @@ export const TickerLine = styled.div`
 `;
 
 export const TickerSymbol = styled.span`
-  font-family: ${font.display};
   font-size: ${font.size['3xl']};
+  font-weight: ${font.weight.extrabold};
+  letter-spacing: -0.02em;
   color: ${color.text};
 `;
 
@@ -92,7 +92,7 @@ export const AnswerValue = styled.p`
   margin: 0;
   font-family: ${font.heroNumeric};
   ${font.numeric}
-  font-size: clamp(34px, 5.6vw, 54px);
+  font-size: clamp(${font.size['5xl']}, 4.6vw, 52px);
   font-weight: ${font.weight.extrabold};
   line-height: 1.1;
   color: ${color.text};
@@ -127,13 +127,13 @@ export const ActionRow = styled.div`
 `;
 
 export const SimulateButton = styled.button`
-  min-height: 44px;
-  padding: 0 ${space[4]};
+  min-height: ${TOUCH_TARGET};
+  padding: 0 ${space[5]};
   border: 0;
-  border-radius: ${radius.pill};
+  border-radius: ${radius.md};
   background: ${color.brand};
   color: ${color.onBrand};
-  font-size: ${font.size.sm};
+  font-size: ${font.size.base};
   font-weight: ${font.weight.bold};
   cursor: pointer;
   transition: background ${motion.fast} ${motion.ease}, transform ${motion.fast} ${motion.ease};
@@ -150,17 +150,18 @@ export const SimulateButton = styled.button`
 export const SecondaryLink = styled(Link)`
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 ${space[4]};
-  border: 1px solid ${color.border};
-  border-radius: ${radius.pill};
-  color: ${color.text};
-  font-size: ${font.size.sm};
-  font-weight: ${font.weight.semibold};
+  min-height: ${TOUCH_TARGET};
+  padding: 0 ${space[5]};
+  border-radius: ${radius.md};
+  background: color-mix(in srgb, ${color.brand} 10%, transparent);
+  color: ${color.brandText};
+  font-size: ${font.size.base};
+  font-weight: ${font.weight.bold};
   text-decoration: none;
+  transition: background-color ${motion.fast} ${motion.ease};
 
   &:hover {
-    border-color: ${color.borderStrong};
+    background: color-mix(in srgb, ${color.brand} 16%, transparent);
   }
 `;
 
@@ -188,14 +189,18 @@ export const StepList = styled.ol`
 `;
 
 export const StepRow = styled.li<{ $tone?: 'tax' | 'result' }>`
+  & + & {
+    margin-top: 2px;
+  }
+
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: ${space[3]};
   padding: ${space[3]} ${space[3]};
   border-radius: ${radius.md};
+  /* 안쪽 줄은 테두리 없는 면 — 결과 줄만 묶음 틴트(숫자 색은 본문색 그대로). */
   background: ${({ $tone }) => ($tone === 'result' ? 'var(--tone-subtle)' : color.surface)};
-  border: 1px solid ${({ $tone }) => ($tone === 'result' ? 'var(--tone-border)' : color.border)};
 `;
 
 export const StepLabel = styled.span`
@@ -209,7 +214,7 @@ export const StepValue = styled.span<{ $tone?: 'tax' | 'result' }>`
   ${font.numeric}
   font-size: ${({ $tone }) => ($tone === 'result' ? font.size.xl : font.size.lg)};
   font-weight: ${font.weight.bold};
-  color: ${({ $tone }) => ($tone === 'tax' ? color.dataNegative : $tone === 'result' ? 'var(--tone-text)' : color.text)};
+  color: ${({ $tone }) => ($tone === 'tax' ? color.dataNegative : color.text)};
   white-space: nowrap;
 `;
 

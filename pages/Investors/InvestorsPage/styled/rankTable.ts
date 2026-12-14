@@ -1,5 +1,7 @@
 import styled from '@emotion/styled';
 import {
+  CARD_RADIUS,
+  cardElevation,
   color,
   font,
   media,
@@ -18,6 +20,10 @@ import {
  * 사람들이 하는 일은 "훑어 읽기"라 행 높이가 낮은 표가 맞다.
  */
 export const RankTableScroller = styled.div`
+  /* 2026-12-14 개편: 순위표도 카드 위에 눕는다 — 캔버스 위 맨 표는 시상대 카드 옆에서 떠 보였다. */
+  ${cardElevation('base')};
+  border-radius: ${CARD_RADIUS};
+  padding: ${space[2]} ${space[3]};
   overflow-x: auto;
   overscroll-behavior-x: contain;
   min-width: 0;

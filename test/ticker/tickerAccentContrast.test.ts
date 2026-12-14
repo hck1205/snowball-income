@@ -25,7 +25,7 @@ import type { ThemeTokens } from '@/shared/styles/semantic';
  *     **잉크를 자기 면에 섞어 만든다** → 잉크가 진할수록 면도 진해져 대비가 같이 깎인다.
  *     이 앱에서 AA 여유가 가장 얇은 지점이고, 그래서 이 파일이 존재하는 가장 큰 이유다.
  *
- * ⚠ 순회는 **전 프리셋(8) × light/dark = 16테마 × 티커 전종**이다. 티커를 추가하면 순회가
+ * ⚠ 순회는 **전 프리셋 × light/dark × 티커 전종**이다(2026-12-13 기준 9프리셋 = 18테마). 티커를 추가하면 순회가
  *   자동으로 늘어난다 — 새 액센트를 감으로 고르면 여기서 빨개진다.
  * ⚠ 값을 못 맞추겠다고 기준(4.5)을 내리지 마라. 내려야 할 것은 **그 티커의 잉크**다(더 어둡게 /
  *   다크에서는 더 밝게). 색상은 자유롭고, 명도만 제약이다.
@@ -100,7 +100,15 @@ const PLACES = [
 describe('티커 액센트 잉크 — 실제로 앉는 면 위에서 AA 를 지킨다', () => {
   it('액센트를 가진 티커가 실제로 순회된다 (목록이 비면 아래 단정이 조용히 통과한다)', () => {
     expect(ACCENTS.length).toBeGreaterThanOrEqual(20);
-    expect(THEMES.length).toBe(16);
+    /*
+     * 테마 수는 프리셋 목록에서 유도한다 — 2026-12-13 개편이 기본 프리셋 hippo 를 더해 8 → 9종(18테마)이 됐고,
+     * 하드코딩한 16 은 프리셋이 늘 때마다 거짓 실패가 됐다. 대신 "순회가 비지 않았다"는 목적은 하한과
+     * 기본 프리셋 포함으로 지킨다(기본 프리셋이 빠지면 사용자가 가장 많이 보는 면을 안 잰다).
+     */
+    const presetIds = Object.keys(THEME_PRESETS);
+    expect(presetIds.length).toBeGreaterThanOrEqual(9);
+    expect(presetIds).toContain('hippo');
+    expect(THEMES.length).toBe(presetIds.length * 2);
   });
 
   /**
@@ -120,7 +128,7 @@ describe('티커 액센트 잉크 — 실제로 앉는 면 위에서 AA 를 지�
   });
 
   for (const { place, backgroundOf } of PLACES) {
-    it(`${place} 위에서 전 티커 × 16테마가 4.5:1 이상이다`, () => {
+    it(`${place} 위에서 전 티커 × ${THEMES.length}테마가 4.5:1 이상이다`, () => {
       const result = worst(place, backgroundOf);
 
       expect(

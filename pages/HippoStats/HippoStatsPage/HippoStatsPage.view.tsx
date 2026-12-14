@@ -1,7 +1,8 @@
 import { useId, useMemo, useState } from 'react';
-import { ChartPie } from 'lucide-react';
+import { ArrowLeftRight, BriefcaseBusiness, ChartPie, Gauge } from 'lucide-react';
 import {
   Button,
+  IconTile,
   PageHero,
   ResponsiveEChart,
   SideDrawer,
@@ -10,7 +11,7 @@ import {
 } from '@/components/common';
 import { useCompareSelection } from '@/pages/Ticker/hooks';
 import { ZONE_LABEL, elevatedCountOf, overallLevelOf, overallTensionOf, tensionAxesOf } from '@/shared/lib/marketPulse';
-import { getChartTheme } from '@/shared/styles';
+import { ICON, getChartTheme } from '@/shared/styles';
 import { HIPPO_STATS_COPY as copy } from '../copy';
 import {
   donutOption,
@@ -44,6 +45,7 @@ import {
   PieTitle,
   Section,
   SectionHead,
+  SectionHeadTitle,
   SectionLede,
   SectionTitle,
   StatusBox,
@@ -234,7 +236,14 @@ export function HippoStatsView({ state, onReload }: HippoStatsViewProps) {
 
       {/* ── 지표 긴장도 ─────────────────────────────────────────────────────── */}
       <Section aria-labelledby="stats-radar">
-        <SectionTitle id="stats-radar">{copy.radarTitle}</SectionTitle>
+        <SectionHead>
+          <SectionHeadTitle>
+            <IconTile tone="brand" size="sm">
+              <Gauge size={18} strokeWidth={ICON.stroke} aria-hidden focusable={false} />
+            </IconTile>
+            <SectionTitle id="stats-radar">{copy.radarTitle}</SectionTitle>
+          </SectionHeadTitle>
+        </SectionHead>
         <SectionLede>{copy.radarLede}</SectionLede>
 
         {state.status === 'loading' ? <StatusBox>{copy.loading}</StatusBox> : null}
@@ -278,7 +287,12 @@ export function HippoStatsView({ state, onReload }: HippoStatsViewProps) {
       {/* ── 대가들 보유 ─────────────────────────────────────────────────────── */}
       <Section aria-labelledby="stats-guru">
         <SectionHead>
-          <SectionTitle id="stats-guru">{copy.guruTitle}</SectionTitle>
+          <SectionHeadTitle>
+            <IconTile tone="accentAlt" size="sm">
+              <BriefcaseBusiness size={18} strokeWidth={ICON.stroke} aria-hidden focusable={false} />
+            </IconTile>
+            <SectionTitle id="stats-guru">{copy.guruTitle}</SectionTitle>
+          </SectionHeadTitle>
           {guruPicks.length > 0 ? (
             <ComparePickerButton
               id={guruPickerId}
@@ -337,7 +351,12 @@ export function HippoStatsView({ state, onReload }: HippoStatsViewProps) {
       {/* ── 공시된 거래 ─────────────────────────────────────────────────────── */}
       <Section aria-labelledby="stats-trades">
         <SectionHead>
-          <SectionTitle id="stats-trades">{copy.tradeTitle}</SectionTitle>
+          <SectionHeadTitle>
+            <IconTile tone="accent" size="sm">
+              <ArrowLeftRight size={18} strokeWidth={ICON.stroke} aria-hidden focusable={false} />
+            </IconTile>
+            <SectionTitle id="stats-trades">{copy.tradeTitle}</SectionTitle>
+          </SectionHeadTitle>
           {tradePicks.length > 0 ? (
             <ComparePickerButton
               id={tradePickerId}

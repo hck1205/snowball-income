@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import type { InflationVerdict } from '@/shared/lib/dividendTarget';
-import { color, font, media, motion, radius, shadow, space } from '@/shared/styles';
+import { CARD_RADIUS, cardElevation, color, font, media, motion, radius, shadow, space } from '@/shared/styles';
 import { VERDICT_TONE } from '../../utils';
 
 /* --------------------------------------------------------------------------
@@ -27,14 +27,15 @@ export const GridHeader = styled.header`
 
 export const GridTitle = styled.h2`
   margin: 0;
-  font-family: ${font.display};
-  font-size: clamp(22px, 3vw, 30px);
+  font-size: ${font.size['2xl']};
+  font-weight: ${font.weight.extrabold};
+  letter-spacing: -0.02em;
   color: ${color.text};
 `;
 
 export const GridLede = styled.p`
   margin: 0;
-  font-size: ${font.size.md};
+  font-size: ${font.size.sm};
   line-height: ${font.leading.relaxed};
   color: ${color.textSecondary};
   word-break: keep-all;
@@ -45,9 +46,9 @@ export const CategoryBlock = styled.div`
   flex-direction: column;
   gap: ${space[3]};
   padding: clamp(14px, 2vw, 20px);
-  border: 1px solid var(--tone-border);
-  border-radius: ${radius.xl};
-  background: var(--tone-subtle);
+  /* 묶음 = 틴트 면(테두리 없음, 2026-12-14 개편). 캔버스 위라 알파 혼합으로 깐다(FOUNDATION 4절). */
+  border-radius: ${CARD_RADIUS};
+  background: color-mix(in srgb, var(--tone-solid) 9%, transparent);
 `;
 
 export const CategoryHead = styled.div`
@@ -101,10 +102,9 @@ export const TickerCard = styled.button`
   width: 100%;
   height: 100%;
   padding: ${space[4]};
-  border: 2px solid transparent;
+  ${cardElevation('base')}
+  border-width: 2px;
   border-radius: ${radius.lg};
-  background: ${color.surface};
-  box-shadow: ${shadow.e1};
   color: ${color.text};
   text-align: left;
   cursor: pointer;
@@ -142,8 +142,9 @@ export const CardTop = styled.span`
 `;
 
 export const CardSymbol = styled.span`
-  font-family: ${font.display};
   font-size: ${font.size.xl};
+  font-weight: ${font.weight.extrabold};
+  letter-spacing: -0.01em;
 `;
 
 export const SelectedMark = styled.span`

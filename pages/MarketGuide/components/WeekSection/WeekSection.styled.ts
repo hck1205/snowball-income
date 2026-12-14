@@ -1,21 +1,29 @@
 import styled from '@emotion/styled';
-import { color, font, media, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, cardElevation, color, font, media, radius, space } from '@/shared/styles';
 
-/** 이번 주 — 날짜 묶음. 머리(날짜·건수) 아래 항목 줄들. */
+/**
+ * 이번 주 — 날짜 묶음. 머리(날짜·건수) 아래 항목 줄들.
+ * 2026-12-14 개편: 하루가 흰 카드 한 장이다(밑줄 머리 대신) — 날짜 경계가 면으로 갈린다.
+ */
 export const DayGroup = styled.section`
+  ${cardElevation('base')};
   display: grid;
   gap: ${space[2]};
+  padding: ${space[4]};
+  border-radius: ${CARD_RADIUS};
+
+  ${media.up('tabletSm')} {
+    padding: ${space[5]};
+  }
 `;
 
 export const DayHead = styled.h2`
   display: flex;
   align-items: baseline;
   gap: ${space[2]};
-  margin: 0;
-  padding-bottom: ${space[1]};
-  border-bottom: 1px solid ${color.border};
+  margin: 0 0 ${space[1]};
   font-size: ${font.size.lg};
-  font-weight: ${font.weight.bold};
+  font-weight: ${font.weight.extrabold};
   color: ${color.text};
 `;
 
@@ -43,9 +51,18 @@ export const EventRow = styled.li`
     justify-self: start;
   }
 
-  ${media.down('mobileNarrow')} {
-    grid-template-columns: 88px 72px minmax(0, 1fr);
-    gap: ${space[2]};
+  /* 좁은 폭: 시간 · 배지를 첫 줄에, 내용을 둘째 줄 전폭에 — 카드 안 세 열은 내용 칸이 110px 남짓으로 줄었다(2026-12-14). */
+  ${media.down('mobile')} {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: ${space[1]} ${space[2]};
+
+    > :first-child {
+      text-align: left;
+    }
+
+    > :last-child {
+      grid-column: 1 / -1;
+    }
   }
 `;
 

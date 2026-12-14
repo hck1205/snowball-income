@@ -1,19 +1,29 @@
 import styled from '@emotion/styled';
-import { color, font, hitArea, motion, pressable, pressTransition, radius, shadow, space } from '@/shared/styles';
+import { CONTROL_HEIGHT, color, font, hitArea, motion, pressable, pressTransition, radius, space } from '@/shared/styles';
 import type { ButtonSize, ButtonVariant } from './Button.types';
 
 /**
  * 앱 전체 버튼의 단일 출처.
  *
- * 터치 타겟: 시각적 높이는 sm=32 / md=40 이지만, `hitArea()` 가 깔는 의사요소로 44x44 히트 영역을
- * 확보해 **레이아웃을 바꾸지 않으면서** WCAG 2.5.5를 만족시킨다. 밀도 높은 금융 UI에서
- * 모든 버튼을 44px로 키우면 화면이 터지기 때문에 이 방식을 쓴다.
+ * 2026-12-13 개편(docs/redesign/BRIEF.md): 높이 **md 48 / sm 40**, 라벨 16 / 14px, 반경 12px.
+ * md 는 그 자체로 터치 타깃 48px 이고, sm 은 `hitArea()` 의사요소가 48x48 히트 영역을 확보한다.
+ *
+ * 위계는 **면의 채움**으로 말한다(테두리 없음):
+ *   primary = 브랜드 채움 · secondary = 브랜드 틴트 면 · ghost = 면 없음 · danger = 위험 틴트 면.
  */
 
 const SIZE = {
-  sm: { height: '32px', padding: `0 ${space[3]}`, font: font.size.xs, gap: space[1], icon: '28px' },
-  md: { height: '40px', padding: `0 ${space[4]}`, font: font.size.sm, gap: space[2], icon: '40px' }
+  sm: { height: CONTROL_HEIGHT.md, padding: `0 ${space[4]}`, font: font.size.sm, gap: '6px', icon: CONTROL_HEIGHT.md },
+  md: { height: CONTROL_HEIGHT.lg, padding: `0 ${space[5]}`, font: font.size.base, gap: space[2], icon: CONTROL_HEIGHT.lg }
 } as const;
+
+/**
+ * 틴트 면. 불투명 토큰(`brand-subtle`)이 아니라 **브랜드 색의 알파 혼합**인 이유: 이 버튼은 흰 카드
+ * 위에도, 틴트 캔버스 위에도 앉는다. 불투명 틴트는 캔버스 위에서 배경과 거의 같은 색이 되어 버튼이
+ * 사라지지만(1.06:1), 알파 혼합은 **깔린 면보다 항상 한 단 진하다.**
+ * 라벨(`brand-text`)은 이 면 위에서 라이트 5:1 · 다크 6:1 이상이다(hippo 실측).
+ */
+const tint = (percent: number): string => `color-mix(in srgb, ${color.brand} ${percent}%, transparent)`;
 
 const VARIANT: Record<ButtonVariant, string> = {
   /*
@@ -30,17 +40,15 @@ const VARIANT: Record<ButtonVariant, string> = {
 
     &:hover:not(:disabled) {
       background-position: 100% 100%;
-      box-shadow: ${shadow.e2};
     }
   `,
   secondary: `
-    border-color: ${color.borderStrong};
-    background: ${color.surface};
-    color: ${color.text};
+    border-color: transparent;
+    background: ${tint(10)};
+    color: ${color.brandText};
 
     &:hover:not(:disabled) {
-      background: ${color.surfaceHover};
-      border-color: ${color.brandBorder};
+      background: ${tint(18)};
     }
   `,
   ghost: `
@@ -54,7 +62,7 @@ const VARIANT: Record<ButtonVariant, string> = {
     }
   `,
   danger: `
-    border-color: ${color.dangerBorder};
+    border-color: transparent;
     background: ${color.dangerSurface};
     color: ${color.danger};
 
@@ -83,14 +91,13 @@ export const StyledButton = styled.button<{
   height: ${({ size }) => SIZE[size].height};
   padding: ${({ size, iconOnly }) => (iconOnly ? '0' : SIZE[size].padding)};
   border: 1px solid transparent;
-  /* 카드 안에 앉는 컨트롤 = 동심 라운드(DESIGN.md §6)의 '안쪽'. 카드 바깥 반경이 이 값 + 카드
-     패딩으로 역산되므로 여기를 바꾸면 Card.styled.ts 의 CARD_RADIUS 가 따라 움직인다.
-     (Spinner 의 pill 은 캡슐 형태 자체가 요건이라 이 결정과 무관하다.) */
-  border-radius: ${radius.sm};
+  /* 컨트롤 반경 12px (버튼·입력칸·셀렉트 공통 — shared/styles 의 radius.md). */
+  border-radius: ${radius.md};
   font-family: inherit;
   font-size: ${({ size }) => SIZE[size].font};
-  font-weight: ${font.weight.semibold};
+  font-weight: ${font.weight.bold};
   line-height: 1;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;

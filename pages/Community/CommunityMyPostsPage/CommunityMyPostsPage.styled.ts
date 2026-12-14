@@ -3,11 +3,9 @@ import { Link } from 'react-router-dom';
 import {
   DATA_RADIUS,
   PICK_RADIUS,
-  brandPanel,
   cardElevation,
   color,
   font,
-  heroTitleFontSize,
   media,
   motion,
   radius,
@@ -17,7 +15,7 @@ import {
 /* ==========================================================================
    계정 콘솔 셸 — 프로필 설정과 **같은 골격**이다.
    --------------------------------------------------------------------------
-   두 화면은 프로필 드롭다운에서 이웃한 형제이고 성격도 같다(내 계정). 그래서 좌측 네이비
+   두 화면은 프로필 드롭다운에서 이웃한 형제이고 성격도 같다(내 계정). 그래서 좌측 아이덴티티
    레일 + 우측 작업 영역이라는 한 골격을 공유하고, 레일의 aria-current 만 다르다.
 
    ⚠ 값은 CommunityProfilePage/styled/ 와 같지만 **각 페이지가 자기 스타일을 소유**한다 —
@@ -44,7 +42,7 @@ export const TopBarSlot = styled.div`
 `;
 
 export const IdentityRail = styled.aside`
-  ${brandPanel()}
+  ${cardElevation('base')}
   border-radius: ${PICK_RADIUS};
   padding: clamp(${space[5]}, 2.4vw, ${space[7]});
   display: grid;
@@ -57,15 +55,14 @@ export const RailGlyph = styled.span`
   width: 56px;
   height: 56px;
   border-radius: ${radius.lg};
-  color: ${color.onPanelGold};
-  border: 1px solid color-mix(in srgb, ${color.onPanelGold} 34%, transparent);
-  background: color-mix(in srgb, ${color.onPanelGold} 10%, transparent);
+  color: ${color.brandText};
+  background: color-mix(in srgb, ${color.brand} 12%, transparent);
 `;
 
 export const RailEyebrow = styled.p`
   margin: 0;
-  color: ${color.onPanelGold};
-  font-size: ${font.size['2xs']};
+  color: ${color.brandText};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -73,9 +70,8 @@ export const RailEyebrow = styled.p`
 
 export const RailTitle = styled.h1`
   margin: ${space[1]} 0 0;
-  color: ${color.onPanel};
-  font-family: ${font.display};
-  font-size: ${heroTitleFontSize};
+  color: ${color.text};
+  font-size: ${font.size['3xl']};
   font-weight: ${font.weight.bold};
   line-height: ${font.leading.tight};
   letter-spacing: -0.02em;
@@ -84,7 +80,7 @@ export const RailTitle = styled.h1`
 
 export const RailLead = styled.p`
   margin: ${space[2]} 0 0;
-  color: ${color.onPanelMuted};
+  color: ${color.textSecondary};
   font-size: ${font.size.sm};
   line-height: ${font.leading.relaxed};
   word-break: keep-all;
@@ -94,7 +90,7 @@ export const RailDivider = styled.hr`
   height: 1px;
   margin: 0;
   border: 0;
-  background: color-mix(in srgb, ${color.onPanelGold} 32%, transparent);
+  background: ${color.border};
 `;
 
 export const RailNav = styled.nav`
@@ -110,7 +106,7 @@ export const RailNavLink = styled(Link)`
   padding: 0 ${space[3]};
   border-radius: ${radius.md};
   border-left: 3px solid transparent;
-  color: ${color.onPanelMuted};
+  color: ${color.textSecondary};
   font-size: ${font.size.sm};
   font-weight: ${font.weight.semibold};
   text-decoration: none;
@@ -119,19 +115,19 @@ export const RailNavLink = styled(Link)`
     color ${motion.fast} ${motion.ease};
 
   &:hover {
-    background: color-mix(in srgb, ${color.onPanel} 10%, transparent);
-    color: ${color.onPanel};
+    background: ${color.surfaceHover};
+    color: ${color.text};
   }
 
   &:focus-visible {
-    outline: 2px solid ${color.onPanelGold};
+    outline: 2px solid ${color.focusRing};
     outline-offset: 2px;
   }
 
   &[aria-current='page'] {
-    background: color-mix(in srgb, ${color.onPanel} 14%, transparent);
-    border-left-color: ${color.onPanelGold};
-    color: ${color.onPanel};
+    background: color-mix(in srgb, ${color.brand} 10%, transparent);
+    border-left-color: ${color.brand};
+    color: ${color.text};
     font-weight: ${font.weight.bold};
   }
 `;
@@ -143,7 +139,7 @@ export const ConsoleBody = styled.div`
 `;
 
 /* ==========================================================================
-   로그인 게이트 — 프로필 설정과 같은 형태(반전 헤드 + 흰 바디).
+   로그인 게이트 — 프로필 설정과 같은 형태(브랜드 틴트 헤드 + 흰 바디).
    ========================================================================== */
 
 export const GateWrap = styled.div`
@@ -163,7 +159,7 @@ export const GateCard = styled.div`
 `;
 
 export const GateHead = styled.div`
-  ${brandPanel()}
+  background: color-mix(in srgb, ${color.brand} 9%, ${color.surface});
   display: grid;
   justify-items: center;
   gap: ${space[3]};
@@ -178,16 +174,14 @@ export const GateGlyph = styled.span`
   width: 64px;
   height: 64px;
   border-radius: ${radius.pill};
-  color: ${color.onPanelGold};
-  border: 1px solid color-mix(in srgb, ${color.onPanelGold} 34%, transparent);
-  background: color-mix(in srgb, ${color.onPanelGold} 10%, transparent);
+  color: ${color.brandText};
+  background: color-mix(in srgb, ${color.brand} 12%, transparent);
 `;
 
 export const GateTitle = styled.h1`
   margin: 0;
-  color: ${color.onPanel};
-  font-family: ${font.display};
-  font-size: ${heroTitleFontSize};
+  color: ${color.text};
+  font-size: ${font.size['3xl']};
   font-weight: ${font.weight.bold};
   line-height: ${font.leading.tight};
   letter-spacing: -0.02em;
@@ -197,7 +191,7 @@ export const GateTitle = styled.h1`
 export const GateSubtitle = styled.p`
   margin: 0;
   max-width: 34ch;
-  color: ${color.onPanelMuted};
+  color: ${color.textSecondary};
   font-size: ${font.size.sm};
   line-height: ${font.leading.relaxed};
   word-break: keep-all;
@@ -212,7 +206,7 @@ export const GateBody = styled.div`
 export const GateBodyLabel = styled.p`
   margin: 0;
   color: ${color.textMuted};
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -248,7 +242,7 @@ export const BootWrap = styled.div`
 `;
 
 export const BootRail = styled.div`
-  ${brandPanel()}
+  ${cardElevation('base')}
   border-radius: ${PICK_RADIUS};
   padding: clamp(${space[5]}, 2.4vw, ${space[7]});
   display: grid;
@@ -261,7 +255,7 @@ export const BootRailBar = styled.span<{ w: string; h: string }>`
   width: ${({ w }) => w};
   height: ${({ h }) => h};
   border-radius: ${radius.sm};
-  background: color-mix(in srgb, ${color.onPanel} 18%, transparent);
+  background: ${color.border};
 `;
 
 export const BootBody = styled.div`
@@ -269,8 +263,7 @@ export const BootBody = styled.div`
   gap: ${space[4]};
   padding: clamp(${space[5]}, 2.2vw, ${space[7]});
   border-radius: ${DATA_RADIUS};
-  border: 1px solid ${color.border};
-  background: ${color.surface};
+  ${cardElevation('base')}
 `;
 
 /** 자리표시 블록 — 흰 `BootBody` 위에서 sunken(1.11)은 얇아 `border`(1.49)로 올렸다. */

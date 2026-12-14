@@ -1,6 +1,6 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
-import { color, font, media, motion, radius, space } from '@/shared/styles';
+import { CONTROL_HEIGHT, color, font, media, motion, radius, scrollFadeRight, space, subtleScrollbar } from '@/shared/styles';
 import { CAT_COLORS, CAT_GROUP_1, CAT_GROUP_2, CAT_VAR, anchorSelector } from './tokens';
 
 /* ── 카테고리 색인 ────────────────────────────────────────────────────────── */
@@ -17,10 +17,23 @@ export const CategoryList = styled.ol`
   gap: 1px;
 
   ${media.down('layout')} {
-    /* 좁은 화면: 줄바꿈 칩. sticky 바라 줄이 늘면 본문이 그만큼 영구히 밀린다 — 한 단 작게 잡는다. */
+    /*
+     * 좁은 화면: **가로로 미는 한 줄** 칩(2026-12-14 개편). 종전 줄바꿈 칩은 11개 묶음이 390px 에서
+     * 다섯 줄(약 250px)을 먹어 결과가 첫 화면 밖으로 밀렸다. 조건 바와 같은 가로 스크롤 문법이다.
+     */
     display: flex;
-    flex-wrap: wrap;
-    gap: ${space[1]};
+    flex-wrap: nowrap;
+    gap: ${space[2]};
+    margin: 0 calc(-1 * ${space[2]});
+    padding: ${space[1]} ${space[2]};
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    ${subtleScrollbar}
+    ${scrollFadeRight}
+
+    > li {
+      flex: none;
+    }
   }
 `;
 
@@ -40,10 +53,11 @@ export const CategoryLink = styled.a<{ $dimmed: boolean }>`
   position: relative;
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr) auto;
-  align-items: baseline;
+  align-items: center;
   gap: ${space[2]};
-  padding: 7px ${space[2]} 7px ${space[3]};
-  border-radius: ${radius.sm};
+  min-height: ${CONTROL_HEIGHT.md};
+  padding: ${space[1]} ${space[2]} ${space[1]} ${space[3]};
+  border-radius: ${radius.md};
   text-decoration: none;
   color: ${({ $dimmed }) => ($dimmed ? color.textMuted : color.text)};
   font-size: ${font.size.sm};
@@ -78,11 +92,12 @@ export const CategoryLink = styled.a<{ $dimmed: boolean }>`
     /* 칩 형태 — 번호와 개수는 남기고 세로 바만 접는다(좁은 화면에서 3px 바는 칩 모서리와 싸운다). */
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 3px ${space[2]};
+    gap: 6px;
+    min-height: ${CONTROL_HEIGHT.md};
+    padding: 0 ${space[3]};
     border-radius: ${radius.pill};
-    border: 1px solid ${color.border};
-    font-size: ${font.size.xs};
+    background: ${color.surface};
+    font-size: ${font.size.sm};
     white-space: nowrap;
 
     &::before {
@@ -97,7 +112,7 @@ export const CategoryLink = styled.a<{ $dimmed: boolean }>`
 
 /** 색인 번호. 등폭이라 세로로 줄이 선다 — 번호가 곧 이 라이브러리의 뼈대다. */
 export const CategoryIndex = styled.span`
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
   color: ${color.textMuted};
   ${font.numeric};
@@ -119,7 +134,7 @@ export const CategoryLinkLabel = styled.span`
  * 목록을 내려가지 않아도 레일에서 읽힌다.
  */
 export const CategoryLinkCount = styled.span`
-  font-size: ${font.size['2xs']};
+  font-size: ${font.size.xs};
   font-weight: ${font.weight.bold};
   color: ${color.textMuted};
   ${font.numeric};
@@ -133,20 +148,22 @@ export const CategoryLinkCount = styled.span`
  * 섞이면 그 약속이 깨진다. 구조는 테스트가 잠근다(TickerHubPage.test.tsx).
  *
  * 🔴 솔리드 채움은 **brand 축 하나만** 합법이다(accent/accentAlt/identity 를 채우면 16테마 중
- * 최소 하나가 대비를 잃는다). 폭은 레일 전체지만 높이·색이 아니라 **폭 180px 미만**이 관건이라
- * 레일 안(232px)에서는 면으로 세어질 수 있다 — 그래서 내용 폭으로만 넓어지게 둔다.
+ * 최소 하나가 대비를 잃는다). 2026-12-14 개편으로 레일 폭을 다 쓰는 48px 주 행동 버튼이 됐다
+ * (BRIEF §1-3 "주 행동 버튼", 틴트 면 예산 규칙은 개편 시각 언어가 대신한다). 좁은 화면에서는 여전히 내용 폭이다.
  */
 export const CompareLink = styled(Link)`
-  justify-self: start;
+  justify-self: stretch;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 9px ${space[3]};
+  min-height: ${CONTROL_HEIGHT.lg};
+  padding: 0 ${space[4]};
   border-radius: ${radius.pill};
   border: 1px solid transparent;
   background: ${color.brand};
   color: ${color.onBrand};
-  font-size: ${font.size.sm};
+  font-size: ${font.size.base};
   font-weight: ${font.weight.bold};
   text-decoration: none;
   transition: background ${motion.fast} ${motion.ease}, transform ${motion.fast} ${motion.ease};
@@ -159,5 +176,9 @@ export const CompareLink = styled(Link)`
     &:hover {
       transform: translateY(-1px);
     }
+  }
+
+  ${media.down('layout')} {
+    justify-self: start;
   }
 `;

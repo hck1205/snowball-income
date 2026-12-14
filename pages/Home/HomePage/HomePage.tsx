@@ -13,7 +13,8 @@ import type { HomeViewModel } from './HomePage.types';
  * 첫 화면(`/`) 컨테이너.
  *
  * ## 이 화면이 소유하는 것은 둘뿐이다
- * ①재방문 마커 ②계측. 계산도, 라우팅도 하지 않는다 — 이동은 전부 `Link` 가 한다.
+ * ①재방문 마커 ②계측. 라우팅은 하지 않는다 — 이동은 전부 `Link` 가 한다(재방문 카드만 예외).
+ * 히어로 바로 계산의 상태(목표·월 적립금)는 `QuickCalc` 가 스스로 갖는다 — 순수 산수라 컨테이너가 알 필요가 없다.
  *
  * ## 2026-08-27: 안내문에서 목표 여섯으로
  * 전에는 `/` 가 `pages/Landing` 의 여섯 장짜리 안내문이었다. 그 문서는 `/about` 으로 그대로 옮겼고
@@ -65,6 +66,25 @@ export default function HomePage() {
     trackEvent(ANALYTICS_EVENT.CTA_CLICK, { cta_name: 'home_browse_about' });
   }, []);
 
+  /**
+   * 히어로 바로 계산 → 시뮬레이터(2026-12-14). 🔴 `goal_selected` 와 **이름을 섞지 않는다** — 그 이벤트는
+   * 목표 카드 여섯의 분포를 재는 성적표다. 히어로에서 넘어간 수는 `cta_click(home_quick_calc)` 로 따로 센다.
+   * 목표 id·종류와 고른 월 적립금을 함께 실어 "어떤 조건에서 자세히 보러 가는가"를 읽게 한다.
+   */
+  const handleQuickCalc = useCallback((goal: LandingGoal, monthly: number) => {
+    trackEvent(ANALYTICS_EVENT.CTA_CLICK, {
+      cta_name: 'home_quick_calc',
+      goal_id: goal.id,
+      goal_kind: goal.kind,
+      monthly_contribution: monthly
+    });
+  }, []);
+
+  /** 도구 바로가기(2026-12-14). 첫 화면에서 어느 도구가 열리는지가 이 수치다 — 격자 순서를 고칠 근거다. */
+  const handleSelectTool = useCallback((to: string) => {
+    trackEvent(ANALYTICS_EVENT.CTA_CLICK, { cta_name: 'home_tool', link_path: to });
+  }, []);
+
   /** 커뮤니티 대표 글. 어느 칸(포트폴리오·리포트·질문·영상)이 첫 화면에서 눌리는지가 이 수치다. */
   const handleSelectCommunity = useCallback((slot: HighlightSlotId) => {
     trackEvent(ANALYTICS_EVENT.CTA_CLICK, { cta_name: `home_community_${slot}` });
@@ -80,9 +100,11 @@ export default function HomePage() {
       <HomePageView
         viewModel={viewModel}
         onSelectGoal={handleSelectGoal}
+        onQuickCalc={handleQuickCalc}
         onQuiz={handleQuiz}
         onBrowse={handleBrowse}
         onResume={handleResume}
+        onSelectTool={handleSelectTool}
         onSelectCommunity={handleSelectCommunity}
       />
     </TickerPageShell>

@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react';
+import { PlayCircle } from 'lucide-react';
+import { ICON } from '@/shared/styles';
 import { COMMUNITY_COPY } from '@/shared/constants/community';
 import { Button } from '@/components/common';
 import { PencilIcon } from '@/components/community';
@@ -44,6 +46,8 @@ export default function CommunityNewsView({ viewModel }: CommunityNewsViewProps)
         eyebrow={MASTHEAD_EYEBROW}
         title={n.title}
         lead={n.subtitle}
+        icon={<PlayCircle size={ICON.xl} strokeWidth={2} aria-hidden focusable={false} />}
+        iconTone="identity"
         actionLabel={canWrite ? n.write : undefined}
         actionIcon={canWrite ? <PencilIcon size={16} strokeWidth={1.8} /> : undefined}
         onAction={canWrite ? onWrite : undefined}

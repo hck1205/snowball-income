@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react';
+import { MessagesSquare } from 'lucide-react';
 import { COMMUNITY_COPY } from '@/shared/constants/community';
 import { parseScenarioSimSummary } from '@/shared/lib/snowball';
+import { ICON } from '@/shared/styles';
 import { Button } from '@/components/common';
 import { PencilIcon } from '@/components/community';
 import {
@@ -66,6 +68,8 @@ export default function CommunityBoardView({ viewModel }: CommunityBoardViewProp
         eyebrow={MASTHEAD_EYEBROW}
         title={b.title}
         lead={b.subtitle}
+        icon={<MessagesSquare size={ICON.xl} strokeWidth={2} aria-hidden focusable={false} />}
+        iconTone="accent"
         actionLabel={b.write}
         actionIcon={<PencilIcon size={16} strokeWidth={1.8} />}
         onAction={onWrite}

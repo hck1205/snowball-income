@@ -25,7 +25,7 @@ export const SectionHeading = styled.h2`
   margin: 0 0 ${space[5]};
   color: ${color.text};
   /* 본문 h2 와 같은 대역으로 올렸다 — 댓글은 "부록"이 아니라 이 화면의 두 번째 지면이다. */
-  font-size: clamp(${font.size['2xl']}, 2.4vw, ${font.size['3xl']});
+  font-size: ${font.size['2xl']};
   font-weight: ${font.weight.bold};
   letter-spacing: -0.02em;
   ${font.numeric}
@@ -39,9 +39,10 @@ export const SectionHeading = styled.h2`
 export const Composer = styled.form`
   display: grid;
   margin-bottom: ${space[6]};
-  border: 1px solid ${color.border};
+  /* 2026-12-14 개편: 흰 댓글 카드 안의 채움형 입력(fieldSurface 와 같은 언어) — 테두리는 투명, 포커스 때만 브랜드. */
+  border: 1px solid transparent;
   border-radius: ${radius.lg};
-  background: ${color.surface};
+  background: ${color.surfaceSunken};
   overflow: hidden;
   transition: border-color ${motion.fast} ${motion.ease}, box-shadow ${motion.fast} ${motion.ease};
 
@@ -93,7 +94,7 @@ export const ComposerBar = styled.div`
   gap: ${space[3]};
   padding: ${space[2]} ${space[3]};
   border-top: 1px solid ${color.border};
-  background: ${color.surface};
+  background: transparent;
 `;
 
 export const ComposerCounter = styled.span`
@@ -112,8 +113,8 @@ export const LoginPrompt = styled.div`
   padding: ${space[6]} ${space[4]};
   margin-bottom: ${space[6]};
   border-radius: ${radius.lg};
-  border: 1px dashed ${color.borderStrong};
-  background: ${color.surface};
+  /* 점선 상자 대신 입력 패널과 같은 들어간 면 — "여기가 입력 자리"를 면이 말한다. */
+  background: ${color.surfaceSunken};
   color: ${color.textSecondary};
   font-size: ${font.size.md};
   font-weight: ${font.weight.semibold};
@@ -211,7 +212,7 @@ export const CommentActions = styled.div`
  * `surfaceSunken` 보다 밝다(다크 #1e1e1e > #191919) — 어느 프리셋에서도 신호가 남는다.
  */
 export const TextAction = styled.button`
-  height: 30px;
+  height: 36px;
   padding: 0 ${space[2]};
   border: 0;
   border-radius: ${radius.pill};
@@ -224,7 +225,7 @@ export const TextAction = styled.button`
 
   &:hover {
     color: ${color.text};
-    background: ${color.surface};
+    background: ${color.surfaceHover};
   }
 
   &:focus-visible {

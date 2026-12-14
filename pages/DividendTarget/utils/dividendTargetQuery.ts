@@ -87,3 +87,6 @@ export const toDividendTargetQuery = (state: DividendTargetQueryState): URLSearc
  * 해서 한 곳에 둔다(셋 중 하나만 바뀌면 스크롤이 조용히 멈추고 보조기기 연결이 끊긴다).
  */
 export const DETAIL_REGION_ID = 'dividend-target-detail';
+
+/** 히어로의 금액 고르기 영역 — 하단 요약 바의 "금액 바꾸기"가 여기로 스크롤한다. */
+export const TARGET_PICKER_ID = 'dividend-target-picker';

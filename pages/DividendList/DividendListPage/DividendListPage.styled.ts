@@ -1,17 +1,16 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 import {
+  CARD_RADIUS,
   DATA_RADIUS,
+  cardElevation,
   color,
-  elevation,
   font,
   media,
-  pageHue,
   pageHueMix,
   radius,
   space,
-  surface,
-  topRail
+  surface
 } from '@/shared/styles';
 
 /**
@@ -28,17 +27,40 @@ export const Sections = styled.div`
   margin-top: ${space[6]};
 `;
 
+/**
+ * 본문 단락 = 흰 카드 한 장(2026-12-14 개편 — 카드가 위계다). 맨 글줄이 캔버스 위에 흩어져 있으면
+ * 어디서 어디까지가 한 이야기인지 안 읽힌다. 다른 목록 링크처럼 **안에 카드가 들어가는 단락**은
+ * `PlainSection`(카드 없이 제목 + 카드 묶음)을 쓴다 — 카드 안 카드 금지.
+ */
 export const Section = styled.section`
   display: flex;
   flex-direction: column;
   gap: ${space[3]};
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 28px);
+  ${cardElevation('base')}
+  border-radius: ${CARD_RADIUS};
+`;
+
+export const PlainSection = styled.section`
+  display: flex;
+  flex-direction: column;
+  gap: ${space[3]};
+  min-width: 0;
 `;
 
 export const SectionTitle = styled.h2`
   margin: 0;
-  font-size: ${font.size.xl};
-  font-weight: ${font.weight.bold};
+  font-size: ${font.size['2xl']};
+  font-weight: ${font.weight.extrabold};
+  letter-spacing: -0.02em;
   color: ${color.text};
+
+  &:is(h3) {
+    margin-top: ${space[3]};
+    font-size: ${font.size.lg};
+    font-weight: ${font.weight.bold};
+  }
 `;
 
 export const Body = styled.p`
@@ -71,7 +93,7 @@ export const CriterionBadge = styled.p`
 /** 읽기 주의 — 경고가 아니라 "이 목록을 어떻게 읽어야 하는가"라 중립 면에 둔다. */
 export const CautionPanel = styled.div`
   ${surface(DATA_RADIUS, PANEL_PAD)};
-  border: 1px solid ${color.border};
+  border: 0;
   background: ${color.surfaceSunken};
   color: ${color.textSecondary};
   font-size: ${font.size.sm};
@@ -90,9 +112,6 @@ const MASCOT_WIDTH = 'clamp(112px, 17vw, 236px)';
 
 /** 카드 테두리와의 거리. 그림의 발끝·오른팔이 둥근 모서리에 닿지 않을 만큼만. */
 const MASCOT_INSET = 'clamp(14px, 2vw, 32px)';
-
-/** 상단 hue 리본 두께. PageHero 의 것과 같은 값이다(같은 신호라 굵기가 갈리면 안 된다). */
-const HERO_RAIL_HEIGHT = '4px';
 
 /**
  * 히어로 두 열 — **그림(맨 왼쪽) + 글(그 뒤)**.
@@ -178,17 +197,9 @@ export const HeroBlock = styled.div`
   }
 
   /*
-   * 🔴 **상단 hue 리본은 이제 블록이 그린다**(2026-08-06). 열이 갈리면서 히어로가 한쪽 열만
-   * 차지하게 됐고, 그러자 PageHero 가 그리던 리본이 **글자 열 위에서만** 시작해 그림과 끊겨
-   * 보였다("여기가 도입부"라는 신호가 절반만 그어진 셈이다). 리본을 블록으로 올려 두 열을
-   * 가로지르게 하고, 히어로 자신의 리본은 아래에서 끈다 — 같은 선이 두 번 그려지지 않는다.
-   * ⚠ 리본은 직사각형이라 둥근 모서리를 넘는다. 자르는 것은 이 블록의 overflow 다(위 선언).
+   * 2026-12-14 개편: 상단 hue 리본(topRail)을 걷었다 — 히어로는 리본·상자 없이 제목과 그림만 선다
+   * (docs/redesign/BRIEF.md §3 PageHero). 그림 뒤 후광(위 ::before)은 남긴다.
    */
-  &::after {
-    ${topRail(HERO_RAIL_HEIGHT)}
-    background: ${pageHue};
-  }
-
   > header {
     /*
      * 카드의 불투명 흰 면을 **걷어 낸다** — 그래야 위 후광이 제목 뒤까지 하나의 판으로 이어진다.
@@ -337,8 +348,8 @@ export const RelatedCard = styled(Link)`
   display: flex;
   flex-direction: column;
   gap: ${space[1]};
-  border: 1px solid ${color.border};
-  background: ${color.surface};
+  ${cardElevation('base')}
+  border-radius: ${CARD_RADIUS};
   color: ${color.text};
   text-decoration: none;
 
@@ -350,12 +361,12 @@ export const RelatedCard = styled(Link)`
 
 export const RelatedTitle = styled.span`
   font-size: ${font.size.lg};
-  font-weight: ${font.weight.semibold};
+  font-weight: ${font.weight.bold};
 `;
 
 export const RelatedMeta = styled.span`
-  color: ${color.textMuted};
-  font-size: ${font.size.xs};
+  color: ${color.textSecondary};
+  font-size: ${font.size.sm};
 `;
 
 export const HubLink = styled(Link)`
@@ -399,10 +410,9 @@ export const MonthlyRow = styled.li<{ $featured?: boolean }>`
   display: grid;
   gap: ${(props) => (props.$featured ? space[2] : space[1])};
   padding: ${(props) => (props.$featured ? space[6] : space[4])};
-  border: 1px solid ${(props) => (props.$featured ? color.identityBorder : color.border)};
+  /* 카드 안 칸이라 테두리 대신 면(2026-12-14 개편). 이달은 아이덴티티 틴트 + 왼쪽 리본 + 배지로 가른다. */
   border-radius: ${radius.lg};
-  background: ${(props) => (props.$featured ? color.identitySubtle : color.surface)};
-  ${(props) => (props.$featured ? `box-shadow: ${elevation[2]};` : '')}
+  background: ${(props) => (props.$featured ? color.identitySubtle : color.surfaceMuted)};
   overflow: hidden;
 
   /*

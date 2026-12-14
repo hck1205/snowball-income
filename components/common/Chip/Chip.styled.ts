@@ -12,10 +12,16 @@ import type { ChipVariant } from './Chip.types';
  * "선택=브랜드"라는 기존 학습을 variant가 침범하지 않는다.
  */
 
+/*
+ * 2026-12-13 개편: 칩은 **테두리 없는 pill 틴트 면**이다(높이 32px, 글자 13px).
+ * neutral 의 면이 불투명 토큰이 아니라 글자색의 알파 혼합인 이유: 칩은 흰 카드 위에도 틴트 캔버스
+ * 위에도 앉는다 — 알파 혼합은 깔린 면보다 항상 한 단 진해 어디서든 칩으로 읽힌다.
+ * 선택됨 = 브랜드 틴트 면 + 브랜드 테두리 + 굵은 글자(색만으로 말하지 않는다).
+ */
 const VARIANT: Record<ChipVariant, { border: string; bg: string; text: string }> = {
-  neutral: { border: color.border, bg: color.surface, text: color.textSecondary },
-  accent: { border: color.accentBorder, bg: color.accentSubtle, text: color.accentText },
-  accentAlt: { border: color.accentAltBorder, bg: color.accentAltSubtle, text: color.accentAltText }
+  neutral: { border: 'transparent', bg: `color-mix(in srgb, ${color.text} 6%, transparent)`, text: color.textSecondary },
+  accent: { border: 'transparent', bg: color.accentSubtle, text: color.accentText },
+  accentAlt: { border: 'transparent', bg: color.accentAltSubtle, text: color.accentAltText }
 };
 
 export const ChipRoot = styled.span<{
@@ -28,14 +34,14 @@ export const ChipRoot = styled.span<{
   align-items: center;
   gap: ${space[1]};
   max-width: 100%;
-  min-height: 28px;
+  min-height: 32px;
   padding: 0 ${space[1]} 0 ${space[3]};
-  border: 1px solid ${({ selected, variant = 'neutral' }) => (selected ? color.brandBorder : VARIANT[variant].border)};
+  border: 1px solid ${({ selected, variant = 'neutral' }) => (selected ? color.brand : VARIANT[variant].border)};
   border-radius: ${radius.pill};
   background: ${({ selected, variant = 'neutral' }) => (selected ? color.brandSubtle : VARIANT[variant].bg)};
   color: ${({ selected, variant = 'neutral' }) => (selected ? color.brandText : VARIANT[variant].text)};
   font-size: ${font.size.xs};
-  font-weight: ${({ selected }) => (selected ? font.weight.bold : font.weight.medium)};
+  font-weight: ${({ selected }) => (selected ? font.weight.bold : font.weight.semibold)};
   opacity: ${({ disabled }) => (disabled ? 0.55 : 1)};
   transition: background-color ${motion.fast} ${motion.ease}, border-color ${motion.fast} ${motion.ease},
     color ${motion.fast} ${motion.ease};
@@ -46,15 +52,15 @@ export const ChipButton = styled.button<{ selected?: boolean; hasRemove?: boolea
   display: inline-flex;
   align-items: center;
   max-width: 100%;
-  min-height: 28px;
+  min-height: 32px;
   padding: 0 ${({ hasRemove }) => (hasRemove ? space[1] : space[3])} 0 ${space[3]};
-  border: 1px solid ${({ selected, variant = 'neutral' }) => (selected ? color.brandBorder : VARIANT[variant].border)};
+  border: 1px solid ${({ selected, variant = 'neutral' }) => (selected ? color.brand : VARIANT[variant].border)};
   border-radius: ${radius.pill};
   background: ${({ selected, variant = 'neutral' }) => (selected ? color.brandSubtle : VARIANT[variant].bg)};
   color: ${({ selected, variant = 'neutral' }) => (selected ? color.brandText : VARIANT[variant].text)};
   font-family: inherit;
   font-size: ${font.size.xs};
-  font-weight: ${({ selected }) => (selected ? font.weight.bold : font.weight.medium)};
+  font-weight: ${({ selected }) => (selected ? font.weight.bold : font.weight.semibold)};
   cursor: pointer;
   touch-action: manipulation;
   transition: background-color ${motion.fast} ${motion.ease}, border-color ${motion.fast} ${motion.ease},
@@ -63,7 +69,7 @@ export const ChipButton = styled.button<{ selected?: boolean; hasRemove?: boolea
   ${pressable}
 
   &:hover:not(:disabled) {
-    border-color: ${color.brandBorder};
+    border-color: ${({ selected }) => (selected ? color.brand : color.brandBorder)};
     background: ${({ selected }) => (selected ? color.brandSubtleHover : color.surfaceHover)};
   }
 
@@ -86,8 +92,8 @@ export const ChipRemove = styled.button`
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: 0;
   border-radius: ${radius.pill};

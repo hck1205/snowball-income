@@ -16,4 +16,14 @@ export type PortfolioPresetBoardProps = {
   variant?: PortfolioPresetBoardVariant;
   /** 지금 화면에 적용돼 있는 프리셋 id(프리필 포함). 그 카드에만 "지금 적용됨" 표식이 붙는다. */
   appliedPresetId?: string | null;
+  /**
+   * 빈 상태 ②단계 "종목 직접 추가" — 티커 생성 창을 연다(onboarding 에서만 쓴다). 없으면 버튼을 그리지 않는다.
+   */
+  onAddTicker?: () => void;
+  /** 빈 상태 ③단계 "투자 조건 열기" — 1단(모바일·태블릿)에서 설정 드로어를 연다. */
+  onOpenSettings?: () => void;
+  /** PC 2단인가. 참이면 ③단계가 버튼 대신 "내 투자 조건 패널" 안내 문구가 된다(조건 패널이 이미 보이므로). */
+  isSplitLayout?: boolean;
+  /** ③단계 버튼의 `aria-controls` 대상(설정 드로어 id). */
+  settingsTargetId?: string;
 };

@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { DATA_RADIUS, color, font, radius, sectionTitleFontSize, space } from '@/shared/styles';
+import { DATA_RADIUS, cardElevation, color, font, radius, sectionTitleFontSize, space } from '@/shared/styles';
 
 /* ── 작업 영역 ─────────────────────────────────────────────────────────────── */
 
@@ -20,8 +20,7 @@ export const Section = styled.section`
   padding: clamp(${space[5]}, 2.2vw, ${space[7]});
   padding-left: calc(clamp(${space[5]}, 2.2vw, ${space[7]}) + 4px);
   border-radius: ${DATA_RADIUS};
-  border: 1px solid ${color.border};
-  background: ${color.surface};
+  ${cardElevation('base')}
   overflow: hidden;
 
   &::before {
@@ -54,7 +53,6 @@ export const SectionGlyph = styled.span`
 export const SectionTitle = styled.h2`
   margin: 0;
   color: ${color.text};
-  font-family: ${font.display};
   font-size: ${sectionTitleFontSize};
   font-weight: ${font.weight.bold};
   letter-spacing: -0.01em;

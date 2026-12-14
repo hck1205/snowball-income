@@ -45,26 +45,26 @@ describe('팔레트 프리셋 상태', () => {
     document.documentElement.removeAttribute('data-theme');
   });
 
-  it('저장값이 없으면 기본 팔레트는 velog다', () => {
-    expect(readAsNewSession()).toBe('velog');
+  it('저장값이 없으면 기본 팔레트는 hippo다', () => {
+    expect(readAsNewSession()).toBe('hippo');
   });
 
-  it('잘못된 저장값(구버전·오타)은 기본 velog로 폴백한다', () => {
+  it('잘못된 저장값(구버전·오타)은 기본 hippo로 폴백한다', () => {
     window.localStorage.setItem(PALETTE_STORAGE_KEY, 'legacy-purple');
-    expect(readAsNewSession()).toBe('velog');
+    expect(readAsNewSession()).toBe('hippo');
   });
 
   it('화면에 노출하는 프리셋은 기본 팔레트 하나뿐이다 (감추기의 단일 지점)', () => {
-    expect(VISIBLE_PALETTE_PRESET_IDS).toEqual(['velog']);
+    expect(VISIBLE_PALETTE_PRESET_IDS).toEqual(['hippo']);
     // 🔴 값·토큰·대비 게이트는 그대로 살아 있어야 한다 — 감추기는 삭제가 아니다.
-    expect(PALETTE_PRESET_IDS).toHaveLength(8);
+    expect(PALETTE_PRESET_IDS).toHaveLength(9);
     expect(HIDDEN_PRESET).toBeDefined();
   });
 
   it('노출되지 않는 저장값(예전 선택)은 화면에서만 기본 팔레트로 폴백한다 — 저장값은 그대로 남는다', () => {
     window.localStorage.setItem(PALETTE_STORAGE_KEY, HIDDEN_PRESET as string);
 
-    expect(readAsNewSession()).toBe('velog');
+    expect(readAsNewSession()).toBe('hippo');
     // 🔴 읽기 폴백이지 마이그레이션이 아니다. 여기서 덮어쓰면 감추기를 되돌려도 선택이 돌아오지 않는다.
     expect(window.localStorage.getItem(PALETTE_STORAGE_KEY)).toBe(HIDDEN_PRESET);
   });
@@ -76,7 +76,7 @@ describe('팔레트 프리셋 상태', () => {
 
     renderHook(() => useApplyPalettePreset(), { wrapper });
 
-    expect(document.documentElement.getAttribute('data-palette')).toBe('velog');
+    expect(document.documentElement.getAttribute('data-palette')).toBe('hippo');
     expect(window.localStorage.getItem(PALETTE_STORAGE_KEY)).toBe(HIDDEN_PRESET);
   });
 

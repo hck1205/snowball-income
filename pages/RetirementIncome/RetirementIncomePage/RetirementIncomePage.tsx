@@ -1,14 +1,32 @@
-import { Fragment, useMemo, useState } from 'react';
-import { Sunset } from 'lucide-react';
-import { CalculatorFormGrid, CalculatorPanel, CalculatorStack, InputField, PageHero } from '@/components/common';
+import { Fragment, useId, useMemo, useState } from 'react';
+import { CalendarClock, Hourglass, SlidersHorizontal, Sunset } from 'lucide-react';
+import { Button, IconTile, InputField, PageHero, StickySummaryBar } from '@/components/common';
 import { TickerPageShell } from '@/pages/Ticker/components';
 import { useDocumentMeta } from '@/pages/Ticker/hooks';
 import { RETIREMENT_INCOME_PATH } from '@/shared/constants/routes';
 import { calculateRetirementIncome } from '@/shared/lib/retirementIncome';
 import { manInputToWon } from '@/shared/utils';
-import { IncomeStagesPanel, RetirementHealthPanel } from '../components';
+import { IncomeStagesPanel, RetirementHealthPanel, buildStageView, stageScale } from '../components';
 import { RETIREMENT_INCOME_COPY } from '../copy';
-import { Footnotes, GroupTitle } from './RetirementIncomePage.styled';
+import {
+  ConditionCard,
+  ConditionGrid,
+  ConditionHead,
+  ConditionTitle,
+  DetailArea,
+  Footnotes,
+  GroupTitle,
+  KpiArea,
+  KpiCard,
+  KpiGap,
+  KpiGrid,
+  KpiHead,
+  KpiLabel,
+  KpiValue,
+  PageColumn,
+  RetireAside,
+  RetireSplit
+} from './RetirementIncomePage.styled';
 import {
   DEFAULT_RETIREMENT_FORM,
   taxCalculatorHref,
@@ -62,47 +80,121 @@ export default function RetirementIncomePage() {
   const [form, setForm] = useState<RetirementForm>(DEFAULT_RETIREMENT_FORM);
   const result = useMemo(() => calculateRetirementIncome(toRetirementInput(form)), [form]);
 
+  /*
+   * 핵심 숫자(2026-12-14 개편) — 은퇴 직후 구간과 마지막 구간. 표시 문장은 아래 구간 목록과 **같은 함수**
+   * (`buildStageView`)에서 받는다 — 카드가 따로 계산하면 목록과 갈라질 자리가 생긴다.
+   */
+  const target = manInputToWon(form.target);
+  const scale = stageScale(result.stages, target);
+  const hasIncome = result.stages.some((stage) => stage.total > 0);
+  const firstStage = hasIncome && result.stages[0] ? buildStageView(result.stages[0], scale, target) : null;
+  const lastRaw = result.stages.length > 1 ? result.stages[result.stages.length - 1] : undefined;
+  const lastStage = hasIncome && lastRaw ? buildStageView(lastRaw, scale, target) : null;
+
+  const conditionsId = useId();
+  const goToConditions = () => {
+    const panel = document.getElementById(conditionsId);
+    if (!panel) return;
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    panel.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true });
+  };
+
   return (
     <TickerPageShell>
-      <CalculatorStack>
+      <PageColumn>
         <PageHero title={copy.heroTitle} titleAs="h1" lede={copy.lede} icon={<Sunset aria-hidden />} />
 
-        <CalculatorPanel as="form" onSubmit={(event) => event.preventDefault()} aria-label="은퇴 소득 조건">
-          <CalculatorFormGrid>
-            {FIELD_GROUPS.map((group) => (
-              <Fragment key={group.title}>
-                <GroupTitle>{group.title}</GroupTitle>
-                {group.fields.map((field) => (
-                  <InputField
-                    key={field.key}
-                    label={field.label}
-                    type="number"
-                    min={field.min}
-                    value={form[field.key]}
-                    suffix={field.unit}
-                    hint={field.hint}
-                    onChange={(event) => {
-                      const value = event.target.value;
-                      setForm((prev) => ({ ...prev, [field.key]: value }));
-                    }}
-                  />
+        <RetireSplit>
+          {firstStage ? (
+            <KpiArea>
+              <KpiGrid role="group" aria-label={copy.kpi.ariaLabel}>
+                <KpiCard>
+                  <KpiHead>
+                    <IconTile tone="brand" size="sm">
+                      <Hourglass />
+                    </IconTile>
+                    <KpiLabel>{copy.kpi.first(firstStage.range)}</KpiLabel>
+                  </KpiHead>
+                  <KpiValue>{firstStage.total}</KpiValue>
+                  {firstStage.gap ? <KpiGap $tone={firstStage.gap.tone}>{firstStage.gap.label}</KpiGap> : null}
+                </KpiCard>
+                {lastStage ? (
+                  <KpiCard>
+                    <KpiHead>
+                      <IconTile tone="accent" size="sm">
+                        <CalendarClock />
+                      </IconTile>
+                      <KpiLabel>{copy.kpi.last(lastStage.range)}</KpiLabel>
+                    </KpiHead>
+                    <KpiValue>{lastStage.total}</KpiValue>
+                    {lastStage.gap ? <KpiGap $tone={lastStage.gap.tone}>{lastStage.gap.label}</KpiGap> : null}
+                  </KpiCard>
+                ) : null}
+              </KpiGrid>
+            </KpiArea>
+          ) : null}
+
+          <RetireAside>
+            <ConditionCard id={conditionsId} onSubmit={(event) => event.preventDefault()} aria-label="은퇴 소득 조건">
+              <ConditionHead>
+                <IconTile tone="brand" size="sm">
+                  <SlidersHorizontal />
+                </IconTile>
+                <ConditionTitle>{copy.conditionsTitle}</ConditionTitle>
+              </ConditionHead>
+              <ConditionGrid>
+                {FIELD_GROUPS.map((group) => (
+                  <Fragment key={group.title}>
+                    <GroupTitle>{group.title}</GroupTitle>
+                    {group.fields.map((field) => (
+                      <InputField
+                        key={field.key}
+                        label={field.label}
+                        type="number"
+                        min={field.min}
+                        value={form[field.key]}
+                        suffix={field.unit}
+                        hint={field.hint}
+                        onChange={(event) => {
+                          const value = event.target.value;
+                          setForm((prev) => ({ ...prev, [field.key]: value }));
+                        }}
+                      />
+                    ))}
+                  </Fragment>
                 ))}
-              </Fragment>
-            ))}
-          </CalculatorFormGrid>
-        </CalculatorPanel>
+              </ConditionGrid>
+            </ConditionCard>
+          </RetireAside>
 
-        <IncomeStagesPanel result={result} target={manInputToWon(form.target)} />
+          <DetailArea>
+            <IncomeStagesPanel result={result} target={target} />
 
-        {result.health ? <RetirementHealthPanel health={result.health} taxHref={taxCalculatorHref(form)} /> : null}
+            {result.health ? <RetirementHealthPanel health={result.health} taxHref={taxCalculatorHref(form)} /> : null}
 
-        <Footnotes>
-          {copy.assumptions.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-          <li>{copy.disclaimer}</li>
-        </Footnotes>
-      </CalculatorStack>
+            <Footnotes>
+              {copy.assumptions.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+              <li>{copy.disclaimer}</li>
+            </Footnotes>
+          </DetailArea>
+        </RetireSplit>
+
+        {firstStage ? (
+          <StickySummaryBar
+            ariaLabel={copy.summaryBar.ariaLabel}
+            label={copy.summaryBar.label(firstStage.range)}
+            value={firstStage.total}
+            hint={firstStage.gap?.label}
+            action={
+              <Button type="button" variant="primary" size="sm" aria-controls={conditionsId} onClick={goToConditions}>
+                {copy.summaryBar.action}
+              </Button>
+            }
+          />
+        ) : null}
+      </PageColumn>
     </TickerPageShell>
   );
 }

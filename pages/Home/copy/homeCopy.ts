@@ -26,6 +26,56 @@ export const HOME_COPY = {
     lede: '목표를 하나 고르면 거기까지 얼마나 걸리는지 바로 보여 드립니다. 가입은 필요하지 않습니다.'
   },
 
+  /**
+   * 히어로 바로 계산(2026-12-14 개편 — docs/redesign/BRIEF.md §4).
+   *
+   * 목표 하나와 매달 넣을 돈을 고르면 **그 자리에서** 걸리는 기간 · 모이는 자산 · 그때의 월 배당을 보여 준다.
+   * 계산은 목표 카드와 같은 `shared/lib/goalPlan` 이다 — 이 화면에 새 계산식은 없다.
+   * ⚠ 결과 문장은 "…까지"로 끝난다. 목표를 **되짚는** 형태여야 한다(우리가 권하는 형태가 아니다).
+   */
+  quickCalc: {
+    goalLabel: '목표',
+    monthlyLabel: '매달 넣을 돈',
+    monthlyPresetsLabel: '자주 고르는 금액',
+    decrease: '10만원 줄이기',
+    increase: '10만원 늘리기',
+    /** 결과 첫 줄 — `월 100만원씩 넣으면` + 목표 + 아래 꼬리. */
+    leadSuffix: '씩 넣으면',
+    reach: { asset: '까지', dividend: ' 받기까지' },
+    durationSuffix: '걸립니다',
+    assetLabel: '모이는 자산',
+    dividendLabel: '그때 받는 월 배당',
+    unreachable: '이 조건으로는 계산할 수 없습니다. 매달 넣을 돈을 바꿔 보세요.',
+    cta: '시뮬레이터에서 자세히 보기',
+    ctaHint: '종목을 고르면 지급 주기와 재투자까지 반영해 다시 계산합니다.'
+  },
+
+  /** 목표 여섯 묶음의 머리. 🔴 "계산 가정" 이라는 낱말을 쓰지 않는다 — 그 이름표는 히어로의 가정 칩 하나뿐이다. */
+  goalsSection: {
+    title: '목표별로 미리 보기',
+    description: '위와 같은 가정으로 미리 계산해 두었습니다. 누르면 시뮬레이터가 그 목표로 시작합니다.'
+  },
+
+  /** 도구 바로가기. 이름은 내비 라벨(`buildNavTree()`)을 그대로 쓰고, 여기는 한 줄 설명만 둔다. */
+  tools: {
+    title: '계산기와 도구',
+    description: '궁금한 것을 바로 열어 볼 수 있습니다.',
+    descriptions: {
+      simulator: '종목을 담고 배당 재투자를 계산합니다',
+      dividendTarget: '원하는 월 배당에 필요한 원금을 봅니다',
+      dividendTax: '배당에 붙는 세금과 건보료를 봅니다',
+      retirementIncome: '연금과 배당을 합친 은퇴 소득을 봅니다',
+      dividendCalendar: '종목별 배당 지급일을 달력으로 봅니다',
+      dividendExDates: '이번 달 배당락일을 한눈에 봅니다',
+      dividendMonthlyPay: '월배당 ETF가 언제 주는지 봅니다',
+      tickerCompare: '두 종목의 배당과 수익을 나란히 봅니다',
+      tickers: '자주 찾는 ETF를 쉽게 풀어 소개합니다',
+      etfMix: 'ETF를 섞으면 겹치는 종목을 봅니다',
+      myPortfolio: '가진 종목의 배당 흐름을 정리합니다',
+      marketPulse: '지금 시장 분위기를 지표로 봅니다'
+    }
+  },
+
   /** 두 묶음의 머리말. 🔴 라벨이지 제목이 아니다 — 짧게 유지해라(카드가 주인공이다). */
   groups: {
     asset: { label: '자산', hint: '목돈을 만들고 싶다면' },

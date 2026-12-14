@@ -77,7 +77,7 @@ export {
   TickerSymbol
 } from './hero';
 
-export { CtaRow, PrimaryCta, SecondaryCta } from './cta';
+export { CtaRow, PrimaryCta, SecondaryCta, StickyCta } from './cta';
 
 export {
   TocAside,
@@ -107,7 +107,7 @@ export {
   StatBandValue
 } from './section';
 
-export { Appendix, AppendixHead, AppendixHeading, AppendixNote } from './appendix';
+export { Appendix, AppendixHead, AppendixHeading, AppendixNote, AppendixTitleRow } from './appendix';
 
 export {
   AsOfNote,

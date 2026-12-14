@@ -1,9 +1,10 @@
-import { CalculatorNote, CalculatorPanel, CalculatorPanelTitle } from '@/components/common';
+import { HeartPulse } from 'lucide-react';
+import { CalculatorNote, CalculatorPanel, CalculatorPanelTitle, IconTile } from '@/components/common';
 import { DIVIDEND_TARGET_PATH } from '@/shared/constants/routes';
 import type { RetirementIncomeResult } from '@/shared/lib/retirementIncome';
 import { formatKoreanWon } from '@/shared/utils';
 import { RETIREMENT_INCOME_COPY } from '../../copy';
-import { LinkRow, SecondaryLink, StatusBadge, Strong } from './RetirementHealthPanel.styled';
+import { LinkRow, SecondaryLink, StatusBadge, Strong, TitleRow } from './RetirementHealthPanel.styled';
 
 const copy = RETIREMENT_INCOME_COPY.results;
 
@@ -17,7 +18,12 @@ export type RetirementHealthPanelProps = {
 export default function RetirementHealthPanel({ health, taxHref }: RetirementHealthPanelProps) {
   return (
     <CalculatorPanel aria-labelledby="health-title">
-      <CalculatorPanelTitle id="health-title">{copy.healthHeading}</CalculatorPanelTitle>
+      <TitleRow>
+        <IconTile tone="accentAlt" size="sm">
+          <HeartPulse />
+        </IconTile>
+        <CalculatorPanelTitle id="health-title">{copy.healthHeading}</CalculatorPanelTitle>
+      </TitleRow>
       <CalculatorNote>{copy.healthFrom(health.fromAge)}</CalculatorNote>
       <StatusBadge tone={health.dependentLost ? 'warn' : 'ok'}>{health.dependentLost ? copy.dependentLost : copy.dependentKept}</StatusBadge>
       <CalculatorNote>{copy.dependentDetail(formatKoreanWon(health.dependentIncome))}</CalculatorNote>

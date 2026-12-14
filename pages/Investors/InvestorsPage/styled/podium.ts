@@ -1,5 +1,6 @@
 import styled from '@emotion/styled';
 import {
+  CONTROL_HEIGHT,
   DATA_RADIUS,
   DATA_SURFACE,
   PICK,
@@ -31,20 +32,22 @@ export const AggregateToggle = styled.div`
   display: inline-flex;
   gap: 2px;
   padding: 3px;
-  border: 1px solid ${color.border};
+  /* 2026-12-14 개편: 테두리 없는 pill 트랙 — 면 차이만으로 선다. */
   border-radius: ${radius.pill};
-  background: ${color.surfaceSunken};
+  background: color-mix(in srgb, ${color.brand} 8%, ${color.surface});
   align-self: end;
   flex: 0 0 auto;
 `;
 
 export const AggregateToggleButton = styled.button<{ $selected: boolean }>`
-  padding: ${space[1]} ${space[4]};
+  /* 트랙 패딩 3px 와 합쳐 터치 타깃 44px 이상 — 종전 26px 남짓은 엄지로 누르기 어려웠다. */
+  min-height: ${CONTROL_HEIGHT.md};
+  padding: 0 ${space[4]};
   border: 0;
   border-radius: ${radius.pill};
   cursor: pointer;
   font-family: inherit;
-  font-size: ${font.size.xs};
+  font-size: ${font.size.sm};
   white-space: nowrap;
   background: ${({ $selected }) => ($selected ? color.surface : 'transparent')};
   color: ${({ $selected }) => ($selected ? color.text : color.textSecondary)};
@@ -134,7 +137,6 @@ export const PodiumTicker = styled.span`
   min-width: 0;
   overflow: hidden;
   color: ${color.text};
-  font-family: ${font.display};
   /* 좁은 폭에서 한 단 줄인다 — "ALPHABET INC" 같은 긴 발행사명이 3열에서 잘리던 자리다(실측). */
   font-size: clamp(${font.size.lg}, 1.6vw, ${font.size.xl});
   font-weight: ${font.weight.extrabold};

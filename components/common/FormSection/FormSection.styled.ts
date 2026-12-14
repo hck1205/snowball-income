@@ -3,7 +3,7 @@ import { color, font, space } from '@/shared/styles';
 
 export const Section = styled.section`
   display: grid;
-  gap: ${space[3]};
+  gap: ${space[4]};
 `;
 
 export const SectionTitle = styled.h3`

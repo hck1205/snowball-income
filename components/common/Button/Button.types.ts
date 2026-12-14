@@ -2,13 +2,13 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 /**
  * primary   — 화면당 하나. 그 화면에서 사용자가 할 "그 일".
- * secondary — 동등한 비중의 대안 액션. 테두리 있는 중립 버튼.
+ * secondary — 동등한 비중의 대안 액션. 브랜드 틴트 면(테두리 없음).
  * ghost     — 밀도 높은 자리(카드 헤더, 툴바)의 3순위 액션. 배경 없음.
  * danger    — 되돌릴 수 없는 파괴적 액션(삭제).
  */
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
-/** sm(32px) — 밀도 높은 툴바용. md(40px) — 기본. 둘 다 히트 영역은 44px로 확장된다. */
+/** sm(40px) — 카드 머리·툴바용. md(48px) — 기본(그 자체로 터치 타깃 48px). */
 export type ButtonSize = 'sm' | 'md';
 
 export type ButtonProps = {

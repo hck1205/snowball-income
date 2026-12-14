@@ -3,6 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import NpsView from '@/pages/Nps/NpsPage/NpsPage.view';
+import { NPS_COPY } from '@/pages/Nps/copy';
 import { buildNpsViewModel } from '@/pages/Nps/utils';
 import { tickerForCusip } from '@/shared/constants/investors/cusipToTicker';
 
@@ -41,9 +42,12 @@ describe('국민연금 → 종목 비교 연결', () => {
     expect(screen.getByRole('checkbox', { name: `${mapped[0].ticker} 비교에 담기` })).toBeEnabled();
   });
 
-  it('CUSIP 을 티커로 바꾸지 못한 종목에는 체크박스를 두지 않는다', () => {
+  it('CUSIP 을 티커로 바꾸지 못한 종목에는 체크박스를 두지 않는다', async () => {
     if (unmapped.length === 0) return; // 변환표가 이 스냅샷을 전부 덮는 날에는 검증 대상이 없다.
+    const user = userEvent.setup();
     renderView();
+    /* 보유 표는 처음에 앞부분만 보인다(2026-12-14 개편) — 전부 펼친 뒤 모든 줄을 센다. */
+    await user.click(screen.getByRole('button', { name: NPS_COPY.holdings.showAll(viewModel.holdings.length) }));
 
     /*
      * 🔴 꺼진 체크박스가 아니라 `—` 다. 꺼진 체크박스는 "이 종목은 비교 대상이 아니다"로 읽히는데,

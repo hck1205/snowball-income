@@ -4,6 +4,7 @@ import {
   MONTHLY_TARGET_CHOICES_MAN,
   MONTHLY_TARGET_MAX_MAN,
   MONTHLY_TARGET_MIN_MAN,
+  TARGET_PICKER_ID,
   formatManWon,
   sanitizeMonthlyMan
 } from '../../utils';
@@ -51,7 +52,7 @@ export default function TargetAmountPicker({ monthlyMan, onChange }: TargetAmoun
   };
 
   return (
-    <PickerRoot aria-labelledby={labelId}>
+    <PickerRoot id={TARGET_PICKER_ID} aria-labelledby={labelId}>
       <Eyebrow>{COPY.hero.eyebrow}</Eyebrow>
       <Title id={labelId}>
         {COPY.hero.titleLead} <TitleAmount>{formatManWon(monthlyMan)}</TitleAmount> {COPY.hero.titleTail}

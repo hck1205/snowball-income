@@ -97,55 +97,103 @@ export const PortfolioPresetIntroLede = styled.p`
 `;
 
 /**
- * 3단계 설명. 순서가 있는 절차라 `ol` 이다 — 목록 표식은 지우고 **번호 배지**로 대신한다.
- * 좁은 폭에서는 세로로 쌓인다(가로 3칸을 억지로 유지하면 한 칸이 한 글자 폭이 된다).
+ * **3단계 빠른 시작**(2026-12-14 개편). 순서가 있는 절차라 `ol` 이다 — 목록 표식은 지우고 **번호 배지**로 대신한다.
+ * 각 단계는 워시 카드 위의 흰 면(타일)이다 — 카드 안 카드가 아니라 **면 색 차이**로 구분한다(테두리 없음).
+ * 단계마다 가로 한 줄이고 위에서 아래로 쌓는다(아래 QuickStartItem 주석).
  */
-export const PortfolioPresetSteps = styled.ol`
+export const QuickStartList = styled.ol`
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: ${space[3]};
-  margin: ${space[2]} 0 0;
+  gap: ${space[2]};
+  margin: 0 0 clamp(${space[5]}, 2.4vw, ${space[7]});
   padding: 0;
   list-style: none;
-  counter-reset: sb-preset-step;
-
-  ${media.down('tabletSm')} {
-    grid-template-columns: minmax(0, 1fr);
-    gap: ${space[2]};
-  }
+  counter-reset: sb-quick-start;
 `;
 
 /**
- * 한 단계. 번호는 `::before` 카운터라 마크업이 숫자를 갖지 않는다(낭독은 `ol` 순서가 이미 한다).
+ * 한 단계 = **가로 한 줄**(번호 · 제목+설명 · 행동). 세 칸을 가로로 나란히 두면 결과 칸이 좁은 폭(1024px 의
+ * 2단 오른쪽 ~500px)에서 한 칸이 글자 네댓 자 폭으로 눌렸다 — 세로로 쌓은 줄이 어느 폭에서도 같은 모양이다.
+ * 좁은 폭(mobileWide 이하)에서는 행동 버튼이 설명 아래로 내려간다.
+ *
+ * 번호는 ::before 카운터라 마크업이 숫자를 갖지 않는다(낭독은 ol 순서가 이미 한다).
  * 배지는 **테두리 원**이다 — 채우면 그것만으로 색면 셋이 새로 생긴다.
  */
-export const PortfolioPresetStep = styled.li`
+export const QuickStartItem = styled.li`
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'badge title action'
+    'badge body action';
   align-items: center;
-  gap: ${space[2]};
-  counter-increment: sb-preset-step;
-  font-size: ${font.size.sm};
-  font-weight: ${font.weight.medium};
-  line-height: ${font.leading.snug};
-  color: ${color.textSecondary};
+  column-gap: ${space[3]};
+  row-gap: 2px;
+  padding: ${space[3]} ${space[4]};
+  border-radius: ${radius.md};
+  background: ${color.surface};
+  counter-increment: sb-quick-start;
   word-break: keep-all;
 
+  ${media.down('mobileWide')} {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'badge title'
+      'badge body'
+      'badge action';
+  }
+
   &::before {
-    content: counter(sb-preset-step);
+    grid-area: badge;
+    align-self: start;
+    content: counter(sb-quick-start);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 22px;
-    height: 22px;
+    width: 28px;
+    height: 28px;
     border: 1px solid ${color.identityBorder};
     border-radius: ${radius.pill};
     font-family: ${font.dataNumeric};
     ${font.numeric};
-    font-size: ${font.size['2xs']};
+    font-size: ${font.size.sm};
     font-weight: ${font.weight.bold};
     color: ${color.identityText};
   }
+`;
+
+export const QuickStartTitle = styled.p`
+  grid-area: title;
+  margin: 0;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  font-size: ${font.size.base};
+  font-weight: ${font.weight.bold};
+  line-height: ${font.leading.snug};
+  color: ${color.text};
+`;
+
+export const QuickStartBody = styled.p`
+  grid-area: body;
+  margin: 0;
+  font-size: ${font.size.sm};
+  line-height: ${font.leading.normal};
+  color: ${color.textSecondary};
+`;
+
+export const QuickStartAction = styled.div`
+  grid-area: action;
+  display: flex;
+
+  ${media.down('mobileWide')} {
+    margin-top: ${space[2]};
+  }
+`;
+
+/** "전체 보기 / 대표만 보기" 줄 — 추천 카드 묶음 바로 아래 가운데. */
+export const PortfolioPresetShowAllRow = styled.div`
+  display: flex;
+  justify-content: center;
+  margin-top: ${space[4]};
 `;
 
 /** 그룹 섹션들의 세로 스택. `data-tour` 앵커가 붙는 요소이기도 하다. */

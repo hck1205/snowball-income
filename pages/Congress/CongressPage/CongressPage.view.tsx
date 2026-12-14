@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
-import { Landmark } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { ArrowLeftRight, BarChart3, FileText, Landmark, ScanSearch, Users } from 'lucide-react';
 import {
-  DataSection,
   DataTable,
+  IconTile,
   NoteList,
   OverflowTooltip,
   PageHero,
+  SectionHeader,
   SectionLink,
   SectionMeta,
   SectionStack,
@@ -16,6 +18,7 @@ import {
 } from '@/components/common';
 import { useCompareSelection } from '@/pages/Ticker/hooks';
 import type { CompareSelection } from '@/pages/Ticker/hooks';
+import type { IconTileTone } from '@/components/common';
 import { ICON } from '@/shared/styles';
 import { TICKER_PAGE_INDEX } from '@/shared/constants/tickerPages';
 import type {
@@ -27,7 +30,7 @@ import { CONGRESS_COPY } from '../copy';
 import { TICKER_ROWS, formatDistrict, formatTradeDate, formatUsdRange, sortTickersBy } from '../utils';
 import type { CongressTickerAxis } from '../utils';
 import type { CongressViewProps } from './CongressPage.types';
-import { AxisButton, AxisLabel, AxisRow, KoreaBody, KoreaLink } from './styled';
+import { AxisButton, AxisLabel, AxisRow, Block, BlockCard, KoreaBody, KoreaLink, MoreButton } from './styled';
 import {
   ActionBadge,
   District,
@@ -61,6 +64,24 @@ const TickerCell = ({ ticker }: { ticker: string }) => {
   const slug = SLUG_BY_SYMBOL.get(ticker);
   return slug ? <TickerLink to={`/ticker/${slug}`}>{ticker}</TickerLink> : <Ticker>{ticker}</Ticker>;
 };
+
+/** 최근 거래 표가 처음에 보여 주는 줄 수(2026-12-14). 나머지는 "모두 보기"로 그 자리에서 펼친다. */
+const RECENT_PREVIEW_ROWS = 10;
+
+const HEAD_GLYPH = { size: ICON.sm, strokeWidth: ICON.stroke } as const;
+
+/** 섹션 머리 — 아이콘 타일(장식) + 제목(h2) + 한 줄 설명. */
+const blockHead = (title: string, icon: ReactNode, tone: IconTileTone, subtitle?: string) => (
+  <SectionHeader
+    title={title}
+    description={subtitle}
+    icon={
+      <IconTile tone={tone} size="sm">
+        {icon}
+      </IconTile>
+    }
+  />
+);
 
 const countLabel = (value: number) => `${value}${copy.tickers.unitCount}`;
 
@@ -217,6 +238,9 @@ export default function CongressView({ viewModel }: CongressViewProps) {
   const compare = useCompareSelection('congress');
   const tickerColumns = useMemo(() => buildTickerColumns(compare), [compare]);
 
+  const [showAllRecent, setShowAllRecent] = useState(false);
+  const visibleRecent = showAllRecent ? recent : recent.slice(0, RECENT_PREVIEW_ROWS);
+
   return (
     <>
       <PageHero
@@ -229,7 +253,8 @@ export default function CongressView({ viewModel }: CongressViewProps) {
       />
 
       <SectionStack>
-        <DataSection title={copy.summary.heading}>
+        <Block>
+          {blockHead(copy.summary.heading, <ScanSearch {...HEAD_GLYPH} />, 'brand')}
           <SummaryGrid>
             {/*
               🔴 **국민연금 "이 분기 요약"과 같은 위계**다(2026-08-09 사용자 요청).
@@ -260,16 +285,19 @@ export default function CongressView({ viewModel }: CongressViewProps) {
               emphasis="lead"
             />
           </SummaryGrid>
-        </DataSection>
+        </Block>
 
         {/* 🔴 표보다 **먼저** 온다. 숫자를 읽기 전에 그 숫자가 무엇인지 알아야 한다. */}
         <NoteList title={copy.limits.heading} items={copy.limits.items} />
 
-        <DataSection
-          title={copy.tickers.heading}
-          subtitle={axis === 'amount' ? copy.tickers.subtitleByAmount : copy.tickers.subtitle}
-          meta={`${tickers.length}종 · ${windowLabel}`}
-        >
+        <Block>
+          {blockHead(
+            copy.tickers.heading,
+            <BarChart3 {...HEAD_GLYPH} />,
+            'accent',
+            axis === 'amount' ? copy.tickers.subtitleByAmount : copy.tickers.subtitle
+          )}
+          <SectionMeta>{`${tickers.length}종 · ${windowLabel}`}</SectionMeta>
           <AxisRow>
             <AxisLabel>{copy.tickers.axisLabel}</AxisLabel>
             <AxisButton
@@ -289,16 +317,29 @@ export default function CongressView({ viewModel }: CongressViewProps) {
               {copy.tickers.axisAmount}
             </AxisButton>
           </AxisRow>
-          <DataTable columns={tickerColumns} rows={[...tickers]} />
-        </DataSection>
+          <BlockCard>
+            <DataTable columns={tickerColumns} rows={[...tickers]} />
+          </BlockCard>
+        </Block>
 
-        <DataSection title={copy.members.heading} subtitle={copy.members.subtitle}>
-          <DataTable columns={MEMBER_COLUMNS} rows={[...members]} />
-        </DataSection>
+        <Block>
+          {blockHead(copy.members.heading, <Users {...HEAD_GLYPH} />, 'identity', copy.members.subtitle)}
+          <BlockCard>
+            <DataTable columns={MEMBER_COLUMNS} rows={[...members]} />
+          </BlockCard>
+        </Block>
 
-        <DataSection title={copy.recent.heading} subtitle={copy.recent.subtitle}>
-          <DataTable columns={RECENT_COLUMNS} rows={[...recent]} />
-        </DataSection>
+        <Block>
+          {blockHead(copy.recent.heading, <ArrowLeftRight {...HEAD_GLYPH} />, 'accentAlt', copy.recent.subtitle)}
+          <BlockCard>
+            <DataTable columns={RECENT_COLUMNS} rows={[...visibleRecent]} />
+            {recent.length > RECENT_PREVIEW_ROWS ? (
+              <MoreButton type="button" aria-expanded={showAllRecent} onClick={() => setShowAllRecent((prev) => !prev)}>
+                {showAllRecent ? copy.recent.showLess : copy.recent.showAll(recent.length)}
+              </MoreButton>
+            ) : null}
+          </BlockCard>
+        </Block>
 
         <NoteList
           tone="brand"
@@ -308,15 +349,18 @@ export default function CongressView({ viewModel }: CongressViewProps) {
           footer={<KoreaLink to={copy.korea.linkTo}>{copy.korea.linkLabel}</KoreaLink>}
         />
 
-        <DataSection title={copy.source.heading}>
-          <SectionMeta>
-            <span>{`${copy.source.asOf} ${snapshot.generatedAt}`}</span>
-            <span>{`${copy.source.windowLabel} ${windowLabel}`}</span>
-            <SectionLink href={snapshot.sourceUrl} target="_blank" rel="noreferrer noopener">
-              {copy.source.linkLabel}
-            </SectionLink>
-          </SectionMeta>
-        </DataSection>
+        <Block>
+          {blockHead(copy.source.heading, <FileText {...HEAD_GLYPH} />, 'neutral')}
+          <BlockCard>
+            <SectionMeta>
+              <span>{`${copy.source.asOf} ${snapshot.generatedAt}`}</span>
+              <span>{`${copy.source.windowLabel} ${windowLabel}`}</span>
+              <SectionLink href={snapshot.sourceUrl} target="_blank" rel="noreferrer noopener">
+                {copy.source.linkLabel}
+              </SectionLink>
+            </SectionMeta>
+          </BlockCard>
+        </Block>
       </SectionStack>
 
       {/*

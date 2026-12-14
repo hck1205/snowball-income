@@ -1,6 +1,6 @@
 import { keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
-import { color, font, media, pageHueMix, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, cardElevation, color, font, media, pageHueMix, radius, space } from '@/shared/styles';
 import { MEASURE } from './metrics';
 
 /* -------------------------------------------------------------------------- */
@@ -29,10 +29,23 @@ const revealIn = keyframes`
  * 🔴 연출이 실패하면 그것은 "연출이 없는 화면"이 아니라 **"내용이 없는 화면"** 이다. 그래서
  * `useRevealOnScroll` 은 안전망 타이머를 갖고, reduced-motion 은 아래에서 두 경로를 모두 덮는다.
  */
-export const Section = styled.section<{ $shown: boolean }>`
+/**
+ * 2026-12-14 개편: 본문 한 장(章)과 자주 묻는 질문은 **흰 카드 한 장**이다(카드가 위계다).
+ * 마무리(다음 걸음)는 안에 카드(CTA·다음 글·다른 가이드)를 품으므로 $plain 으로 맨 면에 둔다
+ * — 카드 안 카드 금지.
+ */
+export const Section = styled.section<{ $shown: boolean; $plain?: boolean }>`
   display: grid;
   gap: ${space[4]};
   min-width: 0;
+  ${({ $plain }) =>
+    $plain
+      ? ''
+      : `
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: ${CARD_RADIUS};
+  ${cardElevation('base')}
+`}
   /* 목차로 점프했을 때 제목이 앱 헤더 밑에 가리지 않게. */
   scroll-margin-top: calc(var(--sb-app-header-h, 64px) + ${space[4]});
 
@@ -123,9 +136,8 @@ export const SectionIndex = styled.span`
 
 export const SectionHeading = styled.h2`
   margin: 0;
-  font-family: ${font.display};
-  font-size: clamp(${font.size['2xl']}, 2.8vw, ${font.size['4xl']});
-  font-weight: ${font.weight.bold};
+  font-size: clamp(${font.size['2xl']}, 2.4vw, ${font.size['3xl']});
+  font-weight: ${font.weight.extrabold};
   letter-spacing: -0.03em;
   line-height: ${font.leading.tight};
   color: ${color.text};

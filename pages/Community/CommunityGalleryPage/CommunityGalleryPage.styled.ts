@@ -52,8 +52,6 @@ export const FeedDeck = styled.div`
   flex-wrap: wrap;
   gap: ${space[3]};
   margin-bottom: clamp(${space[4]}, 2vw, ${space[6]});
-  padding-bottom: ${space[3]};
-  border-bottom: 1px solid ${color.border};
 
   ${media.down('headerStack')} {
     padding-top: ${space[3]};
@@ -82,9 +80,8 @@ export const ViewToggle = styled.div`
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 3px;
+  padding: 4px;
   border-radius: ${radius.pill};
-  border: 1px solid ${color.border};
   background: ${color.surfaceSunken};
 `;
 
@@ -92,14 +89,15 @@ export const ViewToggleButton = styled.button<{ active: boolean }>`
   display: inline-flex;
   align-items: center;
   gap: ${space[1]};
-  height: 30px;
+  /* 2026-12-14: 30 → 36px(트랙 포함 44px). 손가락으로 누르는 컨트롤이라 터치 타깃을 맞춘다. */
+  height: 36px;
   padding: 0 ${space[3]};
   border: 0;
   border-radius: ${radius.pill};
   background: ${({ active }) => (active ? color.surface : 'transparent')};
   box-shadow: ${({ active }) => (active ? shadow.e1 : 'none')};
   color: ${({ active }) => (active ? color.brandText : color.textMuted)};
-  font-size: ${font.size.xs};
+  font-size: ${font.size.sm};
   font-weight: ${font.weight.semibold};
   cursor: pointer;
 

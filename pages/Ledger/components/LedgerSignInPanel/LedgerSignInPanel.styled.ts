@@ -1,5 +1,5 @@
 import styled from '@emotion/styled';
-import { color, font, media, radius, space } from '@/shared/styles';
+import { CARD_RADIUS, cardElevation, color, font, media, radius, space } from '@/shared/styles';
 
 /**
  * 앱 로그인 게이트.
@@ -21,9 +21,8 @@ export const SignInSection = styled.section`
      있으면 넓은 화면에서 오른쪽이 통째로 빈다. */
   margin-inline: auto;
   padding: clamp(24px, 4vw, 36px);
-  border: 1px solid ${color.border};
-  border-radius: ${radius.xl};
-  background: ${color.surface};
+  border-radius: ${CARD_RADIUS};
+  ${cardElevation('base')}
 `;
 
 /**

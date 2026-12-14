@@ -63,7 +63,10 @@ export const NPS_COPY = {
     columnWeight: '비중',
     columnChange: '직전 분기 대비',
     weightNote: '비중은 13F 신고분 안에서의 비중입니다.',
-    newBadge: '신규'
+    newBadge: '신규',
+    /** 2026-12-14 개편: 처음에는 앞부분만 보이고, 이 버튼으로 그 자리에서 전부 펼친다. */
+    showAll: (count: number) => `보유 종목 ${count}개 모두 보기`,
+    showLess: '앞부분만 보기'
   },
 
   moves: {
