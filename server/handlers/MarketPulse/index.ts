@@ -1,1 +1,1 @@
-export { default, handler, buildMarketPulse } from './MarketPulse';
+export { default, handler, buildMarketPulse, FRED_TIMEOUT_MS } from './MarketPulse';

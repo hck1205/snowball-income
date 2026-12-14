@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { MARKET_PULSE_ENDPOINT } from '@/shared/constants/apiEndpoints';
 import type { MarketPulseSnapshot } from '@/shared/lib/marketPulse';
 
 /**
@@ -8,16 +9,8 @@ import type { MarketPulseSnapshot } from '@/shared/lib/marketPulse';
  *    부르면 차단만 굳어진다. 실패는 화면에 그대로 말하고, 다시 받는 것은 **사람이 누를 때만** 한다.
  * ⚠ 엣지가 6시간 캐시하므로 대부분의 방문은 상류까지 가지 않는다. 이 훅이 가벼운 이유다.
  */
-/**
- * 시장 온도 응답 주소.
- *
- * 🔴 분기 키는 view 다 — surface 가 아니다(2026-12-14 사용자 신고: "지표를 받지 못했습니다").
- * /api/market-indices 는 vercel.json rewrite 로 /api/proxy?surface=market-indices 에 합쳐지는데,
- * Vercel 은 rewrite 목적지의 쿼리를 요청 쿼리 **위에 덮어쓴다.** 예전처럼 surface=pulse 를 보내면
- * 그 값이 지워져 지수 응답이 왔다. 목적지가 쓰지 않는 이름이어야 살아남는다
- * (test/api/proxySurfaceRewrite.test.ts 가 rewrite 의미대로 이 주소를 통과시켜 잠근다).
- */
-export const MARKET_PULSE_ENDPOINT = '/api/market-indices?view=pulse';
+/** 주소의 정본과 그 이유(rewrite 가 surface 를 덮어쓴다)는 shared/constants/apiEndpoints 에 있다. */
+export { MARKET_PULSE_ENDPOINT };
 
 export type MarketPulseState =
   | { status: 'loading' }

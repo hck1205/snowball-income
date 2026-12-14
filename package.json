@@ -31,6 +31,7 @@
     "reporter": "vite-node scripts/aiReporter/cli.ts --",
     "investors:holdings": "vite-node scripts/investorHoldings/cli.ts --",
     "etf:holdings": "vite-node scripts/etfHoldings/cli.ts --",
+    "smoke:live": "vite-node scripts/liveSmoke/cli.ts",
     "congress:trades": "python tools/congressTrades/harvest.py",
     "korea:assembly": "python tools/koreaAssembly/harvest.py",
     "market:calendar": "vite-node scripts/marketCalendar/cli.ts --",

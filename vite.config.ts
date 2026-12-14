@@ -8,6 +8,7 @@ import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import type { SimulationOutput } from './shared/types';
 import { API_BUNDLES } from './tools/apiBundle/manifest.mjs';
+import { applyRewriteQuery } from './tools/apiBundle/rewriteQuery.mjs';
 import { escapeHtmlText, replaceLinkHref, replaceMetaContent, replaceTitleTag } from './shared/lib/og/metaHtml';
 import { injectIntoRoot, stripLandingShellBody } from './shared/lib/og/shellBody';
 import { buildCrawlerSiteNavHtml } from './shared/lib/og/crawlerSiteNav';
@@ -967,9 +968,7 @@ const apiDevPlugin = (): Plugin => ({
       const destination = apiRewrites.get(requestPath);
       if (destination) {
         const [destinationPath, destinationQuery] = destination.split('?');
-        const merged = new URLSearchParams(requestQuery);
-        for (const [key, value] of new URLSearchParams(destinationQuery)) merged.set(key, value);
-        const query = merged.toString();
+        const query = applyRewriteQuery(requestQuery, destinationQuery);
         req.url = query ? `${destinationPath}?${query}` : destinationPath;
       }
 

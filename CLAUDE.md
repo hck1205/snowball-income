@@ -177,6 +177,26 @@ npm run hooks:install  # pre-commit 훅 활성화 (커밋 시 자동 재인덱�
 - 남의 작업이 섞인 트리에서 `git add` 할 때는 스테이징 목록을 **눈으로 확인**한다.
   (`git diff --cached --name-only` 로 남의 경로가 섞였는지 본다.)
 
+### 🔴 테스트·dev·CI 가 초록이어도 운영은 죽어 있을 수 있다 — 운영 상시 점검 (2026-12-14)
+
+시장 온도가 운영에서만 "지표를 받지 못했습니다"였다. 테스트·dev·CI 는 전부 초록이었다 — 셋 다 **운영과 같다고 믿은
+가정** 위에서 돌았다(Vercel rewrite 는 목적지 쿼리로 같은 이름의 요청 쿼리를 **덮어쓰는데** dev 는 이어 붙였다).
+첫 수정(#444)은 그 가정을 믿고 머지돼 **효과가 없었고**, 배포 뒤 운영을 직접 불러 보고서야 알았다(#445).
+
+- **운영 상시 점검** [live-smoke.yml](.github/workflows/live-smoke.yml) → `npm run smoke:live`(scripts/liveSmoke).
+  운영 배포 직후와 6시간마다 **사이트맵의 모든 공개 지면 · 모든 데이터 API 의 응답 모양 · 앱 전용 화면 · 함수 생존 ·
+  ETF 정적 데이터**를 실제로 연다. 실패하면 이슈+텔레그램. 첫 실행에서 FRED 지표 다섯이 늘 비어 있던 고장을 찾았다.
+- **머지 뒤 할 일**: 운영 반영을 확인할 때 "API 가 200 을 준다"로 끝내지 말고 `npm run smoke:live` 를 돌리거나
+  그 워크플로 결과를 본다. 로컬 dev 를 상대로도 된다(`LIVE_SMOKE_BASE=http://localhost:5199`).
+- **새 API 를 부르거나 새 앱 전용 화면을 만들면** `scripts/liveSmoke/staticChecks.ts` 에 한 줄. 빠뜨리면
+  `test/liveSmoke/liveSmokeCoverage.test.ts` 가 빨개진다. 주소는 **앱이 쓰는 상수 그대로** 쓴다(따로 적으면 앱이 바꿔도
+  점검은 옛 주소를 초록으로 본다).
+- **rewrite 뒤 API 에 쿼리를 보낼 때 목적지가 쓰는 키(예: `surface`)를 쓰지 마라** — 덮어써져 사라진다.
+  `test/api/rewriteQueryCollision.test.ts` 가 전 rewrite × 전 소스에서 잠근다. 합치기 의미의 정본은
+  `tools/apiBundle/rewriteQuery.mjs` 하나이고 dev 서버도 그것을 쓴다 — dev 를 운영과 다르게 흉내 내지 마라.
+- 외부 출처의 응답 시간은 **실측해서** 정한다. FRED 는 크기와 무관하게 9~14초다(대기 20초, 함수 한도 30초 —
+  `test/marketPulse/marketPulseTimeout.test.ts`).
+
 ### 🔴 `api/*.js` 는 소스가 아니라 **소스의 그림자**다
 
 `shared/**` 를 건드렸으면 `npm run api:bundle` 을 돌리고 **바뀐 `api/*.js` 를 함께 커밋**한다.

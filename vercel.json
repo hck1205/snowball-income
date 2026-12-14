@@ -111,6 +111,9 @@
     },
     "api/account-delete.js": {
       "maxDuration": 30
+    },
+    "api/proxy.js": {
+      "maxDuration": 30
     }
   }
 }
