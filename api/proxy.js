@@ -755,7 +755,8 @@ var fetchQuote = async (symbol) => {
   }
 };
 async function handler3(request) {
-  if (new URL(request.url).searchParams.getAll("surface").includes("pulse")) {
+  const params = new URL(request.url).searchParams;
+  if (params.get("view") === "pulse" || params.getAll("surface").includes("pulse")) {
     return handler2(request);
   }
   const settled = await Promise.allSettled(MARKET_INDEX_SYMBOLS.map(fetchQuote));
