@@ -5,7 +5,9 @@ import {
   fearGreedZone,
   latestOf,
   movingAverage,
+  normalizeFredApiKey,
   parseCboeCsv,
+  parseFredApiJson,
   parseFredCsv,
   percentileZone,
   tailOf,
@@ -91,7 +93,35 @@ async function getText(url: string, headers?: Record<string, string>, timeoutMs 
   }
 }
 
+const FRED_API = 'https://api.stlouisfed.org/fred/series/observations';
+
+/**
+ * 공식 API 로 받는 과거 구간. 백분위 비교가 약 10년(HISTORY_POINTS)을 쓰므로 11년 앞부터 받는다 —
+ * DGS10 처럼 1962년부터 있는 계열을 통째로 받을 이유가 없다.
+ */
+const fredObservationStart = (now: Date): string => {
+  const start = new Date(Date.UTC(now.getUTCFullYear() - 11, now.getUTCMonth(), 1));
+  return start.toISOString().slice(0, 10);
+};
+
+/**
+ * 🔴 키가 있으면 **공식 API 만** 쓴다(2026-12-14). 공개 CSV 는 Vercel 데이터센터에서 답하지 않아(운영 실측: 20초 대기 후 전부
+ * "상류 응답 지연") FRED 지표 다섯이 늘 비어 있었다. 공식 API 가 실패했을 때 CSV 로 한 번 더 가면 두 대기가 합쳐져 함수 한도
+ * (api/proxy.js maxDuration)에 닿는다 — 그래서 되돌아가지 않고 사유를 그대로 화면에 올린다(키가 틀리면 운영 상시 점검이 잡는다).
+ * 키가 없을 때(로컬 dev 등)만 공개 CSV 를 쓴다.
+ * ⚠ 키는 URL 쿼리로만 실어 보내고 어디에도 찍지 않는다 — 실패 사유는 상태코드만 담는다(getText).
+ */
 const fredSeries = async (id: string): Promise<Fetched<PulseSeriesPoint[]>> => {
+  const apiKey = normalizeFredApiKey(process.env.FRED_API_KEY);
+  if (apiKey) {
+    const query = new URLSearchParams({ series_id: id, api_key: apiKey, file_type: 'json', observation_start: fredObservationStart(new Date()) });
+    const json = await getText(`${FRED_API}?${query.toString()}`, undefined, FRED_TIMEOUT_MS);
+    if (!json.ok) return json;
+    const fromApi = parseFredApiJson(json.value);
+    if (fromApi.length === 0) return { ok: false, reason: '원자료를 읽지 못함' };
+    return { ok: true, value: fromApi };
+  }
+
   const text = await getText(`${FRED_CSV}${id}`, undefined, FRED_TIMEOUT_MS);
   if (!text.ok) return text;
   const points = parseFredCsv(text.value);

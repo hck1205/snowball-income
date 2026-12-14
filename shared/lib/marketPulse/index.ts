@@ -8,7 +8,7 @@ export type {
   PulseSeriesPoint,
   PulseZone
 } from './marketPulse.types';
-export { latestOf, movingAverage, parseCboeCsv, parseFredCsv, percentileOf, tailOf } from './parse';
+export { latestOf, movingAverage, normalizeFredApiKey, parseCboeCsv, parseFredApiJson, parseFredCsv, percentileOf, tailOf } from './parse';
 export {
   ZONE_LABEL,
   fearGreedZone,
