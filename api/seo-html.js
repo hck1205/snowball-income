@@ -2965,7 +2965,14 @@ var marketData_generated_default = {
         9,
         12
       ],
-      payoutMonthsSource: "ex"
+      payoutMonthsSource: "pay",
+      exToPayLagDays: 14,
+      estimatedPayDayByMonth: {
+        "3": 20,
+        "6": 18,
+        "9": 19,
+        "12": 19
+      }
     },
     CINF: {
       initialPrice: 190.23,
@@ -7091,8 +7098,8 @@ var marketData_generated_default = {
         9,
         12
       ],
-      payoutMonthsSource: "pay",
       exToPayLagDays: 6,
+      payoutMonthsSource: "pay",
       estimatedPayDayByMonth: {
         "3": 29,
         "7": 2,
