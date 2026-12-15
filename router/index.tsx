@@ -23,12 +23,8 @@ export default function AppRouter() {
         모든 라우트가 토큰을 항상 받는다.
       */}
       <Global styles={globalStyles} />
-      <RouterProvider
-        router={router}
-        future={{
-          v7_startTransition: true
-        }}
-      />
+      {/* v7 에서 startTransition 은 기본 동작이다(예전 future.v7_startTransition) — 플래그를 넘기지 않는다. */}
+      <RouterProvider router={router} />
     </>
   );
 }
