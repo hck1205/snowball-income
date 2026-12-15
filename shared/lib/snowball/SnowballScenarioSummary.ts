@@ -21,9 +21,16 @@ export const SCENARIO_SIM_SUMMARY_VERSION = 1;
 /**
  * `sim_summary` jsonb의 스키마 (DB 왕복 검증 겸용).
  *
- * 금액 필드에 `.int()`를 거는 이유: §H가 "KRW 정수"를 계약으로 못박았고,
+ * 금액 필드가 정수여야 하는 이유: §H가 "KRW 정수"를 계약으로 못박았고,
  * `Number.isInteger`는 NaN/Infinity 도 함께 걸러 주므로 별도 `.finite()`가 필요 없다.
+ *
+ * 🔴 금액에는 zod 의 `.int()` 를 쓰지 않는다(2026-12-16, zod 4). zod 4 의 `.int()` 는 **안전한 정수**
+ * (±2^53−1)만 받는데, 앱이 허용하는 극단 시나리오(배당 50% + 성장 50% × 60년)의 자산은 그보다 크다.
+ * 그러면 그런 글의 미리보기가 사라지고, **이미 저장된 jsonb 도 읽히지 않는다**. zod 3 과 같게
+ * "유한한 정수면 통과"(`Number.isInteger`)로 둔다 — test/snowball/scenarioSummary.test.ts 가 잠근다.
  */
+const krwInteger = () => z.number().min(0).refine(Number.isInteger, '금액은 정수여야 합니다.');
+
 export const scenarioSimSummarySchema = z.object({
   /** 스키마 버전. 이후 필드 추가/의미 변경 대비 — 모르는 버전은 파싱 단계에서 거른다. */
   version: z.literal(SCENARIO_SIM_SUMMARY_VERSION),
@@ -32,17 +39,17 @@ export const scenarioSimSummarySchema = z.object({
   /** 시뮬레이션에 포함된 티커 수. */
   tickerCount: z.number().int().min(1),
   /** 초기 투자금 (KRW). */
-  initialInvestment: z.number().int().min(0),
+  initialInvestment: krwInteger(),
   /** 월 적립금 (KRW). */
-  monthlyContribution: z.number().int().min(0),
+  monthlyContribution: krwInteger(),
   /** 투입 원금 누계 = 초기 + 월 적립 × 개월 수 (KRW). 재투자된 배당은 포함하지 않는다. */
-  totalContribution: z.number().int().min(0),
+  totalContribution: krwInteger(),
   /** 기간 종료 시점 자산 평가액 (KRW) — 앱의 `summary.finalAssetValue`와 동일 정의. */
-  finalAssetValue: z.number().int().min(0),
+  finalAssetValue: krwInteger(),
   /** 마지막 해의 세후 월평균 배당(연/12, KRW) — 앱의 `summary.finalMonthlyAverageDividend`와 동일 정의. */
-  finalMonthlyDividend: z.number().int().min(0),
+  finalMonthlyDividend: krwInteger(),
   /** 목표 월배당 (KRW). */
-  targetMonthlyDividend: z.number().int().min(0),
+  targetMonthlyDividend: krwInteger(),
   /** 목표 월배당을 처음 달성한 n년차(1-based). 기간 내 미달성이면 null. */
   targetReachedInYears: z.number().int().min(1).nullable()
 });
