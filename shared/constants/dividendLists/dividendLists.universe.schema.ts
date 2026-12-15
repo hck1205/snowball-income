@@ -73,7 +73,7 @@ export const dividendUniverseEntrySchema = z.object({
 export const dividendUniverseSnapshotSchema = z.object({
   asOf: isoDate,
   sourceAsOf: z.object({ proShares: isoDate.nullable(), sdy: isoDate.nullable() }),
-  memberCountByEtf: z.record(z.enum(DIVIDEND_UNIVERSE_SOURCE_ETFS), z.number().int().min(1)),
+  memberCountByEtf: z.partialRecord(z.enum(DIVIDEND_UNIVERSE_SOURCE_ETFS), z.number().int().min(1)),
   /** 🔴 빈 유니버스를 통과시키지 않는다 — 절반쯤 실패한 수집이 0종을 쓰고 지나가면 아무도 모른다. */
   entries: z.array(dividendUniverseEntrySchema).min(1),
   issues: z.array(dividendUniverseIssueSchema),

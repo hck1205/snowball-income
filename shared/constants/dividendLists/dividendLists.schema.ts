@@ -93,6 +93,6 @@ export const dividendListsVerificationSchema = z.object({
 export const dividendListsSnapshotSchema = z.object({
   asOf: isoDate.nullable(),
   source: z.string(),
-  lists: z.record(z.enum(DIVIDEND_LIST_IDS), dividendListSchema),
+  lists: z.partialRecord(z.enum(DIVIDEND_LIST_IDS), dividendListSchema),
   verification: dividendListsVerificationSchema.optional()
 });
