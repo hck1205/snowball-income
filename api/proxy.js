@@ -1085,7 +1085,11 @@ import { timingSafeEqual } from "node:crypto";
 var JOBS = {
   "ga-report": { workflow: "ga-traffic-report.yml", inputs: { mode: "auto" } },
   "reporter-publish": { workflow: "ai-reporter-publish.yml" },
-  "market-candidates": { workflow: "ai-reporter-market-candidates.yml" }
+  "market-candidates": { workflow: "ai-reporter-market-candidates.yml" },
+  /* 🔴 감시 층도 GitHub 예약에 맡기면 감시가 비는 시간이 생긴다(2026-12-15 실측: 6시간마다인 운영 상시 점검이 28시간에
+     1번, 01:00 예약인 main 매일 검사가 14~15시에 돌았다). 외부 출처 고장은 배포 없이도 생기므로 시계는 Vercel 이 쥔다. */
+  "live-smoke": { workflow: "live-smoke.yml" },
+  "main-health": { workflow: "main-health.yml" }
 };
 var REPOSITORY = "hck1205/snowball-income";
 var json = (status, body) => new Response(JSON.stringify(body), {

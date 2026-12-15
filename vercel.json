@@ -102,7 +102,9 @@
   "schedules": {
     "wake-ga-report": { "schedule": "0 0 * * *", "path": "/api/wake/ga-report" },
     "wake-reporter-publish": { "schedule": "45 */2 * * *", "path": "/api/wake/reporter-publish" },
-    "wake-market-candidates": { "schedule": "47 19 * * 1,4", "path": "/api/wake/market-candidates" }
+    "wake-market-candidates": { "schedule": "47 19 * * 1,4", "path": "/api/wake/market-candidates" },
+    "wake-live-smoke": { "schedule": "20 */6 * * *", "path": "/api/wake/live-smoke" },
+    "wake-main-health": { "schedule": "0 1 * * *", "path": "/api/wake/main-health" }
   },
 
   "functions": {

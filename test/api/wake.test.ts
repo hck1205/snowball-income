@@ -1,5 +1,6 @@
 // @vitest-environment node — DOM 을 쓰지 않는 순수 테스트 (기준: vitest.config.ts)
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { handler, JOBS } from '@/server/handlers/Wake';
@@ -105,5 +106,18 @@ describe('vercel.json 과 한 벌', () => {
 
   it('🔴 GA 리포트 예약은 00:00 UTC(= 09:00 KST)', () => {
     expect(config.schedules['wake-ga-report']?.schedule).toBe('0 0 * * *');
+  });
+
+  it('🔴 감시 층(운영 상시 점검·main 매일 검사)은 Vercel 예약이 깨운다 — GitHub 예약은 반나절씩 늦었다', () => {
+    expect(config.schedules['wake-live-smoke']?.path).toBe('/api/wake/live-smoke');
+    expect(config.schedules['wake-main-health']?.path).toBe('/api/wake/main-health');
+  });
+
+  it('🔴 깨우는 워크플로는 실제로 있고 workflow_dispatch 를 받는다 (아니면 GitHub 이 422 로 거절한다)', () => {
+    for (const { workflow } of Object.values(JOBS)) {
+      const path = resolve(process.cwd(), '.github/workflows', workflow);
+      expect(existsSync(path), workflow).toBe(true);
+      expect(readFileSync(path, 'utf8'), workflow).toMatch(/^\s+workflow_dispatch:/m);
+    }
   });
 });

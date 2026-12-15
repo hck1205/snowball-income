@@ -12,6 +12,8 @@
 #  · **6시간마다** — 코드가 안 바뀌어도 외부 출처(시세·FRED·CNN·Supabase)가 바뀌면 기능이 죽는다.
 #    첫 실행에서 바로 그런 고장을 하나 찾았다: FRED 가 9~14초 걸리는데 8초로 끊어 지표 다섯이 늘 비어 있었다.
 #  · 손으로(workflow_dispatch).
+#  🔴 6시간 시계는 **Vercel 예약**(vercel.json `wake-live-smoke` → /api/wake/live-smoke → workflow_dispatch)이 쥔다.
+#     GitHub schedule 은 시각을 보장하지 않는다(2026-12-15 실측: 28시간에 1번 돌았다). 아래 cron 은 백업이다.
 #
 # ## 실패하면
 #  `notify-refresh-failure.yml` 이 이슈를 열고 텔레그램으로 알린다(감시 목록에 이 이름이 있다 —
