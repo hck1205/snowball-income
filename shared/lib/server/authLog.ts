@@ -12,6 +12,9 @@
  */
 export const logAuthFailure = async (tag: string, response: Response): Promise<Response> => {
   if (response.ok) return response;
+  /* 405(GET 등 잘못된 방식)는 로그인 시도가 아니다 — 앱은 POST 만 보낸다. 운영 상시 점검이 함수 생존을 GET→405 로 확인하는데
+     (scripts/liveSmoke/staticChecks.ts), 그것을 찍으면 점검이 돌 때마다 가짜 "로그인 실패"가 쌓여 진짜 실패를 가린다(2026-12-15). */
+  if (response.status === 405) return response;
 
   // 원본 스트림을 소비하면 호출부가 응답을 못 쓴다 — 반드시 clone 을 읽는다.
   const detail = await response

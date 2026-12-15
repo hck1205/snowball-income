@@ -124,6 +124,7 @@ var toNodeHandler = (webHandler) => {
 // shared/lib/server/authLog.ts
 var logAuthFailure = async (tag, response) => {
   if (response.ok) return response;
+  if (response.status === 405) return response;
   const detail = await response.clone().text().catch(() => "");
   console.error(`[${tag}] \uB85C\uADF8\uC778 \uC2E4\uD328 status=${response.status} ${detail}`.trimEnd());
   return response;
