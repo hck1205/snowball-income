@@ -396,9 +396,9 @@ var withSiteTitleSuffix = (title) => `${title} - ${SITE_NAME}`;
 
 // shared/constants/dividendSchedule/dividendSchedule.generated.json
 var dividendSchedule_generated_default = {
-  generatedAt: "2026-12-11",
-  rangeStart: "2026-09-02",
-  rangeEnd: "2027-01-22",
+  generatedAt: "2026-12-15",
+  rangeStart: "2026-09-07",
+  rangeEnd: "2027-01-29",
   dividends: [
     {
       ticker: "161510.KS",
@@ -423,13 +423,6 @@ var dividendSchedule_generated_default = {
     },
     {
       ticker: "441640.KS",
-      exDate: "2026-09-14",
-      payDate: null,
-      amount: 96,
-      announcedDate: null
-    },
-    {
-      ticker: "441640.KS",
       exDate: "2026-10-14",
       payDate: null,
       amount: 94,
@@ -440,6 +433,13 @@ var dividendSchedule_generated_default = {
       exDate: "2026-11-12",
       payDate: null,
       amount: 92,
+      announcedDate: null
+    },
+    {
+      ticker: "441640.KS",
+      exDate: "2026-12-14",
+      payDate: null,
+      amount: 90,
       announcedDate: null
     },
     {
@@ -562,17 +562,17 @@ var dividendSchedule_generated_default = {
       announcedDate: "2026-09-01"
     },
     {
+      ticker: "AVGO",
+      exDate: "2026-12-21",
+      payDate: "2026-12-31",
+      amount: 0.72,
+      announcedDate: "2026-12-07"
+    },
+    {
       ticker: "AXP",
       exDate: "2026-10-09",
       payDate: null,
       amount: 0.95,
-      announcedDate: null
-    },
-    {
-      ticker: "BAC",
-      exDate: "2026-09-04",
-      payDate: null,
-      amount: 0.32,
       announcedDate: null
     },
     {
@@ -814,6 +814,13 @@ var dividendSchedule_generated_default = {
       announcedDate: "2026-09-14"
     },
     {
+      ticker: "DVY",
+      exDate: "2026-12-15",
+      payDate: "2026-12-18",
+      amount: 1.991873,
+      announcedDate: "2026-12-14"
+    },
+    {
       ticker: "DWX",
       exDate: "2026-09-21",
       payDate: null,
@@ -842,6 +849,13 @@ var dividendSchedule_generated_default = {
       announcedDate: null
     },
     {
+      ticker: "FDL",
+      exDate: "2026-12-11",
+      payDate: null,
+      amount: 0.612,
+      announcedDate: null
+    },
+    {
       ticker: "FDVV",
       exDate: "2026-09-18",
       payDate: null,
@@ -857,13 +871,6 @@ var dividendSchedule_generated_default = {
     },
     {
       ticker: "GOOGL",
-      exDate: "2026-09-04",
-      payDate: "2026-09-14",
-      amount: 0.22,
-      announcedDate: "2026-07-22"
-    },
-    {
-      ticker: "GOOGL",
       exDate: "2026-12-07",
       payDate: "2026-12-14",
       amount: 0.22,
@@ -874,13 +881,6 @@ var dividendSchedule_generated_default = {
       exDate: "2026-12-02",
       payDate: null,
       amount: 5,
-      announcedDate: null
-    },
-    {
-      ticker: "HD",
-      exDate: "2026-09-03",
-      payDate: null,
-      amount: 2.33,
       announcedDate: null
     },
     {
@@ -1015,13 +1015,6 @@ var dividendSchedule_generated_default = {
       payDate: null,
       amount: 1.65,
       announcedDate: null
-    },
-    {
-      ticker: "KMB",
-      exDate: "2026-09-04",
-      payDate: "2026-10-02",
-      amount: 1.28,
-      announcedDate: "2026-08-03"
     },
     {
       ticker: "KMB",
@@ -1186,13 +1179,6 @@ var dividendSchedule_generated_default = {
     },
     {
       ticker: "PEP",
-      exDate: "2026-09-04",
-      payDate: "2026-09-30",
-      amount: 1.48,
-      announcedDate: "2026-07-17"
-    },
-    {
-      ticker: "PEP",
       exDate: "2026-12-04",
       payDate: "2027-01-06",
       amount: 1.48,
@@ -1203,21 +1189,21 @@ var dividendSchedule_generated_default = {
       exDate: "2026-09-21",
       payDate: "2026-09-25",
       amount: 0.09315,
-      announcedDate: "2026-12-10"
+      announcedDate: "2026-12-14"
     },
     {
       ticker: "PEY",
       exDate: "2026-10-19",
       payDate: "2026-10-23",
       amount: 0.09881,
-      announcedDate: "2026-12-10"
+      announcedDate: "2026-12-15"
     },
     {
       ticker: "PEY",
       exDate: "2026-11-23",
       payDate: "2026-11-27",
       amount: 0.09952,
-      announcedDate: "2026-12-10"
+      announcedDate: "2026-12-15"
     },
     {
       ticker: "PFE",
@@ -1242,13 +1228,6 @@ var dividendSchedule_generated_default = {
     },
     {
       ticker: "QCOM",
-      exDate: "2026-09-03",
-      payDate: "2026-09-24",
-      amount: 0.92,
-      announcedDate: "2026-07-09"
-    },
-    {
-      ticker: "QCOM",
       exDate: "2026-12-03",
       payDate: "2026-12-17",
       amount: 0.92,
@@ -1266,7 +1245,7 @@ var dividendSchedule_generated_default = {
       exDate: "2026-09-21",
       payDate: "2026-10-08",
       amount: 0.75143,
-      announcedDate: "2026-12-10"
+      announcedDate: "2026-12-14"
     },
     {
       ticker: "QQQI",
@@ -1294,7 +1273,7 @@ var dividendSchedule_generated_default = {
       exDate: "2026-09-21",
       payDate: "2026-09-25",
       amount: 0.31266,
-      announcedDate: "2026-12-10"
+      announcedDate: "2026-12-14"
     },
     {
       ticker: "QYLD",
@@ -1323,6 +1302,13 @@ var dividendSchedule_generated_default = {
       payDate: "2026-09-30",
       amount: 0.1521,
       announcedDate: "2026-09-23"
+    },
+    {
+      ticker: "RDVY",
+      exDate: "2026-12-11",
+      payDate: "2026-12-31",
+      amount: 0.2639,
+      announcedDate: "2026-12-10"
     },
     {
       ticker: "RTX",
@@ -1409,11 +1395,25 @@ var dividendSchedule_generated_default = {
       announcedDate: null
     },
     {
+      ticker: "SCHY",
+      exDate: "2026-12-10",
+      payDate: null,
+      amount: 0.341,
+      announcedDate: null
+    },
+    {
       ticker: "SDVY",
       exDate: "2026-09-24",
       payDate: "2026-09-30",
       amount: 0.1002,
       announcedDate: "2026-09-23"
+    },
+    {
+      ticker: "SDVY",
+      exDate: "2026-12-11",
+      payDate: "2026-12-31",
+      amount: 0.1569,
+      announcedDate: "2026-12-10"
     },
     {
       ticker: "SDY",
@@ -1462,6 +1462,13 @@ var dividendSchedule_generated_default = {
       exDate: "2026-09-22",
       payDate: null,
       amount: 0.31,
+      announcedDate: null
+    },
+    {
+      ticker: "SPXL",
+      exDate: "2026-12-10",
+      payDate: null,
+      amount: 9.986,
       announcedDate: null
     },
     {
@@ -1539,6 +1546,13 @@ var dividendSchedule_generated_default = {
       exDate: "2026-09-16",
       payDate: null,
       amount: 1.107,
+      announcedDate: null
+    },
+    {
+      ticker: "TSM",
+      exDate: "2026-12-10",
+      payDate: null,
+      amount: 1.06,
       announcedDate: null
     },
     {
@@ -55889,45 +55903,10 @@ var isPostIndexable = (authorUserId, config2 = AI_REPORTER) => config2.indexable
 
 // shared/constants/marketCalendar/marketCalendar.generated.json
 var marketCalendar_generated_default = {
-  generatedAt: "2026-12-11",
-  rangeStart: "2026-12-11",
-  rangeEnd: "2027-03-10",
+  generatedAt: "2026-12-15",
+  rangeStart: "2026-12-16",
+  rangeEnd: "2027-03-15",
   economic: [
-    {
-      date: "2026-12-11",
-      timeEt: "08:30",
-      nameKo: "\uC5F0\uC18D \uC2E4\uC5C5\uC218\uB2F9 \uCCAD\uAD6C",
-      nameEn: "Continuing Jobless Claims",
-      major: false
-    },
-    {
-      date: "2026-12-11",
-      timeEt: "08:30",
-      nameKo: "\uADFC\uC6D0 \uC18C\uBE44\uC790\uBB3C\uAC00\uC9C0\uC218",
-      nameEn: "Core CPI",
-      major: true
-    },
-    {
-      date: "2026-12-11",
-      timeEt: "08:30",
-      nameKo: "\uC18C\uBE44\uC790\uBB3C\uAC00\uC9C0\uC218(CPI)",
-      nameEn: "CPI",
-      major: true
-    },
-    {
-      date: "2026-12-11",
-      timeEt: "08:30",
-      nameKo: "\uC2E0\uADDC \uC2E4\uC5C5\uC218\uB2F9 \uCCAD\uAD6C",
-      nameEn: "Initial Jobless Claims",
-      major: false
-    },
-    {
-      date: "2026-12-11",
-      timeEt: "14:00",
-      nameKo: "\uC5F0\uBC29 \uC7AC\uC815\uC218\uC9C0",
-      nameEn: "Federal Budget Balance",
-      major: false
-    },
     {
       date: "2026-12-16",
       timeEt: "08:30",
@@ -56039,30 +56018,30 @@ var marketCalendar_generated_default = {
       nameKo: "\uC2E0\uADDC\uC8FC\uD0DD \uD310\uB9E4",
       nameEn: "New Home Sales",
       major: false
+    },
+    {
+      date: "2026-12-25",
+      timeEt: "08:30",
+      nameKo: "\uC5F0\uC18D \uC2E4\uC5C5\uC218\uB2F9 \uCCAD\uAD6C",
+      nameEn: "Continuing Jobless Claims",
+      major: false
+    },
+    {
+      date: "2026-12-25",
+      timeEt: "08:30",
+      nameKo: "\uC2E0\uADDC \uC2E4\uC5C5\uC218\uB2F9 \uCCAD\uAD6C",
+      nameEn: "Initial Jobless Claims",
+      major: false
+    },
+    {
+      date: "2027-01-06",
+      timeEt: "10:00",
+      nameKo: "\uAD6C\uC778\xB7\uC774\uC9C1 \uBCF4\uACE0\uC11C(JOLTS)",
+      nameEn: "JOLTS Job Openings",
+      major: false
     }
   ],
   earnings: [
-    {
-      date: "2026-12-14",
-      ticker: "ORCL",
-      nameEn: "Oracle Corporation",
-      session: "afterClose",
-      hasTickerPage: true
-    },
-    {
-      date: "2026-12-15",
-      ticker: "NDSN",
-      nameEn: "Nordson Corporation",
-      session: "afterClose",
-      hasTickerPage: false
-    },
-    {
-      date: "2026-12-15",
-      ticker: "BHP",
-      nameEn: "BHP Group Limited",
-      session: "unknown",
-      hasTickerPage: false
-    },
     {
       date: "2026-12-16",
       ticker: "LEN",
@@ -56130,7 +56109,7 @@ var marketCalendar_generated_default = {
       date: "2027-01-06",
       ticker: "STZ",
       nameEn: "Constellation Brands Inc",
-      session: "unknown",
+      session: "afterClose",
       hasTickerPage: false
     },
     {
@@ -56148,13 +56127,6 @@ var marketCalendar_generated_default = {
       hasTickerPage: false
     },
     {
-      date: "2027-01-13",
-      ticker: "WFC",
-      nameEn: "Wells Fargo & Company",
-      session: "unknown",
-      hasTickerPage: true
-    },
-    {
       date: "2027-01-14",
       ticker: "C",
       nameEn: "Citigroup Inc.",
@@ -56165,6 +56137,13 @@ var marketCalendar_generated_default = {
       date: "2027-01-14",
       ticker: "JPM",
       nameEn: "J P Morgan Chase & Co",
+      session: "beforeOpen",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-01-14",
+      ticker: "WFC",
+      nameEn: "Wells Fargo & Company",
       session: "beforeOpen",
       hasTickerPage: true
     },
@@ -56214,7 +56193,7 @@ var marketCalendar_generated_default = {
       date: "2027-01-19",
       ticker: "FAST",
       nameEn: "Fastenal Company",
-      session: "unknown",
+      session: "beforeOpen",
       hasTickerPage: false
     },
     {
@@ -56223,13 +56202,6 @@ var marketCalendar_generated_default = {
       nameEn: "3M Company",
       session: "unknown",
       hasTickerPage: true
-    },
-    {
-      date: "2027-01-19",
-      ticker: "NFLX",
-      nameEn: "Netflix, Inc.",
-      session: "unknown",
-      hasTickerPage: false
     },
     {
       date: "2027-01-19",
@@ -56270,14 +56242,7 @@ var marketCalendar_generated_default = {
       date: "2027-01-20",
       ticker: "TFC",
       nameEn: "Truist Financial Corporation",
-      session: "unknown",
-      hasTickerPage: false
-    },
-    {
-      date: "2027-01-20",
-      ticker: "TRV",
-      nameEn: "The Travelers Companies, Inc.",
-      session: "unknown",
+      session: "beforeOpen",
       hasTickerPage: false
     },
     {
@@ -56310,10 +56275,24 @@ var marketCalendar_generated_default = {
     },
     {
       date: "2027-01-21",
+      ticker: "TRV",
+      nameEn: "The Travelers Companies, Inc.",
+      session: "beforeOpen",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-21",
       ticker: "TSM",
       nameEn: "Taiwan Semiconductor Manufacturing Company Ltd.",
       session: "unknown",
       hasTickerPage: true
+    },
+    {
+      date: "2027-01-21",
+      ticker: "NFLX",
+      nameEn: "Netflix, Inc.",
+      session: "afterClose",
+      hasTickerPage: false
     },
     {
       date: "2027-01-22",
@@ -56431,6 +56410,13 @@ var marketCalendar_generated_default = {
       date: "2027-01-26",
       ticker: "BA",
       nameEn: "Boeing Company (The)",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-01-26",
+      ticker: "HCA",
+      nameEn: "HCA Healthcare, Inc.",
       session: "unknown",
       hasTickerPage: false
     },
@@ -56664,6 +56650,13 @@ var marketCalendar_generated_default = {
       nameEn: "Procter & Gamble Company (The)",
       session: "unknown",
       hasTickerPage: true
+    },
+    {
+      date: "2027-01-28",
+      ticker: "TMUS",
+      nameEn: "T-Mobile US, Inc.",
+      session: "afterClose",
+      hasTickerPage: false
     },
     {
       date: "2027-01-28",
@@ -57138,6 +57131,363 @@ var marketCalendar_generated_default = {
       date: "2027-02-03",
       ticker: "UBS",
       nameEn: "UBS AG",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "AAPL",
+      nameEn: "Apple Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-04",
+      ticker: "AMP",
+      nameEn: "AMERIPRISE FINANCIAL SERVICES, LLC",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "AMZN",
+      nameEn: "Amazon.com, Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-04",
+      ticker: "AOS",
+      nameEn: "A.O. Smith Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "B",
+      nameEn: "Barrick Mining Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "BMY",
+      nameEn: "Bristol-Myers Squibb Company",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "CAH",
+      nameEn: "Cardinal Health, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "CAT",
+      nameEn: "Caterpillar, Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-04",
+      ticker: "CI",
+      nameEn: "The Cigna Group",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "CMCSA",
+      nameEn: "Comcast Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "CMI",
+      nameEn: "Cummins Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "COP",
+      nameEn: "ConocoPhillips",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "DLR",
+      nameEn: "Digital Realty Trust, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "EL",
+      nameEn: "Estee Lauder Companies, Inc. (The)",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "HIG",
+      nameEn: "The Hartford Insurance Group, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "HON",
+      nameEn: "Honeywell International Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "HSY",
+      nameEn: "Hershey Company (The)",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "KLAC",
+      nameEn: "KLA Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "LHX",
+      nameEn: "L3Harris Technologies, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "LIN",
+      nameEn: "Linde plc",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "LMT",
+      nameEn: "Lockheed Martin Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "MA",
+      nameEn: "Mastercard Incorporated",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-04",
+      ticker: "MO",
+      nameEn: "Altria Group",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-04",
+      ticker: "NSC",
+      nameEn: "Norfolk Southern Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "PH",
+      nameEn: "Parker-Hannifin Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "ROK",
+      nameEn: "Rockwell Automation, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "SAP",
+      nameEn: "SAP SE",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "SHEL",
+      nameEn: "Shell PLC",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "SHW",
+      nameEn: "Sherwin-Williams Company (The)",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "SIRI",
+      nameEn: "SiriusXM Holdings Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "SYK",
+      nameEn: "Stryker Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "TMO",
+      nameEn: "Thermo Fisher Scientific Inc",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "TSCO",
+      nameEn: "Tractor Supply Company",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "TT",
+      nameEn: "Trane Technologies plc",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "V",
+      nameEn: "Visa Inc.",
+      session: "unknown",
+      hasTickerPage: true
+    },
+    {
+      date: "2027-02-04",
+      ticker: "VTR",
+      nameEn: "Ventas, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "WEC",
+      nameEn: "WEC Energy Group, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "XEL",
+      nameEn: "Xcel Energy Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "BBVA",
+      nameEn: "Banco Bilbao Vizcaya Argentaria S.A.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "FTNT",
+      nameEn: "Fortinet, Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "ICE",
+      nameEn: "Intercontinental Exchange Inc.",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "MRSH",
+      nameEn: "Marsh",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "SNDK",
+      nameEn: "Sandisk Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "SNY",
+      nameEn: "Sanofi",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "SONY",
+      nameEn: "Sony Group Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-04",
+      ticker: "WDC",
+      nameEn: "Western Digital Corporation",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-05",
+      ticker: "KIM",
+      nameEn: "Kimco Realty Corporation",
+      session: "beforeOpen",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-05",
+      ticker: "PM",
+      nameEn: "Philip Morris International Inc",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-05",
+      ticker: "TM",
+      nameEn: "Toyota Motor Corp Ltd Ord",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-08",
+      ticker: "BDX",
+      nameEn: "Becton, Dickinson and Company",
+      session: "unknown",
+      hasTickerPage: false
+    },
+    {
+      date: "2027-02-08",
+      ticker: "CINF",
+      nameEn: "Cincinnati Financial Corporation",
       session: "unknown",
       hasTickerPage: false
     }
