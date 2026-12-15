@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-11",
-  "rangeStart": "2026-09-02",
-  "rangeEnd": "2027-01-22",
+  "generatedAt": "2026-12-15",
+  "rangeStart": "2026-09-07",
+  "rangeEnd": "2027-01-29",
   "dividends": [
     {
       "ticker": "161510.KS",
@@ -26,13 +26,6 @@
     },
     {
       "ticker": "441640.KS",
-      "exDate": "2026-09-14",
-      "payDate": null,
-      "amount": 96,
-      "announcedDate": null
-    },
-    {
-      "ticker": "441640.KS",
       "exDate": "2026-10-14",
       "payDate": null,
       "amount": 94,
@@ -43,6 +36,13 @@
       "exDate": "2026-11-12",
       "payDate": null,
       "amount": 92,
+      "announcedDate": null
+    },
+    {
+      "ticker": "441640.KS",
+      "exDate": "2026-12-14",
+      "payDate": null,
+      "amount": 90,
       "announcedDate": null
     },
     {
@@ -165,17 +165,17 @@
       "announcedDate": "2026-09-01"
     },
     {
+      "ticker": "AVGO",
+      "exDate": "2026-12-21",
+      "payDate": "2026-12-31",
+      "amount": 0.72,
+      "announcedDate": "2026-12-07"
+    },
+    {
       "ticker": "AXP",
       "exDate": "2026-10-09",
       "payDate": null,
       "amount": 0.95,
-      "announcedDate": null
-    },
-    {
-      "ticker": "BAC",
-      "exDate": "2026-09-04",
-      "payDate": null,
-      "amount": 0.32,
       "announcedDate": null
     },
     {
@@ -417,6 +417,13 @@
       "announcedDate": "2026-09-14"
     },
     {
+      "ticker": "DVY",
+      "exDate": "2026-12-15",
+      "payDate": "2026-12-18",
+      "amount": 1.991873,
+      "announcedDate": "2026-12-14"
+    },
+    {
       "ticker": "DWX",
       "exDate": "2026-09-21",
       "payDate": null,
@@ -445,6 +452,13 @@
       "announcedDate": null
     },
     {
+      "ticker": "FDL",
+      "exDate": "2026-12-11",
+      "payDate": null,
+      "amount": 0.612,
+      "announcedDate": null
+    },
+    {
       "ticker": "FDVV",
       "exDate": "2026-09-18",
       "payDate": null,
@@ -460,13 +474,6 @@
     },
     {
       "ticker": "GOOGL",
-      "exDate": "2026-09-04",
-      "payDate": "2026-09-14",
-      "amount": 0.22,
-      "announcedDate": "2026-07-22"
-    },
-    {
-      "ticker": "GOOGL",
       "exDate": "2026-12-07",
       "payDate": "2026-12-14",
       "amount": 0.22,
@@ -477,13 +484,6 @@
       "exDate": "2026-12-02",
       "payDate": null,
       "amount": 5,
-      "announcedDate": null
-    },
-    {
-      "ticker": "HD",
-      "exDate": "2026-09-03",
-      "payDate": null,
-      "amount": 2.33,
       "announcedDate": null
     },
     {
@@ -618,13 +618,6 @@
       "payDate": null,
       "amount": 1.65,
       "announcedDate": null
-    },
-    {
-      "ticker": "KMB",
-      "exDate": "2026-09-04",
-      "payDate": "2026-10-02",
-      "amount": 1.28,
-      "announcedDate": "2026-08-03"
     },
     {
       "ticker": "KMB",
@@ -789,13 +782,6 @@
     },
     {
       "ticker": "PEP",
-      "exDate": "2026-09-04",
-      "payDate": "2026-09-30",
-      "amount": 1.48,
-      "announcedDate": "2026-07-17"
-    },
-    {
-      "ticker": "PEP",
       "exDate": "2026-12-04",
       "payDate": "2027-01-06",
       "amount": 1.48,
@@ -806,21 +792,21 @@
       "exDate": "2026-09-21",
       "payDate": "2026-09-25",
       "amount": 0.09315,
-      "announcedDate": "2026-12-10"
+      "announcedDate": "2026-12-14"
     },
     {
       "ticker": "PEY",
       "exDate": "2026-10-19",
       "payDate": "2026-10-23",
       "amount": 0.09881,
-      "announcedDate": "2026-12-10"
+      "announcedDate": "2026-12-15"
     },
     {
       "ticker": "PEY",
       "exDate": "2026-11-23",
       "payDate": "2026-11-27",
       "amount": 0.09952,
-      "announcedDate": "2026-12-10"
+      "announcedDate": "2026-12-15"
     },
     {
       "ticker": "PFE",
@@ -845,13 +831,6 @@
     },
     {
       "ticker": "QCOM",
-      "exDate": "2026-09-03",
-      "payDate": "2026-09-24",
-      "amount": 0.92,
-      "announcedDate": "2026-07-09"
-    },
-    {
-      "ticker": "QCOM",
       "exDate": "2026-12-03",
       "payDate": "2026-12-17",
       "amount": 0.92,
@@ -869,7 +848,7 @@
       "exDate": "2026-09-21",
       "payDate": "2026-10-08",
       "amount": 0.75143,
-      "announcedDate": "2026-12-10"
+      "announcedDate": "2026-12-14"
     },
     {
       "ticker": "QQQI",
@@ -897,7 +876,7 @@
       "exDate": "2026-09-21",
       "payDate": "2026-09-25",
       "amount": 0.31266,
-      "announcedDate": "2026-12-10"
+      "announcedDate": "2026-12-14"
     },
     {
       "ticker": "QYLD",
@@ -926,6 +905,13 @@
       "payDate": "2026-09-30",
       "amount": 0.1521,
       "announcedDate": "2026-09-23"
+    },
+    {
+      "ticker": "RDVY",
+      "exDate": "2026-12-11",
+      "payDate": "2026-12-31",
+      "amount": 0.2639,
+      "announcedDate": "2026-12-10"
     },
     {
       "ticker": "RTX",
@@ -1012,11 +998,25 @@
       "announcedDate": null
     },
     {
+      "ticker": "SCHY",
+      "exDate": "2026-12-10",
+      "payDate": null,
+      "amount": 0.341,
+      "announcedDate": null
+    },
+    {
       "ticker": "SDVY",
       "exDate": "2026-09-24",
       "payDate": "2026-09-30",
       "amount": 0.1002,
       "announcedDate": "2026-09-23"
+    },
+    {
+      "ticker": "SDVY",
+      "exDate": "2026-12-11",
+      "payDate": "2026-12-31",
+      "amount": 0.1569,
+      "announcedDate": "2026-12-10"
     },
     {
       "ticker": "SDY",
@@ -1065,6 +1065,13 @@
       "exDate": "2026-09-22",
       "payDate": null,
       "amount": 0.31,
+      "announcedDate": null
+    },
+    {
+      "ticker": "SPXL",
+      "exDate": "2026-12-10",
+      "payDate": null,
+      "amount": 9.986,
       "announcedDate": null
     },
     {
@@ -1142,6 +1149,13 @@
       "exDate": "2026-09-16",
       "payDate": null,
       "amount": 1.107,
+      "announcedDate": null
+    },
+    {
+      "ticker": "TSM",
+      "exDate": "2026-12-10",
+      "payDate": null,
+      "amount": 1.06,
       "announcedDate": null
     },
     {
