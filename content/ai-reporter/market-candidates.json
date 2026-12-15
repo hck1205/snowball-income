@@ -62,11 +62,6 @@
   "indexMoves": [
     {
       "ticker": "SPY",
-      "date": "2026-12-09",
-      "changePercent": 0.05
-    },
-    {
-      "ticker": "SPY",
       "date": "2026-12-10",
       "changePercent": -2.93
     },
@@ -76,9 +71,9 @@
       "changePercent": 0.25
     },
     {
-      "ticker": "QQQ",
-      "date": "2026-12-09",
-      "changePercent": 0.61
+      "ticker": "SPY",
+      "date": "2026-12-14",
+      "changePercent": -1.11
     },
     {
       "ticker": "QQQ",
@@ -91,9 +86,9 @@
       "changePercent": 1.26
     },
     {
-      "ticker": "DIA",
-      "date": "2026-12-09",
-      "changePercent": 0.02
+      "ticker": "QQQ",
+      "date": "2026-12-14",
+      "changePercent": -1.37
     },
     {
       "ticker": "DIA",
@@ -104,6 +99,11 @@
       "ticker": "DIA",
       "date": "2026-12-11",
       "changePercent": -0.28
+    },
+    {
+      "ticker": "DIA",
+      "date": "2026-12-14",
+      "changePercent": -1
     }
   ]
 }
