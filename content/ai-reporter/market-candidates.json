@@ -1,89 +1,72 @@
 {
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-18",
   "note": "등락률은 Yahoo 일봉 종가로 계산한 값 — 기사에 쓸 때 priceMoves 에 그대로 옮긴다(직접 계산하지 않는다).",
   "candidates": [
     {
-      "ticker": "CAT",
-      "date": "2026-12-10",
-      "changePercent": -7.77,
-      "close": 530.2,
-      "name": "Caterpillar(CAT) 배당률·32년 연속 증배·건설장비 사이클 대응력 총정리"
-    },
-    {
-      "ticker": "META",
-      "date": "2026-12-11",
-      "changePercent": 5.85,
-      "close": 687.34,
-      "name": "메타 플랫폼스"
-    },
-    {
       "ticker": "QCOM",
-      "date": "2026-12-10",
-      "changePercent": -5.6,
-      "close": 151.96,
+      "date": "2026-12-16",
+      "changePercent": 7.69,
+      "close": 157.21,
       "name": "퀄컴"
     },
     {
-      "ticker": "CVX",
-      "date": "2026-12-11",
-      "changePercent": -5.53,
-      "close": 198.47,
-      "name": "Chevron(CVX) 배당률·39년 연속 증배·유가 사이클 대응력 총정리"
-    },
-    {
-      "ticker": "ASML",
-      "date": "2026-12-11",
-      "changePercent": 5.3,
-      "close": 1313.11,
-      "name": "EUV 노광장비 독점 기업"
-    },
-    {
-      "ticker": "XOM",
-      "date": "2026-12-11",
-      "changePercent": -5.26,
-      "close": 152.54,
-      "name": "엑슨모빌"
+      "ticker": "SMH",
+      "date": "2026-12-16",
+      "changePercent": 5.54,
+      "close": 432.29,
+      "name": "반에크 반도체 ETF"
     },
     {
       "ticker": "TXN",
-      "date": "2026-12-10",
-      "changePercent": -5.18,
-      "close": 269.79,
+      "date": "2026-12-16",
+      "changePercent": 5.49,
+      "close": 273.26,
       "name": "텍사스 인스트루먼트"
     },
     {
-      "ticker": "SMH",
-      "date": "2026-12-10",
-      "changePercent": -5.11,
-      "close": 413.49,
-      "name": "반에크 반도체 ETF"
+      "ticker": "TSM",
+      "date": "2026-12-16",
+      "changePercent": 5.04,
+      "close": 333.4,
+      "name": "TSMC(대만 반도체)"
+    },
+    {
+      "ticker": "PFE",
+      "date": "2026-12-15",
+      "changePercent": -4.9,
+      "close": 26.59,
+      "name": "화이자"
+    },
+    {
+      "ticker": "ASML",
+      "date": "2026-12-16",
+      "changePercent": 4.52,
+      "close": 1329.46,
+      "name": "EUV 노광장비 독점 기업"
+    },
+    {
+      "ticker": "META",
+      "date": "2026-12-14",
+      "changePercent": -4.1,
+      "close": 659.14,
+      "name": "메타 플랫폼스"
     }
   ],
   "indexMoves": [
-    {
-      "ticker": "SPY",
-      "date": "2026-12-10",
-      "changePercent": -2.93
-    },
-    {
-      "ticker": "SPY",
-      "date": "2026-12-11",
-      "changePercent": 0.25
-    },
     {
       "ticker": "SPY",
       "date": "2026-12-14",
       "changePercent": -1.11
     },
     {
-      "ticker": "QQQ",
-      "date": "2026-12-10",
-      "changePercent": -3.23
+      "ticker": "SPY",
+      "date": "2026-12-15",
+      "changePercent": -1.27
     },
     {
-      "ticker": "QQQ",
-      "date": "2026-12-11",
-      "changePercent": 1.26
+      "ticker": "SPY",
+      "date": "2026-12-16",
+      "changePercent": 1.1
     },
     {
       "ticker": "QQQ",
@@ -91,19 +74,29 @@
       "changePercent": -1.37
     },
     {
-      "ticker": "DIA",
-      "date": "2026-12-10",
-      "changePercent": -3.16
+      "ticker": "QQQ",
+      "date": "2026-12-15",
+      "changePercent": -0.83
     },
     {
-      "ticker": "DIA",
-      "date": "2026-12-11",
-      "changePercent": -0.28
+      "ticker": "QQQ",
+      "date": "2026-12-16",
+      "changePercent": 1.98
     },
     {
       "ticker": "DIA",
       "date": "2026-12-14",
       "changePercent": -1
+    },
+    {
+      "ticker": "DIA",
+      "date": "2026-12-15",
+      "changePercent": -1.6
+    },
+    {
+      "ticker": "DIA",
+      "date": "2026-12-16",
+      "changePercent": 0.39
     }
   ]
 }
