@@ -2471,8 +2471,8 @@ var marketData_generated_default = {
         7,
         10
       ],
-      payoutMonthsSource: "pay",
       exToPayLagDays: 27,
+      payoutMonthsSource: "pay",
       estimatedPayDayByMonth: {
         "1": 5,
         "4": 1,
@@ -4751,7 +4751,14 @@ var marketData_generated_default = {
         9,
         12
       ],
-      payoutMonthsSource: "ex"
+      payoutMonthsSource: "pay",
+      exToPayLagDays: 14,
+      estimatedPayDayByMonth: {
+        "3": 27,
+        "6": 18,
+        "9": 18,
+        "12": 17
+      }
     },
     LLY: {
       initialPrice: 1416.82,
