@@ -4751,8 +4751,8 @@ var marketData_generated_default = {
         9,
         12
       ],
-      payoutMonthsSource: "pay",
       exToPayLagDays: 14,
+      payoutMonthsSource: "pay",
       estimatedPayDayByMonth: {
         "3": 27,
         "6": 18,
@@ -6709,7 +6709,8 @@ var marketData_generated_default = {
     TSLA: {
       initialPrice: 422.67,
       dividendYield: 0,
-      frequency: "none"
+      frequency: "none",
+      payoutMonthsSource: "none"
     },
     TSM: {
       initialPrice: 370.41,
