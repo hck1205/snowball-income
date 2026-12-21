@@ -1358,8 +1358,8 @@
         9,
         12
       ],
-      "payoutMonthsSource": "pay",
       "exToPayLagDays": 15,
+      "payoutMonthsSource": "pay",
       "estimatedPayDayByMonth": {
         "3": 2,
         "6": 2,
@@ -3718,12 +3718,19 @@
       "frequency": "quarterly",
       "observedDividendCagr": 4.42,
       "payoutMonths": [
-        3,
-        6,
-        9,
-        12
+        1,
+        4,
+        7,
+        10
       ],
-      "payoutMonthsSource": "ex"
+      "payoutMonthsSource": "pay",
+      "exToPayLagDays": 21,
+      "estimatedPayDayByMonth": {
+        "1": 15,
+        "4": 12,
+        "7": 12,
+        "10": 16
+      }
     },
     "MET": {
       "initialPrice": 101.43,
