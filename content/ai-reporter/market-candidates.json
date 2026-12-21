@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18",
+  "generatedAt": "2026-12-22",
   "note": "등락률은 Yahoo 일봉 종가로 계산한 값 — 기사에 쓸 때 priceMoves 에 그대로 옮긴다(직접 계산하지 않는다).",
   "candidates": [
     {
@@ -52,19 +52,14 @@
       "name": "EUV 노광장비 독점 기업"
     },
     {
-      "ticker": "PFE",
-      "date": "2026-12-15",
-      "changePercent": -4.9,
-      "close": 26.59,
-      "name": "화이자"
+      "ticker": "TSLA",
+      "date": "2026-12-18",
+      "changePercent": 4.6,
+      "close": 393.33,
+      "name": "테슬라"
     }
   ],
   "indexMoves": [
-    {
-      "ticker": "SPY",
-      "date": "2026-12-15",
-      "changePercent": -1.27
-    },
     {
       "ticker": "SPY",
       "date": "2026-12-16",
@@ -76,9 +71,9 @@
       "changePercent": 3.3
     },
     {
-      "ticker": "QQQ",
-      "date": "2026-12-15",
-      "changePercent": -0.83
+      "ticker": "SPY",
+      "date": "2026-12-18",
+      "changePercent": 1.15
     },
     {
       "ticker": "QQQ",
@@ -91,9 +86,9 @@
       "changePercent": 4.45
     },
     {
-      "ticker": "DIA",
-      "date": "2026-12-15",
-      "changePercent": -1.6
+      "ticker": "QQQ",
+      "date": "2026-12-18",
+      "changePercent": 1.57
     },
     {
       "ticker": "DIA",
@@ -104,6 +99,11 @@
       "ticker": "DIA",
       "date": "2026-12-17",
       "changePercent": 2.25
+    },
+    {
+      "ticker": "DIA",
+      "date": "2026-12-18",
+      "changePercent": 1.04
     }
   ]
 }
