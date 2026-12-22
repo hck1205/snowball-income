@@ -1,69 +1,20 @@
 {
-  "generatedAt": "2026-12-15",
-  "rangeStart": "2026-12-16",
-  "rangeEnd": "2027-03-15",
+  "generatedAt": "2026-12-22",
+  "rangeStart": "2026-12-22",
+  "rangeEnd": "2027-03-19",
   "economic": [
-    {
-      "date": "2026-12-16",
-      "timeEt": "08:30",
-      "nameKo": "근원 생산자물가지수",
-      "nameEn": "Core PPI",
-      "major": false
-    },
-    {
-      "date": "2026-12-16",
-      "timeEt": "08:30",
-      "nameKo": "생산자물가지수(PPI)",
-      "nameEn": "PPI",
-      "major": true
-    },
-    {
-      "date": "2026-12-17",
-      "timeEt": "08:30",
-      "nameKo": "근원 소매판매",
-      "nameEn": "Core Retail Sales",
-      "major": false
-    },
-    {
-      "date": "2026-12-17",
-      "timeEt": "08:30",
-      "nameKo": "소매판매",
-      "nameEn": "Retail Sales",
-      "major": true
-    },
-    {
-      "date": "2026-12-17",
-      "timeEt": "09:15",
-      "nameKo": "산업생산",
-      "nameEn": "Industrial Production",
-      "major": false
-    },
-    {
-      "date": "2026-12-18",
-      "timeEt": "08:30",
-      "nameKo": "연속 실업수당 청구",
-      "nameEn": "Continuing Jobless Claims",
-      "major": false
-    },
-    {
-      "date": "2026-12-18",
-      "timeEt": "08:30",
-      "nameKo": "주택착공",
-      "nameEn": "Housing Starts",
-      "major": false
-    },
-    {
-      "date": "2026-12-18",
-      "timeEt": "08:30",
-      "nameKo": "신규 실업수당 청구",
-      "nameEn": "Initial Jobless Claims",
-      "major": false
-    },
     {
       "date": "2026-12-23",
       "timeEt": "10:00",
       "nameKo": "소비자신뢰지수",
       "nameEn": "CB Consumer Confidence",
+      "major": false
+    },
+    {
+      "date": "2026-12-24",
+      "timeEt": "08:30",
+      "nameKo": "연속 실업수당 청구",
+      "nameEn": "Continuing Jobless Claims",
       "major": false
     },
     {
@@ -92,6 +43,13 @@
       "timeEt": "08:30",
       "nameKo": "GDP 물가지수",
       "nameEn": "GDP Price Index",
+      "major": false
+    },
+    {
+      "date": "2026-12-24",
+      "timeEt": "08:30",
+      "nameKo": "신규 실업수당 청구",
+      "nameEn": "Initial Jobless Claims",
       "major": false
     },
     {
@@ -132,54 +90,47 @@
     {
       "date": "2027-01-06",
       "timeEt": "10:00",
+      "nameKo": "ISM 제조업 PMI",
+      "nameEn": "ISM Manufacturing PMI",
+      "major": true
+    },
+    {
+      "date": "2027-01-06",
+      "timeEt": "10:00",
       "nameKo": "구인·이직 보고서(JOLTS)",
       "nameEn": "JOLTS Job Openings",
       "major": false
+    },
+    {
+      "date": "2027-01-08",
+      "timeEt": "05:30",
+      "nameKo": "챌린저 감원 발표",
+      "nameEn": "Challenger Job Cuts",
+      "major": false
+    },
+    {
+      "date": "2027-01-08",
+      "timeEt": "08:30",
+      "nameKo": "무역수지",
+      "nameEn": "Trade Balance",
+      "major": false
+    },
+    {
+      "date": "2027-01-08",
+      "timeEt": "10:00",
+      "nameKo": "내구재 주문",
+      "nameEn": "Durable Goods Orders",
+      "major": false
+    },
+    {
+      "date": "2027-01-08",
+      "timeEt": "10:00",
+      "nameKo": "ISM 서비스업 PMI",
+      "nameEn": "ISM Non-Manufacturing PMI",
+      "major": true
     }
   ],
   "earnings": [
-    {
-      "date": "2026-12-16",
-      "ticker": "LEN",
-      "nameEn": "Lennar Corporation",
-      "session": "afterClose",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2026-12-17",
-      "ticker": "ACN",
-      "nameEn": "Accenture plc",
-      "session": "beforeOpen",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2026-12-17",
-      "ticker": "CTAS",
-      "nameEn": "Cintas Corporation",
-      "session": "beforeOpen",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2026-12-17",
-      "ticker": "GIS",
-      "nameEn": "General Mills, Inc.",
-      "session": "beforeOpen",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2026-12-17",
-      "ticker": "MU",
-      "nameEn": "Micron Technology, Inc.",
-      "session": "afterClose",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2026-12-17",
-      "ticker": "NKE",
-      "nameEn": "Nike, Inc.",
-      "session": "afterClose",
-      "hasTickerPage": false
-    },
     {
       "date": "2026-12-22",
       "ticker": "PAYX",
@@ -198,7 +149,7 @@
       "date": "2027-01-06",
       "ticker": "JEF",
       "nameEn": "Jefferies Financial Group Inc.",
-      "session": "unknown",
+      "session": "afterClose",
       "hasTickerPage": false
     },
     {
@@ -261,7 +212,7 @@
       "date": "2027-01-15",
       "ticker": "STT",
       "nameEn": "State Street Corporation",
-      "session": "unknown",
+      "session": "beforeOpen",
       "hasTickerPage": false
     },
     {
@@ -305,20 +256,6 @@
       "nameEn": "Space Exploration Technologies Corp.",
       "session": "unknown",
       "hasTickerPage": false
-    },
-    {
-      "date": "2027-01-20",
-      "ticker": "ALLY",
-      "nameEn": "Ally Financial Inc.",
-      "session": "unknown",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2027-01-20",
-      "ticker": "JNJ",
-      "nameEn": "Johnson & Johnson",
-      "session": "unknown",
-      "hasTickerPage": true
     },
     {
       "date": "2027-01-20",
@@ -392,6 +329,20 @@
     },
     {
       "date": "2027-01-22",
+      "ticker": "ALLY",
+      "nameEn": "Ally Financial Inc.",
+      "session": "beforeOpen",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-01-22",
+      "ticker": "PG",
+      "nameEn": "Procter & Gamble Company (The)",
+      "session": "beforeOpen",
+      "hasTickerPage": true
+    },
+    {
+      "date": "2027-01-22",
       "ticker": "SLB",
       "nameEn": "SLB Limited",
       "session": "unknown",
@@ -405,18 +356,18 @@
       "hasTickerPage": false
     },
     {
-      "date": "2027-01-25",
-      "ticker": "NUE",
-      "nameEn": "Nucor Corporation",
-      "session": "unknown",
+      "date": "2027-01-26",
+      "ticker": "COF",
+      "nameEn": "Capital One Financial Corporation",
+      "session": "afterClose",
       "hasTickerPage": false
     },
     {
       "date": "2027-01-26",
-      "ticker": "GM",
-      "nameEn": "General Motors Company",
-      "session": "unknown",
-      "hasTickerPage": false
+      "ticker": "JNJ",
+      "nameEn": "Johnson & Johnson",
+      "session": "beforeOpen",
+      "hasTickerPage": true
     },
     {
       "date": "2027-01-26",
@@ -436,7 +387,7 @@
       "date": "2027-01-26",
       "ticker": "NOC",
       "nameEn": "Northrop Grumman Corporation",
-      "session": "unknown",
+      "session": "beforeOpen",
       "hasTickerPage": false
     },
     {
@@ -450,7 +401,7 @@
       "date": "2027-01-26",
       "ticker": "PPG",
       "nameEn": "PPG Industries, Inc.",
-      "session": "unknown",
+      "session": "afterClose",
       "hasTickerPage": false
     },
     {
@@ -470,7 +421,7 @@
     {
       "date": "2027-01-26",
       "ticker": "SYY",
-      "nameEn": "Sysco Corporation",
+      "nameEn": "Sysco Holdings Corporation",
       "session": "unknown",
       "hasTickerPage": false
     },
@@ -581,6 +532,13 @@
     },
     {
       "date": "2027-01-27",
+      "ticker": "GM",
+      "nameEn": "General Motors Company",
+      "session": "beforeOpen",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-01-27",
       "ticker": "IBM",
       "nameEn": "International Business Machines Corporation",
       "session": "unknown",
@@ -620,6 +578,13 @@
       "nameEn": "Microsoft Corporation",
       "session": "unknown",
       "hasTickerPage": true
+    },
+    {
+      "date": "2027-01-27",
+      "ticker": "NUE",
+      "nameEn": "Nucor Corporation",
+      "session": "afterClose",
+      "hasTickerPage": false
     },
     {
       "date": "2027-01-27",
@@ -686,9 +651,9 @@
     },
     {
       "date": "2027-01-28",
-      "ticker": "COF",
-      "nameEn": "Capital One Financial Corporation",
-      "session": "unknown",
+      "ticker": "CMCSA",
+      "nameEn": "Comcast Corporation",
+      "session": "beforeOpen",
       "hasTickerPage": false
     },
     {
@@ -742,13 +707,6 @@
     },
     {
       "date": "2027-01-28",
-      "ticker": "PG",
-      "nameEn": "Procter & Gamble Company (The)",
-      "session": "unknown",
-      "hasTickerPage": true
-    },
-    {
-      "date": "2027-01-28",
       "ticker": "TMUS",
       "nameEn": "T-Mobile US, Inc.",
       "session": "afterClose",
@@ -779,7 +737,7 @@
       "date": "2027-01-29",
       "ticker": "AXP",
       "nameEn": "American Express Company",
-      "session": "unknown",
+      "session": "beforeOpen",
       "hasTickerPage": true
     },
     {
@@ -835,7 +793,7 @@
       "date": "2027-01-29",
       "ticker": "REGN",
       "nameEn": "Regeneron Pharmaceuticals, Inc.",
-      "session": "unknown",
+      "session": "beforeOpen",
       "hasTickerPage": false
     },
     {
@@ -910,6 +868,13 @@
     },
     {
       "date": "2027-02-02",
+      "ticker": "BMY",
+      "nameEn": "Bristol-Myers Squibb Company",
+      "session": "beforeOpen",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-02",
       "ticker": "CB",
       "nameEn": "Chubb Limited",
       "session": "unknown",
@@ -975,14 +940,14 @@
       "date": "2027-02-02",
       "ticker": "MPC",
       "nameEn": "Marathon Petroleum Corporation",
-      "session": "unknown",
+      "session": "beforeOpen",
       "hasTickerPage": false
     },
     {
       "date": "2027-02-02",
       "ticker": "MPLX",
       "nameEn": "MPLX LP",
-      "session": "unknown",
+      "session": "beforeOpen",
       "hasTickerPage": false
     },
     {
@@ -1018,6 +983,13 @@
       "ticker": "PRU",
       "nameEn": "Prudential Financial, Inc.",
       "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-02",
+      "ticker": "PSX",
+      "nameEn": "Phillips 66",
+      "session": "beforeOpen",
       "hasTickerPage": false
     },
     {
@@ -1136,13 +1108,6 @@
       "date": "2027-02-03",
       "ticker": "ODFL",
       "nameEn": "Old Dominion Freight Line, Inc.",
-      "session": "unknown",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2027-02-03",
-      "ticker": "PSX",
-      "nameEn": "Phillips 66",
       "session": "unknown",
       "hasTickerPage": false
     },
@@ -1267,13 +1232,6 @@
     },
     {
       "date": "2027-02-04",
-      "ticker": "BMY",
-      "nameEn": "Bristol-Myers Squibb Company",
-      "session": "unknown",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2027-02-04",
       "ticker": "CAH",
       "nameEn": "Cardinal Health, Inc.",
       "session": "unknown",
@@ -1295,13 +1253,6 @@
     },
     {
       "date": "2027-02-04",
-      "ticker": "CMCSA",
-      "nameEn": "Comcast Corporation",
-      "session": "unknown",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2027-02-04",
       "ticker": "CMI",
       "nameEn": "Cummins Inc.",
       "session": "unknown",
@@ -1311,7 +1262,7 @@
       "date": "2027-02-04",
       "ticker": "COP",
       "nameEn": "ConocoPhillips",
-      "session": "unknown",
+      "session": "beforeOpen",
       "hasTickerPage": false
     },
     {
@@ -1512,20 +1463,6 @@
     },
     {
       "date": "2027-02-04",
-      "ticker": "ICE",
-      "nameEn": "Intercontinental Exchange Inc.",
-      "session": "unknown",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2027-02-04",
-      "ticker": "MRSH",
-      "nameEn": "Marsh",
-      "session": "unknown",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2027-02-04",
       "ticker": "SNDK",
       "nameEn": "Sandisk Corporation",
       "session": "unknown",
@@ -1584,6 +1521,314 @@
       "date": "2027-02-08",
       "ticker": "CINF",
       "nameEn": "Cincinnati Financial Corporation",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "ADC",
+      "nameEn": "Agree Realty Corporation",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "AIG",
+      "nameEn": "American International Group, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "AZN",
+      "nameEn": "AstraZeneca PLC",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "BP",
+      "nameEn": "BP p.l.c.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "CVS",
+      "nameEn": "CVS Health Corporation",
+      "session": "unknown",
+      "hasTickerPage": true
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "DUK",
+      "nameEn": "Duke Energy Corporation",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "ECL",
+      "nameEn": "Ecolab Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "F",
+      "nameEn": "Ford Motor Company",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "GILD",
+      "nameEn": "Gilead Sciences, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "KO",
+      "nameEn": "Coca-Cola Company (The)",
+      "session": "unknown",
+      "hasTickerPage": true
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "MAS",
+      "nameEn": "Masco Corporation",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "SPGI",
+      "nameEn": "S&P Global Inc.",
+      "session": "unknown",
+      "hasTickerPage": true
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "WELL",
+      "nameEn": "Welltower Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "WMB",
+      "nameEn": "Williams Companies, Inc. (The)",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "MAR",
+      "nameEn": "Marriott International",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "NET",
+      "nameEn": "Cloudflare, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-09",
+      "ticker": "SPOT",
+      "nameEn": "Spotify Technology S.A.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-10",
+      "ticker": "AEE",
+      "nameEn": "Ameren Corporation",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-10",
+      "ticker": "ALB",
+      "nameEn": "Albemarle Corporation",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-10",
+      "ticker": "CSCO",
+      "nameEn": "Cisco Systems, Inc.",
+      "session": "unknown",
+      "hasTickerPage": true
+    },
+    {
+      "date": "2027-02-10",
+      "ticker": "EQIX",
+      "nameEn": "Equinix, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-10",
+      "ticker": "HUM",
+      "nameEn": "Humana Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-10",
+      "ticker": "KHC",
+      "nameEn": "The Kraft Heinz Company",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-10",
+      "ticker": "MCD",
+      "nameEn": "McDonald's Corporation",
+      "session": "unknown",
+      "hasTickerPage": true
+    },
+    {
+      "date": "2027-02-10",
+      "ticker": "NNN",
+      "nameEn": "NNN REIT, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-10",
+      "ticker": "VRT",
+      "nameEn": "Vertiv Holdings, LLC",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-10",
+      "ticker": "APP",
+      "nameEn": "Applovin Corporation",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-10",
+      "ticker": "SHOP",
+      "nameEn": "Shopify Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-10",
+      "ticker": "TTE",
+      "nameEn": "TotalEnergies SE",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-11",
+      "ticker": "AEP",
+      "nameEn": "American Electric Power Company, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-11",
+      "ticker": "AMAT",
+      "nameEn": "Applied Materials, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-11",
+      "ticker": "ANET",
+      "nameEn": "Arista Networks, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-11",
+      "ticker": "ES",
+      "nameEn": "Eversource Energy",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-11",
+      "ticker": "EXC",
+      "nameEn": "Exelon Corporation",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-11",
+      "ticker": "FRT",
+      "nameEn": "Federal Realty Investment Trust",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-11",
+      "ticker": "IRM",
+      "nameEn": "Iron Mountain Incorporated",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-11",
+      "ticker": "PSA",
+      "nameEn": "Public Storage",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-11",
+      "ticker": "WST",
+      "nameEn": "West Pharmaceutical Services, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-11",
+      "ticker": "ZTS",
+      "nameEn": "Zoetis Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-11",
+      "ticker": "ABNB",
+      "nameEn": "Airbnb, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-11",
+      "ticker": "BUD",
+      "nameEn": "Anheuser-Busch Inbev SA",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-11",
+      "ticker": "VRTX",
+      "nameEn": "Vertex Pharmaceuticals Incorporated",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-12",
+      "ticker": "ENB",
+      "nameEn": "Enbridge Inc",
+      "session": "unknown",
+      "hasTickerPage": true
+    },
+    {
+      "date": "2027-02-12",
+      "ticker": "WEN",
+      "nameEn": "Wendy's Company (The)",
       "session": "unknown",
       "hasTickerPage": false
     }
