@@ -4987,8 +4987,8 @@ var marketData_generated_default = {
         7,
         10
       ],
-      payoutMonthsSource: "pay",
       exToPayLagDays: 21,
+      payoutMonthsSource: "pay",
       estimatedPayDayByMonth: {
         "1": 15,
         "4": 12,
@@ -7067,9 +7067,16 @@ var marketData_generated_default = {
         3,
         6,
         9,
-        11
+        12
       ],
-      payoutMonthsSource: "ex"
+      payoutMonthsSource: "pay",
+      exToPayLagDays: 10,
+      estimatedPayDayByMonth: {
+        "3": 27,
+        "6": 26,
+        "9": 25,
+        "12": 19
+      }
     },
     VSDA: {
       initialPrice: 62.46,
