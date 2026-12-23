@@ -3651,10 +3651,15 @@ var marketData_generated_default = {
       dividendYield: 1.15,
       frequency: "semiannual",
       payoutMonths: [
-        6,
-        12
+        1,
+        7
       ],
-      payoutMonthsSource: "ex"
+      payoutMonthsSource: "pay",
+      exToPayLagDays: 31,
+      estimatedPayDayByMonth: {
+        "1": 16,
+        "7": 23
+      }
     },
     DIVB: {
       initialPrice: 70.66,
@@ -7726,8 +7731,8 @@ var marketData_generated_default = {
         9,
         12
       ],
-      payoutMonthsSource: "pay",
       exToPayLagDays: 10,
+      payoutMonthsSource: "pay",
       estimatedPayDayByMonth: {
         "3": 27,
         "6": 26,
