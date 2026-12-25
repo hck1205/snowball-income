@@ -1,171 +1,261 @@
 {
-  "generatedAt": "2026-12-18",
+  "generatedAt": "2026-12-25",
   "source": "U.S. House of Representatives — Clerk, Periodic Transaction Reports (STOCK Act)",
   "sourceUrl": "https://disclosures-clerk.house.gov/PublicDisclosure",
   "window": {
-    "start": "2025-06-20",
-    "end": "2026-12-14"
+    "start": "2025-06-26",
+    "end": "2026-12-17"
   },
   "coverage": {
-    "filingsRead": 903,
-    "filingsTotal": 1037,
-    "filingsScanned": 134,
+    "filingsRead": 912,
+    "filingsTotal": 1051,
+    "filingsScanned": 139,
     "filingsFailed": 0,
-    "transactions": 6860,
-    "equityTransactions": 5973,
-    "members": 93,
-    "tickers": 1002
+    "transactions": 8103,
+    "equityTransactions": 7233,
+    "members": 95,
+    "tickers": 1087
   },
   "topTickers": [
     {
       "ticker": "MSFT",
       "name": "Microsoft Corporation - Common Stock",
-      "buys": 61,
-      "sells": 50,
-      "memberCount": 26,
-      "minUsd": 6669111,
-      "maxUsd": 14885000
+      "buys": 71,
+      "sells": 54,
+      "memberCount": 27,
+      "minUsd": 6634125,
+      "maxUsd": 15010000
     },
     {
       "ticker": "NVDA",
       "name": "NVIDIA Corporation - Common Stock",
-      "buys": 64,
-      "sells": 33,
+      "buys": 71,
+      "sells": 47,
       "memberCount": 20,
-      "minUsd": 5201097,
-      "maxUsd": 18240000
-    },
-    {
-      "ticker": "AAPL",
-      "name": "Apple Inc. - Common Stock",
-      "buys": 39,
-      "sells": 32,
-      "memberCount": 26,
-      "minUsd": 11951071,
-      "maxUsd": 55040000
+      "minUsd": 5124118,
+      "maxUsd": 18385000
     },
     {
       "ticker": "AMZN",
       "name": "Amazon.com, Inc. - Common Stock",
-      "buys": 38,
-      "sells": 25,
-      "memberCount": 20,
-      "minUsd": 2733063,
-      "maxUsd": 9645000
+      "buys": 51,
+      "sells": 33,
+      "memberCount": 21,
+      "minUsd": 2556084,
+      "maxUsd": 9490000
+    },
+    {
+      "ticker": "AAPL",
+      "name": "Apple Inc. - Common Stock",
+      "buys": 46,
+      "sells": 37,
+      "memberCount": 28,
+      "minUsd": 11815083,
+      "maxUsd": 54900000
     },
     {
       "ticker": "GOOGL",
       "name": "Alphabet Inc. - Class A Common Stock",
-      "buys": 28,
-      "sells": 30,
-      "memberCount": 18,
-      "minUsd": 2424058,
-      "maxUsd": 8685000
-    },
-    {
-      "ticker": "PG",
-      "name": "Procter & Gamble Company",
-      "buys": 27,
-      "sells": 26,
-      "memberCount": 21,
-      "minUsd": 172053,
-      "maxUsd": 1055000
-    },
-    {
-      "ticker": "HD",
-      "name": "Home Depot, Inc",
-      "buys": 24,
-      "sells": 28,
-      "memberCount": 16,
-      "minUsd": 199052,
-      "maxUsd": 1110000
+      "buys": 34,
+      "sells": 38,
+      "memberCount": 19,
+      "minUsd": 2438072,
+      "maxUsd": 8895000
     },
     {
       "ticker": "META",
       "name": "Meta Platforms, Inc. - Class A Common Stock",
-      "buys": 32,
-      "sells": 14,
-      "memberCount": 14,
-      "minUsd": 862046,
-      "maxUsd": 2380000
-    },
-    {
-      "ticker": "AVGO",
-      "name": "Broadcom Inc. - Common Stock",
-      "buys": 26,
-      "sells": 18,
-      "memberCount": 15,
-      "minUsd": 1176044,
-      "maxUsd": 5940000
-    },
-    {
-      "ticker": "UNH",
-      "name": "UnitedHealth Group Incorporated Common Stock",
-      "buys": 18,
+      "buys": 40,
       "sells": 23,
-      "memberCount": 12,
-      "minUsd": 437041,
-      "maxUsd": 1430000
+      "memberCount": 15,
+      "minUsd": 879063,
+      "maxUsd": 2635000
     },
     {
-      "ticker": "ACN",
-      "name": "Accenture plc Class A Ordinary Shares",
-      "buys": 13,
+      "ticker": "PG",
+      "name": "Procter & Gamble Company",
+      "buys": 29,
       "sells": 27,
-      "memberCount": 12,
-      "minUsd": 458040,
-      "maxUsd": 1495000
-    },
-    {
-      "ticker": "IBM",
-      "name": "International Business Machines Corporation Common Stock",
-      "buys": 14,
-      "sells": 26,
-      "memberCount": 12,
-      "minUsd": 187040,
-      "maxUsd": 930000
+      "memberCount": 22,
+      "minUsd": 175056,
+      "maxUsd": 1100000
     },
     {
       "ticker": "GOOG",
       "name": "Alphabet Inc. - Class C Capital Stock",
+      "buys": 36,
+      "sells": 20,
+      "memberCount": 14,
+      "minUsd": 1001056,
+      "maxUsd": 2965000
+    },
+    {
+      "ticker": "HD",
+      "name": "Home Depot, Inc",
       "buys": 26,
-      "sells": 12,
-      "memberCount": 12,
-      "minUsd": 1032038,
-      "maxUsd": 2780000
+      "sells": 29,
+      "memberCount": 17,
+      "minUsd": 216055,
+      "maxUsd": 1190000
+    },
+    {
+      "ticker": "AVGO",
+      "name": "Broadcom Inc. - Common Stock",
+      "buys": 29,
+      "sells": 26,
+      "memberCount": 14,
+      "minUsd": 202055,
+      "maxUsd": 1155000
+    },
+    {
+      "ticker": "UNH",
+      "name": "UnitedHealth Group Incorporated Common Stock",
+      "buys": 23,
+      "sells": 26,
+      "memberCount": 14,
+      "minUsd": 445049,
+      "maxUsd": 1550000
+    },
+    {
+      "ticker": "ACN",
+      "name": "Accenture plc Class A Ordinary Shares",
+      "buys": 17,
+      "sells": 30,
+      "memberCount": 13,
+      "minUsd": 465047,
+      "maxUsd": 1600000
+    },
+    {
+      "ticker": "IBM",
+      "name": "International Business Machines Corporation Common Stock",
+      "buys": 16,
+      "sells": 27,
+      "memberCount": 13,
+      "minUsd": 190043,
+      "maxUsd": 975000
+    },
+    {
+      "ticker": "JPM",
+      "name": "JP Morgan Chase & Co. Common Stock",
+      "buys": 16,
+      "sells": 26,
+      "memberCount": 14,
+      "minUsd": 98042,
+      "maxUsd": 770000
+    },
+    {
+      "ticker": "AMD",
+      "name": "Advanced Micro Devices, Inc",
+      "buys": 32,
+      "sells": 10,
+      "memberCount": 10,
+      "minUsd": 175042,
+      "maxUsd": 925000
     },
     {
       "ticker": "TSM",
       "name": "Taiwan Semiconductor Manufacturing Company Ltd",
-      "buys": 27,
-      "sells": 7,
-      "memberCount": 8,
-      "minUsd": 855034,
-      "maxUsd": 2325000
+      "buys": 29,
+      "sells": 11,
+      "memberCount": 9,
+      "minUsd": 762040,
+      "maxUsd": 2180000
     },
     {
-      "ticker": "ABT",
-      "name": "Abbott Laboratories Common Stock",
-      "buys": 12,
-      "sells": 20,
-      "memberCount": 14,
-      "minUsd": 110033,
-      "maxUsd": 650000
+      "ticker": "MU",
+      "name": "Micron Technology, Inc. - Common Stock",
+      "buys": 17,
+      "sells": 21,
+      "memberCount": 12,
+      "minUsd": 151038,
+      "maxUsd": 840000
     },
     {
       "ticker": "BRK.B",
       "name": "Berkshire Hathaway Inc. New Common Stock",
-      "buys": 12,
+      "buys": 14,
+      "sells": 21,
+      "memberCount": 16,
+      "minUsd": 168035,
+      "maxUsd": 820000
+    },
+    {
+      "ticker": "LLY",
+      "name": "Eli Lilly and Company Common Stock",
+      "buys": 17,
+      "sells": 18,
+      "memberCount": 11,
+      "minUsd": 98035,
+      "maxUsd": 645000
+    },
+    {
+      "ticker": "ABT",
+      "name": "Abbott Laboratories Common Stock",
+      "buys": 13,
+      "sells": 21,
+      "memberCount": 15,
+      "minUsd": 112035,
+      "maxUsd": 680000
+    },
+    {
+      "ticker": "BRO",
+      "name": "Brown & Brown, Inc. Common Stock",
+      "buys": 19,
+      "sells": 15,
+      "memberCount": 8,
+      "minUsd": 133034,
+      "maxUsd": 745000
+    },
+    {
+      "ticker": "PLTR",
+      "name": "Palantir Technologies Inc. - Class A Common Stock",
+      "buys": 22,
+      "sells": 11,
+      "memberCount": 10,
+      "minUsd": 363033,
+      "maxUsd": 1195000
+    },
+    {
+      "ticker": "LRCX",
+      "name": "Lam Research Corporation - Common Stock",
+      "buys": 14,
       "sells": 19,
-      "memberCount": 14,
-      "minUsd": 164031,
-      "maxUsd": 760000
+      "memberCount": 6,
+      "minUsd": 75033,
+      "maxUsd": 600000
+    },
+    {
+      "ticker": "PEP",
+      "name": "Pepsico, Inc",
+      "buys": 14,
+      "sells": 18,
+      "memberCount": 16,
+      "minUsd": 102032,
+      "maxUsd": 655000
+    },
+    {
+      "ticker": "NFLX",
+      "name": "Netflix, Inc. - Common Stock",
+      "buys": 18,
+      "sells": 14,
+      "memberCount": 9,
+      "minUsd": 625032,
+      "maxUsd": 1825000
+    },
+    {
+      "ticker": "PANW",
+      "name": "Palo Alto Networks, Inc",
+      "buys": 18,
+      "sells": 13,
+      "memberCount": 12,
+      "minUsd": 143031,
+      "maxUsd": 670000
     },
     {
       "ticker": "T",
       "name": "AT&T Inc",
-      "buys": 17,
-      "sells": 14,
+      "buys": 18,
+      "sells": 13,
       "memberCount": 10,
       "minUsd": 213031,
       "maxUsd": 845000
@@ -173,236 +263,155 @@
     {
       "ticker": "V",
       "name": "Visa Inc",
-      "buys": 12,
-      "sells": 18,
-      "memberCount": 10,
-      "minUsd": 93030,
-      "maxUsd": 570000
-    },
-    {
-      "ticker": "BRO",
-      "name": "Brown & Brown, Inc. Common Stock",
-      "buys": 16,
-      "sells": 14,
-      "memberCount": 7,
-      "minUsd": 129030,
-      "maxUsd": 685000
-    },
-    {
-      "ticker": "VZ",
-      "name": "Verizon Communications Inc. Common Stock",
-      "buys": 10,
-      "sells": 19,
-      "memberCount": 11,
-      "minUsd": 437029,
-      "maxUsd": 1355000
-    },
-    {
-      "ticker": "LLY",
-      "name": "Eli Lilly and Company Common Stock",
-      "buys": 12,
+      "buys": 13,
       "sells": 17,
-      "memberCount": 10,
-      "minUsd": 92029,
-      "maxUsd": 555000
-    },
-    {
-      "ticker": "JNJ",
-      "name": "Johnson & Johnson Common Stock",
-      "buys": 7,
-      "sells": 22,
-      "memberCount": 8,
-      "minUsd": 71029,
-      "maxUsd": 540000
-    },
-    {
-      "ticker": "PLTR",
-      "name": "Palantir Technologies Inc. - Class A Common Stock",
-      "buys": 18,
-      "sells": 10,
-      "memberCount": 9,
-      "minUsd": 358028,
-      "maxUsd": 1120000
-    },
-    {
-      "ticker": "PEP",
-      "name": "Pepsico, Inc",
-      "buys": 11,
-      "sells": 16,
-      "memberCount": 15,
-      "minUsd": 97027,
-      "maxUsd": 580000
-    },
-    {
-      "ticker": "AMD",
-      "name": "Advanced Micro Devices, Inc",
-      "buys": 19,
-      "sells": 8,
-      "memberCount": 9,
-      "minUsd": 160027,
-      "maxUsd": 700000
-    },
-    {
-      "ticker": "NFLX",
-      "name": "Netflix, Inc. - Common Stock",
-      "buys": 17,
-      "sells": 9,
-      "memberCount": 8,
-      "minUsd": 619026,
-      "maxUsd": 1735000
-    },
-    {
-      "ticker": "BSX",
-      "name": "Boston Scientific Corporation Common Stock",
-      "buys": 10,
-      "sells": 16,
-      "memberCount": 5,
-      "minUsd": 152026,
-      "maxUsd": 630000
-    },
-    {
-      "ticker": "WMT",
-      "name": "Walmart Inc. - Common Stock",
-      "buys": 7,
-      "sells": 18,
-      "memberCount": 13,
-      "minUsd": 186025,
-      "maxUsd": 665000
+      "memberCount": 12,
+      "minUsd": 107030,
+      "maxUsd": 605000
     },
     {
       "ticker": "CSCO",
       "name": "Cisco Systems, Inc. - Common Stock",
       "buys": 11,
-      "sells": 14,
-      "memberCount": 10,
-      "minUsd": 116025,
-      "maxUsd": 565000
-    },
-    {
-      "ticker": "MCD",
-      "name": "McDonald's Corporation Common Stock",
-      "buys": 11,
-      "sells": 13,
+      "sells": 19,
       "memberCount": 11,
-      "minUsd": 179024,
-      "maxUsd": 735000
+      "minUsd": 121030,
+      "maxUsd": 640000
     },
     {
-      "ticker": "CVX",
-      "name": "Chevron Corporation Common Stock",
+      "ticker": "JNJ",
+      "name": "Johnson & Johnson Common Stock",
       "buys": 8,
-      "sells": 15,
-      "memberCount": 12,
-      "minUsd": 108024,
-      "maxUsd": 570000
-    },
-    {
-      "ticker": "GS",
-      "name": "Goldman Sachs Group, Inc",
-      "buys": 10,
-      "sells": 13,
-      "memberCount": 12,
-      "minUsd": 107023,
+      "sells": 22,
+      "memberCount": 9,
+      "minUsd": 72030,
       "maxUsd": 555000
-    },
-    {
-      "ticker": "JPM",
-      "name": "JP Morgan Chase & Co. Common Stock",
-      "buys": 10,
-      "sells": 12,
-      "memberCount": 12,
-      "minUsd": 50022,
-      "maxUsd": 400000
-    },
-    {
-      "ticker": "ETN",
-      "name": "Eaton Corporation, PLC Ordinary Shares",
-      "buys": 8,
-      "sells": 14,
-      "memberCount": 8,
-      "minUsd": 64022,
-      "maxUsd": 435000
     },
     {
       "ticker": "UBER",
       "name": "Uber Technologies, Inc. Common Stock",
-      "buys": 10,
-      "sells": 12,
-      "memberCount": 8,
-      "minUsd": 584022,
-      "maxUsd": 1435000
-    },
-    {
-      "ticker": "LRCX",
-      "name": "Lam Research Corporation - Common Stock",
-      "buys": 8,
-      "sells": 14,
-      "memberCount": 5,
-      "minUsd": 64022,
-      "maxUsd": 435000
-    },
-    {
-      "ticker": "DASH",
-      "name": "DoorDash, Inc. - Common Stock",
-      "buys": 18,
-      "sells": 4,
-      "memberCount": 2,
-      "minUsd": 22022,
-      "maxUsd": 330000
-    },
-    {
-      "ticker": "UPS",
-      "name": "United Parcel Service, Inc. Common Stock",
-      "buys": 9,
-      "sells": 12,
+      "buys": 14,
+      "sells": 16,
       "memberCount": 9,
-      "minUsd": 98021,
-      "maxUsd": 470000
-    },
-    {
-      "ticker": "ORCL",
-      "name": "Oracle Corporation Common Stock",
-      "buys": 8,
-      "sells": 13,
-      "memberCount": 8,
-      "minUsd": 126021,
-      "maxUsd": 540000
-    },
-    {
-      "ticker": "CMCSA",
-      "name": "Comcast Corporation - Class A Common Stock",
-      "buys": 4,
-      "sells": 17,
-      "memberCount": 7,
-      "minUsd": 63021,
-      "maxUsd": 420000
+      "minUsd": 592030,
+      "maxUsd": 1555000
     },
     {
       "ticker": "XOM",
-      "name": "Exxon Mobil Corporation Common Stock",
+      "name": "ExxonMobil Holdings Corporation Common Stock",
       "buys": 7,
-      "sells": 12,
-      "memberCount": 12,
-      "minUsd": 432023,
-      "maxUsd": 1255000
+      "sells": 22,
+      "memberCount": 13,
+      "minUsd": 456033,
+      "maxUsd": 1440000
     },
     {
-      "ticker": "MKL",
-      "name": "Markel Group Inc. Common Stock",
-      "buys": 10,
-      "sells": 9,
-      "memberCount": 3,
-      "minUsd": 237019,
+      "ticker": "WMT",
+      "name": "Walmart Inc. - Common Stock",
+      "buys": 8,
+      "sells": 20,
+      "memberCount": 14,
+      "minUsd": 217028,
       "maxUsd": 780000
+    },
+    {
+      "ticker": "VZ",
+      "name": "Verizon Communications Inc. Common Stock",
+      "buys": 9,
+      "sells": 19,
+      "memberCount": 11,
+      "minUsd": 436028,
+      "maxUsd": 1340000
+    },
+    {
+      "ticker": "BSX",
+      "name": "Boston Scientific Corporation Common Stock",
+      "buys": 11,
+      "sells": 17,
+      "memberCount": 6,
+      "minUsd": 154028,
+      "maxUsd": 660000
     },
     {
       "ticker": "INTC",
       "name": "Intel Corporation - Common Stock",
-      "buys": 10,
-      "sells": 8,
+      "buys": 14,
+      "sells": 13,
       "memberCount": 10,
-      "minUsd": 1948018,
-      "maxUsd": 7170000
+      "minUsd": 1971027,
+      "maxUsd": 7340000
+    },
+    {
+      "ticker": "UPS",
+      "name": "United Parcel Service, Inc. Common Stock",
+      "buys": 14,
+      "sells": 13,
+      "memberCount": 10,
+      "minUsd": 104027,
+      "maxUsd": 560000
+    },
+    {
+      "ticker": "PWR",
+      "name": "Quanta Services, Inc. Common Stock",
+      "buys": 7,
+      "sells": 20,
+      "memberCount": 8,
+      "minUsd": 69027,
+      "maxUsd": 510000
+    },
+    {
+      "ticker": "CVX",
+      "name": "Chevron Corporation Common Stock",
+      "buys": 9,
+      "sells": 17,
+      "memberCount": 12,
+      "minUsd": 139027,
+      "maxUsd": 685000
+    },
+    {
+      "ticker": "ETN",
+      "name": "Eaton Corporation, PLC Ordinary Shares",
+      "buys": 9,
+      "sells": 17,
+      "memberCount": 10,
+      "minUsd": 68026,
+      "maxUsd": 495000
+    },
+    {
+      "ticker": "DIS",
+      "name": "Walt Disney Company",
+      "buys": 4,
+      "sells": 15,
+      "memberCount": 13,
+      "minUsd": 1032019,
+      "maxUsd": 5305000
+    },
+    {
+      "ticker": "COST",
+      "name": "Costco Wholesale Corporation - Common Stock",
+      "buys": 6,
+      "sells": 13,
+      "memberCount": 11,
+      "minUsd": 367019,
+      "maxUsd": 1005000
+    },
+    {
+      "ticker": "PYPL",
+      "name": "PayPal Holdings, Inc. - Common Stock",
+      "buys": 7,
+      "sells": 9,
+      "memberCount": 8,
+      "minUsd": 265016,
+      "maxUsd": 725000
+    },
+    {
+      "ticker": "TXN",
+      "name": "Texas Instruments Incorporated - Common Stock",
+      "buys": 4,
+      "sells": 12,
+      "memberCount": 6,
+      "minUsd": 571016,
+      "maxUsd": 1365000
     },
     {
       "ticker": "HY",
@@ -414,76 +423,58 @@
       "maxUsd": 1500000
     },
     {
-      "ticker": "COST",
-      "name": "Costco Wholesale Corporation - Common Stock",
-      "buys": 6,
-      "sells": 8,
-      "memberCount": 9,
-      "minUsd": 362014,
-      "maxUsd": 930000
-    },
-    {
-      "ticker": "TXN",
-      "name": "Texas Instruments Incorporated - Common Stock",
-      "buys": 4,
-      "sells": 10,
-      "memberCount": 6,
-      "minUsd": 541014,
-      "maxUsd": 1265000
-    },
-    {
-      "ticker": "DIS",
-      "name": "Walt Disney Company",
-      "buys": 2,
-      "sells": 11,
-      "memberCount": 12,
-      "minUsd": 1026013,
-      "maxUsd": 5215000
-    },
-    {
-      "ticker": "PYPL",
-      "name": "PayPal Holdings, Inc. - Common Stock",
-      "buys": 4,
-      "sells": 8,
-      "memberCount": 7,
-      "minUsd": 261012,
-      "maxUsd": 665000
+      "ticker": "MLM",
+      "name": "Martin Marietta Materials, Inc. Common Stock",
+      "buys": 8,
+      "sells": 7,
+      "memberCount": 4,
+      "minUsd": 292015,
+      "maxUsd": 780000
     },
     {
       "ticker": "QCOM",
       "name": "QUALCOMM Incorporated - Common Stock",
-      "buys": 3,
-      "sells": 8,
-      "memberCount": 7,
-      "minUsd": 1051011,
-      "maxUsd": 2240000
-    },
-    {
-      "ticker": "MLM",
-      "name": "Martin Marietta Materials, Inc. Common Stock",
-      "buys": 7,
-      "sells": 4,
-      "memberCount": 3,
-      "minUsd": 288011,
-      "maxUsd": 720000
+      "buys": 4,
+      "sells": 9,
+      "memberCount": 8,
+      "minUsd": 1053013,
+      "maxUsd": 2270000
     },
     {
       "ticker": "BE",
       "name": "Bloom Energy Corporation Class A Common Stock",
-      "buys": 9,
+      "buys": 10,
       "sells": 2,
-      "memberCount": 2,
-      "minUsd": 3007011,
-      "maxUsd": 12105000
+      "memberCount": 3,
+      "minUsd": 3008012,
+      "maxUsd": 12120000
     },
     {
-      "ticker": "BABA",
-      "name": "",
-      "buys": 6,
-      "sells": 4,
+      "ticker": "OKE",
+      "name": "ONEOK, Inc. Common Stock",
+      "buys": 4,
+      "sells": 6,
+      "memberCount": 5,
+      "minUsd": 687012,
+      "maxUsd": 1555000
+    },
+    {
+      "ticker": "MRSH",
+      "name": "Marsh Common Stock",
+      "buys": 2,
+      "sells": 8,
       "memberCount": 3,
-      "minUsd": 200010,
-      "maxUsd": 575000
+      "minUsd": 207010,
+      "maxUsd": 555000
+    },
+    {
+      "ticker": "ROK",
+      "name": "Rockwell Automation, Inc. Common Stock",
+      "buys": 0,
+      "sells": 10,
+      "memberCount": 1,
+      "minUsd": 560010,
+      "maxUsd": 1400000
     },
     {
       "ticker": "IBIT",
@@ -513,15 +504,6 @@
       "maxUsd": 600000
     },
     {
-      "ticker": "MRSH",
-      "name": "Marsh Common Stock",
-      "buys": 2,
-      "sells": 6,
-      "memberCount": 2,
-      "minUsd": 205008,
-      "maxUsd": 525000
-    },
-    {
       "ticker": "LGIH",
       "name": "LGI Homes, Inc. - Common Stock",
       "buys": 6,
@@ -531,15 +513,6 @@
       "maxUsd": 700000
     },
     {
-      "ticker": "OKE",
-      "name": "ONEOK, Inc. Common Stock",
-      "buys": 3,
-      "sells": 4,
-      "memberCount": 4,
-      "minUsd": 670009,
-      "maxUsd": 1475000
-    },
-    {
       "ticker": "DVN",
       "name": "Devon Energy Corporation Common Stock",
       "buys": 1,
@@ -547,15 +520,6 @@
       "memberCount": 2,
       "minUsd": 326009,
       "maxUsd": 865000
-    },
-    {
-      "ticker": "ROK",
-      "name": "Rockwell Automation, Inc. Common Stock",
-      "buys": 0,
-      "sells": 7,
-      "memberCount": 1,
-      "minUsd": 260007,
-      "maxUsd": 650000
     },
     {
       "ticker": "FLL",
@@ -598,10 +562,10 @@
     {
       "name": "Gilbert Cisneros",
       "stateDistrict": "CA31",
-      "buys": 884,
-      "sells": 568,
-      "minUsd": 4082460,
-      "maxUsd": 27815000,
+      "buys": 882,
+      "sells": 567,
+      "minUsd": 4079457,
+      "maxUsd": 27770000,
       "topTickers": [
         "DASH",
         "APP",
@@ -611,12 +575,27 @@
       ]
     },
     {
+      "name": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "buys": 625,
+      "sells": 650,
+      "minUsd": 1277276,
+      "maxUsd": 19140000,
+      "topTickers": [
+        "AMZN",
+        "NVDA",
+        "GOOG",
+        "JPM",
+        "MU"
+      ]
+    },
+    {
       "name": "Lisa McClain",
       "stateDistrict": "MI09",
-      "buys": 403,
-      "sells": 572,
-      "minUsd": 1248975,
-      "maxUsd": 15270000,
+      "buys": 358,
+      "sells": 533,
+      "minUsd": 1164891,
+      "maxUsd": 14010000,
       "topTickers": [
         "SAP",
         "HDB",
@@ -629,9 +608,9 @@
       "name": "April McClain Delaney",
       "stateDistrict": "MD06",
       "buys": 170,
-      "sells": 214,
-      "minUsd": 3830385,
-      "maxUsd": 13700000,
+      "sells": 213,
+      "minUsd": 3829384,
+      "maxUsd": 13685000,
       "topTickers": [
         "CHRW",
         "TSCO",
@@ -671,17 +650,32 @@
       ]
     },
     {
+      "name": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "buys": 2,
+      "sells": 224,
+      "minUsd": 6123236,
+      "maxUsd": 16345000,
+      "topTickers": [
+        "HD",
+        "ROK",
+        "DVN",
+        "BSX",
+        "MRSH"
+      ]
+    },
+    {
       "name": "Cleo Fields",
       "stateDistrict": "LA06",
-      "buys": 206,
+      "buys": 193,
       "sells": 10,
-      "minUsd": 10840216,
-      "maxUsd": 29275000,
+      "minUsd": 10073203,
+      "maxUsd": 27445000,
       "topTickers": [
         "NVDA",
         "GOOG",
-        "AAPL",
         "MSFT",
+        "AAPL",
         "META"
       ]
     },
@@ -701,36 +695,6 @@
       ]
     },
     {
-      "name": "Kevin Hern",
-      "stateDistrict": "OK01",
-      "buys": 2,
-      "sells": 180,
-      "minUsd": 5376192,
-      "maxUsd": 13965000,
-      "topTickers": [
-        "HD",
-        "DVN",
-        "BSX",
-        "ROK",
-        "MRSH"
-      ]
-    },
-    {
-      "name": "Josh Gottheimer",
-      "stateDistrict": "NJ05",
-      "buys": 67,
-      "sells": 113,
-      "minUsd": 5631180,
-      "maxUsd": 13565000,
-      "topTickers": [
-        "MSFT",
-        "V",
-        "IBM",
-        "NOW",
-        "NSRGY"
-      ]
-    },
-    {
       "name": "Harriet Hageman",
       "stateDistrict": "WY00",
       "buys": 78,
@@ -743,6 +707,36 @@
         "PLD",
         "WMT",
         "BAC"
+      ]
+    },
+    {
+      "name": "Josh Gottheimer",
+      "stateDistrict": "NJ05",
+      "buys": 63,
+      "sells": 108,
+      "minUsd": 5622171,
+      "maxUsd": 13430000,
+      "topTickers": [
+        "MSFT",
+        "V",
+        "IBM",
+        "NOW",
+        "NSRGY"
+      ]
+    },
+    {
+      "name": "Jared Moskowitz",
+      "stateDistrict": "FL23",
+      "buys": 93,
+      "sells": 55,
+      "minUsd": 415148,
+      "maxUsd": 2875000,
+      "topTickers": [
+        "AMAT",
+        "AXP",
+        "AVGO",
+        "COR",
+        "MNST"
       ]
     },
     {
@@ -761,21 +755,6 @@
       ]
     },
     {
-      "name": "Jared Moskowitz",
-      "stateDistrict": "FL23",
-      "buys": 67,
-      "sells": 44,
-      "minUsd": 265111,
-      "maxUsd": 2050000,
-      "topTickers": [
-        "COR",
-        "AXP",
-        "ASML",
-        "AVGO",
-        "MNST"
-      ]
-    },
-    {
       "name": "Julia Letlow",
       "stateDistrict": "LA05",
       "buys": 48,
@@ -788,6 +767,21 @@
         "T",
         "BA",
         "AVGO"
+      ]
+    },
+    {
+      "name": "Thomas H. Kean Jr",
+      "stateDistrict": "NJ07",
+      "buys": 34,
+      "sells": 65,
+      "minUsd": 382102,
+      "maxUsd": 2230000,
+      "topTickers": [
+        "SYK",
+        "JNJ",
+        "MSFT",
+        "GOOGL",
+        "ESAB"
       ]
     },
     {
@@ -806,33 +800,33 @@
       ]
     },
     {
-      "name": "Thomas H. Kean Jr",
-      "stateDistrict": "NJ07",
-      "buys": 31,
-      "sells": 62,
-      "minUsd": 376096,
-      "maxUsd": 2140000,
-      "topTickers": [
-        "SYK",
-        "JNJ",
-        "MSFT",
-        "GOOGL",
-        "MKL"
-      ]
-    },
-    {
       "name": "Byron Donalds",
       "stateDistrict": "FL19",
-      "buys": 40,
+      "buys": 42,
       "sells": 50,
-      "minUsd": 90090,
-      "maxUsd": 1350000,
+      "minUsd": 92092,
+      "maxUsd": 1380000,
       "topTickers": [
         "TTD",
         "BRO",
         "HWM",
         "NFLX",
         "CMG"
+      ]
+    },
+    {
+      "name": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "buys": 54,
+      "sells": 37,
+      "minUsd": 91091,
+      "maxUsd": 1365000,
+      "topTickers": [
+        "PANW",
+        "AMD",
+        "AMAT",
+        "GOOGL",
+        "AVGO"
       ]
     },
     {
@@ -863,21 +857,6 @@
         "THC",
         "C",
         "VSAT"
-      ]
-    },
-    {
-      "name": "Dan Newhouse",
-      "stateDistrict": "WA04",
-      "buys": 36,
-      "sells": 29,
-      "minUsd": 65065,
-      "maxUsd": 975000,
-      "topTickers": [
-        "GOOGL",
-        "BRO",
-        "MGA",
-        "PANW",
-        "AMD"
       ]
     },
     {
@@ -958,10 +937,10 @@
     {
       "name": "Richard W. Allen",
       "stateDistrict": "GA12",
-      "buys": 13,
+      "buys": 12,
       "sells": 20,
-      "minUsd": 355033,
-      "maxUsd": 1225000,
+      "minUsd": 354032,
+      "maxUsd": 1210000,
       "topTickers": [
         "INTU",
         "TSM",
@@ -1001,21 +980,6 @@
       ]
     },
     {
-      "name": "Nancy Pelosi",
-      "stateDistrict": "CA11",
-      "buys": 17,
-      "sells": 9,
-      "minUsd": 22700026,
-      "maxUsd": 99600000,
-      "topTickers": [
-        "AAPL",
-        "BE",
-        "GOOGL",
-        "AMZN",
-        "NVDA"
-      ]
-    },
-    {
       "name": "Lloyd Doggett",
       "stateDistrict": "TX37",
       "buys": 25,
@@ -1028,6 +992,21 @@
         "IBM",
         "JNJ",
         "PPG"
+      ]
+    },
+    {
+      "name": "Nancy Pelosi",
+      "stateDistrict": "CA11",
+      "buys": 16,
+      "sells": 9,
+      "minUsd": 21700025,
+      "maxUsd": 94600000,
+      "topTickers": [
+        "AAPL",
+        "BE",
+        "GOOGL",
+        "AMZN",
+        "NVDA"
       ]
     },
     {
@@ -1046,21 +1025,6 @@
       ]
     },
     {
-      "name": "James French Hill",
-      "stateDistrict": "AR02",
-      "buys": 4,
-      "sells": 15,
-      "minUsd": 596019,
-      "maxUsd": 1540000,
-      "topTickers": [
-        "MKL",
-        "KD",
-        "PFE",
-        "SFL",
-        "SOLV"
-      ]
-    },
-    {
       "name": "Adam Smith",
       "stateDistrict": "WA09",
       "buys": 0,
@@ -1073,6 +1037,21 @@
         "GOOG",
         "AAPL",
         "BRK.B"
+      ]
+    },
+    {
+      "name": "Dwight Evans",
+      "stateDistrict": "PA03",
+      "buys": 1,
+      "sells": 15,
+      "minUsd": 44016,
+      "maxUsd": 310000,
+      "topTickers": [
+        "CVS",
+        "INTC",
+        "NVDA",
+        "MU",
+        "AMT"
       ]
     },
     {
@@ -1094,30 +1073,14 @@
       "name": "Virginia Foxx",
       "stateDistrict": "NC05",
       "buys": 9,
-      "sells": 7,
-      "minUsd": 107016,
-      "maxUsd": 430000,
+      "sells": 5,
+      "minUsd": 91014,
+      "maxUsd": 365000,
       "topTickers": [
         "ARLP",
         "HTGC",
         "EFC",
-        "PSA",
-        "BMY"
-      ]
-    },
-    {
-      "name": "Dwight Evans",
-      "stateDistrict": "PA03",
-      "buys": 1,
-      "sells": 14,
-      "minUsd": 43015,
-      "maxUsd": 295000,
-      "topTickers": [
-        "CVS",
-        "INTC",
-        "MU",
-        "AMT",
-        "PWR"
+        "PSA"
       ]
     },
     {
@@ -1197,6 +1160,678 @@
     }
   ],
   "recent": [
+    {
+      "date": "2026-12-17",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "BOKF",
+      "name": "BOK Financial Corporation - Common Stock",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": null
+    },
+    {
+      "date": "2026-12-17",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "CVX",
+      "name": "Chevron Corporation Common Stock",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": null
+    },
+    {
+      "date": "2026-12-17",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "KO",
+      "name": "Coca-Cola Company",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-17",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "COST",
+      "name": "Costco Wholesale Corporation - Common Stock",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-17",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "CSX",
+      "name": "CSX Corporation",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": null
+    },
+    {
+      "date": "2026-12-17",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "CMI",
+      "name": "Cummins Inc. Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-17",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "OGE",
+      "name": "OGE Energy Corp Common Stock",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": null
+    },
+    {
+      "date": "2026-12-17",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "ORLY",
+      "name": "O'Reilly Automotive, Inc. - Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-17",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "V",
+      "name": "Visa Inc",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": null
+    },
+    {
+      "date": "2026-12-17",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "WMT",
+      "name": "Walmart Inc. - Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": null
+    },
+    {
+      "date": "2026-12-17",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "WELL",
+      "name": "Welltower Inc. Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": null
+    },
+    {
+      "date": "2026-12-17",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "WMB",
+      "name": "Williams Companies, Inc",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-15",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "ASML",
+      "name": "ASML Holding N.V. - New York Registry Shares",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-15",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "CVX",
+      "name": "Chevron Corporation Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-15",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "ETN",
+      "name": "Eaton Corporation, PLC Ordinary Shares",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": null
+    },
+    {
+      "date": "2026-12-15",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "XOM",
+      "name": "ExxonMobil Holdings Corporation Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-15",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "JPM",
+      "name": "JP Morgan Chase & Co. Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-15",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "LOW",
+      "name": "Lowe's Companies, Inc. Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-15",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "OKE",
+      "name": "ONEOK, Inc. Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-15",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "PSX",
+      "name": "Phillips 66 Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-15",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "ROK",
+      "name": "Rockwell Automation, Inc. Common Stock",
+      "action": "sell",
+      "amount": "$100,001 - $250,000",
+      "minUsd": 100001,
+      "maxUsd": 250000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-15",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "STX",
+      "name": "Seagate Technology Holdings PLC - Ordinary Shares",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": null
+    },
+    {
+      "date": "2026-12-14",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "CMI",
+      "name": "Cummins Inc. Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-14",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "JPM",
+      "name": "JP Morgan Chase & Co. Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-14",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "LOW",
+      "name": "Lowe's Companies, Inc. Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-14",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "PWR",
+      "name": "Quanta Services, Inc. Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-14",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "ROK",
+      "name": "Rockwell Automation, Inc. Common Stock",
+      "action": "sell",
+      "amount": "$100,001 - $250,000",
+      "minUsd": 100001,
+      "maxUsd": 250000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dwight Evans",
+      "stateDistrict": "PA03",
+      "ticker": "NVDA",
+      "name": "NVIDIA Corporation - Common Stock",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": null
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "INTC",
+      "name": "Intel Corporation - Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "TXN",
+      "name": "Texas Instruments Incorporated - Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "ACN",
+      "name": "Accenture plc Class A Ordinary Shares",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "AEIS",
+      "name": "Advanced Energy Industries, Inc. - Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "AMD",
+      "name": "Advanced Micro Devices, Inc",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "ALB",
+      "name": "Albemarle Corporation Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "AEE",
+      "name": "Ameren Corporation Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "AXP",
+      "name": "American Express Company Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "AAPL",
+      "name": "Apple Inc. - Common Stock",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "AMAT",
+      "name": "Applied Materials, Inc. - Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "ADSK",
+      "name": "Autodesk, Inc. - Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "BKR",
+      "name": "Baker Hughes Company - Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "BKNG",
+      "name": "Booking Holdings Inc. - Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "AVGO",
+      "name": "Broadcom Inc. - Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "CAT",
+      "name": "Caterpillar, Inc. Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "CEG",
+      "name": "Constellation Energy Corporation - Common Stock When-Issued",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "DHR",
+      "name": "Danaher Corporation Common Stock",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "DECK",
+      "name": "Deckers Outdoor Corporation",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "DELL",
+      "name": "Dell Technologies Inc. Class C Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "ETN",
+      "name": "Eaton Corporation, PLC Ordinary Shares",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "EVRG",
+      "name": "Evergy, Inc",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "GEV",
+      "name": "GE Vernova Inc. Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "MPC",
+      "name": "Marathon Petroleum Corporation Common Stock",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "NKE",
+      "name": "Nike, Inc. Common Stock",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "NVDA",
+      "name": "NVIDIA Corporation - Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "PANW",
+      "name": "Palo Alto Networks, Inc",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "VRT",
+      "name": "Vertiv Holdings, LLC Class A Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-12-11",
+      "member": "Dan Newhouse",
+      "stateDistrict": "WA04",
+      "ticker": "VMRK",
+      "name": "Vivmark Residential Common Shares of Beneficial Interest",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
     {
       "date": "2026-12-09",
       "member": "David J. Taylor",
@@ -1355,6 +1990,102 @@
     },
     {
       "date": "2026-11-30",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "BOKF",
+      "name": "BOK Financial Corporation - Common Stock",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": null
+    },
+    {
+      "date": "2026-11-30",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "CVX",
+      "name": "Chevron Corporation Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": null
+    },
+    {
+      "date": "2026-11-30",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "CSX",
+      "name": "CSX Corporation",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": null
+    },
+    {
+      "date": "2026-11-30",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "ETN",
+      "name": "Eaton Corporation, PLC Ordinary Shares",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": null
+    },
+    {
+      "date": "2026-11-30",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "OGE",
+      "name": "OGE Energy Corp Common Stock",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": null
+    },
+    {
+      "date": "2026-11-30",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "STX",
+      "name": "Seagate Technology Holdings PLC - Ordinary Shares",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": null
+    },
+    {
+      "date": "2026-11-30",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "WMT",
+      "name": "Walmart Inc. - Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": null
+    },
+    {
+      "date": "2026-11-30",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "WELL",
+      "name": "Welltower Inc. Common Stock",
+      "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": null
+    },
+    {
+      "date": "2026-11-30",
       "member": "Jonathan Jackson",
       "stateDistrict": "IL01",
       "ticker": "C",
@@ -1388,6 +2119,42 @@
       "minUsd": 1001,
       "maxUsd": 15000,
       "owner": "SP"
+    },
+    {
+      "date": "2026-11-30",
+      "member": "Thomas H. Kean Jr",
+      "stateDistrict": "NJ07",
+      "ticker": "SYK",
+      "name": "Stryker Corporation Common Stock",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": null
+    },
+    {
+      "date": "2026-11-30",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "ANT",
+      "name": "Anthropic, PBC - Class A Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": null
+    },
+    {
+      "date": "2026-11-30",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "NVDA",
+      "name": "NVIDIA Corporation - Common Stock",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": null
     },
     {
       "date": "2026-11-30",
@@ -1450,827 +2217,35 @@
       "owner": null
     },
     {
-      "date": "2026-11-24",
-      "member": "Harriet Hageman",
-      "stateDistrict": "WY00",
-      "ticker": "CSCO",
-      "name": "Cisco Systems, Inc. - Common Stock",
+      "date": "2026-11-27",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "CDNS",
+      "name": "Cadence Design Systems, Inc. - Common Stock",
       "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": "SP"
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
     },
     {
-      "date": "2026-11-24",
-      "member": "Harriet Hageman",
-      "stateDistrict": "WY00",
-      "ticker": "LYB",
-      "name": "LyondellBasell Industries NV Ordinary Shares Class A",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": "SP"
-    },
-    {
-      "date": "2026-11-24",
-      "member": "Harriet Hageman",
-      "stateDistrict": "WY00",
-      "ticker": "TGT",
-      "name": "Target Corporation Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": "SP"
-    },
-    {
-      "date": "2026-11-24",
-      "member": "Harriet Hageman",
-      "stateDistrict": "WY00",
-      "ticker": "UNP",
-      "name": "Union Pacific Corporation Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": "SP"
-    },
-    {
-      "date": "2026-11-24",
-      "member": "David J. Taylor",
-      "stateDistrict": "OH02",
+      "date": "2026-11-27",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
       "ticker": "HD",
       "name": "Home Depot, Inc",
       "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-24",
-      "member": "David J. Taylor",
-      "stateDistrict": "OH02",
-      "ticker": "LRCX",
-      "name": "Lam Research Corporation - Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-24",
-      "member": "David J. Taylor",
-      "stateDistrict": "OH02",
-      "ticker": "PG",
-      "name": "Procter & Gamble Company",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-23",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "NVS",
-      "name": "Novartis AG Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-23",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "PBT",
-      "name": "PBT Land and Minerals, Inc. Class A Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-23",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "TDY",
-      "name": "Teledyne Technologies Incorporated Common Stock",
-      "action": "sell",
       "amount": "$15,001 - $50,000",
       "minUsd": 15001,
       "maxUsd": 50000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-23",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "UTZ",
-      "name": "Utz Brands Inc Class A Common Stock",
-      "action": "sell",
-      "amount": "$15,001 - $50,000",
-      "minUsd": 15001,
-      "maxUsd": 50000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-23",
-      "member": "Debbie Dingell",
-      "stateDistrict": "MI06",
-      "ticker": "KO",
-      "name": "Coca-Cola Company",
-      "action": "sell",
-      "amount": "$15,001 - $50,000",
-      "minUsd": 15001,
-      "maxUsd": 50000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-23",
-      "member": "Josh Gottheimer",
-      "stateDistrict": "NJ05",
-      "ticker": "UTZ",
-      "name": "Utz Brands Inc Class A Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
       "owner": "JT"
     },
     {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "ACN",
-      "name": "Accenture plc Class A Ordinary Shares",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "AMD",
-      "name": "Advanced Micro Devices, Inc",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "ARE",
-      "name": "Alexandria Real Estate Equities, Inc. Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "APP",
-      "name": "Applovin Corporation - Class A Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "ANET",
-      "name": "Arista Networks, Inc. Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "BE",
-      "name": "Bloom Energy Corporation Class A Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "CF",
-      "name": "CF Industries Holdings, Inc. Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "CSCO",
-      "name": "Cisco Systems, Inc. - Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "COHR",
-      "name": "Coherent Corp",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "COIN",
-      "name": "Coinbase Global, Inc. - Class A Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "CMCSA",
-      "name": "Comcast Corporation - Class A Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "CRWD",
-      "name": "CrowdStrike Holdings, Inc. - Class A Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "DELL",
-      "name": "Dell Technologies Inc. Class C Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "FDS",
-      "name": "FactSet Research Systems Inc. Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "FIS",
-      "name": "Fidelity National Information Services, Inc. Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "FOXA",
-      "name": "Fox Corporation - Class A Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "GIS",
-      "name": "General Mills, Inc. Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "PODD",
-      "name": "Insulet Corporation - Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "IBM",
-      "name": "International Business Machines Corporation Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "IP",
-      "name": "International Paper Company Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "KLAC",
-      "name": "KLA Corporation - Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "LITE",
-      "name": "Lumentum Holdings Inc. - Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "MRVL",
-      "name": "Marvell Technology, Inc. - Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "MRNA",
-      "name": "Moderna, Inc. - Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "MOS",
-      "name": "Mosaic Company",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "NWS",
-      "name": "News Corporation - Class B Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "NVDA",
-      "name": "NVIDIA Corporation - Common Stock",
-      "action": "sell",
-      "amount": "$15,001 - $50,000",
-      "minUsd": 15001,
-      "maxUsd": 50000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "NVDA",
-      "name": "NVIDIA Corporation - Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "OKTA",
-      "name": "Okta, Inc. - Class A Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "PWR",
-      "name": "Quanta Services, Inc. Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "HOOD",
-      "name": "Robinhood Markets, Inc. - Class A Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "SKYD",
-      "name": "Skydance Corporation Class B Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "TTWO",
-      "name": "Take-Two Interactive Software, Inc. - Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "TSLA",
-      "name": "Tesla, Inc. - Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "VZ",
-      "name": "Verizon Communications Inc. Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "WFC",
-      "name": "Wells Fargo & Company Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "WDC",
-      "name": "Western Digital Corporation - Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "WDAY",
-      "name": "Workday, Inc. - Class A Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-20",
-      "member": "John J Mr McGuire III",
-      "stateDistrict": "VA05",
-      "ticker": "AMZN",
-      "name": "Amazon.com, Inc. - Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": "SP"
-    },
-    {
-      "date": "2026-11-20",
-      "member": "John J Mr McGuire III",
-      "stateDistrict": "VA05",
-      "ticker": "MSFT",
-      "name": "Microsoft Corporation - Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": "SP"
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Grace Meng",
-      "stateDistrict": "NY06",
-      "ticker": "GOOGL",
-      "name": "Alphabet Inc. - Class A Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": "DC"
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Grace Meng",
-      "stateDistrict": "NY06",
-      "ticker": "GOOGL",
-      "name": "Alphabet Inc. - Class A Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": "JT"
-    },
-    {
-      "date": "2026-11-20",
-      "member": "Mark Messmer",
-      "stateDistrict": "IN08",
-      "ticker": "SVBT",
-      "name": "SVB&T CORP",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-19",
-      "member": "Jonathan Jackson",
-      "stateDistrict": "IL01",
-      "ticker": "PANW",
-      "name": "Palo Alto Networks, Inc",
-      "action": "buy",
-      "amount": "$15,001 - $50,000",
-      "minUsd": 15001,
-      "maxUsd": 50000,
-      "owner": "SP"
-    },
-    {
-      "date": "2026-11-19",
-      "member": "Jennifer McClellan",
-      "stateDistrict": "VA04",
-      "ticker": "VZ",
-      "name": "Verizon Communications Inc. Common Stock",
-      "action": "sell",
-      "amount": "$50,001 - $100,000",
-      "minUsd": 50001,
-      "maxUsd": 100000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-17",
-      "member": "Jake Auchincloss",
-      "stateDistrict": "MA04",
-      "ticker": "STT",
-      "name": "State Street Corporation Common Stock",
-      "action": "sell",
-      "amount": "$50,001 - $100,000",
-      "minUsd": 50001,
-      "maxUsd": 100000,
-      "owner": "SP"
-    },
-    {
-      "date": "2026-11-17",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "KMX",
-      "name": "CarMax Inc",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-17",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "DB",
-      "name": "Deutsche Bank AG Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-17",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "RVTY",
-      "name": "Revvity, Inc. Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-17",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "COO",
-      "name": "The Cooper Companies, Inc",
-      "action": "buy",
-      "amount": "$15,001 - $50,000",
-      "minUsd": 15001,
-      "maxUsd": 50000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-17",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "VLTO",
-      "name": "Veralto Corp Common Stock",
-      "action": "sell",
-      "amount": "$15,001 - $50,000",
-      "minUsd": 15001,
-      "maxUsd": 50000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-17",
-      "member": "Harriet Hageman",
-      "stateDistrict": "WY00",
-      "ticker": "LLY",
-      "name": "Eli Lilly and Company Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": "SP"
-    },
-    {
-      "date": "2026-11-17",
-      "member": "Harriet Hageman",
-      "stateDistrict": "WY00",
-      "ticker": "MRVL",
-      "name": "Marvell Technology, Inc. - Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": "SP"
-    },
-    {
-      "date": "2026-11-17",
+      "date": "2026-11-27",
       "member": "Kevin Hern",
       "stateDistrict": "OK01",
-      "ticker": "ROK",
-      "name": "Rockwell Automation, Inc. Common Stock",
-      "action": "sell",
-      "amount": "$50,001 - $100,000",
-      "minUsd": 50001,
-      "maxUsd": 100000,
-      "owner": "JT"
-    },
-    {
-      "date": "2026-11-17",
-      "member": "Kevin Hern",
-      "stateDistrict": "OK01",
-      "ticker": "ROK",
-      "name": "Rockwell Automation, Inc. Common Stock",
-      "action": "sell",
-      "amount": "$50,001 - $100,000",
-      "minUsd": 50001,
-      "maxUsd": 100000,
-      "owner": "JT"
-    },
-    {
-      "date": "2026-11-17",
-      "member": "Jonathan Jackson",
-      "stateDistrict": "IL01",
-      "ticker": "DDOG",
-      "name": "Datadog, Inc. - Class A Common Stock",
+      "ticker": "INTC",
+      "name": "Intel Corporation - Common Stock",
       "action": "sell",
       "amount": "$15,001 - $50,000",
       "minUsd": 15001,
@@ -2278,103 +2253,7 @@
       "owner": "JT"
     },
     {
-      "date": "2026-11-17",
-      "member": "Jonathan Jackson",
-      "stateDistrict": "IL01",
-      "ticker": "GH",
-      "name": "Guardant Health, Inc. - Common Stock",
-      "action": "sell",
-      "amount": "$15,001 - $50,000",
-      "minUsd": 15001,
-      "maxUsd": 50000,
-      "owner": "JT"
-    },
-    {
-      "date": "2026-11-17",
-      "member": "Jonathan Jackson",
-      "stateDistrict": "IL01",
-      "ticker": "PANW",
-      "name": "Palo Alto Networks, Inc",
-      "action": "buy",
-      "amount": "$50,001 - $100,000",
-      "minUsd": 50001,
-      "maxUsd": 100000,
-      "owner": "JT"
-    },
-    {
-      "date": "2026-11-17",
-      "member": "William R. Timmons IV",
-      "stateDistrict": "SC04",
-      "ticker": "SPCX",
-      "name": "Space Exploration Technologies Corp. - Class A Common Stock",
-      "action": "sell",
-      "amount": "$50,001 - $100,000",
-      "minUsd": 50001,
-      "maxUsd": 100000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-16",
-      "member": "Ed Case",
-      "stateDistrict": "HI01",
-      "ticker": "AAPL",
-      "name": "Apple Inc. - Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": "SP"
-    },
-    {
-      "date": "2026-11-16",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "HZN",
-      "name": "Bright Horizon Energy Corporation Common Stock",
-      "action": "exchange",
-      "amount": "$15,001 - $50,000",
-      "minUsd": 15001,
-      "maxUsd": 50000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-16",
-      "member": "Lloyd Doggett",
-      "stateDistrict": "TX37",
-      "ticker": "PG",
-      "name": "Procter & Gamble Company",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-16",
-      "member": "Daniel Goldman",
-      "stateDistrict": "NY10",
-      "ticker": "TBLA",
-      "name": "Taboola.com Ltd. - Ordinary Shares",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-16",
-      "member": "Kevin Hern",
-      "stateDistrict": "OK01",
-      "ticker": "CMI",
-      "name": "Cummins Inc. Common Stock",
-      "action": "sell",
-      "amount": "$15,001 - $50,000",
-      "minUsd": 15001,
-      "maxUsd": 50000,
-      "owner": "JT"
-    },
-    {
-      "date": "2026-11-16",
+      "date": "2026-11-27",
       "member": "Kevin Hern",
       "stateDistrict": "OK01",
       "ticker": "ROK",
@@ -2386,143 +2265,155 @@
       "owner": "JT"
     },
     {
-      "date": "2026-11-16",
-      "member": "Grace Meng",
-      "stateDistrict": "NY06",
-      "ticker": "LHX",
-      "name": "L3Harris Technologies, Inc. Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": "SP"
-    },
-    {
-      "date": "2026-11-13",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "CHGCF",
-      "name": "Chugai Pharmaceutical Co Ltd Ordinary Shares",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-13",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "MRAAF",
-      "name": "Murata Manufacturing Ordinary Shares",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-13",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "NVDA",
-      "name": "NVIDIA Corporation - Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-13",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "WUXIF",
-      "name": "WUXI APPTEC CO REG SHS H",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-12",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "ADBE",
-      "name": "Adobe Inc. - Common Stock",
+      "date": "2026-11-27",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "TXN",
+      "name": "Texas Instruments Incorporated - Common Stock",
       "action": "sell",
       "amount": "$15,001 - $50,000",
       "minUsd": 15001,
       "maxUsd": 50000,
-      "owner": null
+      "owner": "JT"
     },
     {
-      "date": "2026-11-12",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "AEIS",
-      "name": "Advanced Energy Industries, Inc. - Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-12",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "ANET",
-      "name": "Arista Networks, Inc. Common Stock",
-      "action": "sell",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-12",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "CECO",
-      "name": "CECO Environmental Corp. - Common Stock",
+      "date": "2026-11-27",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "TJX",
+      "name": "TJX Companies, Inc",
       "action": "sell",
       "amount": "$15,001 - $50,000",
       "minUsd": 15001,
       "maxUsd": 50000,
-      "owner": null
+      "owner": "JT"
     },
     {
-      "date": "2026-11-12",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "ENPH",
-      "name": "Enphase Energy, Inc. - Common Stock",
+      "date": "2026-11-27",
+      "member": "Kevin Hern",
+      "stateDistrict": "OK01",
+      "ticker": "TJX",
+      "name": "TJX Companies, Inc",
       "action": "sell",
+      "amount": "$15,001 - $50,000",
+      "minUsd": 15001,
+      "maxUsd": 50000,
+      "owner": "JT"
+    },
+    {
+      "date": "2026-11-27",
+      "member": "Jared Moskowitz",
+      "stateDistrict": "FL23",
+      "ticker": "ANT",
+      "name": "Anthropic, PBC - Class A Common Stock",
+      "action": "buy",
       "amount": "$1,001 - $15,000",
       "minUsd": 1001,
       "maxUsd": 15000,
-      "owner": null
+      "owner": "DC"
     },
     {
-      "date": "2026-11-12",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "MOG.A",
-      "name": "Moog Inc. Class A Common Stock",
-      "action": "sell",
+      "date": "2026-11-27",
+      "member": "Jared Moskowitz",
+      "stateDistrict": "FL23",
+      "ticker": "ANT",
+      "name": "Anthropic, PBC - Class A Common Stock",
+      "action": "buy",
       "amount": "$1,001 - $15,000",
       "minUsd": 1001,
       "maxUsd": 15000,
-      "owner": null
+      "owner": "DC"
     },
     {
-      "date": "2026-11-12",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "NHI",
-      "name": "National Health Investors, Inc. Common Stock",
+      "date": "2026-11-27",
+      "member": "Jared Moskowitz",
+      "stateDistrict": "FL23",
+      "ticker": "CASY",
+      "name": "Caseys General Stores, Inc. - Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "DC"
+    },
+    {
+      "date": "2026-11-27",
+      "member": "Jared Moskowitz",
+      "stateDistrict": "FL23",
+      "ticker": "KO",
+      "name": "Coca-Cola Company",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "DC"
+    },
+    {
+      "date": "2026-11-27",
+      "member": "Jared Moskowitz",
+      "stateDistrict": "FL23",
+      "ticker": "PANW",
+      "name": "Palo Alto Networks, Inc",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "DC"
+    },
+    {
+      "date": "2026-11-27",
+      "member": "Jared Moskowitz",
+      "stateDistrict": "FL23",
+      "ticker": "PANW",
+      "name": "Palo Alto Networks, Inc",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "DC"
+    },
+    {
+      "date": "2026-11-27",
+      "member": "Jared Moskowitz",
+      "stateDistrict": "FL23",
+      "ticker": "SEIC",
+      "name": "SEI Investments Company - Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "DC"
+    },
+    {
+      "date": "2026-11-27",
+      "member": "Jared Moskowitz",
+      "stateDistrict": "FL23",
+      "ticker": "SPCX",
+      "name": "Space Exploration Technologies Corp. - Class A Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "DC"
+    },
+    {
+      "date": "2026-11-27",
+      "member": "Jared Moskowitz",
+      "stateDistrict": "FL23",
+      "ticker": "TRV",
+      "name": "The Travelers Companies, Inc. Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "DC"
+    },
+    {
+      "date": "2026-11-25",
+      "member": "Thomas H. Kean Jr",
+      "stateDistrict": "NJ07",
+      "ticker": "AKAM",
+      "name": "Akamai Technologies, Inc. - Common Stock",
       "action": "buy",
       "amount": "$1,001 - $15,000",
       "minUsd": 1001,
@@ -2530,47 +2421,35 @@
       "owner": null
     },
     {
-      "date": "2026-11-12",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "NEO",
-      "name": "NeoGenomics, Inc. - Common Stock",
+      "date": "2026-11-25",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "ACN",
+      "name": "Accenture plc Class A Ordinary Shares",
       "action": "buy",
       "amount": "$1,001 - $15,000",
       "minUsd": 1001,
       "maxUsd": 15000,
-      "owner": null
+      "owner": "SP"
     },
     {
-      "date": "2026-11-12",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "DSGX",
-      "name": "The Descartes Systems Group Inc. - Common Stock",
+      "date": "2026-11-25",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "AMD",
+      "name": "Advanced Micro Devices, Inc",
       "action": "buy",
       "amount": "$1,001 - $15,000",
       "minUsd": 1001,
       "maxUsd": 15000,
-      "owner": null
+      "owner": "SP"
     },
     {
-      "date": "2026-11-12",
-      "member": "Gilbert Cisneros",
-      "stateDistrict": "CA31",
-      "ticker": "YETI",
-      "name": "YETI Holdings, Inc. Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": null
-    },
-    {
-      "date": "2026-11-12",
-      "member": "Mike Kelly",
-      "stateDistrict": "PA16",
-      "ticker": "MCD",
-      "name": "McDonald's Corporation Common Stock",
+      "date": "2026-11-25",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "ALNY",
+      "name": "Alnylam Pharmaceuticals, Inc. - Common Stock",
       "action": "sell",
       "amount": "$1,001 - $15,000",
       "minUsd": 1001,
@@ -2578,35 +2457,11 @@
       "owner": "SP"
     },
     {
-      "date": "2026-11-12",
-      "member": "John J Mr McGuire III",
-      "stateDistrict": "VA05",
-      "ticker": "AVGO",
-      "name": "Broadcom Inc. - Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": "SP"
-    },
-    {
-      "date": "2026-11-12",
-      "member": "John J Mr McGuire III",
-      "stateDistrict": "VA05",
-      "ticker": "MU",
-      "name": "Micron Technology, Inc. - Common Stock",
-      "action": "buy",
-      "amount": "$1,001 - $15,000",
-      "minUsd": 1001,
-      "maxUsd": 15000,
-      "owner": "SP"
-    },
-    {
-      "date": "2026-11-12",
-      "member": "John J Mr McGuire III",
-      "stateDistrict": "VA05",
-      "ticker": "NVDA",
-      "name": "NVIDIA Corporation - Common Stock",
+      "date": "2026-11-25",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "BIIB",
+      "name": "Biogen Inc. - Common Stock",
       "action": "sell",
       "amount": "$1,001 - $15,000",
       "minUsd": 1001,
@@ -2614,28 +2469,136 @@
       "owner": "SP"
     },
     {
-      "date": "2026-11-12",
-      "member": "Michael Rulli",
-      "stateDistrict": "OH06",
-      "ticker": "COST",
-      "name": "Costco Wholesale Corporation - Common Stock",
+      "date": "2026-11-25",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "XYZ",
+      "name": "Block, Inc. Class A Common Stock,",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-11-25",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "CEG",
+      "name": "Constellation Energy Corporation - Common Stock When-Issued",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-11-25",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "DAL",
+      "name": "Delta Air Lines, Inc. Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-11-25",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "ESLOY",
+      "name": "ESSILOR LXTTCA UNSP/ADR",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-11-25",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "XOM",
+      "name": "ExxonMobil Holdings Corporation Common Stock",
       "action": "sell",
       "amount": "$1,001 - $15,000",
       "minUsd": 1001,
       "maxUsd": 15000,
-      "owner": null
+      "owner": "SP"
     },
     {
-      "date": "2026-11-11",
-      "member": "Josh Gottheimer",
-      "stateDistrict": "NJ05",
-      "ticker": "MSFT",
-      "name": "",
+      "date": "2026-11-25",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "F",
+      "name": "Ford Motor Company Common Stock",
       "action": "buy",
-      "amount": "$50,001 - $100,000",
-      "minUsd": 50001,
-      "maxUsd": 100000,
-      "owner": null
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-11-25",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "FPS",
+      "name": "Forgent Power Solutions, Inc. Class A Common Stock",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-11-25",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "FSNUY",
+      "name": "Fresenius SE & Co KGaA Sponsored American Depository Receipt",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-11-25",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "GFS",
+      "name": "GlobalFoundries Inc. - Ordinary Share",
+      "action": "sell",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-11-25",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "LAMR",
+      "name": "Lamar Advertising Company - Class A Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
+    },
+    {
+      "date": "2026-11-25",
+      "member": "Lucia Kay Ms McBath",
+      "stateDistrict": "GA07",
+      "ticker": "MRNA",
+      "name": "Moderna, Inc. - Common Stock",
+      "action": "buy",
+      "amount": "$1,001 - $15,000",
+      "minUsd": 1001,
+      "maxUsd": 15000,
+      "owner": "SP"
     }
   ]
 }
