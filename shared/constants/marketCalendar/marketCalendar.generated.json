@@ -1,87 +1,24 @@
 {
-  "generatedAt": "2026-12-22",
-  "rangeStart": "2026-12-22",
-  "rangeEnd": "2027-03-19",
+  "generatedAt": "2026-12-29",
+  "rangeStart": "2026-12-29",
+  "rangeEnd": "2027-03-26",
   "economic": [
     {
-      "date": "2026-12-23",
-      "timeEt": "10:00",
-      "nameKo": "소비자신뢰지수",
-      "nameEn": "CB Consumer Confidence",
-      "major": false
+      "date": "2026-12-31",
+      "timeEt": "14:00",
+      "nameKo": "FOMC 의사록",
+      "nameEn": "FOMC Meeting Minutes",
+      "major": true
     },
     {
-      "date": "2026-12-24",
+      "date": "2027-01-01",
       "timeEt": "08:30",
       "nameKo": "연속 실업수당 청구",
       "nameEn": "Continuing Jobless Claims",
       "major": false
     },
     {
-      "date": "2026-12-24",
-      "timeEt": "08:30",
-      "nameKo": "근원 PCE 물가",
-      "nameEn": "Core PCE Price Index",
-      "major": true
-    },
-    {
-      "date": "2026-12-24",
-      "timeEt": "08:30",
-      "nameKo": "내구재 주문",
-      "nameEn": "Durable Goods Orders",
-      "major": false
-    },
-    {
-      "date": "2026-12-24",
-      "timeEt": "08:30",
-      "nameKo": "국내총생산(GDP)",
-      "nameEn": "GDP",
-      "major": true
-    },
-    {
-      "date": "2026-12-24",
-      "timeEt": "08:30",
-      "nameKo": "GDP 물가지수",
-      "nameEn": "GDP Price Index",
-      "major": false
-    },
-    {
-      "date": "2026-12-24",
-      "timeEt": "08:30",
-      "nameKo": "신규 실업수당 청구",
-      "nameEn": "Initial Jobless Claims",
-      "major": false
-    },
-    {
-      "date": "2026-12-24",
-      "timeEt": "08:30",
-      "nameKo": "개인소득",
-      "nameEn": "Personal Income",
-      "major": false
-    },
-    {
-      "date": "2026-12-24",
-      "timeEt": "08:30",
-      "nameKo": "개인소비",
-      "nameEn": "Personal Spending",
-      "major": false
-    },
-    {
-      "date": "2026-12-24",
-      "timeEt": "10:00",
-      "nameKo": "신규주택 판매",
-      "nameEn": "New Home Sales",
-      "major": false
-    },
-    {
-      "date": "2026-12-25",
-      "timeEt": "08:30",
-      "nameKo": "연속 실업수당 청구",
-      "nameEn": "Continuing Jobless Claims",
-      "major": false
-    },
-    {
-      "date": "2026-12-25",
+      "date": "2027-01-01",
       "timeEt": "08:30",
       "nameKo": "신규 실업수당 청구",
       "nameEn": "Initial Jobless Claims",
@@ -128,16 +65,51 @@
       "nameKo": "ISM 서비스업 PMI",
       "nameEn": "ISM Non-Manufacturing PMI",
       "major": true
+    },
+    {
+      "date": "2027-01-13",
+      "timeEt": "10:00",
+      "nameKo": "기존주택 판매",
+      "nameEn": "Existing Home Sales",
+      "major": false
+    },
+    {
+      "date": "2027-01-14",
+      "timeEt": "08:30",
+      "nameKo": "근원 소비자물가지수",
+      "nameEn": "Core CPI",
+      "major": true
+    },
+    {
+      "date": "2027-01-14",
+      "timeEt": "08:30",
+      "nameKo": "소비자물가지수(CPI)",
+      "nameEn": "CPI",
+      "major": true
+    },
+    {
+      "date": "2027-01-14",
+      "timeEt": "14:00",
+      "nameKo": "연방 재정수지",
+      "nameEn": "Federal Budget Balance",
+      "major": false
+    },
+    {
+      "date": "2027-01-15",
+      "timeEt": "08:30",
+      "nameKo": "근원 생산자물가지수",
+      "nameEn": "Core PPI",
+      "major": false
+    },
+    {
+      "date": "2027-01-15",
+      "timeEt": "08:30",
+      "nameKo": "생산자물가지수(PPI)",
+      "nameEn": "PPI",
+      "major": true
     }
   ],
   "earnings": [
-    {
-      "date": "2026-12-22",
-      "ticker": "PAYX",
-      "nameEn": "Paychex, Inc.",
-      "session": "beforeOpen",
-      "hasTickerPage": false
-    },
     {
       "date": "2027-01-06",
       "ticker": "CAG",
@@ -170,7 +142,7 @@
       "date": "2027-01-12",
       "ticker": "DAL",
       "nameEn": "Delta Air Lines, Inc.",
-      "session": "unknown",
+      "session": "beforeOpen",
       "hasTickerPage": false
     },
     {
@@ -214,6 +186,13 @@
       "nameEn": "State Street Corporation",
       "session": "beforeOpen",
       "hasTickerPage": false
+    },
+    {
+      "date": "2027-01-15",
+      "ticker": "UNH",
+      "nameEn": "UnitedHealth Group Incorporated",
+      "session": "beforeOpen",
+      "hasTickerPage": true
     },
     {
       "date": "2027-01-15",
@@ -287,6 +266,13 @@
     },
     {
       "date": "2027-01-21",
+      "ticker": "EWBC",
+      "nameEn": "East West Bancorp, Inc.",
+      "session": "afterClose",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-01-21",
       "ticker": "GS",
       "nameEn": "The Goldman Sachs Group, Inc.",
       "session": "unknown",
@@ -345,7 +331,7 @@
       "date": "2027-01-22",
       "ticker": "SLB",
       "nameEn": "SLB Limited",
-      "session": "unknown",
+      "session": "beforeOpen",
       "hasTickerPage": false
     },
     {
@@ -434,13 +420,6 @@
     },
     {
       "date": "2027-01-26",
-      "ticker": "UNH",
-      "nameEn": "UnitedHealth Group Incorporated",
-      "session": "unknown",
-      "hasTickerPage": true
-    },
-    {
-      "date": "2027-01-26",
       "ticker": "UNP",
       "nameEn": "Union Pacific Corporation",
       "session": "unknown",
@@ -478,21 +457,21 @@
       "date": "2027-01-27",
       "ticker": "ADP",
       "nameEn": "Automatic Data Processing, Inc.",
-      "session": "unknown",
+      "session": "beforeOpen",
       "hasTickerPage": true
     },
     {
       "date": "2027-01-27",
       "ticker": "APH",
       "nameEn": "Amphenol Corporation",
-      "session": "unknown",
+      "session": "beforeOpen",
       "hasTickerPage": false
     },
     {
       "date": "2027-01-27",
       "ticker": "ASML",
       "nameEn": "ASML Holding N.V.",
-      "session": "unknown",
+      "session": "beforeOpen",
       "hasTickerPage": true
     },
     {
@@ -527,7 +506,7 @@
       "date": "2027-01-27",
       "ticker": "GLW",
       "nameEn": "Corning Incorporated",
-      "session": "unknown",
+      "session": "beforeOpen",
       "hasTickerPage": false
     },
     {
@@ -623,16 +602,9 @@
     },
     {
       "date": "2027-01-27",
-      "ticker": "WM",
-      "nameEn": "Waste Management, Inc.",
-      "session": "unknown",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2027-01-27",
       "ticker": "GEV",
       "nameEn": "GE Vernova Inc.",
-      "session": "unknown",
+      "session": "beforeOpen",
       "hasTickerPage": false
     },
     {
@@ -668,13 +640,6 @@
       "ticker": "DOV",
       "nameEn": "Dover Corporation",
       "session": "beforeOpen",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2027-01-28",
-      "ticker": "EWBC",
-      "nameEn": "East West Bancorp, Inc.",
-      "session": "unknown",
       "hasTickerPage": false
     },
     {
@@ -1080,7 +1045,7 @@
       "date": "2027-02-03",
       "ticker": "MCK",
       "nameEn": "McKesson Corporation",
-      "session": "unknown",
+      "session": "afterClose",
       "hasTickerPage": false
     },
     {
@@ -1120,16 +1085,16 @@
     },
     {
       "date": "2027-02-03",
-      "ticker": "SWK",
-      "nameEn": "Stanley Black & Decker, Inc.",
+      "ticker": "TROW",
+      "nameEn": "T. Rowe Price Group, Inc.",
       "session": "unknown",
       "hasTickerPage": false
     },
     {
       "date": "2027-02-03",
-      "ticker": "TROW",
-      "nameEn": "T. Rowe Price Group, Inc.",
-      "session": "unknown",
+      "ticker": "WM",
+      "nameEn": "Waste Management, Inc.",
+      "session": "afterClose",
       "hasTickerPage": false
     },
     {
@@ -1157,13 +1122,6 @@
       "date": "2027-02-03",
       "ticker": "GOOG",
       "nameEn": "Alphabet Inc.",
-      "session": "unknown",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2027-02-03",
-      "ticker": "GSK",
-      "nameEn": "GSK plc",
       "session": "unknown",
       "hasTickerPage": false
     },
@@ -1393,6 +1351,13 @@
     },
     {
       "date": "2027-02-04",
+      "ticker": "SWK",
+      "nameEn": "Stanley Black & Decker, Inc.",
+      "session": "beforeOpen",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-04",
       "ticker": "SYK",
       "nameEn": "Stryker Corporation",
       "session": "unknown",
@@ -1463,6 +1428,20 @@
     },
     {
       "date": "2027-02-04",
+      "ticker": "ICE",
+      "nameEn": "Intercontinental Exchange Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-04",
+      "ticker": "MRSH",
+      "nameEn": "Marsh",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-04",
       "ticker": "SNDK",
       "nameEn": "Sandisk Corporation",
       "session": "unknown",
@@ -1487,13 +1466,6 @@
       "ticker": "WDC",
       "nameEn": "Western Digital Corporation",
       "session": "unknown",
-      "hasTickerPage": false
-    },
-    {
-      "date": "2027-02-05",
-      "ticker": "KIM",
-      "nameEn": "Kimco Realty Corporation",
-      "session": "beforeOpen",
       "hasTickerPage": false
     },
     {
@@ -1764,16 +1736,16 @@
     },
     {
       "date": "2027-02-11",
-      "ticker": "FRT",
-      "nameEn": "Federal Realty Investment Trust",
+      "ticker": "IRM",
+      "nameEn": "Iron Mountain Incorporated",
       "session": "unknown",
       "hasTickerPage": false
     },
     {
       "date": "2027-02-11",
-      "ticker": "IRM",
-      "nameEn": "Iron Mountain Incorporated",
-      "session": "unknown",
+      "ticker": "KIM",
+      "nameEn": "Kimco Realty Corporation",
+      "session": "beforeOpen",
       "hasTickerPage": false
     },
     {
@@ -1827,8 +1799,155 @@
     },
     {
       "date": "2027-02-12",
+      "ticker": "FRT",
+      "nameEn": "Federal Realty Investment Trust",
+      "session": "beforeOpen",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-12",
       "ticker": "WEN",
       "nameEn": "Wendy's Company (The)",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-12",
+      "ticker": "MRNA",
+      "nameEn": "Moderna, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-16",
+      "ticker": "DTE",
+      "nameEn": "DTE Energy Company",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-16",
+      "ticker": "GPC",
+      "nameEn": "Genuine Parts Company",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-16",
+      "ticker": "MDT",
+      "nameEn": "Medtronic plc",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-16",
+      "ticker": "RSG",
+      "nameEn": "Republic Services, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-16",
+      "ticker": "PANW",
+      "nameEn": "Palo Alto Networks, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-17",
+      "ticker": "ADI",
+      "nameEn": "Analog Devices, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-17",
+      "ticker": "MCO",
+      "nameEn": "Moody's Corporation",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-17",
+      "ticker": "NDSN",
+      "nameEn": "Nordson Corporation",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-17",
+      "ticker": "OXY",
+      "nameEn": "Occidental Petroleum Corporation",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-17",
+      "ticker": "TAP",
+      "nameEn": "Molson Coors Beverage Company",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-17",
+      "ticker": "BKNG",
+      "nameEn": "Booking Holdings Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-18",
+      "ticker": "DE",
+      "nameEn": "Deere & Company",
+      "session": "unknown",
+      "hasTickerPage": true
+    },
+    {
+      "date": "2027-02-18",
+      "ticker": "ED",
+      "nameEn": "Consolidated Edison Inc",
+      "session": "unknown",
+      "hasTickerPage": true
+    },
+    {
+      "date": "2027-02-18",
+      "ticker": "EXR",
+      "nameEn": "Extra Space Storage Inc",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-18",
+      "ticker": "NEM",
+      "nameEn": "Newmont Corporation",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-18",
+      "ticker": "SO",
+      "nameEn": "Southern Company (The)",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-18",
+      "ticker": "WMT",
+      "nameEn": "Walmart Inc.",
+      "session": "unknown",
+      "hasTickerPage": true
+    },
+    {
+      "date": "2027-02-18",
+      "ticker": "PWR",
+      "nameEn": "Quanta Services, Inc.",
+      "session": "unknown",
+      "hasTickerPage": false
+    },
+    {
+      "date": "2027-02-19",
+      "ticker": "PPL",
+      "nameEn": "PPL Corporation",
       "session": "unknown",
       "hasTickerPage": false
     }
