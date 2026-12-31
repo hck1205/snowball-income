@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29",
+  "generatedAt": "2027-01-01",
   "note": "등락률은 Yahoo 일봉 종가로 계산한 값 — 기사에 쓸 때 priceMoves 에 그대로 옮긴다(직접 계산하지 않는다).",
   "candidates": [
     {
@@ -13,28 +13,18 @@
   "indexMoves": [
     {
       "ticker": "SPY",
-      "date": "2026-12-23",
-      "changePercent": 0.79
-    },
-    {
-      "ticker": "SPY",
-      "date": "2026-12-24",
-      "changePercent": 0.79
-    },
-    {
-      "ticker": "SPY",
       "date": "2026-12-28",
       "changePercent": -0.22
     },
     {
-      "ticker": "QQQ",
-      "date": "2026-12-23",
-      "changePercent": 1.21
+      "ticker": "SPY",
+      "date": "2026-12-29",
+      "changePercent": -0.31
     },
     {
-      "ticker": "QQQ",
-      "date": "2026-12-24",
-      "changePercent": 0.53
+      "ticker": "SPY",
+      "date": "2026-12-30",
+      "changePercent": -0.9
     },
     {
       "ticker": "QQQ",
@@ -42,19 +32,29 @@
       "changePercent": -0.32
     },
     {
-      "ticker": "DIA",
-      "date": "2026-12-23",
-      "changePercent": 0.61
+      "ticker": "QQQ",
+      "date": "2026-12-29",
+      "changePercent": -0.58
     },
     {
-      "ticker": "DIA",
-      "date": "2026-12-24",
-      "changePercent": 0.87
+      "ticker": "QQQ",
+      "date": "2026-12-30",
+      "changePercent": -0.75
     },
     {
       "ticker": "DIA",
       "date": "2026-12-28",
       "changePercent": -0.09
+    },
+    {
+      "ticker": "DIA",
+      "date": "2026-12-29",
+      "changePercent": -0.06
+    },
+    {
+      "ticker": "DIA",
+      "date": "2026-12-30",
+      "changePercent": -0.99
     }
   ]
 }
