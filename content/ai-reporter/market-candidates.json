@@ -1,21 +1,8 @@
 {
   "generatedAt": "2027-01-01",
   "note": "등락률은 Yahoo 일봉 종가로 계산한 값 — 기사에 쓸 때 priceMoves 에 그대로 옮긴다(직접 계산하지 않는다).",
-  "candidates": [
-    {
-      "ticker": "ASML",
-      "date": "2026-12-28",
-      "changePercent": 4.28,
-      "close": 1402.11,
-      "name": "EUV 노광장비 독점 기업"
-    }
-  ],
+  "candidates": [],
   "indexMoves": [
-    {
-      "ticker": "SPY",
-      "date": "2026-12-28",
-      "changePercent": -0.22
-    },
     {
       "ticker": "SPY",
       "date": "2026-12-29",
@@ -27,9 +14,9 @@
       "changePercent": -0.9
     },
     {
-      "ticker": "QQQ",
-      "date": "2026-12-28",
-      "changePercent": -0.32
+      "ticker": "SPY",
+      "date": "2026-12-31",
+      "changePercent": -0.85
     },
     {
       "ticker": "QQQ",
@@ -42,9 +29,9 @@
       "changePercent": -0.75
     },
     {
-      "ticker": "DIA",
-      "date": "2026-12-28",
-      "changePercent": -0.09
+      "ticker": "QQQ",
+      "date": "2026-12-31",
+      "changePercent": -1.06
     },
     {
       "ticker": "DIA",
@@ -55,6 +42,11 @@
       "ticker": "DIA",
       "date": "2026-12-30",
       "changePercent": -0.99
+    },
+    {
+      "ticker": "DIA",
+      "date": "2026-12-31",
+      "changePercent": -0.91
     }
   ]
 }
